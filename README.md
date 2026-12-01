@@ -6,9 +6,11 @@ a 400-mark era-accurate assessment, and a Pathfinder advisor.
 
 ## Stack
 
-Next.js 15 (App Router) · Tailwind v4 · Supabase (Postgres + Auth + RLS) · Paystack · Gemini (Google Generative Language API) · KaTeX · canvas sims
+Next.js 15 (App Router) · Cloudflare Workers via OpenNext · Tailwind v4 · Supabase (Postgres + Auth + RLS) · Flutterwave (Paystack fallback) · Gemini (Google Generative Language API) · KaTeX · canvas sims
 
 ## Run locally
+
+Node **22.12+** is required for the Cloudflare toolchain.
 
 ```bash
 npm install
@@ -16,16 +18,30 @@ npm run dev     # http://localhost:3000
 npm run build   # production build
 ```
 
+Deploy/preview in the Workers runtime:
+
+```bash
+npm run preview # build + serve on http://localhost:8787
+npm run deploy  # build + deploy (WSL/Linux recommended on Windows)
+```
+
+Full deploy runbook: [`docs/cloudflare-setup.md`](docs/cloudflare-setup.md).
+
 ## Supabase setup (SQL editor, in this order)
 
 1. `supabase/schema.sql` — tables, RLS, `questions.is_free` (generated: `year >= 2021`)
 2. `supabase/seed.sql` — subjects, topics, sims, articles, videos, annotations, JAMB combos
 3. `supabase/seed_questions.sql` — the question bank (30 per year per subject, era-marked)
-4. `supabase/upgrade.sql` — payments ledger + manual transfer claims
+4. `supabase/upgrade.sql` — payments ledger, transfer claims, blanks + new sim kinds
+5. `supabase/connections.sql` — connected-content edges and article/quote anchors
 
 Never edit `is_free` by hand — it is a generated column derived from the year.
 
-## Environment (`.env.local`)
+## Environment
+
+`.env.production` commits the **public** build-time values (Supabase URL,
+publishable key, payment provider) because they ship to browsers anyway.
+`.env.local` holds local overrides and all secrets; it is gitignored.
 
 | Key | Needed for | Notes |
 |---|---|---|
@@ -34,20 +50,31 @@ Never edit `is_free` by hand — it is a generated column derived from the year.
 | `SUPABASE_SERVICE_ROLE_KEY` | payments, claims | **server-only**, never `NEXT_PUBLIC_*` |
 | `GEMINI_API_KEY` *or* `AI_API_KEY` | Pathfinder AI chat, question hints | server-only |
 | `GEMINI_MODEL` | optional | default `gemini-2.5-flash` |
-| `PAYSTACK_SECRET_KEY` | /api/checkout, webhook, verify | `sk_test_…` first |
-| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | inline checkout popup | `pk_test_…` |
-| `NEXT_PUBLIC_APP_URL` | checkout callback URL | e.g. `https://your-app.vercel.app` |
+| `FLW_SECRET_KEY` | Flutterwave checkout, verify, webhook | `FLWSECK_TEST-…` first, then live |
+| `FLW_SECRET_HASH` | Flutterwave webhook authenticity | must match the dashboard webhook secret hash |
+| `NEXT_PUBLIC_PAYMENT_PROVIDER` | provider switch | `flutterwave` |
+| `PAYSTACK_SECRET_KEY` | legacy Paystack fallback | `sk_test_…` first |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | legacy Paystack popup | `pk_test_…` |
+| `NEXT_PUBLIC_APP_URL` | checkout callback URL, sitemap | e.g. `https://past-graph.<account>.workers.dev` |
 | `NEXT_PUBLIC_BANK_ACCOUNT_NUMBER` | manual transfer card on /pricing | shown publicly |
 | `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_ACCOUNT_NAME` | manual transfer card | shown publicly |
 
 ## Payments
 
-- **Card / USSD**: Paystack inline popup on `/pricing` (₦750 = `75000` kobo).
-- **Bank transfer (account number)**: the checkout popup's `bank_transfer` channel shows a
-  dedicated account number when the business is enabled for dynamic virtual accounts. The
-  webhook (`/api/webhooks/paystack`, HMAC-SHA512-verified) flips premium for these — transfers
-  have no browser callback. Register the webhook URL in Paystack Dashboard → Webhooks.
-- **Manual route**: if dynamic accounts aren't enabled yet, `/pricing` shows the fallback card —
+- **Flutterwave (current):** `/pricing` calls `/api/checkout/flutterwave`, which
+  mints a hosted checkout link server-side (₦750 — Flutterwave takes the major
+  unit, unlike Paystack) for card and bank transfer. Card payments verify on the
+  redirect to `/pricing/success`; transfers have no browser callback and flip
+  premium via the webhook. Both paths settle the same payment exactly once, so
+  premium is never granted twice.
+- **Webhook:** `/api/webhooks/flutterwave` checks the `verif-hash` header against
+  `FLW_SECRET_HASH`. Register the deployed URL in Flutterwave Dashboard →
+  Settings → Webhooks and use the same secret hash. The full test-mode
+  walkthrough (keys, cards, test accounts, tunnel) is in
+  [`docs/flutterwave-setup.md`](docs/flutterwave-setup.md).
+- **Paystack (fallback):** unset `NEXT_PUBLIC_PAYMENT_PROVIDER` to use the
+  Paystack inline popup and `/api/webhooks/paystack` (HMAC-SHA512 verified).
+- **Manual route:** if dynamic accounts aren't enabled yet, `/pricing` shows the fallback card —
   users pay into the stated account, submit the receipt reference via `/api/claims`, and an
   operator approves in Supabase Studio (`transfer_claims.status = 'approved'`) then runs:
   ```sql
@@ -93,5 +120,6 @@ Era-accurate scoring: electives 2.5 marks/question (40 → 100), English scaled 
 - [x] Service-role client isolated (`utils/supabase/admin.ts`), RLS verified
 - [x] Rate limiting on AI endpoints (in-memory; swap for Redis at multi-region scale)
 - [x] Webhook HMAC verification, idempotent premium grants
-- [ ] Set real env keys; register Paystack webhook URL; switch keys test → live
+- [ ] Set real env keys; register the Flutterwave webhook URL; switch keys test → live
 - [ ] `NEXT_PUBLIC_APP_URL` on the deploy host
+- [ ] Worker deployed — see `docs/cloudflare-setup.md`

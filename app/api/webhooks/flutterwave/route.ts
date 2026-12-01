@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyFlwHash } from "@/lib/flutterwave";
-import { grantPremium } from "@/lib/premium";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { settlePayment } from "@/lib/premium";
 
 /**
  * Flutterwave webhook — MUST read the raw body. Authenticity: the verif-hash
@@ -46,19 +45,19 @@ export async function POST(req: Request) {
   }
 
   // The payments row owns user_id — minted server-side, never client-supplied.
-  const admin = createAdminClient();
-  const { data: row } = await admin
-    .from("payments")
-    .select("user_id")
-    .eq("reference", reference)
-    .maybeSingle();
-  if (!row) return NextResponse.json({ handled: false });
-
-  await admin
-    .from("payments")
-    .update({ status: "success", paid_at: new Date().toISOString() })
-    .eq("reference", reference);
-
-  const until = await grantPremium(row.user_id, 6);
-  return NextResponse.json({ handled: true, until });
+  // Settle once: the success-page verify call may already have granted premium.
+  try {
+    const settled = await settlePayment(reference, 6);
+    if (settled.state === "missing") return NextResponse.json({ handled: false });
+    if (settled.state === "grant_failed") {
+      return NextResponse.json({ error: "grant_failed" }, { status: 500 });
+    }
+    return NextResponse.json({
+      handled: true,
+      until: settled.state === "granted" ? settled.until : null,
+      already: settled.state === "already",
+    });
+  } catch {
+    return NextResponse.json({ error: "settle_failed" }, { status: 500 });
+  }
 }

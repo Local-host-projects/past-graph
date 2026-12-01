@@ -55,6 +55,12 @@ export type Annotation = {
   kind: "note" | "sim" | "article";
   sim_slug: string | null;
   article_slug: string | null;
+  /** where inside the linked article the section points: a heading, a quote,
+      or the whole piece. Older rows simply omit these. */
+  article_anchor_kind?: "full" | "section" | "quote" | null;
+  article_anchor?: string | null;
+  /** optional named board/scene inside a sim */
+  sim_anchor?: string | null;
 };
 
 export type Sim = {

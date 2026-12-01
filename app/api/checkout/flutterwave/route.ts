@@ -27,6 +27,20 @@ export async function POST(req: Request) {
 
     const txRef = `pgflw-${randomUUID()}`;
 
+    /* Seed the ledger before the hosted link exists. If this write fails we
+       must not hand out a payable link the webhook cannot settle. */
+    const admin = createAdminClient();
+    const { error: ledgerError } = await admin.from("payments").insert({
+      user_id: auth.user.id,
+      reference: txRef,
+      method: wantsTransfer ? "transfer" : "card_or_transfer",
+      amount: 750,
+      status: "pending",
+    });
+    if (ledgerError) {
+      return NextResponse.json({ error: "ledger_error" }, { status: 500 });
+    }
+
     const { ok, data } = await flutterwave<{ data?: { link?: string } }>("/payments", {
       method: "POST",
       body: {
@@ -48,18 +62,11 @@ export async function POST(req: Request) {
     });
 
     if (!ok || data.status !== "success" || !data.data?.link) {
+      /* no hosted page left this server: park the ledger row instead of
+         leaving an unexplained pending payment */
+      await admin.from("payments").update({ status: "failed" }).eq("reference", txRef);
       return NextResponse.json({ error: "flutterwave_error", detail: data.message ?? null }, { status: 502 });
     }
-
-    // Seed the pending payment row (server-side ownership, not client-supplied).
-    const admin = createAdminClient();
-    await admin.from("payments").insert({
-      user_id: auth.user.id,
-      reference: txRef,
-      method: wantsTransfer ? "transfer" : "card_or_transfer",
-      amount: 750,
-      status: "pending",
-    });
 
     return NextResponse.json({ reference: txRef, link: data.data.link });
   } catch {

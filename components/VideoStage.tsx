@@ -5,7 +5,9 @@ import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import type { Video, Annotation, Sim, Article } from "@/lib/types";
 import { isPremiumVideo } from "@/lib/premium-content";
+import { articleExcerpt, parseArticleBlocks, previewHref, type Anchor } from "@/lib/connections";
 import SimView from "./Sim";
+import MathText from "./MathText";
 import { sfx } from "@/lib/sfx";
 
 declare global {
@@ -43,7 +45,7 @@ function fmt(t: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-type Panel = { kind: "sim" | "article" | "note"; sim?: Sim; article?: Article; note?: Annotation };
+type Panel = { kind: "sim" | "article" | "note"; sim?: Sim; article?: Article; note?: Annotation; from?: Annotation };
 
 /* Drag geometry: fraction of the wide grid owned by the video pane. */
 const SPLIT_DEFAULT = 0.58;
@@ -365,12 +367,12 @@ export default function VideoStage() {
     sfx("open");
     if (a.kind === "sim" && a.sim_slug) {
       const { data } = await supabase.from("sims").select("*").eq("slug", a.sim_slug).maybeSingle();
-      setPanel({ kind: "sim", sim: data as Sim });
+      setPanel({ kind: "sim", sim: data as Sim, from: a });
     } else if (a.kind === "article" && a.article_slug) {
       const { data } = await supabase.from("articles").select("*").eq("slug", a.article_slug).maybeSingle();
-      setPanel({ kind: "article", article: data as Article });
+      setPanel({ kind: "article", article: data as Article, from: a });
     } else {
-      setPanel({ kind: "note", note: a });
+      setPanel({ kind: "note", note: a, from: a });
     }
   }
 
@@ -586,28 +588,55 @@ export default function VideoStage() {
                   <h3 className="display text-[20px]">{panel.sim.title}</h3>
                   <p className="text-[13.5px] muted mt-0.5 leading-relaxed">{panel.sim.blurb}</p>
                   <div className="mt-3"><SimView sim={panel.sim} /></div>
+                  <a href={`/sims#${panel.sim.slug}`} className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-3">
+                    Open in the sims lab →
+                  </a>
                 </div>
               )}
 
-              {panel.kind === "article" && panel.article && (
-                <div className="mt-3">
-                  <h3 className="display text-[20px]">{panel.article.title}</h3>
-                  <p className="text-[12.5px] muted mt-0.5">{panel.article.read_min} min read</p>
-                  <div className="mt-2">
-                    {panel.article.body.split("\n\n").map((b, i) =>
-                      b.startsWith("## ") ? (
-                        <h4 key={i} className="mt-3 mb-1 text-[14.5px] font-semibold">{b.slice(3)}</h4>
-                      ) : b.startsWith("- ") ? (
-                        <ul key={i} className="ml-5 list-disc text-[14px]">
-                          {b.split("\n").filter(Boolean).map((li, j) => <li key={j}>{li.slice(2)}</li>)}
-                        </ul>
-                      ) : (
-                        <p key={i} className="mt-2 text-[14.5px] leading-relaxed">{b}</p>
-                      )
+              {panel.kind === "article" && panel.article && (() => {
+                const from = panel.from;
+                const anchorKind = from?.article_anchor_kind ?? "full";
+                const anchor: Anchor =
+                  anchorKind === "quote" && from?.article_anchor
+                    ? { type: "quote", quote: from.article_anchor, heading: from.title }
+                    : anchorKind === "section" && from?.article_anchor
+                      ? { type: "section", heading: from.article_anchor }
+                      : { type: "full" };
+                const excerpt = articleExcerpt(panel.article.body, anchor);
+                return (
+                  <div className="mt-3">
+                    <h3 className="display text-[20px]">{panel.article.title}</h3>
+                    <p className="text-[12.5px] muted mt-0.5">{panel.article.read_min} min read · {anchorKind === "full" ? "full brief" : "connected slice"}</p>
+                    {excerpt.quote && (
+                      <blockquote className="preview-quote mt-3">
+                        <p className="mono text-[10px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>THE QUOTE</p>
+                        <p className="text-[14px] leading-relaxed mt-1"><MathText text={excerpt.quote} /></p>
+                      </blockquote>
                     )}
+                    {excerpt.heading && <h4 className="text-[15.5px] font-semibold mt-3">{excerpt.heading}</h4>}
+                    <div className="mt-1">
+                      {parseArticleBlocks(excerpt.text).map((b, i) =>
+                        b.kind === "h2" ? (
+                          <h4 key={i} className="mt-3 mb-1 text-[14.5px] font-semibold">{b.text}</h4>
+                        ) : b.kind === "ul" ? (
+                          <ul key={i} className="ml-5 list-disc text-[14px]">
+                            {b.items.map((li, j) => <li key={j} className="mt-0.5"><MathText text={li} /></li>)}
+                          </ul>
+                        ) : (
+                          <p key={i} className="mt-2 text-[14.5px] leading-relaxed"><MathText text={b.text} /></p>
+                        )
+                      )}
+                    </div>
+                    <a
+                      href={previewHref({ kind: "article", id: panel.article.slug, anchor })}
+                      className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-4"
+                    >
+                      Open the full article →
+                    </a>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {panel.kind === "note" && panel.note && (
                 <div className="mt-3">

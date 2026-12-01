@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Logo from "@/components/Logo";
 import SoundToggle from "@/components/SoundToggle";
 import RegisterSW from "@/components/RegisterSW";
+import MobileNav from "@/components/MobileNav";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
+/* Self-hosted so a production build never waits on fonts.googleapis.com.
+   The woff2 files are the variable latin subsets. */
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
   variable: "--font-bricolage",
   display: "swap",
+  weight: "200 800",
 });
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
+const instrument = localFont({
+  src: "./fonts/instrument-sans.woff2",
   variable: "--font-instrument",
   display: "swap",
+  weight: "400 700",
 });
-const spline = Spline_Sans_Mono({
-  subsets: ["latin"],
+const spline = localFont({
+  src: "./fonts/spline-sans-mono.woff2",
   variable: "--font-spline",
   display: "swap",
+  weight: "300 700",
 });
 
 export const metadata: Metadata = {
@@ -39,6 +45,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f5f0e4",
+  viewportFit: "cover",
 };
 
 const navLinks = [
@@ -56,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
 
         {/* Floating pill chrome — content slides underneath it */}
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-16px)]">
+        <div className="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-16px)]" style={{ top: "calc(12px + env(safe-area-inset-top))" }}>
           <nav
             className="glass-ink rounded-full pl-4 pr-2.5 h-12 flex items-center gap-1 overflow-x-auto no-scrollbar"
             style={{ boxShadow: "3px 4px 0 rgba(32,26,17,0.25)" }}
@@ -69,13 +76,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </a>
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="pill-link">
+              <a key={l.href} href={l.href} className="pill-link hidden sm:inline-flex">
                 {l.label}
               </a>
             ))}
-            <span aria-hidden="true" className="w-px h-5 mx-1 shrink-0" style={{ background: "rgba(245,240,228,0.25)" }} />
-            <a href="/search" className="pill-link shrink-0">Search</a>
-            <span className="shrink-0"><SoundToggle /></span>
+            <span aria-hidden="true" className="hidden sm:block w-px h-5 mx-1 shrink-0" style={{ background: "rgba(245,240,228,0.25)" }} />
+            <a href="/search" className="pill-link hidden sm:inline-flex shrink-0">Search</a>
+            <span className="hidden sm:inline-flex shrink-0"><SoundToggle /></span>
             <a
               href="/account"
               className="shrink-0 ml-1 rounded-full px-4 py-1.5 text-[13.5px] font-semibold"
@@ -86,10 +93,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </nav>
         </div>
 
-        <main className="pt-[64px] min-h-[calc(100vh-64px)]">{children}</main>
+        <main className="app-main">{children}</main>
 
         <footer className="mt-20" style={{ borderTop: "1.5px solid var(--line)" }}>
-          <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] muted">
+          <div className="max-w-5xl mx-auto px-6 pt-10 pb-28 sm:pb-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] muted">
             <span className="flex items-center gap-2">
               <Logo className="h-5 w-5" />
               <span>© {new Date().getFullYear()} Past Graph. Questions are reconstructed for study.</span>
@@ -103,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
 
         <RegisterSW />
+        <MobileNav />
       </body>
     </html>
   );

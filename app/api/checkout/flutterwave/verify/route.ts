@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { grantPremium } from "@/lib/premium";
+import { premiumUntil, settlePayment } from "@/lib/premium";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { flutterwave } from "@/lib/flutterwave";
 
@@ -54,14 +54,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "amount_mismatch" }, { status: 400 });
   }
 
-  // Idempotent success bookkeeping.
-  await admin
-    .from("payments")
-    .update({ status: "success", paid_at: new Date().toISOString() })
-    .eq("reference", reference);
+  // Settle once: the webhook and this redirect both land on the same payment.
+  const settled = await settlePayment(reference, 6);
+  if (settled.state === "missing") return NextResponse.json({ error: "bad_reference" }, { status: 400 });
+  if (settled.userId !== auth.user.id) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (settled.state === "grant_failed") return NextResponse.json({ error: "grant_failed" }, { status: 502 });
+  if (settled.state === "granted") return NextResponse.json({ paid: true, premium_until: settled.until });
 
-  const until = await grantPremium(auth.user.id, 6);
-  if (!until) return NextResponse.json({ error: "grant_failed" }, { status: 502 });
-
-  return NextResponse.json({ paid: true, premium_until: until });
+  // Already settled by the webhook; report the entitlement the profile holds.
+  return NextResponse.json({ paid: true, premium_until: await premiumUntil(auth.user.id) });
 }

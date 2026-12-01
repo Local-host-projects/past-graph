@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import type { Article, Sim, Video } from "@/lib/types";
 import { isPremiumArticle } from "@/lib/premium-content";
+import { parseArticleBlocks } from "@/lib/connections";
 import SimView from "./Sim";
 import MathText from "./MathText";
 
 export default function ArticleView() {
   const params = useParams<{ slug: string }>();
+  const sp = useSearchParams();
+  const section = sp.get("section");
+  const quote = sp.get("quote");
   const supabase = useMemo(() => createClient(), []);
   const [article, setArticle] = useState<Article | null>(null);
   const [sims, setSims] = useState<Sim[]>([]);
@@ -41,6 +45,30 @@ export default function ArticleView() {
     })();
   }, [params.slug, supabase]);
 
+  /* connected deep link: land on the exact section or quote the graph sent.
+     `loading` is a dependency on purpose: the article object arrives before
+     loading flips false, so an effect that only watched the body could fire
+     against the loading screen and never retry once the prose mounted. */
+  const body = article?.body ?? "";
+  useEffect(() => {
+    if (loading || !body) return;
+    const t = window.setTimeout(() => {
+      if (section) {
+        const wanted = norm(section);
+        /* render ids count only "## " lines — match the same headings here */
+        const headings = body.split(/\r?\n/).filter((line) => line.startsWith("## "));
+        const i = headings.findIndex((line) => {
+          const heading = norm(line.slice(3));
+          return heading === wanted || (wanted !== "" && heading.includes(wanted));
+        });
+        if (i >= 0) document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (quote) {
+        document.getElementById("connected-quote")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 140);
+    return () => window.clearTimeout(t);
+  }, [loading, body, section, quote]);
+
   if (loading) return <p className="max-w-3xl mx-auto px-6 py-16 muted text-[14px]">Loading…</p>;
   if (!article) {
     return (
@@ -52,6 +80,12 @@ export default function ArticleView() {
   }
 
   const gated = isPremiumArticle(article.slug) && premium === false;
+  const blocks = parseArticleBlocks(article.body);
+  const wantedQuote = quote ? norm(quote) : "";
+  const quoteBlock = wantedQuote
+    ? blocks.findIndex((b) => norm(b.kind === "ul" ? b.items.join(" ") : b.text).includes(wantedQuote))
+    : -1;
+  let headingIndex = -1;
 
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8">
@@ -60,6 +94,19 @@ export default function ArticleView() {
         <article>
           <h1 className="display text-[30px] sm:text-[38px]">{article.title}</h1>
           <p className="muted text-[13px] mt-1.5">{article.read_min} min read · {article.subject_slug}</p>
+          {(section || quote) && (
+            <div className="mt-3 flex items-center gap-2 flex-wrap rounded-2xl px-3 py-2" style={{ background: "var(--paper-2)", border: "1.5px dashed rgba(32,26,17,0.28)" }}>
+              <span className="mono text-[10.5px] tracking-[0.12em]" style={{ color: "var(--zest-deep)" }}>
+                CONNECTED SLICE
+              </span>
+              <span className="text-[12.5px] muted truncate max-w-[46ch]">
+                {section ? `Section: ${section}` : `Quote: “${quote}”`}
+              </span>
+              <a href={`/articles/${article.slug}`} className="text-[12px] font-semibold underline underline-offset-2 ml-auto">
+                Read from the top
+              </a>
+            </div>
+          )}
           {qCount !== null && (
             <a
               href={`/practice?mode=wander&subject=${article.subject_slug}&topic=${article.topic_slug}&enter=1`}
@@ -83,17 +130,43 @@ export default function ArticleView() {
             </div>
           ) : (
           <div className="mt-5 max-w-[68ch]">
-            {article.body.split("\n\n").map((b, i) =>
-              b.startsWith("## ") ? (
-                <h2 key={i} className="text-[21px] font-semibold tracking-tight mt-7 mb-1.5"><MathText text={b.slice(3)} /></h2>
-              ) : b.startsWith("- ") ? (
-                <ul key={i} className="ml-5 list-disc text-[16px] leading-relaxed mt-2">
-                  {b.split("\n").filter(Boolean).map((li, j) => <li key={j} className="mt-1"><MathText text={li.slice(2)} /></li>)}
-                </ul>
-              ) : (
-                <p key={i} className="text-[16px] leading-[1.65] mt-3"><MathText text={b} /></p>
-              )
-            )}
+            {blocks.map((b, i) => {
+              if (b.kind === "h2") {
+                headingIndex += 1;
+                return (
+                  <h2
+                    key={i}
+                    id={i === quoteBlock ? "connected-quote" : `sec-${headingIndex}`}
+                    className="text-[21px] font-semibold tracking-tight mt-7 mb-1.5 scroll-mt-24"
+                  >
+                    <MathText text={b.text} />
+                  </h2>
+                );
+              }
+              if (b.kind === "ul") {
+                return (
+                  <ul key={i} className="ml-5 list-disc text-[16px] leading-relaxed mt-2">
+                    {b.items.map((li, j) => {
+                      const hit = i === quoteBlock && norm(li).includes(wantedQuote);
+                      return (
+                        <li key={j} id={hit ? "connected-quote" : undefined} className={`mt-1 scroll-mt-24 ${hit ? "quote-hit" : ""}`}>
+                          <MathText text={li} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                );
+              }
+              return (
+                <p
+                  key={i}
+                  id={i === quoteBlock ? "connected-quote" : undefined}
+                  className={`text-[16px] leading-[1.65] mt-3 scroll-mt-24 ${i === quoteBlock ? "quote-hit" : ""}`}
+                >
+                  <MathText text={b.text} />
+                </p>
+              );
+            })}
           </div>
           )}
         </article>
@@ -110,3 +183,5 @@ export default function ArticleView() {
     </div>
   );
 }
+
+const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, "").replace(/\s+/g, " ").trim();

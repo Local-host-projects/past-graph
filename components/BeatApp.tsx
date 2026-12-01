@@ -131,6 +131,9 @@ export default function BeatApp() {
             </strong>
             . {senderW === 0 ? "Match it — anything more loses." : "Fewer wrong picks wins. Match it for a draw."}
           </p>
+          <p className="text-center mt-2">
+            <span className="chip chip-soft !text-[11px] !py-1">Unlimited retries — every wrong pick counts</span>
+          </p>
 
           <div className="mt-6">
             <QuestionView q={stage.q} answered={Boolean(picked)} picked={picked} onPick={onPick} />

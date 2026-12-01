@@ -40,13 +40,13 @@ export default function Pricing() {
           <a href="/practice" className="btn btn-secondary w-full mt-6">Start free</a>
         </div>
 
-        <div className="card p-6" style={{ boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 18px 50px rgba(0,113,227,0.18)" }}>
+        <div className="card p-6" style={{ boxShadow: "5px 6px 0 rgba(32,26,17,0.18), 0 18px 50px rgba(255,99,32,0.16)" }}>
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-[20px] font-semibold tracking-tight">Premium</h2>
               <p className="text-[13px] muted mt-0.5">Six months · one payment</p>
             </div>
-            <span className="chip" style={{ background: "rgba(0,113,227,0.1)", color: "var(--accent)" }}>Recommended</span>
+            <span className="chip" style={{ background: "var(--leaf)", color: "var(--ink)" }}>Recommended</span>
           </div>
           <p className="display text-[40px] mt-4">₦750</p>
           <ul className="mt-4 grid gap-2 text-[14px]">

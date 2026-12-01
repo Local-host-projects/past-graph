@@ -52,8 +52,7 @@ export async function POST(req: NextRequest) {
 
   /* ---- mastery state per topic ----------------------------------- */
   const topicStats = new Map<string, TopicStat>();
-  let attemptedIds = new Set<string>();
-  let attemptedMap: Record<string, { picked: string; correct: boolean }> = {};
+  let attemptedMap: Record<string, { picked: string; correct: boolean; tries: number }> = {};
   if (uid) {
     const { data: atts } = await sb
       .from("attempts")
@@ -62,12 +61,18 @@ export async function POST(req: NextRequest) {
       .order("created_at", { ascending: false })
       .limit(300);
     const rows = (atts as Array<{ question_id: string; correct: boolean }>) ?? [];
-    attemptedIds = new Set(rows.map((r) => r.question_id));
-    /* prefill for the feed: rows come newest-first, so the first sighting wins */
+    /* prefill for the feed: rows come newest-first, so the first sighting wins.
+       `tries` counts every row, because builders get a second attempt. */
+    const triesByQ = new Map<string, number>();
+    for (const r of rows) triesByQ.set(r.question_id, (triesByQ.get(r.question_id) ?? 0) + 1);
     attemptedMap = {};
     for (const r of rows) {
       if (!attemptedMap[r.question_id]) {
-        attemptedMap[r.question_id] = { picked: (r as { picked?: string }).picked ?? "", correct: Boolean(r.correct) };
+        attemptedMap[r.question_id] = {
+          picked: (r as { picked?: string }).picked ?? "",
+          correct: Boolean(r.correct),
+          tries: triesByQ.get(r.question_id) ?? 1,
+        };
       }
     }
     if (rows.length) {
@@ -92,13 +97,19 @@ export async function POST(req: NextRequest) {
     sb.from("videos").select("id,youtube_id,title,channel,blurb,subject_slug,topic_slug"),
     sb.from("articles").select("slug,title,summary,read_min,subject_slug,topic_slug"),
     sb.from("sims").select("slug,title,kind,blurb,subject_slug,topic_slug"),
-    sb.from("video_annotations").select("video_id,t_start,title,kind,sim_slug,article_slug"),
+    sb.from("video_annotations").select("*"),
   ]);
   const questions = (qData as QuestionRow[]) ?? [];
   const videos = (vData as VideoRow[]) ?? [];
   const articles = (aData as ArticleRow[]) ?? [];
   const sims = (sData as SimRow[]) ?? [];
-  type ClipRow = { video_id: string; t_start: number; title: string; kind: string; sim_slug: string | null; article_slug: string | null };
+  type ClipRow = {
+    video_id: string; t_start: number; t_end: number; title: string; kind: string;
+    sim_slug: string | null; article_slug: string | null;
+    article_anchor_kind?: "full" | "section" | "quote" | null;
+    article_anchor?: string | null;
+    sim_anchor?: string | null;
+  };
   const annCount = new Map<string, number>();
   const clipsByVideo = new Map<string, ClipRow[]>();
   for (const a of ((annData as ClipRow[]) ?? [])) {
@@ -121,10 +132,11 @@ export async function POST(req: NextRequest) {
 
   for (const q of questions) {
     if (seenSet.has(q.id)) continue;
-    /* already answered straight questions shouldn't keep coming back — the
-       graph remembers; builders stay, because rebuilding one is the point. */
+    /* already spent questions shouldn't keep coming back — the graph
+       remembers. Builders get their second try before they retire. */
     const isBuilder = q.kind === "multi" && (Array.isArray(q.steps) ? q.steps.length : 0) > 1;
-    if (uid && attemptedIds.has(q.id) && !isBuilder) continue;
+    const prior = attemptedMap[q.id];
+    if (uid && prior && (prior.correct || prior.tries >= (isBuilder ? 2 : 1))) continue;
     const gap = gapOf(q.topic_slug);
     const fresh = clamp((q.year - 2013) / 12);
     const fit = clamp(1 - Math.abs((q.difficulty ?? 2) - 2) / 2);

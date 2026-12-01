@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
-import type { Subject, Topic, Question, Video, Sim, Article } from "@/lib/types";
+import type { Subject, Topic, Question } from "@/lib/types";
+import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
+import { anchorText, kindIcon, kindLabel, type Connection, type PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
-import MediaPanel, { type PanelData } from "./MediaPanel";
+import ContentPreview from "./ContentPreview";
 import { sfx, sfxInit, isMuted } from "@/lib/sfx";
 
 type Access = "all" | "free" | "premium";
@@ -60,14 +62,15 @@ export default function PracticeApp() {
   const [reelsOpen, setReelsOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   /** every pick persists per question — go away, come back, it's still answered.
-      `{qid: {letter, correct}}`; no duplicate attempt rows, ever. */
-  const [picks, setPicks] = useState<Record<string, { letter: string; correct: boolean }>>({});
+      `{qid: {letter, correct, tries, locked}}`; builders get two attempts,
+      single-step questions lock on the first pick. */
+  const [picks, setPicks] = useState<Record<string, { letter: string; correct: boolean; tries: number; locked: boolean }>>({});
   const [premium, setPremium] = useState(false);
   const [user, setUser] = useState<string | null>(null);
   const [hasPaper, setHasPaper] = useState<Record<string, boolean>>({});
 
-  const [recs, setRecs] = useState<{ videos: Video[]; sims: Sim[]; articles: Article[] }>({ videos: [], sims: [], articles: [] });
-  const [panel, setPanel] = useState<PanelData | null>(null);
+  const [connections, setConnections] = useState<Connection[]>([]);
+  const [preview, setPreview] = useState<PreviewTarget | null>(null);
   const [hint, setHint] = useState<string | null>(null);
   const [hintBusy, setHintBusy] = useState(false);
   const [hintNote, setHintNote] = useState<string | null>(null);
@@ -136,8 +139,27 @@ export default function PracticeApp() {
       if (!rows.length) return;
       try {
         const res = await fetch(`/api/attempt?ids=${rows.map((r) => r.id).join(",")}`);
-        const { map } = (await res.json()) as { map: Record<string, { letter: string; correct: boolean }> };
-        if (map && Object.keys(map).length) setPicks((prev) => ({ ...map, ...prev }));
+        const { map } = (await res.json()) as {
+          map: Record<string, { letter: string; correct: boolean; tries?: number }>;
+        };
+        if (map && Object.keys(map).length) {
+          setPicks((prev) => {
+            const next = { ...prev };
+            for (const row of rows) {
+              if (next[row.id]) continue; // local state is newer than the sheet
+              const m = map[row.id];
+              if (!m) continue;
+              const tries = Math.max(1, m.tries ?? 1);
+              next[row.id] = {
+                letter: m.letter,
+                correct: m.correct,
+                tries,
+                locked: isLocked(row, tries, m.correct),
+              };
+            }
+            return next;
+          });
+        }
       } catch {
         /* offline / anon — the sheet stays local */
       }
@@ -282,19 +304,20 @@ export default function PracticeApp() {
     if (!q) return;
     setHint(null);
     setHintNote(null);
+    let dead = false;
     (async () => {
-      const [v, s, a] = await Promise.all([
-        supabase.from("videos").select("*").eq("topic_slug", q.topic_slug).limit(3),
-        supabase.from("sims").select("*").eq("topic_slug", q.topic_slug).limit(2),
-        supabase.from("articles").select("*").eq("topic_slug", q.topic_slug).limit(2),
-      ]);
-      setRecs({
-        videos: (v.data as Video[]) ?? [],
-        sims: (s.data as Sim[]) ?? [],
-        articles: (a.data as Article[]) ?? [],
-      });
+      try {
+        const res = await fetch(`/api/connections?kind=question&id=${encodeURIComponent(q.id)}`);
+        const data = (await res.json()) as { connections?: Connection[] };
+        if (!dead) setConnections(data.connections ?? []);
+      } catch {
+        if (!dead) setConnections([]);
+      }
     })();
-  }, [q?.id, supabase, q?.topic_slug]);
+    return () => {
+      dead = true;
+    };
+  }, [q?.id, q?.topic_slug]);
 
   async function askHint() {
     if (!q || hintBusy) return;
@@ -322,7 +345,9 @@ export default function PracticeApp() {
   const onPick = useCallback(
     async (qq: Question, letter: string) => {
       if (!q || qq.id !== q.id) return;
-      if (picks[qq.id]) return; // one sheet, one pick — going back never resets it
+      const prev = picks[qq.id];
+      if (prev?.locked) return; // no retries once the question is spent
+      if (prev && maxTries(qq) <= 1) return; // single-step: one sheet, one pick
       /* keyboard A–D can't commit a multi-slot blanks arrangement — the word bank owns that */
       if (qq.kind === "blanks" && qq.answer.includes(",") && !letter.includes(",")) {
         setHintNote("Fill every blank from the word bank, then lock in.");
@@ -333,9 +358,18 @@ export default function PracticeApp() {
         setHintNote("Build every step first — the choices appear when the construction is complete.");
         return;
       }
-      const correct = letter === qq.answer;
+      const truth = qq.answer.trim().toUpperCase().replace(/\s/g, "");
+      const correct = letter.trim().toUpperCase().replace(/\s/g, "") === truth;
+      const tries = (prev?.tries ?? 0) + 1;
+      const locked = isLocked(qq, tries, correct);
       if (!correct) wrongRef.current[qq.id] = (wrongRef.current[qq.id] ?? 0) + 1;
-      setPicks((m) => ({ ...m, [qq.id]: { letter, correct } }));
+      setPicks((m) => ({ ...m, [qq.id]: { letter, correct, tries, locked } }));
+      if (!correct && !locked) {
+        const left = triesLeft(qq, tries);
+        setHintNote(`Not quite — ${left} ${left === 1 ? "try" : "tries"} left. Read the construction again.`);
+      } else {
+        setHintNote(null);
+      }
       sfx(correct ? "correct" : "wrong");
       /* the server owns the record: it re-computes `correct` from the
          question row, so the client never asserts its own mark */
@@ -792,7 +826,7 @@ export default function PracticeApp() {
         </div>
       )}
 
-      <MediaPanel panel={panel} onClose={() => setPanel(null)} />
+      <ContentPreview target={preview} onClose={() => setPreview(null)} context="Connected to this question" />
     </div>
   );
 
@@ -812,7 +846,7 @@ export default function PracticeApp() {
           {sessionLabel} {session.length ? `· ${Math.min(idx + 1, session.length)}/${session.length}` : ""}
         </span>
         {mode === "mock" && mockScore && (
-          <span className="mono chip" style={{ cursor: "default", background: "var(--zest)", color: "#fff7ed" }}>
+          <span className="mono chip" style={{ cursor: "default", background: "var(--zest)", color: "var(--ink)" }}>
             Σ {mockScore.total}/400
           </span>
         )}
@@ -887,12 +921,14 @@ export default function PracticeApp() {
                       q={qq}
                       answered={Boolean(picks[qq.id])}
                       picked={picks[qq.id]?.letter ?? null}
+                      locked={picks[qq.id]?.locked ?? false}
+                      tries={picks[qq.id]?.tries ?? 0}
                       onPick={onPick}
                       onConstructed={markConstructed}
                       constructed={Boolean(constructed[qq.id])}
                       showSubject={mode === "mock"}
                     />
-                    {!picks[qq.id] && i === idx && (
+                    {!picks[qq.id]?.locked && i === idx && (
                       <div className="w-full max-w-lg">
                         {!hint ? (
                           <div className="flex items-center gap-2.5">
@@ -915,7 +951,7 @@ export default function PracticeApp() {
                         {hintNote && <p className="text-[12px] muted mt-1.5">{hintNote}</p>}
                       </div>
                     )}
-                    {Boolean(picks[qq.id]) && i === idx && (
+                    {Boolean(picks[qq.id]?.locked) && i === idx && (
                       <>
                         <button
                           className="card-flat p-3.5 text-left w-full max-w-lg hover:-translate-y-0.5 transition-transform"
@@ -927,37 +963,35 @@ export default function PracticeApp() {
                             {wrongRef.current[qq.id] ?? 0} wrong pick{(wrongRef.current[qq.id] ?? 0) === 1 ? "" : "s"}.
                           </span>
                         </button>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full max-w-lg">
-                        {recs.videos.slice(0, 1).map((v) => (
-                          <button
-                            key={v.id}
-                            className="card-flat p-3.5 text-left hover:-translate-y-0.5 transition-transform"
-                            onClick={() => { sfx("open"); setPanel({ type: "video", data: v }); }}
-                          >
-                            <span className="block text-[12.5px] font-semibold leading-snug">▶ {v.title}</span>
-                            <span className="block text-[11px] muted mt-0.5">{v.channel}</span>
-                          </button>
-                        ))}
-                        {recs.sims.slice(0, 1).map((s) => (
-                          <button
-                            key={s.slug}
-                            className="card-flat p-3.5 text-left hover:-translate-y-0.5 transition-transform"
-                            onClick={() => { sfx("open"); setPanel({ type: "sim", data: s }); }}
-                          >
-                            <span className="block text-[12.5px] font-semibold leading-snug">⌁ {s.title}</span>
-                            <span className="block text-[11px] muted mt-0.5">simulation</span>
-                          </button>
-                        ))}
-                        {recs.articles.slice(0, 1).map((a) => (
-                          <button
-                            key={a.slug}
-                            className="card-flat p-3.5 text-left hover:-translate-y-0.5 transition-transform"
-                            onClick={() => { sfx("open"); setPanel({ type: "article", data: a }); }}
-                          >
-                            <span className="block text-[12.5px] font-semibold leading-snug">◫ {a.title}</span>
-                            <span className="block text-[11px] muted mt-0.5">{a.read_min} min read</span>
-                          </button>
-                        ))}
+                        <div className="w-full max-w-lg">
+                          <p className="mono text-[10.5px] tracking-[0.14em] mb-2" style={{ color: "var(--muted)" }}>
+                            CONNECTED TO THIS PATH
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {connections
+                              .filter((c) => c.target.kind !== "question")
+                              .slice(0, 4)
+                              .map((c) => (
+                                <button
+                                  key={c.id}
+                                  className="card-flat p-3.5 text-left hover:-translate-y-0.5 transition-transform"
+                                  onClick={() => { sfx("open"); setPreview(c.target); }}
+                                >
+                                  <span className="flex items-start gap-1.5 text-[12.5px] font-semibold leading-snug">
+                                    <span className="shrink-0" aria-hidden="true">{kindIcon(c.target.kind)}</span>
+                                    <span className="min-w-0">{c.label}</span>
+                                  </span>
+                                  <span className="block text-[10.5px] muted mt-1 mono">
+                                    {kindLabel(c.target.kind)} · {anchorText(c.target.anchor)}
+                                  </span>
+                                </button>
+                              ))}
+                          </div>
+                          {!connections.length && (
+                            <p className="text-[12px] muted leading-relaxed">
+                              This path is still growing — the video, brief and board links appear here as the graph fills in.
+                            </p>
+                          )}
                         </div>
                       </>
                     )}
@@ -969,7 +1003,7 @@ export default function PracticeApp() {
         })}
       </div>
 
-      <MediaPanel panel={panel} onClose={() => setPanel(null)} />
+      <ContentPreview target={preview} onClose={() => setPreview(null)} context="Connected to this question" />
     </div>
   );
 

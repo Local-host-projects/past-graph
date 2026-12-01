@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { Question } from "@/lib/types";
+import { isMultiStep, triesLeft } from "@/lib/attempts";
 import MathText from "./MathText";
 import StepScene from "./StepScene";
 import BlankView from "./BlankView";
@@ -14,6 +16,8 @@ export default function QuestionView({
   constructed = true,
   showSubject = false,
   compact = false,
+  locked,
+  tries,
 }: {
   q: Question;
   answered: boolean;
@@ -23,23 +27,43 @@ export default function QuestionView({
   constructed?: boolean;
   showSubject?: boolean;
   compact?: boolean;
+  /** no more picks. defaults to `answered` (single-step, one shot). */
+  locked?: boolean;
+  /** attempts used so far; drives the "one try left" line on builders. */
+  tries?: number;
 }) {
-  const steps = q.kind === "multi" && q.steps && q.steps.length > 1 ? q.steps : null;
+  const steps = isMultiStep(q) ? q.steps : null;
   const isMulti = steps !== null;
   const holding = isMulti && !constructed;
   const isBlanks = q.kind === "blanks";
+  const used = tries ?? (answered ? 1 : 0);
+  const isLocked = locked ?? answered;
+  const remaining = triesLeft(q, used);
+  const retrying = answered && !isLocked && !isBlanks;
+
+  /* when construction is earned, pull the newly revealed answer options into
+     view above the mobile tab bar instead of leaving them below the fold */
+  const optionsRef = useRef<HTMLDivElement>(null);
+  const wasHolding = useRef(holding);
+  useEffect(() => {
+    const becameReady = wasHolding.current && !holding && !isLocked && !isBlanks;
+    wasHolding.current = holding;
+    if (!becameReady) return;
+    const t = window.setTimeout(() => optionsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 140);
+    return () => window.clearTimeout(t);
+  }, [holding, isLocked, isBlanks]);
 
   return (
     <div className={`slip ${compact ? "p-4 pl-7 sm:p-5 sm:pl-8" : "p-5 pl-8 sm:p-7 sm:pl-9"}`}>
       {/* slip header: real data, mono, like the exam registry */}
-      <div className="flex items-center gap-2.5 flex-wrap">
-        <span className="mono text-[11px] tracking-[0.12em] px-2.5 py-1 rounded-full" style={{ background: "var(--paper-2)", color: "var(--ink)" }}>
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="mono text-[11px] tracking-[0.12em] px-2 py-1 rounded-full" style={{ background: "var(--paper-2)", color: "var(--ink)" }}>
           {showSubject ? `${q.subject_slug.toUpperCase()} · ` : ""}
           {q.year} · Q{String(q.qnum).padStart(2, "0")}
         </span>
         {isMulti && <span className="chip chip-zest !text-[11px] !py-1">Constructive</span>}
         {isBlanks && <span className="chip chip-soft !text-[11px] !py-1">Fill-in</span>}
-        {q.difficulty >= 3 && <span className="chip chip-soft !text-[11px] !py-1">Hard</span>}
+        {q.difficulty >= 3 && <span className="chip chip-soft !text-[11px] !py-1 hard-chip">Hard</span>}
       </div>
 
       {/* blanks render their own stem (the slots live inside it) */}
@@ -51,7 +75,7 @@ export default function QuestionView({
 
       {steps && (
         <div className="mt-4">
-          <StepScene steps={steps} subjectSlug={q.subject_slug} onConstructed={() => onConstructed?.(q.id)} />
+          <StepScene steps={steps} subjectSlug={q.subject_slug} topicSlug={q.topic_slug} triesLeft={isLocked ? undefined : remaining} onConstructed={() => onConstructed?.(q.id)} />
         </div>
       )}
 
@@ -64,16 +88,16 @@ export default function QuestionView({
           <p className="text-[13px] muted mt-1">The choices appear the moment the construction is complete.</p>
         </div>
       ) : (
-        <div className={`mt-4 grid gap-2 ${isMulti ? "rise" : ""}`} role="listbox" aria-label="Answer choices">
+        <div ref={optionsRef} className={`mt-4 grid gap-2 ${isMulti ? "rise" : ""}`} role="listbox" aria-label="Answer choices" style={{ scrollMarginBottom: 96 }}>
           {q.options.map((o) => {
             let cls = "opt";
-            if (answered && o.label === q.answer) cls += " opt-correct";
+            if (isLocked && o.label === q.answer) cls += " opt-correct";
             else if (answered && o.label === picked) cls += " opt-wrong";
-            else if (answered) cls += " opt-dim";
+            else if (isLocked) cls += " opt-dim";
             return (
               <button
                 key={o.label}
-                disabled={answered}
+                disabled={isLocked}
                 className={`${cls} text-left rounded-2xl qtext ${compact ? "p-3 text-[14px]" : "p-3.5 text-[15px]"}`}
                 onClick={() => onPick(q, o.label)}
               >
@@ -83,7 +107,7 @@ export default function QuestionView({
                     width: 24, height: 24,
                     border: "1.5px solid var(--line)",
                     borderRadius: 99,
-                    background: o.label === q.answer && answered ? "var(--leaf)" : "var(--card-bg)",
+                    background: o.label === q.answer && isLocked ? "var(--leaf)" : "var(--card-bg)",
                   }}
                 >
                   {o.label}
@@ -95,7 +119,25 @@ export default function QuestionView({
         </div>
       )}
 
-      {answered && (
+      {retrying && (
+        <div
+          className="mt-3.5 rise rounded-2xl border p-3.5"
+          style={{ borderColor: "rgba(229,72,77,0.45)", background: "rgba(229,72,77,0.06)" }}
+          role="status"
+        >
+          <p className="mono text-[10.5px] tracking-[0.14em] mb-1" style={{ color: "var(--red)" }}>
+            NOT QUITE
+          </p>
+          <p className="text-[13.5px] leading-relaxed">
+            That pick is spent.{" "}
+            {remaining > 0
+              ? `${remaining} ${remaining === 1 ? "try" : "tries"} left — read the construction again, then commit.`
+              : "No tries left on this one."}
+          </p>
+        </div>
+      )}
+
+      {answered && isLocked && (
         <div className="mt-3.5 rise rounded-2xl border p-3.5 sm:p-4" style={{ borderColor: "rgba(32,26,17,0.35)", background: "var(--paper-2)" }}>
           <p className="mono text-[10.5px] tracking-[0.14em] mb-1.5" style={{ color: "var(--muted)" }}>
             EXAMINER&apos;S NOTE

@@ -3,11 +3,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { sfx, sfxInit, isMuted } from "@/lib/sfx";
 import type { Question, Step } from "@/lib/types";
+import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
+import type { PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
+import ContentPreview from "./ContentPreview";
+import VideoDeck, { type DeckClip, type DeckVideo } from "./VideoDeck";
 
 /* clips: annotation slices surfaced by the ranker so a video slide reads
    sectionally — each chip is a watcher deep-link at that timestamp. */
-type Clip = { t_start: number; title: string; kind: string; sim_slug: string | null; article_slug: string | null };
+type Clip = {
+  t_start: number;
+  t_end?: number;
+  title: string;
+  kind: string;
+  sim_slug: string | null;
+  article_slug: string | null;
+  article_anchor_kind?: "full" | "section" | "quote" | null;
+  article_anchor?: string | null;
+  sim_anchor?: string | null;
+};
 
 type FeedItem = {
   type: "question" | "video" | "article" | "sim";
@@ -23,6 +37,8 @@ type FeedItem = {
   reason?: string;
 };
 
+type SectionDef = { key: string; node: ReactNode; item?: FeedItem; deck?: FeedItem[] };
+
 function itemKey(it: FeedItem) {
   return it.type === "question" ? `q:${it.id}` : it.type === "video" ? `v:${it.id}` : it.type === "article" ? `a:${it.slug}` : `s:${it.slug}`;
 }
@@ -32,7 +48,6 @@ function itemHref(it: FeedItem) {
   if (it.type === "article") return `/articles/${it.slug}`;
   return "/sims";
 }
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, "0")}`;
 
 /** a feed question becomes a real Question when the API shipped the answer data */
 function asQuestion(it: FeedItem): Question | null {
@@ -79,10 +94,14 @@ export default function FeedApp() {
   const [follows, setFollows] = useState<Record<string, boolean>>(() => readMap("pg_feed_follows"));
   const seenRef = useRef<string[]>(readLog());
   const [toast, setToast] = useState<string | null>(null);
+  const [preview, setPreview] = useState<PreviewTarget | null>(null);
+  const [deckActive, setDeckActive] = useState(0);
+  const [seek, setSeek] = useState<{ videoId: string; t: number } | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<SectionDef[]>([]);
 
-  /** feed-inline attempts: one pick per question, remembered across reloads */
-  const [answers, setAnswers] = useState<Record<string, { letter: string; correct: boolean }>>({});
+  /** feed-inline attempts: one pick for singles, two for builders */
+  const [answers, setAnswers] = useState<Record<string, { letter: string; correct: boolean; tries: number; locked: boolean }>>({});
   const [constructed, setConstructed] = useState<Record<string, boolean>>({});
   const constructedRef = useRef<Record<string, boolean>>({});
 
@@ -105,24 +124,37 @@ export default function FeedApp() {
         items?: Array<{ item: FeedItem; reason: string }>;
         premium?: boolean;
         signedIn?: boolean;
-        attempted?: Record<string, { picked: string; correct: boolean }>;
+        attempted?: Record<string, { picked: string; correct: boolean; tries?: number }>;
       };
       setPremium(Boolean(data.premium));
       setSignedIn(Boolean(data.signedIn));
+      const items = (data.items ?? []).map((x, i) => {
+        const it = x.item as FeedItem;
+        return { ...it, reason: x.reason, id: it.type === "question" || it.type === "video" ? it.id ?? String(i) : it.id ?? it.slug ?? String(i) };
+      });
       if (data.attempted && Object.keys(data.attempted).length) {
         /* server-owned prefill — the browser session may be invisible to the
            JS client (httpOnly cookies), so the answered map rides with the feed;
            the route says `picked`, the sheet says `letter` — normalise */
-        const norm: Record<string, { letter: string; correct: boolean }> = {};
-        for (const [qid, v] of Object.entries(data.attempted)) norm[qid] = { letter: v.picked, correct: v.correct };
+        const qById = new Map<string, Question>();
+        for (const it of items) {
+          const q = asQuestion(it);
+          if (q) qById.set(q.id, q);
+        }
+        const norm: Record<string, { letter: string; correct: boolean; tries: number; locked: boolean }> = {};
+        for (const [qid, v] of Object.entries(data.attempted)) {
+          const q = qById.get(qid) ?? { kind: "single", steps: null };
+          const tries = Math.max(1, v.tries ?? 1);
+          norm[qid] = {
+            letter: v.picked,
+            correct: v.correct,
+            tries,
+            locked: isLocked(q, tries, v.correct),
+          };
+        }
         setAnswers((prev) => ({ ...norm, ...prev }));
       }
-      setItems(
-        (data.items ?? []).map((x, i) => {
-          const it = x.item as FeedItem;
-          return { ...it, reason: x.reason, id: it.type === "question" || it.type === "video" ? it.id ?? String(i) : it.id ?? it.slug ?? String(i) };
-        })
-      );
+      setItems(items);
     } catch {
       setItems([]);
     }
@@ -135,10 +167,20 @@ export default function FeedApp() {
 
   const feedPick = useCallback(
     async (qq: Question, letter: string) => {
-      if (answers[qq.id]) return;
-      const correct = letter === qq.answer;
-      setAnswers((m) => ({ ...m, [qq.id]: { letter, correct } }));
+      const prev = answers[qq.id];
+      if (prev?.locked) return;
+      if (prev && maxTries(qq) <= 1) return;
+      const truth = qq.answer.trim().toUpperCase().replace(/\s/g, "");
+      const correct = letter.trim().toUpperCase().replace(/\s/g, "") === truth;
+      const tries = (prev?.tries ?? 0) + 1;
+      const locked = isLocked(qq, tries, correct);
+      setAnswers((m) => ({ ...m, [qq.id]: { letter, correct, tries, locked } }));
       sfx(correct ? "correct" : "wrong");
+      if (!correct && !locked) {
+        const left = triesLeft(qq, tries);
+        setToast(`Not quite — ${left} ${left === 1 ? "try" : "tries"} left on this builder.`);
+        setTimeout(() => setToast(null), 2600);
+      }
       /* persistence rides the server now: it owns the session (httpOnly
          cookies) and the answer key — the client only names its pick */
       try {
@@ -160,6 +202,49 @@ export default function FeedApp() {
     setConstructed((m) => ({ ...m, [id]: true }));
   }, []);
 
+  /* all the explainers in this walk become one horizontal film deck */
+  const deckVideos = useMemo(
+    () =>
+      items.filter(
+        (it): it is FeedItem & { id: string; youtube_id: string; title: string } =>
+          it.type === "video" && Boolean(it.id) && Boolean(it.youtube_id) && Boolean(it.title)
+      ),
+    [items]
+  );
+
+  const changeDeck = useCallback((i: number) => {
+    setDeckActive(i);
+    setSeek(null);
+    sfx("tick");
+  }, []);
+
+  const openChapter = useCallback((v: DeckVideo, c: DeckClip) => {
+    sfx("open");
+    setPreview({
+      kind: "video",
+      id: v.id,
+      title: v.title,
+      subtitle: v.channel,
+      label: c.title,
+      anchor: { type: "section", tStart: c.t_start, tEnd: c.t_end, heading: c.title },
+    });
+  }, []);
+
+  const openDetails = useCallback((v: DeckVideo) => {
+    sfx("open");
+    const c = v.clips?.[0];
+    setPreview({
+      kind: "video",
+      id: v.id,
+      title: v.title,
+      subtitle: v.channel,
+      label: c?.title,
+      anchor: c
+        ? { type: "section", tStart: c.t_start, tEnd: c.t_end, heading: c.title }
+        : { type: "full" },
+    });
+  }, []);
+
   /* slide tracking + seen-log (novelty lives across the session folder) */
   const scroller = scrollerRef;
   useEffect(() => {
@@ -175,8 +260,9 @@ export default function FeedApp() {
                 if (prev !== i && !isMuted()) sfx("tick");
                 return i;
               });
-              const it = items[i];
-              if (it) {
+              const sec = sectionsRef.current[i];
+              const seenItems = sec?.deck ?? (sec?.item ? [sec.item] : []);
+              for (const it of seenItems) {
                 const key = itemKey(it);
                 if (!seenRef.current.includes(key)) {
                   const next = [...seenRef.current, key].slice(-40);
@@ -201,9 +287,17 @@ export default function FeedApp() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") { window.history.back(); return; }
+      const total = sectionsRef.current.length;
+      const deck = sectionsRef.current[idx]?.deck;
+      if (deck?.length && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        e.preventDefault();
+        if (e.key === "ArrowRight") changeDeck(Math.min(deck.length - 1, deckActive + 1));
+        else changeDeck(Math.max(0, deckActive - 1));
+        return;
+      }
       if (e.key === "n" || e.key === "N" || e.key === "ArrowDown") {
         e.preventDefault();
-        if (idx < items.length - 1) { setIdx(idx + 1); scrollTo(idx + 1); sfx("tick"); }
+        if (idx < total - 1) { setIdx(idx + 1); scrollTo(idx + 1); sfx("tick"); }
       } else if (e.key === "p" || e.key === "P" || e.key === "ArrowUp") {
         e.preventDefault();
         if (idx > 0) { setIdx(idx - 1); scrollTo(idx - 1); sfx("tick"); }
@@ -211,7 +305,7 @@ export default function FeedApp() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [idx, items.length, scrollTo]);
+  }, [idx, deckActive, changeDeck, scrollTo]);
 
   function toggleIn(storageKey: string, setter: (f: (m: Record<string, boolean>) => Record<string, boolean>) => void, key: string) {
     setter((m) => {
@@ -234,22 +328,6 @@ export default function FeedApp() {
   }
 
   /* ------------------------------------------------------------------ */
-
-  const chrome = (
-    <div className="reel-chip-top">
-      <a href="/" className="btn glass-ink !py-2 !px-4 !text-[13px]" style={{ border: "1.5px solid var(--card-bg)" }}>
-        ✕ Exit
-      </a>
-      <span className="mono chip chip-soft" style={{ cursor: "default" }}>GRAPH FEED · {items.length ? `${Math.min(idx + 1, items.length)}` : "–"}</span>
-      <button
-        className="btn glass-ink !py-2 !px-3 !text-[13px]"
-        style={{ border: "1.5px solid var(--card-bg)", cursor: "pointer" }}
-        onClick={() => { void load(); requestAnimationFrame(() => scrollerRef.current?.scrollTo({ top: 0 })); }}
-      >
-        ↻ New walk
-      </button>
-    </div>
-  );
 
   /* the rail is three calm buttons — nothing else */
   const rail = (it: FeedItem) => (
@@ -293,187 +371,228 @@ export default function FeedApp() {
     </div>
   );
 
-  const sections = useMemo((): ReactNode[] => {
-    const list: ReactNode[] = [];
-    list.push(
-      <section key="welcome" className="reel-section" data-i={0}>
-        <div className="reel-body">
-          <div className="w-full max-w-lg text-center" style={{ color: "var(--paper)" }}>
-            <span className="sticker sticker-zest" style={{ display: "inline-block", transform: "rotate(-3deg)" }}>RANKED BY THE GRAPH</span>
-            <h1 className="display text-[30px] sm:text-[38px] mt-4">Not a scroll — a walk.</h1>
-            <p className="text-[14.5px] mt-3 leading-relaxed" style={{ color: "rgba(245,240,228,0.8)" }}>
-              Your weakest threads first, then the video, the sim or the article that explains them.
-              Answer right here — no topic repeats twice in a row.
-            </p>
-            <p className="mono text-[12px] mt-5" style={{ color: "rgba(245,240,228,0.55)" }}>
-              keys: N / P · save ☆ · follow topics · share ↗
-            </p>
-            {!signedIn && (
-              <a href="/login" className="feed-pill feed-pill-soft mt-5" style={{ display: "inline-flex" }}>
-                Sign in — the feed learns from your attempts
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
-    );
+  const sections = useMemo((): SectionDef[] => {
+    const list: SectionDef[] = [];
 
-    items.forEach((it, i) => {
-      const idxSection = i + 1;
+    list.push({
+      key: "welcome",
+      node: (
+        <section key="welcome" className="reel-section" data-i={0}>
+          <div className="reel-body">
+            <div className="w-full max-w-lg text-center" style={{ color: "var(--paper)" }}>
+              <span className="sticker sticker-zest" style={{ display: "inline-block", transform: "rotate(-3deg)" }}>RANKED BY THE GRAPH</span>
+              <h1 className="display text-[30px] sm:text-[38px] mt-4">Not a scroll — a walk.</h1>
+              <p className="text-[14.5px] mt-3 leading-relaxed" style={{ color: "rgba(245,240,228,0.8)" }}>
+                Your weakest threads first, then the video, the sim or the article that explains them.
+                Answer right here — no topic repeats twice in a row.
+              </p>
+              <p className="mono text-[12px] mt-5" style={{ color: "rgba(245,240,228,0.55)" }}>
+                keys: N / P · ← / → inside the film · save ☆ · follow topics · share ↗
+              </p>
+              {!signedIn && (
+                <a href="/login" className="feed-pill feed-pill-soft mt-5" style={{ display: "inline-flex" }}>
+                  Sign in — the feed learns from your attempts
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      ),
+    });
+
+    if (deckVideos.length) {
+      const deckIndex = list.length;
+      list.push({
+        key: "video-deck",
+        deck: deckVideos,
+        node: (
+          <section key="video-deck" className="reel-section" data-i={deckIndex}>
+            <div className="reel-body" style={{ maxWidth: 980 }}>
+              <VideoDeck
+                videos={deckVideos}
+                activeIndex={deckActive}
+                onActiveChange={changeDeck}
+                onChapter={openChapter}
+                onDetails={openDetails}
+                seek={seek}
+                onOpenFull={(v) => {
+                  sfx("open");
+                  window.location.href = `/videos/${v.id}`;
+                }}
+              />
+            </div>
+          </section>
+        ),
+      });
+    }
+
+    items.forEach((it) => {
+      if (it.type === "video") return;
+      const sectionIndex = list.length;
       const locked = it.type === "question" && it.is_free === false && !premium;
 
       if (locked) {
-        list.push(
-          <section key={itemKey(it)} className="reel-section" data-i={idxSection}>
-            <div className="reel-body">
-              <div className="slip p-6 pl-8 w-full max-w-md">
-                <div className="barcode" style={{ maxWidth: 230 }} aria-hidden="true" />
-                <p className="mono text-[11px] tracking-[0.14em] mt-3" style={{ color: "var(--muted)" }}>NO. {it.subject_slug.toUpperCase()}-{it.year} — ARCHIVE</p>
-                <p className="display text-[21px] mt-2">Behind the ₦750</p>
-                <p className="muted text-[14px] mt-1.5 leading-relaxed">
-                  The 2000–2020 archive sleeps here. Six months of the whole graph is one payment.
-                </p>
-                <div className="mt-4 flex gap-2 flex-wrap">
-                  <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦750 / 6 mo</a>
+        list.push({
+          key: itemKey(it),
+          item: it,
+          node: (
+            <section key={itemKey(it)} className="reel-section" data-i={sectionIndex}>
+              <div className="reel-body">
+                <div className="slip p-6 pl-8 w-full max-w-md">
+                  <div className="barcode" style={{ maxWidth: 230 }} aria-hidden="true" />
+                  <p className="mono text-[11px] tracking-[0.14em] mt-3" style={{ color: "var(--muted)" }}>NO. {it.subject_slug.toUpperCase()}-{it.year} — ARCHIVE</p>
+                  <p className="display text-[21px] mt-2">Behind the ₦750</p>
+                  <p className="muted text-[14px] mt-1.5 leading-relaxed">
+                    The 2000–2020 archive sleeps here. Six months of the whole graph is one payment.
+                  </p>
+                  <div className="mt-4 flex gap-2 flex-wrap">
+                    <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦750 / 6 mo</a>
+                  </div>
                 </div>
               </div>
-            </div>
-            {rail(it)}
-            {captionBox(it)}
-          </section>
-        );
+              {rail(it)}
+              {captionBox(it)}
+            </section>
+          ),
+        });
         return;
       }
 
       if (it.type === "question") {
         const q = asQuestion(it);
         if (q) {
-          list.push(
-            <section key={itemKey(it)} className="reel-section" data-i={idxSection}>
-              <div className="reel-body reel-tight">
-                <QuestionView
-                  q={q}
-                  compact
-                  showSubject
-                  answered={Boolean(answers[q.id])}
-                  picked={answers[q.id]?.letter ?? null}
-                  onPick={feedPick}
-                  constructed={Boolean(constructed[q.id])}
-                  onConstructed={markConstructed}
-                />
+          list.push({
+            key: itemKey(it),
+            item: it,
+            node: (
+              <section key={itemKey(it)} className="reel-section" data-i={sectionIndex}>
+                <div className="reel-body reel-tight">
+                  <QuestionView
+                    q={q}
+                    compact
+                    showSubject
+                    answered={Boolean(answers[q.id])}
+                    picked={answers[q.id]?.letter ?? null}
+                    locked={answers[q.id]?.locked ?? false}
+                    tries={answers[q.id]?.tries ?? 0}
+                    onPick={feedPick}
+                    constructed={Boolean(constructed[q.id])}
+                    onConstructed={markConstructed}
+                  />
+                </div>
+                {rail(it)}
+                {captionBox(it)}
+              </section>
+            ),
+          });
+          return;
+        }
+        /* fallback: no answer data — keep it navigable */
+        list.push({
+          key: itemKey(it),
+          item: it,
+          node: (
+            <section key={itemKey(it)} className="reel-section" data-i={sectionIndex}>
+              <div className="reel-body">
+                <div className="slip p-5 pl-8 w-full max-w-lg">
+                  <span className="mono text-[11px] tracking-[0.12em] px-2.5 py-1 rounded-full" style={{ background: "var(--paper-2)" }}>
+                    {it.year} · {it.subject_slug.toUpperCase()} · Q{String(it.qnum ?? 0).padStart(2, "0")}
+                  </span>
+                  <a href={itemHref(it)} className="btn btn-primary !py-2 !px-5 !text-[14.5px] mt-4 block" onClick={() => sfx("open")}>
+                    Solve it in the hall →
+                  </a>
+                </div>
               </div>
               {rail(it)}
               {captionBox(it)}
             </section>
-          );
-          return;
-        }
-        /* fallback: no answer data — keep it navigable */
-        list.push(
-          <section key={itemKey(it)} className="reel-section" data-i={idxSection}>
-            <div className="reel-body">
-              <div className="slip p-5 pl-8 w-full max-w-lg">
-                <span className="mono text-[11px] tracking-[0.12em] px-2.5 py-1 rounded-full" style={{ background: "var(--paper-2)" }}>
-                  {it.year} · {it.subject_slug.toUpperCase()} · Q{String(it.qnum ?? 0).padStart(2, "0")}
-                </span>
-                <a href={itemHref(it)} className="btn btn-primary !py-2 !px-5 !text-[14.5px] mt-4 block" onClick={() => sfx("open")}>
-                  Solve it in the hall →
-                </a>
-              </div>
-            </div>
-            {rail(it)}
-            {captionBox(it)}
-          </section>
-        );
-        return;
-      }
-
-      if (it.type === "video") {
-        /* the slide IS the clip list; the full watcher is one honest link */
-        const clips = (it.clips ?? []).slice(0, 6);
-        const n = it.annotations ?? 0;
-        list.push(
-          <section key={itemKey(it)} className="reel-section" data-i={idxSection}>
-            <div className="reel-body reel-tight">
-              <div className="slip p-4 pl-8 sm:p-5 sm:pl-9 w-full max-w-md">
-                <a href={itemHref(it)} className="block" onClick={() => sfx("open")}>
-                  <p className="text-[15.5px] font-semibold leading-snug">{it.title}</p>
-                  <p className="mono text-[11px] mt-1 muted">{it.channel} · {n} timed pop-up{n === 1 ? "" : "s"}</p>
-                </a>
-                {n >= 2 && (
-                  <span className="chip chip-leaf !text-[11px] !py-1 !px-3 mt-2" style={{ display: "inline-flex" }}>
-                    ⏸ quiz checkpoints — it tests you on earlier sections
-                  </span>
-                )}
-                <div className="mt-3 grid gap-1.5">
-                  {clips.map((c, k) => (
-                    <a
-                      key={k}
-                      href={`/videos/${it.id}?t=${Math.round(c.t_start)}`}
-                      className="clip-chip"
-                      onClick={() => sfx("open")}
-                    >
-                      <span className="t mono shrink-0">{fmt(c.t_start)}</span>
-                      <span className="truncate flex-1">{c.title}</span>
-                      <span className="k shrink-0 mono">{c.kind === "sim" ? "⌁ sim" : c.kind === "article" ? "¶ brief" : "✎ note"}</span>
-                    </a>
-                  ))}
-                  {!clips.length && (
-                    <p className="muted text-[12px] leading-relaxed">{n ? `${n} timed note${n === 1 ? "" : "s"} wake up inside the watcher.` : "An explainer for this topic."}</p>
-                  )}
-                </div>
-                <a href={itemHref(it)} className="feed-pill feed-pill-leaf mt-3" onClick={() => sfx("open")} style={{ display: "inline-flex" }}>
-                  Open the watcher →
-                </a>
-              </div>
-            </div>
-            {rail(it)}
-            {captionBox(it)}
-          </section>
-        );
+          ),
+        });
         return;
       }
 
       if (it.type === "article") {
-        list.push(
-          <section key={`a:${it.slug}`} className="reel-section" data-i={idxSection}>
+        list.push({
+          key: `a:${it.slug}`,
+          item: it,
+          node: (
+            <section key={`a:${it.slug}`} className="reel-section" data-i={sectionIndex}>
+              <div className="reel-body reel-tight">
+                <div className="slip p-4 pl-8 sm:p-5 sm:pl-9 w-full max-w-md text-left">
+                  <span className="chip chip-soft">{it.read_min} min read</span>
+                  <h3 className="display text-[20px] mt-2.5">{it.title}</h3>
+                  <p className="muted text-[13px] mt-1.5 leading-relaxed">{(it.summary ?? "").slice(0, 130).trim()}…</p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5"
+                    onClick={() => {
+                      sfx("open");
+                      setPreview({ kind: "article", id: it.slug!, title: it.title, anchor: { type: "full" } });
+                    }}
+                  >
+                    Read the brief →
+                  </button>
+                </div>
+              </div>
+              {rail(it)}
+              {captionBox(it)}
+            </section>
+          ),
+        });
+        return;
+      }
+
+      list.push({
+        key: `s:${it.slug}`,
+        item: it,
+        node: (
+          <section key={`s:${it.slug}`} className="reel-section" data-i={sectionIndex}>
             <div className="reel-body reel-tight">
               <div className="slip p-4 pl-8 sm:p-5 sm:pl-9 w-full max-w-md text-left">
-                <span className="chip chip-soft">{it.read_min} min read</span>
+                <span className="chip chip-soft">simulation</span>
                 <h3 className="display text-[20px] mt-2.5">{it.title}</h3>
-                <p className="muted text-[13px] mt-1.5 leading-relaxed">{(it.summary ?? "").slice(0, 130).trim()}…</p>
-                <a href={itemHref(it)} className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5" onClick={() => sfx("open")}>
-                  Read the brief →
-                </a>
+                <p className="muted text-[13px] mt-1.5 leading-relaxed">{(it.blurb ?? "").slice(0, 120)}</p>
+                <button
+                  type="button"
+                  className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5"
+                  onClick={() => {
+                    sfx("open");
+                    setPreview({ kind: "sim", id: it.slug!, title: it.title, anchor: { type: "full" } });
+                  }}
+                >
+                  Play it →
+                </button>
               </div>
             </div>
             {rail(it)}
             {captionBox(it)}
           </section>
-        );
-        return;
-      }
-
-      list.push(
-        <section key={`s:${it.slug}`} className="reel-section" data-i={idxSection}>
-          <div className="reel-body reel-tight">
-            <div className="slip p-4 pl-8 sm:p-5 sm:pl-9 w-full max-w-md text-left">
-              <span className="chip chip-soft">simulation</span>
-              <h3 className="display text-[20px] mt-2.5">{it.title}</h3>
-              <p className="muted text-[13px] mt-1.5 leading-relaxed">{(it.blurb ?? "").slice(0, 120)}</p>
-              <a href={itemHref(it)} className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5" onClick={() => sfx("open")}>
-                Play it →
-              </a>
-            </div>
-          </div>
-          {rail(it)}
-          {captionBox(it)}
-        </section>
-      );
+        ),
+      });
     });
+
+    sectionsRef.current = list;
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, premium, signedIn, saved, follows, answers, constructed]);
+  }, [items, premium, signedIn, saved, follows, answers, constructed, deckActive, deckVideos, seek, changeDeck, openChapter, openDetails]);
+
+  const chrome = (
+    <div className="reel-chip-top">
+      <a href="/" className="btn glass-ink !py-2 !px-4 !text-[13px]" style={{ border: "1.5px solid var(--card-bg)" }}>
+        ✕ Exit
+      </a>
+      <span className="mono chip chip-soft" style={{ cursor: "default" }}>
+        GRAPH FEED · {sections.length ? `${Math.min(idx + 1, sections.length)} / ${sections.length}` : "–"}
+      </span>
+      <button
+        className="btn glass-ink !py-2 !px-3 !text-[13px]"
+        style={{ border: "1.5px solid var(--card-bg)", cursor: "pointer" }}
+        onClick={() => { void load(); requestAnimationFrame(() => scrollerRef.current?.scrollTo({ top: 0 })); }}
+      >
+        ↻ New walk
+      </button>
+    </div>
+  );
 
   function toastChip() {
     return (
@@ -503,7 +622,7 @@ export default function FeedApp() {
 
       <div ref={scrollerRef} className="reels-scroller">
         {items.length ? (
-          sections
+          sections.map((s) => s.node)
         ) : (
           <div className="absolute inset-0 grid place-items-center" style={{ color: "var(--paper)" }}>
             <div className="text-center">
@@ -517,6 +636,23 @@ export default function FeedApp() {
       </div>
 
       {toast && toastChip()}
+      <ContentPreview
+        target={preview}
+        onClose={() => setPreview(null)}
+        context="Connected to this walk"
+        variant={preview?.kind === "video" ? "context" : "player"}
+        onSeek={(t) => {
+          if (preview?.kind !== "video") return;
+          const at = deckVideos.findIndex((v) => v.id === preview.id);
+          if (at >= 0) setDeckActive(at);
+          setSeek({ videoId: preview.id, t });
+          setPreview(null);
+          if (deckVideos.length) {
+            setIdx(1);
+            scrollTo(1);
+          }
+        }}
+      />
     </div>
   );
 }

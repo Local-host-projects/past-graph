@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const base = process.env.NEXT_PUBLIC_APP_URL || "https://past-graph.vercel.app";
+const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/practice", "/articles", "/videos", "/sims", "/search", "/pathfinder", "/pricing", "/login"];

@@ -1,8 +1,12 @@
 node_modules/
 .next/
+.open-next/
+.wrangler/
 out/
 build/
 .env*.local
+.dev.vars
+cloudflare-env.d.ts
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
@@ -14,4 +18,4 @@ dev-err.txt
 # raw caption dumps (large); the compact .txt versions are committed
 scripts/transcripts/*.json
 scripts/transcripts/raw/
-.pg-*.out
+.pg-*

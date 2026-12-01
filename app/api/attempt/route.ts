@@ -37,9 +37,15 @@ export async function GET(req: NextRequest) {
     .in("question_id", ids)
     .eq("user_id", auth.user.id)
     .order("created_at");
-  const map: Record<string, { letter: string; correct: boolean }> = {};
+  /* rows are oldest → newest: the latest pick is what the sheet shows, and
+     the count is how many tries that question has already spent. */
+  const map: Record<string, { letter: string; correct: boolean; tries: number }> = {};
   for (const r of (data as Array<{ question_id: string; picked: string | null; correct: boolean }>) ?? []) {
-    map[r.question_id] = { letter: r.picked ?? "", correct: Boolean(r.correct) };
+    map[r.question_id] = {
+      letter: r.picked ?? "",
+      correct: Boolean(r.correct),
+      tries: (map[r.question_id]?.tries ?? 0) + 1,
+    };
   }
   return NextResponse.json({ map });
 }
@@ -62,10 +68,23 @@ export async function POST(req: NextRequest) {
 
   const { data: q } = await sb
     .from("questions")
-    .select("answer,kind")
+    .select("answer,kind,steps")
     .eq("id", questionId)
     .maybeSingle();
   if (!q?.answer) return NextResponse.json({ ok: false, reason: "no-question" });
+
+  /* server-side attempt cap: one pick for singles, two for multi-step
+     builders. Beat My Path never posts here — it is deliberately exempt. */
+  const steps = Array.isArray(q.steps) ? q.steps : [];
+  const allowed = q.kind === "multi" && steps.length > 1 ? 2 : 1;
+  const { count } = await sb
+    .from("attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", auth.user.id)
+    .eq("question_id", questionId);
+  if ((count ?? 0) >= allowed) {
+    return NextResponse.json({ ok: false, reason: "locked" });
+  }
 
   /* kind-aware grading: single/multi take one letter A–D; annotation blanks
      take a comma-joined token arrangement ("B,A,D,C") compared in order. */

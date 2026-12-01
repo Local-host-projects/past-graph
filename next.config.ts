@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Workers has no Next.js image optimizer unless a Cloudflare Images
+    // binding is configured. The app uses plain <img>, so keep next/image
+    // unoptimized to avoid a runtime route that Cloudflare can't serve.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "img.youtube.com" },
       { protocol: "https", hostname: "i.ytimg.com" }

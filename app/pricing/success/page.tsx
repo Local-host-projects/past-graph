@@ -33,7 +33,12 @@ export default function PricingSuccess() {
       const data = (await res.json()) as { paid?: boolean; status?: string; premium_until?: string };
       if (data.paid) {
         setState("paid");
-        setDetail("Premium is live until " + new Date(data.premium_until ?? "").toLocaleDateString());
+        const until = data.premium_until ? new Date(data.premium_until) : null;
+        setDetail(
+          until && !Number.isNaN(until.getTime())
+            ? "Premium is live until " + until.toLocaleDateString()
+            : "Premium is live. The receipt is in your account."
+        );
       } else if (data.status && data.status !== "success") {
         setState("pending");
         setDetail(`${provider} reports this payment as ${data.status}. Transfers can take a couple of minutes.`);

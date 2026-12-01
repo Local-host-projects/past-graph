@@ -67,7 +67,7 @@ export default function Home() {
             {/* playful sticker riding the slip's corner */}
             <span
               className="sticker absolute -right-3 -bottom-4 text-[13px]"
-              style={{ background: "var(--zest)", color: "#fff7ed", transform: "rotate(8deg)" }}
+              style={{ background: "var(--zest)", color: "var(--ink)", transform: "rotate(8deg)" }}
             >
               No. 014 ✓
             </span>

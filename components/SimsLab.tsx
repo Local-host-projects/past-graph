@@ -24,6 +24,17 @@ export default function SimsLab() {
     })();
   }, [supabase]);
 
+  /* `/sims#slug` from a connection preview: land on that board. */
+  useEffect(() => {
+    if (loading) return;
+    const slug = window.location.hash.replace(/^#/, "");
+    if (!slug) return;
+    const el = document.getElementById(slug);
+    if (!el) return;
+    const t = window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 140);
+    return () => window.clearTimeout(t);
+  }, [loading]);
+
   const free = useMemo(() => sims.filter((s) => !isPremiumSim(s.slug)), [sims]);
   const paid = useMemo(() => sims.filter((s) => isPremiumSim(s.slug)), [sims]);
 
@@ -38,7 +49,7 @@ export default function SimsLab() {
         </div>
         <div className="mt-4 grid md:grid-cols-2 gap-5">
           {list.map((s) => (
-            <div key={s.slug} className="relative">
+            <div key={s.slug} id={s.slug} className="relative scroll-mt-24">
               <SimView sim={s} locked={locked} />
             </div>
           ))}
