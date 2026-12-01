@@ -189,11 +189,11 @@ examples, not random.
 - [x] `docs/flutterwave-setup.md`, `docs/cloudflare-setup.md`.
 - [x] `tsc` 0; `next build` 28 routes. Local OpenNext Windows build hangs
       (adapter explicitly unsupported); Workers Builds (Linux) is the deploy.
-- [x] Commit + push `origin/main` at `07ab03e`.
+- [x] Commit + push `origin/main` through `d7b9fac`.
 - [x] Visible verify: article scroll, sim + `/sims#slug`, `?t=`, Beat, 1/2-try,
       mobile 390×844, no nav cover, inline deck/chapter jump. Test user premium.
-- [ ] Full multi-slide sweep after the dev server stops restarting; first-question
-      fit + deck/chapter checks pass.
+- [x] Full 8-slide constructive sweep on the production build at 390×844: 8/8
+      fit; the Titration bridge mismatch found and fixed.
 - [ ] **Local `.env.local` still holds a live `FLWSECK-…` key**; switch it to a
       test key before card/webhook testing.
 
