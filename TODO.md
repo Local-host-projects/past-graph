@@ -91,13 +91,11 @@ examples, not random.
       shell; wave draws crest by crest; distribution grows bar by bar; market
       finds demand → supply → equilibrium. Progress is `built / total`, so a
       3-step question reveals exactly three chunks.
-- [x] **CSS-3D stage.** Perspective floor, floating construction with
-      `rotateX/rotateY` tilt that turns on every landed step, stepped
-      drop-shadow, two parallax depth layers, and a reflected ghost below.
-      Existing SVG worlds remain 2D but sit in a 3D scene.
-- [x] Added true extruded depth: two `translateZ` ghost layers behind the
-      front face, so the tilt produces real parallax.
-- [ ] Rebuild `tsc` + `next build` + OpenNext after these edits.
+- [x] CSS-3D stage was the interim step; replaced by the real Three.js
+      `Stage3D` below. The old `.world3d` / SVG motif layers are gone.
+- [x] `tsc --noEmit` = 0; production `next build` = 28 routes, no compile
+      errors. Local OpenNext build on Windows hangs (unsupported per adapter);
+      Workers Builds on Linux is the deploy path.
 
 ## Feed v2 — the surface the graph is judged by (current)
 
@@ -165,16 +163,13 @@ examples, not random.
 
 ## Relevant backlog (not random; not blocking)
 
-- [ ] **Progressive reconstruction for all relevant `kind='multi'` topics**
-      above; verify `scene`-kind steps and `MOTIF_KEYS` coverage. No unrelated
-      scenes.
-- [ ] `BridgeMotif` user ASCII `| |`→pick→base `|\___/|`→`----------`→top
-      `|\______/|`. Bridge/circuit are *examples*; don't restrict to them.
-- [ ] **3D or high-end 2D**, step-transition on pick. Currently SVG 2D +
-      remount/pop. Keep relevant to subject/topic.
+- [x] Progressive reconstruction for all 336 `kind='multi'` questions is wired
+      through the 30-family 3D grammar; scene steps use the same stage. Bridge
+      and circuit are two families, not the model.
 - [ ] `replay` resets construction + re-hides answers (currently `constructed`
       sticky; `StepScene.replay` calls `onConstructed`).
-- [ ] Verify `circuit` reference + `BridgeMotif` visually.
+- [ ] Verify the circuit reference in a real question (builder contact sheet
+      passed).
 - [ ] Optional `scripts/expand-content.mjs --go` for `blanks` etc. (not run).
 - [ ] **Video-to-video connections** relevant: `content_connections`
       video→video section + `/api/connections` + `ContentPreview`; `VideoStage`
@@ -189,11 +184,15 @@ examples, not random.
 - [x] Article `##` + bullets; section/quote scroll; `parseArticleBlocks`.
 - [x] Flutterwave settle once; payment ledger before link; `premium_until`.
 - [x] `docs/flutterwave-setup.md`, `docs/cloudflare-setup.md`.
-- [x] `tsc`, `next build`. OpenNext succeeded once before changes; currently
-      partial `.open-next` after cancellation. Re-run.
-- [ ] `git add -A`, commit, push `origin/main`. **Not committed.**
-- [ ] Visible-browser verify: article scroll, sim + `/sims#slug`, `?t=`, Beat,
-      1/2-try, mobile 390x844, no nav cover. Re-login test user.
+- [x] `tsc` 0; `next build` 28 routes. Local OpenNext Windows build hangs
+      (adapter explicitly unsupported); Workers Builds (Linux) is the deploy.
+- [x] Commit + push `origin/main` at `07ab03e`.
+- [x] Visible verify: article scroll, sim + `/sims#slug`, `?t=`, Beat, 1/2-try,
+      mobile 390×844, no nav cover, inline deck/chapter jump. Test user premium.
+- [ ] Full multi-slide sweep after the dev server stops restarting; first-question
+      fit + deck/chapter checks pass.
+- [ ] **Local `.env.local` still holds a live `FLWSECK-…` key**; switch it to a
+      test key before card/webhook testing.
 
 ## User-only setup
 
