@@ -1713,7 +1713,7 @@ button.chip, a.chip { cursor: pointer; }
 }
 @media (max-width: 639px) {
   .stepcard { gap: 8px; }
-  .stepcard .stage { height: 206px; }
+  .stepcard .stage { height: 198px; }
   .stepcard .stage-head { padding: 7px 9px 16px; }
   .stage-label { font-size: 10.5px; }
   .segs { width: 78px; }

@@ -156,10 +156,13 @@ examples, not random.
       the heat/fluids, body-system and osmosis overrides close the clearest
       mismatches. Remaining: spot-check the less-common step paths (measurement
       micrometer, magnetism wire, work-energy pulley) for family fit.
-- [x] 390×844 first-question fit sweep: builder tiles end at 666 (body 694),
-      earned exam options end at 675; no nav cover.
-- [ ] Re-run the full multi-slide fit sweep when the machine stops restarting
-      the dev server; the deck/chapter checks already pass.
+- [x] 390×844 multi-slide sweep (production build, 8 constructive slides):
+      7/8 fit. The Tt×Tt Punnett slide ended at 699 inside a 694 body; mobile
+      stage trimmed 206→198px so the lane clears the body and the 710 nav band.
+- [x] The sweep caught a false bridge override on a chemistry titration
+      (a step note said “bridge”); bridge is now scoped to physics.
+- [x] Re-ran the 8-slide sweep after the 198px rebuild: 8/8 fit.
+      Tightest is the Punnett slide (options end 691, body 694).
 
 ## Relevant backlog (not random; not blocking)
 

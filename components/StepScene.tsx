@@ -274,7 +274,7 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
   const labels = useMemo(() => steps.map((s) => s.title), [steps]);
 
   const topicKey = `${subjectSlug}:${topicSlug ?? ""}`;
-  const family = isBridgeQuestion(steps)
+  const family = subjectSlug === "physics" && isBridgeQuestion(steps)
     ? "bridge"
     : topicKey === "physics:modern-physics" && isDecayQuestion(steps)
       ? "decay"
