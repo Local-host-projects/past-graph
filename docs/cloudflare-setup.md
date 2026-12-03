@@ -100,6 +100,10 @@ This is the path that works from any OS, including Windows.
    - **Deploy command:** `npx wrangler deploy --keep-vars`
    - **Root directory:** `/` (repo root)
    - **Node version:** 22 (set `NODE_VERSION=22.12.0` if asked)
+
+   Do **not** leave the dashboard default `npm run build` in the build field.
+   That only runs `next build`; it never writes `.open-next/`, so the deploy
+   step fails with `Could not find compiled Open Next config`.
 5. Add `NEXT_PUBLIC_APP_URL` from §3 as a **Build variable**. The public
    Supabase values already come from the committed `.env.production`. The
    Worker URL is deterministic:
@@ -190,6 +194,7 @@ tunnel setup, expected database rows, and the live switch — lives in
 | Build error about Next peer range | Keep Next `15.5.29` (or upgrade to `16.4.5+`) |
 | `No such module "node:crypto"` | `nodejs_compat` flag missing, or compatibility date before `2024-09-23` |
 | `ComponentMod.handler is not a function` / raw `C:\` path errors | Windows build issue — build in WSL2 or Workers Builds |
+| `Could not find compiled Open Next config, did you run the build command?` | The build command was `npm run build`, so `.open-next/` was never produced | Set **Build command** to `npx opennextjs-cloudflare build` and **Deploy command** to `npx wrangler deploy --keep-vars`, then retry |
 | Build cannot find `wrangler` / `opennextjs-cloudflare` | Add `NPM_CONFIG_PRODUCTION=false` as a build variable so devDependencies install |
 | Webhook returns `bad_signature` | `FLW_SECRET_HASH` is empty or differs from the dashboard secret hash |
 | Premium never flips after a transfer | Webhook URL wrong, secret mismatch, or missing `SUPABASE_SERVICE_ROLE_KEY` |
