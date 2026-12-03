@@ -86,6 +86,15 @@ export default function PracticeApp() {
     constructedRef.current[id] = true;
     setConstructed((m) => ({ ...m, [id]: true }));
   }, []);
+  const unmarkConstructed = useCallback((id: string) => {
+    delete constructedRef.current[id];
+    setConstructed((m) => {
+      if (!m[id]) return m;
+      const next = { ...m };
+      delete next[id];
+      return next;
+    });
+  }, []);
 
   const reelRef = useRef<HTMLDivElement>(null);
   const enteredRef = useRef(false);
@@ -925,6 +934,7 @@ export default function PracticeApp() {
                       tries={picks[qq.id]?.tries ?? 0}
                       onPick={onPick}
                       onConstructed={markConstructed}
+                      onRestart={unmarkConstructed}
                       constructed={Boolean(constructed[qq.id])}
                       showSubject={mode === "mock"}
                     />

@@ -169,8 +169,9 @@ examples, not random.
 - [x] Progressive reconstruction for all 336 `kind='multi'` questions is wired
       through the 30-family 3D grammar; scene steps use the same stage. Bridge
       and circuit are two families, not the model.
-- [ ] `replay` resets construction + re-hides answers (currently `constructed`
-      sticky; `StepScene.replay` calls `onConstructed`).
+- [x] `replay` resets construction and re-hides answers: `StepScene` now sends
+      `onRestart`, `FeedApp`/`PracticeApp` un-mark `constructed`, and locked
+      questions keep their earned answers visible. Browser verification pending.
 - [ ] Verify the circuit reference in a real question (builder contact sheet
       passed).
 - [ ] Optional `scripts/expand-content.mjs --go` for `blanks` etc. (not run).

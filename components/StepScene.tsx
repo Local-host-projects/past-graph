@@ -250,13 +250,15 @@ function buildChoices(steps: Step[], i: number): Choice[] {
   return rotated;
 }
 
-export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, triesLeft, onConstructed }: {
+export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, triesLeft, onConstructed, onRestart }: {
   steps: Step[];
   subjectSlug?: string;
   topicSlug?: string;
   /** attempts remaining on the exam options, shown beside the step label */
   triesLeft?: number;
   onConstructed?: () => void;
+  /** replay un-earns the construction, so the answer gate closes again */
+  onRestart?: () => void;
 }) {
   const [built, setBuilt] = useState(0);
   const [tried, setTried] = useState<Record<string, boolean>>({});
@@ -320,7 +322,7 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
     setSlips(0);
     setCoach({ kind: "idle", msg: "Tap the next step. The world rebuilds as you go." });
     setRingMiss(false);
-    onConstructed?.();
+    onRestart?.();
   }
 
   return (

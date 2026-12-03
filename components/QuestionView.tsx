@@ -13,6 +13,7 @@ export default function QuestionView({
   picked,
   onPick,
   onConstructed,
+  onRestart,
   constructed = true,
   showSubject = false,
   compact = false,
@@ -24,6 +25,7 @@ export default function QuestionView({
   picked: string | null;
   onPick: (q: Question, letter: string) => void;
   onConstructed?: (id: string) => void;
+  onRestart?: (id: string) => void;
   constructed?: boolean;
   showSubject?: boolean;
   compact?: boolean;
@@ -34,10 +36,12 @@ export default function QuestionView({
 }) {
   const steps = isMultiStep(q) ? q.steps : null;
   const isMulti = steps !== null;
-  const holding = isMulti && !constructed;
   const isBlanks = q.kind === "blanks";
   const used = tries ?? (answered ? 1 : 0);
+  /* once the question is locked the answers can't change, so re-hiding them
+     behind the construction gate would only lose information */
   const isLocked = locked ?? answered;
+  const holding = isMulti && !constructed && !isLocked;
   const remaining = triesLeft(q, used);
   const retrying = answered && !isLocked && !isBlanks;
 
@@ -75,7 +79,7 @@ export default function QuestionView({
 
       {steps && (
         <div className="mt-4">
-          <StepScene steps={steps} subjectSlug={q.subject_slug} topicSlug={q.topic_slug} triesLeft={isLocked ? undefined : remaining} onConstructed={() => onConstructed?.(q.id)} />
+          <StepScene steps={steps} subjectSlug={q.subject_slug} topicSlug={q.topic_slug} triesLeft={isLocked ? undefined : remaining} onConstructed={() => onConstructed?.(q.id)} onRestart={() => onRestart?.(q.id)} />
         </div>
       )}
 

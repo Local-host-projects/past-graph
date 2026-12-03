@@ -201,6 +201,16 @@ export default function FeedApp() {
     constructedRef.current[id] = true;
     setConstructed((m) => ({ ...m, [id]: true }));
   }, []);
+  /* replay re-hides the answer options until the picture is rebuilt */
+  const unmarkConstructed = useCallback((id: string) => {
+    delete constructedRef.current[id];
+    setConstructed((m) => {
+      if (!m[id]) return m;
+      const next = { ...m };
+      delete next[id];
+      return next;
+    });
+  }, []);
 
   /* all the explainers in this walk become one horizontal film deck */
   const deckVideos = useMemo(
@@ -478,6 +488,7 @@ export default function FeedApp() {
                     onPick={feedPick}
                     constructed={Boolean(constructed[q.id])}
                     onConstructed={markConstructed}
+                    onRestart={unmarkConstructed}
                   />
                 </div>
                 {rail(it)}
