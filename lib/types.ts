@@ -1,8 +1,18 @@
+/** A plausible wrong next move. Authored where possible; generated and
+ *  reviewed where the archive only carries the correct working. */
+export type StepMove = {
+  title: string;
+  content: string;
+  why: string;
+};
+
 export type Step = {
   title: string;
   kind: "text" | "math" | "scene";
   content: string;
   note?: string;
+  /** two concrete alternative transitions, never "skip" or "guess" */
+  wrong?: StepMove[];
 };
 
 export type Question = {
@@ -43,6 +53,7 @@ export type Video = {
   title: string;
   channel: string;
   blurb: string;
+  created_at?: string;
 };
 
 export type Annotation = {
@@ -89,4 +100,8 @@ export type ComboRow = {
   jamb_subjects: string[];
   olevel_note: string;
   notes: string;
+  /** provenance, once the owner records the brochure source */
+  source_url?: string | null;
+  source_year?: string | null;
+  checked_at?: string | null;
 };

@@ -1,11 +1,12 @@
 import { createAdminClient } from "@/utils/supabase/admin";
+import { monthsForAmount } from "@/lib/plans";
 
 /**
  * Flip premium for a user, extending from the later of
  * (a) now, or (b) an existing premium_until — so gift/renewal stacking is fair.
  * Returns the new premium_until in ISO, or null on failure.
  */
-export async function grantPremium(userId: string, months = 6): Promise<string | null> {
+export async function grantPremium(userId: string, months = 3): Promise<string | null> {
   const admin = createAdminClient();
   const { data: profile } = await admin
     .from("profiles")
@@ -49,15 +50,30 @@ export type Settlement =
 /**
  * Settle a payment exactly once. Flutterwave sends both a browser redirect
  * (`/pricing/success` -> verify) and a `charge.completed` webhook for the same
- * transaction; without this claim the user would receive two six-month grants.
+ * transaction; Paystack does the same with verify + charge.success. Without this
+ * claim the user would receive two grants.
+ *
+ * The amount stored on the server-seeded `payments` row decides the plan and
+ * the month count. The caller may pass `months` for an explicit admin grant,
+ * but checkout/webhooks never do.
  *
  * The conditional UPDATE is atomic in Postgres: the first caller flips
  * `pending -> success`, the second one matches zero rows and returns `already`.
  * If the premium write fails the claim is released so the webhook retry can
  * finish the job.
  */
-export async function settlePayment(reference: string, months = 6): Promise<Settlement> {
+export async function settlePayment(reference: string, months?: number): Promise<Settlement> {
   const admin = createAdminClient();
+  const { data: row } = await admin
+    .from("payments")
+    .select("user_id,amount")
+    .eq("reference", reference)
+    .maybeSingle();
+  if (!row) return { state: "missing" };
+
+  const userId = row.user_id as string;
+  const grantedMonths = months ?? monthsForAmount(row.amount);
+
   const { data: claimed, error } = await admin
     .from("payments")
     .update({ status: "success", paid_at: new Date().toISOString() })
@@ -66,18 +82,9 @@ export async function settlePayment(reference: string, months = 6): Promise<Sett
     .select("user_id");
 
   if (error) throw new Error(error.message);
+  if (!claimed?.length) return { state: "already", userId };
 
-  if (!claimed?.length) {
-    const { data: row } = await admin
-      .from("payments")
-      .select("user_id")
-      .eq("reference", reference)
-      .maybeSingle();
-    return row ? { state: "already", userId: row.user_id as string } : { state: "missing" };
-  }
-
-  const userId = claimed[0].user_id as string;
-  const until = await grantPremium(userId, months);
+  const until = await grantPremium(userId, grantedMonths);
   if (!until) {
     await admin
       .from("payments")

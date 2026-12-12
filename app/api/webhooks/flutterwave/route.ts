@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyFlwHash } from "@/lib/flutterwave";
 import { settlePayment } from "@/lib/premium";
+import { planByAmount } from "@/lib/plans";
 
 /**
  * Flutterwave webhook — MUST read the raw body. Authenticity: the verif-hash
@@ -40,14 +41,18 @@ export async function POST(req: Request) {
 
   const reference = event.data.tx_ref ?? "";
   if (!reference.startsWith("pgflw-")) return NextResponse.json({ handled: false });
-  if (event.data.currency !== "NGN" || Number(event.data.amount) < 750) {
+
+  const naira = Number(event.data.amount);
+  const known = planByAmount(naira) || naira === 750;
+  if (event.data.currency !== "NGN" || !known) {
     return NextResponse.json({ handled: false });
   }
 
-  // The payments row owns user_id — minted server-side, never client-supplied.
-  // Settle once: the success-page verify call may already have granted premium.
+  // The payments row owns user_id and the plan — minted server-side, never
+  // client-supplied. Settle once: the success-page verify call may already have
+  // granted premium.
   try {
-    const settled = await settlePayment(reference, 6);
+    const settled = await settlePayment(reference);
     if (settled.state === "missing") return NextResponse.json({ handled: false });
     if (settled.state === "grant_failed") {
       return NextResponse.json({ error: "grant_failed" }, { status: 500 });

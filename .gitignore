@@ -18,4 +18,6 @@ dev-err.txt
 # raw caption dumps (large); the compact .txt versions are committed
 scripts/transcripts/*.json
 scripts/transcripts/raw/
+.temp/
+supabase/.temp/
 .pg-*

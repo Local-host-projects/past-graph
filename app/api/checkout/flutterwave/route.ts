@@ -3,12 +3,16 @@ import { randomUUID } from "node:crypto";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { flutterwave } from "@/lib/flutterwave";
+import { planById } from "@/lib/plans";
 
 /**
- * Creates a Flutterwave hosted checkout for ₦750 premium.
+ * Creates a Flutterwave hosted checkout for the selected plan.
  * transfer → payment_options "bank_transfer": Flutterwave shows the customer
  * a dedicated account number on the hosted page. card → card + bank_transfer.
  * Returns the hosted link; premium flips only via verify / webhook, never here.
+ *
+ * The plan is validated against `lib/plans.ts`; the naira amount is stored on
+ * the server-seeded payment row, and that row decides the months on settlement.
  */
 export async function POST(req: Request) {
   if (!process.env.FLW_SECRET_KEY) {
@@ -22,9 +26,9 @@ export async function POST(req: Request) {
   }
 
   try {
-    const body = (await req.json()) as { method?: "card" | "transfer" };
+    const body = (await req.json()) as { method?: "card" | "transfer"; plan?: string };
     const wantsTransfer = body.method === "transfer";
-
+    const plan = planById(body.plan);
     const txRef = `pgflw-${randomUUID()}`;
 
     /* Seed the ledger before the hosted link exists. If this write fails we
@@ -34,7 +38,7 @@ export async function POST(req: Request) {
       user_id: auth.user.id,
       reference: txRef,
       method: wantsTransfer ? "transfer" : "card_or_transfer",
-      amount: 750,
+      amount: plan.amount,
       status: "pending",
     });
     if (ledgerError) {
@@ -45,7 +49,7 @@ export async function POST(req: Request) {
       method: "POST",
       body: {
         tx_ref: txRef,
-        amount: 750, // naira — Flutterwave takes the major unit (Paystack wanted kobo)
+        amount: plan.amount, // naira — Flutterwave takes the major unit (Paystack wanted kobo)
         currency: "NGN",
         payment_options: wantsTransfer ? "bank_transfer" : "card,bank_transfer",
         redirect_url: `${process.env.NEXT_PUBLIC_APP_URL ?? new URL(req.url).origin}/pricing/success`,
@@ -55,9 +59,9 @@ export async function POST(req: Request) {
         },
         customizations: {
           title: "Past Graph Premium",
-          description: "Six months of the full archive — every question, video, article and sim.",
+          description: `${plan.name} — ${plan.short} of the full archive: every question, video, article and sim.`,
         },
-        meta: { user_id: auth.user.id, product: "past-graph-premium-6mo" },
+        meta: { user_id: auth.user.id, plan: plan.id, product: `past-graph-premium-${plan.months}mo` },
       },
     });
 
@@ -68,7 +72,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "flutterwave_error", detail: data.message ?? null }, { status: 502 });
     }
 
-    return NextResponse.json({ reference: txRef, link: data.data.link });
+    return NextResponse.json({
+      reference: txRef,
+      link: data.data.link,
+      plan: plan.id,
+      months: plan.months,
+      amount: plan.amount,
+    });
   } catch {
     return NextResponse.json({ error: "network_error" }, { status: 502 });
   }

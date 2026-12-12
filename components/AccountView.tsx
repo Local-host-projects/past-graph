@@ -2,36 +2,57 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
+import type { BacklogWrapped } from "@/lib/backlog";
+
+function minutesLabel(n: number) {
+  if (n < 60) return `${n} min`;
+  const h = Math.floor(n / 60);
+  const m = n % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
 
 export default function AccountView() {
   const supabase = useMemo(() => createClient(), []);
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState<string | null>(null);
   const [premium, setPremium] = useState(false);
+  const [admin, setAdmin] = useState(false);
   const [until, setUntil] = useState<string | null>(null);
   const [stats, setStats] = useState({ total: 0, correct: 0 });
+  const [wrapped, setWrapped] = useState<BacklogWrapped | null>(null);
 
   useEffect(() => {
     (async () => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (auth?.user) {
-        setEmail(auth.user.email ?? null);
-        const { data: p } = await supabase
-          .from("profiles")
-          .select("is_premium,premium_until")
-          .eq("id", auth.user.id)
-          .maybeSingle();
-        setPremium(Boolean(p?.is_premium));
-        setUntil(p?.premium_until ?? null);
-        const { data: attempts } = await supabase
-          .from("attempts")
-          .select("correct")
-          .eq("user_id", auth.user.id);
-        const total = attempts?.length ?? 0;
-        const correct = attempts?.filter((a) => a.correct).length ?? 0;
-        setStats({ total, correct });
+      try {
+        const me = (await fetch("/api/me")
+          .then((response) => response.json())
+          .catch(() => null)) as
+          | { signedIn?: boolean; premium?: boolean; until?: string | null; admin?: boolean }
+          | null;
+        const { data: auth } = await supabase.auth.getUser();
+        if (auth?.user) {
+          setEmail(auth.user.email ?? null);
+          setPremium(Boolean(me?.premium));
+          setAdmin(Boolean(me?.admin));
+          setUntil(me?.until ?? null);
+          const { data: attempts } = await supabase
+            .from("attempts")
+            .select("correct")
+            .eq("user_id", auth.user.id);
+          const total = attempts?.length ?? 0;
+          const correct = attempts?.filter((a) => a.correct).length ?? 0;
+          setStats({ total, correct });
+
+          const backlog = (await fetch("/api/backlog")
+            .then((response) => response.json())
+            .catch(() => null)) as { wrapped?: BacklogWrapped | null } | null;
+          setWrapped(backlog?.wrapped ?? null);
+        }
+      } catch {
+        /* keep the page usable; the panels below render their empty states */
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     })();
   }, [supabase]);
 
@@ -47,7 +68,10 @@ export default function AccountView() {
       <div className="max-w-2xl mx-auto px-6 py-16">
         <h1 className="display text-[36px]">Account</h1>
         <p className="muted text-[15px] mt-2">Sign in to keep your attempts and unlock the archive.</p>
-        <a href="/login" className="btn btn-primary mt-5">Sign in</a>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <a href="/login" className="btn btn-primary">Sign in</a>
+          <a href="/signup" className="btn btn-secondary">Create account</a>
+        </div>
       </div>
     );
   }
@@ -63,10 +87,11 @@ export default function AccountView() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-[13px] muted">Plan</p>
-            <p className="text-[20px] font-semibold tracking-tight mt-0.5">{premium ? "Premium" : "Free"}</p>
+            <p className="text-[20px] font-semibold tracking-tight mt-0.5">{admin ? "Admin · Premium" : premium ? "Premium" : "Free"}</p>
             {premium && until && <p className="text-[12.5px] muted mt-0.5">Active until {new Date(until).toLocaleDateString()}</p>}
+            {admin && <p className="text-[12.5px] muted mt-0.5">Full archive access through the admin allowlist.</p>}
           </div>
-          {!premium && <a href="/pricing" className="btn btn-primary">Get Premium · ₦750</a>}
+          {!premium && <a href="/pricing" className="btn btn-primary">Get Premium · from ₦1,500</a>}
         </div>
       </div>
 
@@ -83,6 +108,89 @@ export default function AccountView() {
           </div>
         </div>
       </div>
+
+      <div className={`card wrapped-card p-6 mt-4 ${wrapped?.fresh ? "is-fresh" : ""}`}>
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <p className="text-[13px] muted">Monthly Wrapped</p>
+            <p className="text-[19px] font-semibold tracking-tight mt-0.5">
+              {wrapped ? `Your ${wrapped.monthLabel} Wrapped` : "Your first Wrapped lands after a month"}
+            </p>
+            <p className="text-[12.5px] muted mt-1 max-w-[48ch]">
+              {wrapped
+                ? wrapped.fresh
+                  ? "The month just closed. Everything below is built from your Backlog — no invented streak, no filler."
+                  : "A completed month, kept in the graph alongside the current one."
+                : "Answer a question or spend a few minutes in a sim and the month will have something honest to wrap."}
+            </p>
+          </div>
+          <a
+            href={wrapped?.href ?? "/recap"}
+            className={premium ? "btn btn-primary !py-2 !px-4 !text-[13.5px]" : "btn btn-secondary !py-2 !px-4 !text-[13.5px]"}
+          >
+            {premium ? "Open the full Wrapped →" : "See what’s inside →"}
+          </a>
+        </div>
+
+        {wrapped ? (
+          <>
+            <div className="wrapped-stats">
+              <div><strong>{minutesLabel(wrapped.totals.minutes)}</strong><span>on task</span></div>
+              <div><strong>{wrapped.totals.questions}</strong><span>questions</span></div>
+              <div><strong>{wrapped.totals.accuracy}%</strong><span>accuracy</span></div>
+              <div><strong>{wrapped.totals.activeDays}</strong><span>active days</span></div>
+            </div>
+            <p className="wrapped-note">
+              {wrapped.topSubject
+                ? `Strongest subject: ${wrapped.topSubject.slug.replace(/-/g, " ")} at ${wrapped.topSubject.accuracy}% (${wrapped.topSubject.correct}/${wrapped.topSubject.questions}).`
+                : "No graded subject cleared the honest sample threshold this month."}
+              {wrapped.delta != null && (
+                <> {wrapped.delta >= 0 ? "Up" : "Down"} {Math.abs(wrapped.delta)} points on the month before.</>
+              )}
+              {!premium && " The full Wrapped — steps, surfaces, six-month trajectory — is part of Premium."}
+            </p>
+          </>
+        ) : (
+          <div className="wrapped-empty">
+            <span>The recap never invents an achievement. One real session is enough to start the ledger.</span>
+            <a href="/practice" className="btn btn-secondary !py-2 !px-4 !text-[13px]">Practise a question →</a>
+          </div>
+        )}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 mt-4">
+        <div className="card p-6">
+          <p className="text-[13px] muted">Reading clubs</p>
+          <p className="text-[15.5px] font-semibold mt-0.5">Shared texts, real windows</p>
+          <p className="text-[12.5px] muted mt-1">
+            Article and book circles with section prompts, checkpoints and margin notes.
+          </p>
+          <a href="/clubs" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">Browse clubs →</a>
+        </div>
+        <div className="card p-6">
+          <p className="text-[13px] muted">Six-month progress</p>
+          <p className="text-[15.5px] font-semibold mt-0.5">After the exam, the graph continues</p>
+          <p className="text-[12.5px] muted mt-1">
+            Overall accuracy and subject-level movement, with the JAMB window marked.
+          </p>
+          <a href="/progress" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">
+            Open progress →
+          </a>
+        </div>
+      </div>
+
+      {admin && (
+        <div className="card p-6 mt-4">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <p className="text-[13px] muted">Admin</p>
+              <p className="text-[15.5px] font-semibold mt-0.5">Content and entitlements</p>
+              <p className="text-[12.5px] muted mt-1">Grant premium, review the activity ledger and audit actions.</p>
+            </div>
+            <a href="/admin" className="btn btn-primary !py-2 !px-4 !text-[13.5px]">Open admin →</a>
+          </div>
+        </div>
+      )}
 
       <div className="mt-6 flex gap-3">
         <button className="btn btn-secondary" onClick={signOut}>Sign out</button>

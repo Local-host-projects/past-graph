@@ -6,6 +6,7 @@ import { isMultiStep, triesLeft } from "@/lib/attempts";
 import MathText from "./MathText";
 import StepScene from "./StepScene";
 import BlankView from "./BlankView";
+import FreeFieldKit from "./FreeFieldKit";
 
 export default function QuestionView({
   q,
@@ -14,6 +15,7 @@ export default function QuestionView({
   onPick,
   onConstructed,
   onRestart,
+  onSlip,
   constructed = true,
   showSubject = false,
   compact = false,
@@ -26,6 +28,8 @@ export default function QuestionView({
   onPick: (q: Question, letter: string) => void;
   onConstructed?: (id: string) => void;
   onRestart?: (id: string) => void;
+  /** a wrong step move, for challenge scoring */
+  onSlip?: (id: string) => void;
   constructed?: boolean;
   showSubject?: boolean;
   compact?: boolean;
@@ -79,7 +83,7 @@ export default function QuestionView({
 
       {steps && (
         <div className="mt-4">
-          <StepScene steps={steps} subjectSlug={q.subject_slug} topicSlug={q.topic_slug} triesLeft={isLocked ? undefined : remaining} onConstructed={() => onConstructed?.(q.id)} onRestart={() => onRestart?.(q.id)} />
+          <StepScene steps={steps} stem={q.stem} subjectSlug={q.subject_slug} topicSlug={q.topic_slug} questionId={q.id} triesLeft={isLocked ? undefined : remaining} onConstructed={() => onConstructed?.(q.id)} onRestart={() => onRestart?.(q.id)} onSlip={() => onSlip?.(q.id)} />
         </div>
       )}
 
@@ -156,6 +160,8 @@ export default function QuestionView({
           <p className="text-[14px] leading-relaxed qtext mt-1"><MathText text={q.explanation} /></p>
         </div>
       )}
+
+      {answered && isLocked && <FreeFieldKit q={q} />}
     </div>
   );
 }

@@ -20,6 +20,7 @@ export default function ProjectileSim() {
     dragging: false,
     flight: null as null | { v0: number; angle: number; t: number; T: number },
   });
+  const apiRef = useRef<{ fireAt: (angle: number, v0: number) => void } | null>(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -134,6 +135,15 @@ export default function ProjectileSim() {
         pole.visible = false;
       }
 
+      apiRef.current = {
+        fireAt(angle, v0) {
+          st.current.aim = { angle, v0 };
+          const { range, apex, Tf } = aimVisual();
+          setRead({ v0, angle, range, apex, air: Tf });
+          fire();
+        },
+      };
+
       s.onPointer((e, type) => {
         const p = s.toWorld(e);
         const near = Math.hypot(p.x - PIVOT.x, p.y - PIVOT.y) < 210;
@@ -171,21 +181,53 @@ export default function ProjectileSim() {
 
     return () => {
       dead = true;
+      apiRef.current = null;
       stage?.dispose();
     };
   }, []);
 
+  const th = (read.angle * Math.PI) / 180;
+  const vx = read.v0 * Math.cos(th);
+  const vy = read.v0 * Math.sin(th);
+  const complement = 90 - read.angle;
+  const angles = [20, 30, 45, 60, 70];
+
   return (
-    <div className="relative rounded-xl overflow-hidden" style={{ height: 300, background: "var(--bg-2)" }}>
-      <div ref={hostRef} className="absolute inset-0" />
-      <div className="pointer-events-none absolute left-3 top-2.5 flex flex-wrap gap-3 text-[11.5px] mono" style={{ color: "var(--muted)" }}>
-        <span>RANGE {read.range.toFixed(0)} m</span>
-        <span>APEX {read.apex.toFixed(0)} m</span>
-        <span>AIR {read.air.toFixed(1)} s</span>
+    <div>
+      <div className="relative rounded-xl overflow-hidden" style={{ height: 300, background: "var(--bg-2)" }}>
+        <div ref={hostRef} className="absolute inset-0" />
+        <div className="pointer-events-none absolute left-3 top-2.5 flex flex-wrap gap-3 text-[11.5px] mono" style={{ color: "var(--muted)" }}>
+          <span>RANGE {read.range.toFixed(0)} m</span>
+          <span>APEX {read.apex.toFixed(0)} m</span>
+          <span>AIR {read.air.toFixed(1)} s</span>
+        </div>
+        <div className="pointer-events-none absolute right-3 top-2.5 text-[11.5px] mono" style={{ color: "var(--muted)" }}>
+          {read.angle}° · {read.v0} m/s
+        </div>
+        <div className="pointer-events-none absolute left-3 bottom-2.5 flex flex-wrap gap-3 text-[11.5px] mono" style={{ color: "var(--muted)" }}>
+          <span>VX {vx.toFixed(1)}</span>
+          <span>VY {vy.toFixed(1)}</span>
+          <span>{read.angle === 45 ? "45° PEAK" : `SAME RANGE ${complement}°`}</span>
+        </div>
       </div>
-      <div className="pointer-events-none absolute right-3 top-2.5 text-[11.5px] mono" style={{ color: "var(--muted)" }}>
-        {read.angle}° · {read.v0} m/s
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {angles.map((angle) => (
+          <button
+            key={angle}
+            type="button"
+            className="chip !py-1 !px-2.5 text-[11px]"
+            style={{ cursor: "pointer", ...(read.angle === angle ? { background: "var(--ink)", color: "var(--bg)" } : {}) }}
+            onClick={() => apiRef.current?.fireAt(angle, 40)}
+          >
+            fire {angle}°
+          </button>
+        ))}
+        <span className="text-[11px] muted self-center ml-1">same speed, different angle</span>
       </div>
+      <p className="text-[12px] muted mt-2 leading-relaxed">
+        Horizontal velocity stays {vx.toFixed(1)} m/s; gravity only changes the vertical part.
+        {read.angle !== 45 && ` Firing at ${complement}° lands at the same range because sin 2θ = sin(2(90° − θ)).`}
+      </p>
     </div>
   );
 }

@@ -102,7 +102,13 @@ export default function OhmSim() {
         Math.max(min, Math.min(max, min + ((y - (CY - 85)) / 170) * (max - min)));
 
       function apply() {
-        const { v, r } = st.current;
+        /* A pointer measured before layout or after a zero-width resize can
+           arrive as NaN/Infinity. Clamp at the state boundary so one bad
+           pointer event cannot poison the carrier animation. */
+        const v = Math.max(1, Math.min(24, Number.isFinite(st.current.v) ? st.current.v : 12));
+        const r = Math.max(1, Math.min(12, Number.isFinite(st.current.r) ? st.current.r : 4));
+        st.current.v = v;
+        st.current.r = r;
         const i = v / r;
         const bright = Math.max(0.05, Math.min(1, i / 3.2));
         setRead({ v, r, i, p: v * i });
@@ -119,6 +125,7 @@ export default function OhmSim() {
 
       s.onPointer((e, type) => {
         const p = s.toWorld(e);
+        if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
         if (type === "down") {
           if (Math.hypot(p.x - vKnob.position.x, p.y - vKnob.position.y) < 42 ||
               (Math.abs(p.x + 250) < 40 && Math.abs(p.y - CY) < 50)) {
@@ -141,11 +148,15 @@ export default function OhmSim() {
 
       s.onFrame((dt) => {
         /* carriers move at a speed set by the current */
-        st.current.prog = (st.current.prog + dt * 0.075 * (st.current.v / st.current.r)) % 1;
+        const speed = Number.isFinite(st.current.v / st.current.r) ? st.current.v / st.current.r : 0;
+        st.current.prog = (st.current.prog + dt * 0.075 * speed) % 1;
+        if (!Number.isFinite(st.current.prog)) st.current.prog = 0;
         const n = dots.length;
         for (let i = 0; i < n; i++) {
-          const u = (i / n + st.current.prog) % 1;
+          const u = (((i / n + st.current.prog) % 1) + 1) % 1;
+          if (!Number.isFinite(u) || curve.points.length < 2) continue;
           const pt = curve.getPointAt(u);
+          if (!pt) continue;
           dots[i].position.set(pt.x, pt.y, 8);
         }
       });

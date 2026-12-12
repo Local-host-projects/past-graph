@@ -5,6 +5,11 @@ questions; don't invent unrelated scenes. User-added work stays queued; don't
 let it pull you off finishing what's already started. "Extra work", not
 blockers.
 
+> **Deep audit (2026-12-11):** `docs/master-backlog-2026-12-11.md` has the full
+> prompt recap, status matrix, share-v2/music specs and every open checkbox.
+> This file remains the short working ledger; the master document is the source
+> of truth for the long tail.
+
 ## Curriculum scope (measured, not guessed)
 
 Pulled live from Supabase (REST, 4,142 questions):
@@ -198,6 +203,38 @@ examples, not random.
 - [ ] **Local `.env.local` still holds a live `FLWSECK-…` key**; switch it to a
       test key before card/webhook testing.
 
+## Expansion — content, worlds and study surfaces
+
+- [x] Transition-based step moves: authored `step.wrong` then concrete
+      derivations; no meta traps. `tsc` 0 after wiring `StepChoice`.
+- [x] `lib/celebrate.ts`: reduced-motion-aware paper/ink burst, used by the
+      bill-to-law and ledger worlds.
+- [x] **Study ambience is opt-in, never autoplay.** A quiet offer appears on
+      study/article/video/sim/pathfinder surfaces after the page settles; Play
+      is the only way audio starts. Pause keeps the small player; “Not now” and
+      close dismiss it for the session. The score is original procedural audio
+      (no Spotify, no licensed track), varies by surface, remembers volume,
+      ducks under an unmuted video, and suspends while the tab is hidden.
+- [ ] Verify the ambience offer and player at 390×844 and desktop; check that
+      it clears the mobile tab bar and does not cover a builder.
+- [ ] `MomentLab` popup (Try/See/Why, artifacts, source strips) in
+      `VideoStage` + `ContentPreview`, with landscape layouts.
+- [ ] New subjects/topics: seed curriculum, questions, articles; wire the four
+      new sims by slug; widen or work around `sims_kind_check`.
+      - [x] Seed the eight extra subjects and their 40 topics into Supabase
+            (`supabase/curriculum-v2.sql`); Practice now lists all 14 subjects
+            and marks the eight without questions as "soon".
+      - [ ] Author and verify past-paper questions for the eight new subjects;
+            articles, sims and Stage3D families still follow.
+- [ ] New Stage3D families for government, geography, accounting, agric, CRS
+      and civic topics.
+- [ ] Deterministic role-play engine (courtroom, market, constitution) and the
+      ledger scenario with immediate/deferred/terminal feedback.
+- [ ] Pathfinder course-combination verification, especially Accounting and
+      Commerce.
+- [ ] Ambient-music source/licence note stays in docs: this score is original
+      browser synthesis, so no attribution is required.
+
 ## User-only setup
 
 - [ ] Flutterwave test/live keys; webhook URL + `FLW_SECRET_HASH` +
@@ -212,3 +249,389 @@ examples, not random.
 - [ ] **Rotate pasted secrets**: Supabase DB password, Supabase secret/service
       key, Flutterwave live `FLWSECK-…`, `FLW_SECRET_HASH`,
       `SUPABASE_SERVICE_ROLE_KEY`, `AI_API_KEY`; reset test-user password.
+
+## Incoming requests — newest at the bottom
+
+The full trail (including standing briefs and past prompts) lives in
+`docs/request-log.md`. Add each new prompt here and there before starting it.
+
+- [ ] **REQ-009 — Video categories, tags and filters.** Group videos by subject
+      (e.g. Economics), tag each with its topic, and let students filter/sort by
+      topic and by exam-year relevance. Keep free/premium shelves and locked
+      cards intact; add search and a topic filter that follows the subject.
+      Detail: `docs/request-log.md` → REQ-009.
+      - [x] Subject chips, topic tags on every card, topic filter that follows
+            the subject, search, and curated/newest/A–Z/topic sort.
+      - [x] `next build` passes with the filter UI (production build verified).
+      - [ ] Exam-year relevance tags (needs authored or derived metadata; do
+            not infer a year from a title).
+
+- [ ] **REQ-010 — More uniqueness, detail and free-plan resources.** Stop the
+      same sim/step pattern recurring across topics. Each authored world should
+      have a distinct manipulation, readout and failure state; each multistep
+      should use transitions native to its own subject, not one generic tile
+      grammar. Add a richer free layer: more connected detail, related
+      questions/sources and access to the authored labs that currently sit
+      outside the seeded six. Detail: `docs/request-log.md` → REQ-010.
+      - [x] Audit the 336 generated step-choice sets for repeated titles,
+            repeated explanations and fallback tiles. Latest gate: 336
+            questions / 1,064 steps, 1,063 unique choice sets, 0 fallbacks,
+            0 duplicate title sets, 0 truncated tiles.
+      - [ ] Give sims per-lab affordances/readouts instead of one shared shell.
+      - [ ] Surface the four new sims (titration, contour, bill-to-law, ledger)
+            in the free lab without waiting on the DB kind constraint.
+      - [x] Add a free “go deeper” dossier to a question: topic rule, trap,
+            drill, earned method, live sim/external lab and exact-topic videos.
+      - [x] Per-sim lab card with three challenges, an exam-eye note and a
+            completion state that survives the route.
+      - [x] Video links accept `?subject=&topic=` so field-kit links land on the
+            exact cut of the index.
+      - [x] Pricing free-tier copy now names the field kit and lab cards.
+
+- [ ] **REQ-011 — Economics macro world.** Goods market → IS, money market → LM,
+      capital market, the transitions between them, circular flow of income,
+      and small deterministic walking characters. Queue after REQ-010. Detail:
+      `docs/request-log.md` → REQ-011.
+
+- [ ] **REQ-012 — Premium iPad whiteboard + AI assistant.** Stylus/finger
+      writing, sticky notes, placed problems, pin/thread connections, and a
+      video-to-video popup. Last request; queue after REQ-011 and keep it away
+      from deploy/payment verification. Detail: `docs/request-log.md` → REQ-012.
+
+- [ ] **REQ-013 — Literature as a seeded subject.** Drama, poetry, prose,
+      devices and African/oral tradition are already in `lib/curriculum.ts`;
+      seed the rows and author questions/articles before wiring labs. If the
+      word only meant “whiteboard for Literature”, fold it into REQ-012.
+      - [x] Literature row and its five topics are seeded via
+            `supabase/curriculum-v2.sql`; Practice lists it with a "soon" badge.
+      - [ ] Author/verify Literature questions and articles before opening a
+            paper. No placeholder questions are shipped.
+
+- [ ] **REQ-014 — Visual maths labs (research-led).** The topics that cannot be
+      understood from a static formula need visible constructions: Pythagoras,
+      circle geometry, disc/shell integration, logarithms, projectile motion,
+      and the other families the research identifies. Target up to 20 visual
+      families and at least 10 concrete variants inside the first ones. Detail:
+      `docs/request-log.md` → REQ-014.
+      - [x] Research the JAMB/UTME visual-mathematics canon and rank the
+            families by exam frequency × visual necessity.
+            `docs/visual-maths-research.md`.
+      - [x] First slice shipped: Pythagoras, logarithms, projectile variants,
+            and disc vs shell as a matched pair.
+      - [x] Reuse a lab only when the mathematical object visibly changes;
+            no reskins with new labels.
+      - [x] Add each lab to the free lab surface through `lib/local-labs.ts`
+            while the live `sims_kind_check` blocks new kinds.
+      - [ ] Next slice: circle theorems, coordinate geometry, unit
+            circle/trig graphs, quadratic/discriminant, sequences, and
+            Riemann sums/tangents — only where the object visibly changes.
+
+- [ ] **REQ-015 — Make account creation a real, discoverable flow.** The
+      signed-out product only leads with sign-in; the create-account action is
+      a muted link below the form. Add a visible sign-in/create-account pair,
+      a dedicated `/signup` route, a Create account action on the signed-out
+      account page, and an actionable confirmation/resend state. Detail:
+      `docs/request-log.md` → REQ-015.
+      - [x] Add mode tabs to `LoginForm` and accept an initial mode.
+      - [x] Add `app/signup/page.tsx` and link it from the account/feed/pricing
+            entry points.
+      - [x] Add resend-confirmation and clear "check your inbox" copy.
+      - [x] Add the interim confirmed-signup bridge (`/api/auth/signup`) gated by
+            `AUTH_AUTO_CONFIRM=1`, because Supabase Auth Site URL still points at
+            localhost and the confirmation link cannot reach the deployment.
+      - [ ] Set `AUTH_AUTO_CONFIRM=1` in Cloudflare secrets for the interim, then
+            configure Supabase Site URL / redirect allow-list / SMTP and remove it.
+      - [x] Smoke-test a fresh sign-up through the interim bridge → immediate
+            session → `/account` (2026-12-06; account page showed the new email,
+            Free plan and Sign out, no console errors). Sign-in with the new
+            account, sign-out, and the signed-in/signed-out More menu also pass.
+      - [x] Hide the signed-out "Join free" / "Create account" chrome after
+            sign-in (`AuthProvider` + `AuthLinks`, mobile More menu included).
+
+- [ ] **REQ-016 — Mirror (working name): a living document where text and
+      artifact stay true.** Four surfaces: semantic-zoom imports (Pulls),
+      user-drawn anchors (Tethers), an artifact ↔ prose loop (Subject/Readout),
+      and an AI emphasis/salience loop (Marks). Editing the artifact rewrites
+      the prose; editing the prose is a claim the artifact checks, not a silent
+      command. Applied to Past Graph: article ↔ sim, question-term tethers to
+      sim parts/video moments, and student marks feeding targeted help. Detail:
+      `docs/request-log.md` → REQ-016.
+      - [x] Research the learning-science evidence and interaction precedents;
+            `docs/mirror-research.md` now maps 18 evidence claims, the precise
+            sync rules and a four-condition prototype plan.
+      - [ ] Prototype the loop on one JAMB sim (recommended: projectile) before
+            anchors, imports or the AI layer.
+      - [ ] Add predict-then-edit so the rewrite cannot create an illusion of
+            understanding.
+      - [ ] Treat prose edits as claims with an explicit pass/fail state; settle
+            rewrites after the interaction pauses.
+      - [ ] Add Tethers only after the loop is proven; then Pulls; then Marks.
+      - [ ] Keep AI marks sparse, phrased as guesses, and contestable by a
+            quick check; never show raw attention weights as explanations.
+
+- [ ] **REQ-017 — Multi-step learning + Theresa-style linear sequencer.** Treat
+      each problem as an autoregressive sequence of concrete domain moves: the
+      AI proposes candidate moves, the learner samples one per step, and a
+      wrong move blocks progress or carries them to a visibly wrong artifact.
+      Show every selected step. Favour 3D, keep 2D where clearer. Add more
+      linear step systems in the style of
+      `C:\Users\Ramadan\Desktop\Theresa\ui\feed.html`. Remove the Beat My Path
+      challenge card from single-step questions (the step/move portion has no
+      meaning there). Detail: `docs/request-log.md` → REQ-017.
+      - [x] Gate the Beat My Path share card to multi-step questions and make
+            the challenge count wrong step moves as well as wrong final picks.
+      - [x] Theresa-style path trace shipped in `StepScene`: the solved card
+            lists every selected step in order, with its artifact and working,
+            instead of showing only the final answer. Applies to every
+            multi-step construction.
+      - [x] First authored-move audit: the 2025 AP construction now carries six
+            concrete wrong transitions in `questions.steps` (two per step),
+            documented in `supabase/req017-authored-wrongs.sql`.
+      - [ ] Continue the audit across the other 335 step sets; author one essay
+            construction (English currently has zero multi-step questions) and
+            reduce the remaining generic derivations.
+
+- [ ] **REQ-018 - JEV research and integration.** Research JEV documentation
+      (name is intentional), confirm free Vercel-credit limits, then use it for
+      feed ranking, decision selection, and deterministic role-play/simulation
+      characters. Keep a no-JEV fallback. Detail: `docs/request-log.md` →
+      REQ-018.
+      - [x] Research done: JEV is TypeSafe AI's System One model (`POST
+            /v1/systemone`), $0.042/Mtok input with free output, no documented
+            free tier and no Vercel-credit bridge. Written up in
+            `docs/jev-research.md` with a pinned model, cache, seeded sampling
+            and fallback plan.
+      - [ ] Add the server adapter + response cache, then wire feed ranking
+            behind `JEV_ENABLED=1` (needs an API key and spend cap).
+
+- [ ] **REQ-019 - Mobile video 60/40 + landscape.** Landscape/full-screen
+      playback; video ~60% width with related information ~40%; pause on
+      intercept questions, resume after answering, and return to the exact
+      section/timestamp. Detail: `docs/request-log.md` → REQ-019.
+      - [x] Watcher default split is now 60/40; portrait still stacks the
+            companion below the player.
+      - [x] Intercept quizzes pause the player and resume only after an answer
+            is followed by "Back to the video"/"Keep watching"; both verdicts
+            offer a review jump to the section timestamp.
+      - [x] Full-screen shell keeps the route, overlays and current second;
+            an explicit exit control stays visible inside full screen.
+      - [ ] Verify on a rotated phone at 390×844 / 844×390 once the dev server
+            and YouTube embed are reachable.
+
+- [ ] **REQ-020 — Collaboration with timestamp/highlight questions.** Preview
+      an article or YouTube link, attach questions to a timestamp or
+      highlighted section, share with a teacher/peer, and aggregate every
+      respondent's answers on return. Detail: `docs/request-log.md` → REQ-020.
+      - [x] Stable `/ask/<token>` links open the exact video second or article
+            highlight, with the attached questions beside it.
+      - [x] Share sheet previews source, anchor, note, recipient and questions
+            before creating the link; up to three same-topic free questions.
+      - [x] Anonymous recipients answer by display name; grading happens on the
+            server and the answer key never ships with the share.
+      - [x] Owner inbox groups answers by question and respondent, and marks
+            unanswered questions honestly. Data lives in `events` for now;
+            `docs/collaboration.md`.
+      - [ ] Browser-check the share sheet, `/ask` recipient flow and owner inbox
+            at 390×844 and desktop.
+
+- [ ] **REQ-021 — Backlog activity + premium monthly recap.** Record attempts,
+      step choices, sims, videos, articles, time and outcomes; use the Backlog
+      for feed personalization; build a Wrapped-style premium recap from real
+      activity, including subject improvement. Detail: `docs/request-log.md` →
+      REQ-021.
+      - [x] Activity ledger, client beacon, feed affinity signals and
+            `/api/backlog` recap/progress payloads.
+      - [x] Premium `RecapApp` at `/recap`, recap card on the account page.
+      - [ ] Browser-check the recap at 390×844 and desktop.
+
+- [ ] **REQ-022 — Clubs, Literature summaries, 6-month graph.** Book/article
+      clubs with shared reading windows and section questions; licence-checked
+      summaries for the current Literature set text; post-JAMB/6-month
+      performance graph. Detail: `docs/request-log.md` → REQ-022.
+      - [x] `lib/clubs.ts` catalogue (5 clubs, windows, prompts, checkpoints),
+            `/clubs` and `/clubs/[slug]` surfaces.
+      - [x] Preview-aware article/literature reader, saved reading progress and
+            checkpoint deck.
+      - [x] `ProgressApp` and `/progress`: overall accuracy line, subject
+            selector, six-month subject movement, April JAMB marker and honest
+            gaps.
+      - [x] Annotations (REQ-026): select-to-highlight and margin notes stored
+            on device.
+      - [x] Current 2027 set text published: *Wounds to Wings* notes and a
+            seven-checkpoint reading circle; *The Life Changer* kept as a
+            2022–2025 archive.
+      - [x] TypeScript and live-route pass: `/clubs`, both literature circles,
+            `/progress` and `/recap` return 200; the 2027 club payload carries
+            all seven checkpoints. A phone layout pass is still worth doing.
+      - [ ] Seed/verify the live Literature rows if the subject is promoted
+            beyond the club surface.
+
+- [x] **REQ-025 — Literature summary for the 2026/2027 JAMB set text.**
+      Confirmed the 2027 prescribed text as *Wounds to Wings: A Journey of
+      Reclamation and Rise* by Samuel Adekoya, then updated the licence-safe
+      notes and club copy together. Detail: `docs/request-log.md` → REQ-025.
+      - [x] Set text confirmed for 2027; The Lekki Headmaster is the outgoing
+            2025–2026 text and The Life Changer remains the 2022–2025 archive.
+      - [x] Updated `lib/literature.ts` + `lib/clubs.ts` season labels, notes,
+            eleven-chapter study sections and the exam-fact list.
+      - [x] Recorded the source URLs and date checked in the request log; the
+            page also tells learners to match the printed CBT-centre copy.
+
+- [x] **REQ-027 — Symbolic role-play engine (JS/TS).** Deterministic world
+      facts, meters, actor agendas, preconditions/effects and utility-scored
+      decisions with visible reasons; no LLM dependency. Two integrations:
+      a committee room (Government) and a policy room (Economics) on the civic
+      shelf. Detail: `docs/request-log.md` → REQ-027,
+      `docs/roleplay-engine.md`.
+      - [x] `lib/roleplay.ts`: pure engine with conditions, effects, scored
+            actions, vetoes, deterministic hash tie-breaks, typed traces and a
+            shared `takeTurn` with scenario-owned `npcOrder`.
+      - [x] `lib/roleplay-scenarios/committee-room.ts` and
+            `lib/roleplay-scenarios/policy-room.ts`: authored worlds with
+            player and NPC moves, gates and vetoes.
+      - [x] `components/sims/RoleplayRoom.tsx` with thin committee/policy
+            wrappers: meters, action table, room response, path log, replay.
+      - [x] Register both labs and verify determinism, replay and TypeScript.
+      - [x] Node harness passes both worlds: winning paths, blocked decision,
+            day-limit loss, vetoes and replay equality.
+      - [x] `node_modules\typescript\bin\tsc --noEmit -p tsconfig.json` exits 0.
+
+- [ ] **REQ-026 — Reading annotations.** Select any sentence in a club or
+      Literature reading surface to highlight it or leave a margin note; list,
+      jump and remove from a device-local margin-notes panel. Detail:
+      `docs/request-log.md` → REQ-026.
+      - [x] `components/ReadingAnnotations.tsx` with CSS Custom Highlight API,
+            offset/prefix re-anchoring and device-local storage.
+      - [x] Wired into the club/literature reader; club notebook retained.
+      - [ ] Verify on a phone: selection toolbar stays on-screen, notes survive
+            reload, no DOM/text mutation.
+
+- [ ] **REQ-023 — Admin panel + premium expansion.** Build the admin surface,
+      promote the user's admin account to premium/full access, and move more
+      content/features behind premium without breaking free access, Flutterwave
+      settle-once, or the slug allowlist. Detail: `docs/request-log.md` → REQ-023.
+      - [x] `app/admin/page.tsx`, `components/AdminApp.tsx` and `/api/admin`:
+            archive counts, user lookup, grant/revoke premium, one-question
+            shelf move and recent audit rows.
+      - [x] Every admin write appends `events.kind = "admin_action"`; no
+            migration and no client-side service key.
+      - [x] Admin accounts inherit premium from the environment allowlist; the
+            panel also writes a durable ten-year premium row on demand.
+      - [x] Premium shelf expanded with four articles, eight videos and the
+            market-equilibrium sim; pricing names clubs, recap and progress.
+      - [x] Admin CSS appended and `npx tsc --noEmit` passes. The live database
+            contains all four articles, eight videos and both advanced sims.
+      - [x] Unauthenticated `/admin` redirects to sign-in and `/api/admin`
+            returns 401; no archive data leaks before the allowlist check.
+      - [ ] Add the owner's actual email/user ID to `ADMIN_EMAILS` /
+            `ADMIN_USER_IDS` in the running environment, then confirm `/admin`
+            opens and the self-grant writes a `profiles` row.
+
+- [ ] **REQ-024 - Ambient library (~20 tracks).** Focus/flow/energy tags;
+      open-source/public-domain scores converted to code or synthesized
+      locally; no unlicensed YouTube audio; playback stays strictly opt-in.
+      Detail: `docs/request-log.md` → REQ-024.
+      - [x] Twenty original procedural room scores tagged focus/flow/energy,
+            with a scan-friendly library picker and persisted choice.
+      - [x] Licence record in `docs/ambience-tracks.md`: no streamed/sampled
+            audio, so there is no third-party track licence to clear.
+      - [ ] Spot-check the picker on a phone and confirm the engine still ducks
+            under unmuted video and stops while the tab is hidden.
+
+## Current batch — REQ-028+ (2026-12-10)
+
+The scored order and grind contract live in `docs/priority-matrix.md`.
+
+- [x] **REQ-028 — scored priority + grind scope.** Every remaining request is
+      scored on demand, launch value and executability; each has an acceptance
+      test and a stop condition.
+- [x] **REQ-035 — two-tier pricing.** ₦1,500 / 3 months and ₦3,000 / 6 months
+      from one plan catalogue across pricing, checkout, verify, webhooks,
+      grants and claims.
+      - [x] Plan catalogue, pricing UI, checkout/verify, webhooks, claims and
+            grants all derive amount and months from `lib/plans.ts`.
+      - [ ] Run `supabase/pricing-v2.sql` so manual transfer claims accept the
+            widened amounts, then verify a live Flutterwave payment.
+- [x] **REQ-029 — admin growth + feature bar.** Real signup/active/attempt/
+      accuracy/revenue series, charts, and a toggle for every feature with an
+      append-only audit record.
+      - [x] `/admin` growth console, 30-day series, funnel, event mix and recent
+            activity; revenue and pending counts read real payment rows.
+      - [x] Feature registry with grouped toggles; `feature_flag` events are
+            append-only and the latest record wins.
+      - [ ] Add the owner's email/user ID to `ADMIN_EMAILS` / `ADMIN_USER_IDS`
+            in the deployed environment to open `/admin` outside the database
+            premium flag.
+- [x] **REQ-030 — homepage feature-video rail.** Latest walkthrough, horizontal
+      archive, honest empty state, admin attach form.
+      - [x] Hero + horizontal archive with in-page modal and honest empty
+            state; admin attach/remove writes `feature_video` events.
+      - [ ] Attach the first real walkthrough once one exists; no placeholder
+            thumbnail or fabricated embed is shipped.
+- [x] **REQ-031 — web-controlled cinema.** CSS 90° landscape stage, flip,
+      100% video, 60/40 companion, exit and scroll-lock; no orientation API.
+      - [x] Fixed rotated stage, flip side, Esc/F controls, scroll lock and
+            exact inline-style restore; 100% and 60/40 modes.
+- [x] **REQ-032 — real music library.** Public-domain classical themes,
+      jazz/ragtime studies and deep-work moods with licence metadata.
+      - [x] 40 locally synthesized tracks: 20 rooms, 10 public-domain
+            classical themes, 5 ragtime/early-jazz studies and 5 deep-work
+            moods, grouped picker and persisted choice.
+- [x] **REQ-033 — Mirror core.** Artifact ↔ readout, claim check, prediction
+      gate, Wikipedia pull that changes context, circle anchors with a portal
+      line and persistent underline, provenance graph.
+      - [x] `/mirror` prototype with deterministic readout, changed-word
+            highlighting, claim checking, live Wikipedia pulls, persistent
+            circle anchors/portals, connector line and provenance graph.
+- [x] **REQ-034 — external YouTube collaboration.** Paste link, preview,
+      attach questions, send, recipient answers, owner inbox.
+      - [x] `/share` composer validates YouTube hosts/ids, previews the embed,
+            attaches free-shelf questions and returns a stable `/ask/<token>`
+            link; recipient answers stay anonymous.
+- [x] **REQ-036 — USL/JEV role-play adapter.** Research the real API, wire a
+      key-gated ranker with deterministic fallback; do not invent keys.
+      - [x] Server-only adapter with generic/JEV/USL env resolution, timeout,
+            response normalisation and authored-order fallback; `/api/roleplay/rank`
+            returns `enabled:false` with no keys and the board keeps working.
+      - [ ] Provider keys/adapter URL remain owner-supplied; JEV/USL could not
+            be confirmed and no key was invented.
+- [x] **REQ-037 — monthly Wrapped moment.** Reuse the existing backlog recap,
+      surface the completed month on the account/home, keep the data honest and
+      the full card premium. Score 4.40; do this before the lower-ranked labs.
+      - [x] Completed-month totals, top subject, delta and active days in
+            `/api/backlog`; `/recap?month=YYYY-MM` opens the same six-month
+            window and account card stamps a fresh month.
+      - [x] Free learners see the card and a truthful premium note; the full
+            Wrapped remains gated.
+
+## Wave — trust repairs, Music Room and Share v2 (2026-12-12)
+
+- [x] **Ledger consequences (REQ-004).** `LedgerSim` now has continue, defer and
+      terminal paths, live trial balance, correcting entries, deferred
+      depreciation restatement and reset from any state. Browser-verified all
+      three paths plus double-click and mid-entry reset; no console errors.
+- [x] **Pathfinder registry + audit (REQ-005).** Canonical 14-subject registry,
+      conservative aliases, unmapped-name warnings, four-subject mock preview
+      and source status. `scripts/check-combos.mjs`: 34 rows, 0 structural
+      problems, 4 honestly flagged. Official brochure provenance still pending.
+- [x] **Coverage export (REQ-001).** `scripts/coverage.mjs` and
+      `docs/coverage-2026-12-11.csv` (461 data rows) plus readable
+      `docs/coverage-2026-12-11.md`; reports zero-question subjects and
+      40 topics with no connected content.
+- [x] **`/sims` stability.** `OhmSim` non-finite/out-of-range `getPointAt`
+      crash fixed; every local lab wrapped in `LabBoundary`;
+      `npm run smoke:sims` passes 15 cards (9 local) with no page error.
+- [x] **Music Room (REQ-024/032).** `/music`, 40 tracks, shared Web Audio store,
+      shared player state, feature flag, desktop/mobile/footer navigation and
+      sitemap entry. M1–M10 browser pass pending.
+- [ ] **Share v2 (REQ-020/034).** `/shares`, `/shares/new`, `/s/[token]`,
+      `/shares/[token]`, multi-anchor article/video composer, recipient answers,
+      owner inbox and close/reopen. Article create + recipient + persistence +
+      owner sheet verified. Video create verified; recipient YouTube mount
+      crash fixed (`removeChild` from API-replaced host) and awaiting re-test.
+
+## Later — video-to-video sections
+
+- [ ] Wire the existing `content_connections` video→video section through
+      `/api/connections` into `ContentPreview`/`VideoStage`. This is now part
+      of REQ-012, not a disconnected nice-to-have.

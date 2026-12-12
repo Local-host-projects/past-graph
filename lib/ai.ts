@@ -3,10 +3,10 @@
  * This file must never be imported from a client component: the key lives server-side.
  *
  * Env (any one of): GEMINI_API_KEY | AI_API_KEY | GOOGLE_API_KEY
- * Optional:        GEMINI_MODEL (default "gemini-2.5-flash")
+ * Optional:        GEMINI_MODEL (default "gemini-3.5-flash")
  */
 
-export const AI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export const AI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 
 export function aiKey(): string | null {
   return (

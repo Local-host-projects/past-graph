@@ -8,6 +8,9 @@ import { isPremiumVideo } from "@/lib/premium-content";
 import { articleExcerpt, parseArticleBlocks, previewHref, type Anchor } from "@/lib/connections";
 import SimView from "./Sim";
 import MathText from "./MathText";
+import CollabComposer, { type ComposerSource } from "./CollabComposer";
+import CollabResponses from "./CollabResponses";
+import ActivityBeacon from "./ActivityBeacon";
 import { sfx } from "@/lib/sfx";
 
 declare global {
@@ -48,8 +51,8 @@ function fmt(t: number) {
 type Panel = { kind: "sim" | "article" | "note"; sim?: Sim; article?: Article; note?: Annotation; from?: Annotation };
 
 /* Drag geometry: fraction of the wide grid owned by the video pane. */
-const SPLIT_DEFAULT = 0.58;
-const SPLIT_STOPS = [0.42, 0.58, 0.68];
+const SPLIT_DEFAULT = 0.6;
+const SPLIT_STOPS = [0.45, 0.6, 0.7];
 const SPLIT_MIN = 0.3;
 const SPLIT_MAX = 0.74;
 
@@ -71,6 +74,9 @@ export default function VideoStage() {
   const playerRef = useRef<any>(null);
   const playerBox = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  /** true when the video was playing at the instant a quiz intercepted it */
+  const quizWasPlaying = useRef(false);
 
   const [video, setVideo] = useState<Video | null>(null);
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
@@ -79,11 +85,21 @@ export default function VideoStage() {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [loading, setLoading] = useState(true);
   const [wide, setWide] = useState(false);
+  /* REQ-031 — web-controlled cinema. `left`/`right` is the quarter-turn side;
+     the stage is CSS-rotated, never the OS. On an already-wide screen it fills
+     the viewport without a redundant turn. */
+  const [cinema, setCinema] = useState<"left" | "right" | null>(null);
+  const [cinemaMode, setCinemaMode] = useState<"video" | "split">("split");
   const [dur, setDur] = useState(0);
+  const [fsAvailable, setFsAvailable] = useState(false);
+  const [isFs, setIsFs] = useState(false);
   /* the return thread: {from, to} ties the moment a quiz sent the viewer back
      to the moment they left. when the returned-to section plays through its
      end, the thread pulls them straight home. cancellable at any time. */
   const [thread, setThread] = useState<{ from: number; to: number } | null>(null);
+  /** REQ-020: the frozen moment a share sheet was opened from */
+  const [askSource, setAskSource] = useState<ComposerSource | null>(null);
+  const [shareRefresh, setShareRefresh] = useState(0);
 
   /* ---- retrieval popups: the video quizzes you on its own past -------------------
      entering section k pulls a question from section k-1's topic; a wrong answer
@@ -109,6 +125,14 @@ export default function VideoStage() {
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  /* ---- fullscreen keeps the route and the timestamp: only the shell grows ---- */
+  useEffect(() => {
+    setFsAvailable(Boolean(document.fullscreenEnabled && "requestFullscreen" in Element.prototype));
+    const onFs = () => setIsFs(document.fullscreenElement === shellRef.current);
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
 
   const reducedMotion = useRef(false);
@@ -212,6 +236,13 @@ export default function VideoStage() {
     const due = quizzes.find((q) => !firedRef.current.has(q.id) && now >= q.when_t + 3);
     if (due) {
       firedRef.current.add(due.id);
+      /* a retrieval prompt interrupts, so it must also stop the tape. Resume
+         only after the learner answers and chooses to go back. */
+      try {
+        const p = playerRef.current;
+        quizWasPlaying.current = p?.getPlayerState?.() === 1;
+        p?.pauseVideo?.();
+      } catch { quizWasPlaying.current = false; }
       setQuiz(due);
       setQuizPick(null);
       sfx("open");
@@ -252,6 +283,12 @@ export default function VideoStage() {
   }
 
   function closeQuiz() {
+    /* answering is the only way out of the card, so now the tape may run */
+    const was = quizWasPlaying.current;
+    quizWasPlaying.current = false;
+    if (was) {
+      try { playerRef.current?.playVideo?.(); } catch { /* player gone */ }
+    }
     setQuiz(null);
     setQuizPick(null);
   }
@@ -261,9 +298,11 @@ export default function VideoStage() {
     /* tie the return thread: when this earlier section plays through, the
        viewer is pulled straight back to where they left the story */
     setThread({ from: quiz.when_t, to: quiz.back_t });
+    quizWasPlaying.current = false;
     sfx("open");
     seek(quiz.back_t);
-    closeQuiz();
+    setQuiz(null);
+    setQuizPick(null);
   }
 
   /* ---- split divider: 1:1 tracking, rubber-band bounds, velocity spring handoff --- */
@@ -382,15 +421,97 @@ export default function VideoStage() {
     sfx("tick");
   }
 
+  async function toggleFullscreen() {
+    const el = shellRef.current;
+    if (!el) return;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await el.requestFullscreen();
+      sfx("tick");
+    } catch {
+      /* iPhone Safari has no element fullscreen; the YouTube control still
+         provides native fullscreen there, and the route/timestamp survive. */
+    }
+  }
+
+  function resetSplit() {
+    cancelSpring();
+    setSplit(SPLIT_DEFAULT);
+    sfx("tick");
+  }
+
+  function enterCinema(side: "left" | "right" = "left") {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    setCinema(side);
+    setCinemaMode(panel ? "split" : "video");
+    sfx("open");
+  }
+
+  function exitCinema() {
+    setCinema(null);
+    sfx("tick");
+  }
+
+  function flipCinema() {
+    setCinema((side) => (side === "left" ? "right" : "left"));
+    sfx("tick");
+  }
+
+  /* Lock the page behind the rotated stage; a phone cannot scroll away from it. */
+  useEffect(() => {
+    if (!cinema) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+  }, [cinema]);
+
+  useEffect(() => {
+    if (!cinema) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        exitCinema();
+      }
+      if (event.key === "f" || event.key === "F") flipCinema();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [cinema]);
+
+  function openAsk() {
+    if (!video) return;
+    const at = Math.round(now);
+    const section = annotations.find((a) => at >= a.t_start && at < a.t_end);
+    setAskSource({
+      kind: "video",
+      id: video.id,
+      title: video.title,
+      channel: video.channel,
+      youtubeId: video.youtube_id,
+      tStart: at > 0 ? at : undefined,
+      tEnd: section?.t_end,
+      sectionTitle: section?.title,
+      topicSlug: video.topic_slug,
+    });
+    sfx("open");
+  }
+
   /* Esc closes the companion; O opens the live pill. */
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape" && panel) setPanel(null);
-      if ((e.key === "o" || e.key === "O") && live) openAnnotation(live);
+      if (e.key === "Escape" && panel && !cinema) setPanel(null);
+      if ((e.key === "o" || e.key === "O") && live && !cinema) openAnnotation(live);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [panel, live]);
+  }, [panel, live, cinema]);
 
   if (loading) return <div className="max-w-3xl mx-auto py-24 px-6 muted text-[14px]">Loading video…</div>;
   if (!video) {
@@ -405,39 +526,67 @@ export default function VideoStage() {
   }
 
   const gated = isPremiumVideo(video.youtube_id) && premium === false;
+  const cinemaSplit = Boolean(cinema) && cinemaMode === "split";
+  const splitLayout = cinema ? cinemaSplit : wide && Boolean(panel);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
-      <a href="/videos" className="text-[13px] muted hover:underline">← All videos</a>
-      <h1 className="display text-[30px] sm:text-[42px] mt-2">{video.title}</h1>
-      <p className="muted text-[14px] mt-1">{video.channel} — timestamped for Past Graph</p>
+    <div
+      className={cinema ? "cinema-live" : "max-w-6xl mx-auto px-5 sm:px-8 py-10"}
+      data-cinema={cinema ?? "off"}
+      data-wide={wide ? "1" : "0"}
+    >
+      <header className="watch-page-head">
+        <a href="/videos" className="text-[13px] muted hover:underline">← All videos</a>
+        <h1 className="display text-[30px] sm:text-[42px] mt-2">{video.title}</h1>
+        <p className="muted text-[14px] mt-1">{video.channel} — timestamped for Past Graph</p>
+      </header>
 
-      <div ref={gridRef} className={`watch-grid mt-6 ${wide && panel ? "split" : ""}`}>
+      <div
+        ref={gridRef}
+        className={`watch-grid mt-6 ${splitLayout ? "split" : ""} ${cinema ? "cinema-grid" : ""}`}
+        data-mode={cinemaMode}
+      >
         {/* main column: player with the note overlaid ON it, then the timestamp trail */}
         <div className="watch-main min-w-0">
+          {!gated && (
+            <ActivityBeacon
+              type="video"
+              refId={video.id}
+              subject={video.subject_slug}
+              topic={video.topic_slug}
+              active={!gated}
+            />
+          )}
           {gated ? (
             <div className="slip p-6 pl-9 relative" style={{ boxShadow: "4px 5px 0 rgba(32,26,17,0.14)" }}>
               <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>PREMIUM ARCHIVE · ★</p>
               <p className="display text-[22px] mt-1.5">{video.title}</p>
               <p className="text-[14px] muted mt-2 leading-relaxed max-w-[55ch]">
                 This deep-dive sits on the premium shelf — {annotations.length || "several"} timestamped sections,
-                quiz checkpoints at every boundary, and the companion sims. ₦750 covers the whole six-month season.
+                quiz checkpoints at every boundary, and the companion sims. ₦1,500 covers a three-month term;
+                ₦3,000 covers the full six-month season.
               </p>
               <div className="flex items-center gap-3 mt-4 flex-wrap">
-                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · ₦750</a>
+                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
                 <a href="/videos" className="text-[13.5px] muted underline">Browse the free shelf instead</a>
               </div>
             </div>
           ) : (
-          <div className="slip p-1.5 relative" style={{ boxShadow: "4px 5px 0 rgba(32,26,17,0.14)" }}>
-            <div className="relative aspect-video w-full rounded-[14px] overflow-hidden bg-black">
+          <div ref={shellRef} className="slip video-shell p-1.5 relative" style={{ boxShadow: "4px 5px 0 rgba(32,26,17,0.14)" }}>
+            <div className="relative aspect-video w-full rounded-[14px] overflow-hidden bg-black video-frame">
               <div ref={playerBox} className="w-full h-full" />
+              {isFs && (
+                <button className="fs-exit" onClick={toggleFullscreen} aria-label="Exit full screen">
+                  ✕ Exit
+                </button>
+              )}
               {/* retrieval popups live ON the video, up top; the note pill keeps the bottom */}
               {quiz && (
                 <div className="quiz-overlay" role="dialog" aria-label="Quick check from an earlier section">
                   <div className="quiz-card">
                     <div className="quiz-head">
                       <span className="quiz-kicker">Quick check · {fmt(quiz.back_t)}</span>
+                      <span className="quiz-pause">Paused</span>
                       <span className="quiz-src">from “{quiz.back_title.length > 34 ? quiz.back_title.slice(0, 34) + "…" : quiz.back_title}”</span>
                     </div>
                     <p className="quiz-stem">{quiz.question.stem}</p>
@@ -455,7 +604,12 @@ export default function VideoStage() {
                       <div className="quiz-verdict q-ok">
                         <span className="v">Clean ✓</span>
                         <span className="w">{quiz.question.explanation ?? "That's the move."}</span>
-                        <button className="quiz-act" onClick={closeQuiz}>Back to the video</button>
+                        <div className="quiz-acts">
+                          <button className="quiz-act" onClick={closeQuiz}>Back to the video</button>
+                          <button className="quiz-act q-back" onClick={returnToSection}>
+                            ↺ Review {fmt(quiz.back_t)} — {quiz.back_title.length > 26 ? quiz.back_title.slice(0, 26) + "…" : quiz.back_title}
+                          </button>
+                        </div>
                       </div>
                     )}
                     {quizPick && quizPick !== quiz.question.answer && (
@@ -522,8 +676,36 @@ export default function VideoStage() {
           </div>
           )}
 
+          {/* the video owns the route: full screen and the 60/40 reset do not navigate */}
+          {!gated && (
+            <div className="watch-tools watch-extras">
+              <button className="watch-tool" onClick={() => enterCinema()}>
+                <span aria-hidden>⟳</span> Cinema 90°
+              </button>
+              {fsAvailable && (
+                <button className="watch-tool" onClick={toggleFullscreen} aria-pressed={isFs}>
+                  <span aria-hidden>{isFs ? "⤡" : "⛶"}</span> {isFs ? "Exit full screen" : "Full screen"}
+                </button>
+              )}
+              {wide && panel && (
+                <button className="watch-tool" onClick={resetSplit}>
+                  <span aria-hidden>◫</span> Reset 60 / 40
+                </button>
+              )}
+              <button className="watch-tool" onClick={openAsk}>
+                <span aria-hidden>⌇</span> Ask a question here
+              </button>
+              <a className="watch-tool" href={`/shares/new?video=${encodeURIComponent(video.id)}`}>
+                <span aria-hidden>▤</span> Build a study set
+              </a>
+              <span className="watch-tool-note">
+                {wide ? "Landscape: video 60% · companion 40%" : "Portrait: video on top, companion below"}
+              </span>
+            </div>
+          )}
+
           {/* idle line only when nothing is live right now */}
-          <div className="min-h-[20px] mt-2">
+          <div className="min-h-[20px] mt-2 watch-extras">
             {!gated && !live && annotations.length > 0 && (
               <p className="text-[12px] muted">Timed notes pop onto the video as the presenter reaches them.</p>
             )}
@@ -531,7 +713,7 @@ export default function VideoStage() {
 
           {/* trail: the whole map, tamper-proof */}
           {!gated && annotations.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2 watch-trail watch-extras">
               {annotations.map((a) => (
                 <button
                   key={a.id}
@@ -547,11 +729,46 @@ export default function VideoStage() {
             </div>
           )}
 
-          <p className="muted text-[13.5px] mt-5 max-w-[65ch] leading-relaxed">{video.blurb}</p>
+          <p className="muted text-[13.5px] mt-5 max-w-[65ch] leading-relaxed watch-blurb watch-extras">{video.blurb}</p>
+
+          <div className="watch-collab watch-extras">
+            <CollabResponses kind="video" id={video.id} refreshKey={shareRefresh} />
+          </div>
         </div>
 
-        {/* draggable divider — only exists in the side-by-side layout */}
-        {wide && panel && (
+        {/* Cinema's 60/40 companion when no sim/article/note is open yet */}
+        {cinemaSplit && !panel && (
+          <aside className="watch-side cinema-companion" aria-label="Cinema companion">
+            <div className="slip p-5 pl-8">
+              <p className="mono text-[10.5px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>
+                COMPANION · 40%
+              </p>
+              <h3 className="display text-[22px] mt-1">Pick the deeper layer</h3>
+              <p className="text-[13px] muted mt-1.5 leading-relaxed">
+                The video keeps playing. Choose a timed note and it opens here, beside the frame.
+              </p>
+              <div className="mt-3 flex flex-col gap-1.5">
+                {annotations.slice(0, 7).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className="cinema-companion-link"
+                    onClick={() => void openAnnotation(a)}
+                  >
+                    <span className="mono text-[10px] muted">{fmt(a.t_start)}</span>
+                    <span>{a.title}</span>
+                  </button>
+                ))}
+                {annotations.length === 0 && (
+                  <p className="text-[12.5px] muted">No timed notes on this video — switch to 100% video.</p>
+                )}
+              </div>
+            </div>
+          </aside>
+        )}
+
+        {/* draggable divider — only exists in the side-by-side layout, not cinema */}
+        {wide && panel && !cinema && (
           <div
             className="watch-divider"
             role="separator"
@@ -587,7 +804,7 @@ export default function VideoStage() {
                 <div className="mt-4">
                   <h3 className="display text-[20px]">{panel.sim.title}</h3>
                   <p className="text-[13.5px] muted mt-0.5 leading-relaxed">{panel.sim.blurb}</p>
-                  <div className="mt-3"><SimView sim={panel.sim} /></div>
+                  <div className="mt-3"><SimView sim={panel.sim} topicSlug={panel.sim.topic_slug} /></div>
                   <a href={`/sims#${panel.sim.slug}`} className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-3">
                     Open in the sims lab →
                   </a>
@@ -665,6 +882,38 @@ export default function VideoStage() {
           </aside>
         )}
       </div>
+
+      {cinema && (
+        <div className="cinema-controls" role="toolbar" aria-label="Landscape cinema controls">
+          <span className="cinema-controls-label">
+            <span aria-hidden>⟳</span> CINEMA · {cinema === "left" ? "90°" : "−90°"}
+          </span>
+          <div className="cinema-seg" role="group" aria-label="Cinema layout">
+            <button type="button" data-on={cinemaMode === "video" ? "1" : "0"} onClick={() => setCinemaMode("video")}>
+              100% video
+            </button>
+            <button type="button" data-on={cinemaMode === "split" ? "1" : "0"} onClick={() => setCinemaMode("split")}>
+              60 / 40
+            </button>
+          </div>
+          {!wide && (
+            <button type="button" className="cinema-btn" onClick={flipCinema} title="Flip to the other side (F)">
+              ⇵ Flip side
+            </button>
+          )}
+          <button type="button" className="cinema-btn is-exit" onClick={exitCinema} title="Back to the page (Esc)">
+            ✕ Toggle back
+          </button>
+        </div>
+      )}
+
+      {askSource && (
+        <CollabComposer
+          source={askSource}
+          onClose={() => setAskSource(null)}
+          onCreated={() => setShareRefresh((n) => n + 1)}
+        />
+      )}
     </div>
   );
 }

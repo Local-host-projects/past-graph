@@ -3,32 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { ComboRow } from "@/lib/types";
+import { comboSubjectNames, comboToSlugs, subjectSlugFromName } from "@/lib/subjects";
 import AdvisorChat from "./AdvisorChat";
 import { sfx } from "@/lib/sfx";
-
-/* brochure names → the subjects Past Graph actually holds papers for */
-const SLUG_MAP: Record<string, string> = {
-  "english": "english",
-  "english language": "english",
-  "use of english": "english",
-  "mathematics": "mathematics",
-  "maths": "mathematics",
-  "further mathematics": "mathematics",
-  "physics": "physics",
-  "chemistry": "chemistry",
-  "biology": "biology",
-  "economics": "economics",
-};
-const COMBO_ORDER = ["english", "mathematics", "physics", "chemistry", "biology", "economics"];
-
-function comboToSlugs(subs: string[]): string[] {
-  const set = new Set<string>();
-  for (const raw of ["english", ...subs]) { // English is compulsory, always leads
-    const s = SLUG_MAP[String(raw).trim().toLowerCase()];
-    if (s) set.add(s);
-  }
-  return COMBO_ORDER.filter((s) => set.has(s)).slice(0, 4); // the hall allows four, never five
-}
 
 export default function PathfinderApp() {
   const supabase = useMemo(() => createClient(), []);
@@ -74,41 +51,92 @@ export default function PathfinderApp() {
         <p className="muted text-[14px] mt-8">Loading combinations…</p>
       ) : (
         <div className="mt-7 grid gap-4">
-          {matches.map((r) => (
-            <div key={r.id} className="card p-5 sm:p-6 rise">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <h2 className="text-[19px] font-semibold tracking-tight">{r.course}</h2>
-                <span className="chip">{r.career}</span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="chip" style={{ background: "var(--ink)", color: "#fff" }}>English (compulsory)</span>
-                {r.jamb_subjects.map((s) => (
-                  <span key={s} className="chip" style={{ background: "rgba(0,113,227,0.1)", color: "var(--accent)" }}>{s}</span>
-                ))}
-              </div>
-              <p className="mt-3 text-[14px] leading-relaxed"><strong className="font-semibold">Master key:</strong> {r.master_key}</p>
-              <p className="mt-1 text-[14px] leading-relaxed muted"><strong className="font-semibold text-[var(--ink)]">O&apos;level:</strong> {r.olevel_note}</p>
-              {r.notes && <p className="mt-2 text-[13px] muted leading-relaxed">{r.notes}</p>}
-              <div className="mt-4 flex items-center gap-2.5 flex-wrap">
-                <button
-                  className={`btn !py-2 !px-4 !text-[13px] ${savedCombo === r.id ? "btn-leaf" : "btn-secondary"}`}
-                  onClick={() => {
-                    try { window.localStorage.setItem("pg_combo", JSON.stringify(comboToSlugs(r.jamb_subjects))); } catch { /* private mode */ }
-                    setSavedCombo(r.id);
-                    sfx("tick");
-                  }}
-                >
-                  {savedCombo === r.id ? "Mock combo set ✓" : "Use this combo in Mock"}
-                </button>
-                <a href="/practice?mode=mock" className="text-[12.5px] muted hover:underline">open Year mock →</a>
-              </div>
-              {savedCombo === r.id && (
-                <p className="text-[12.5px] muted mt-1.5">
-                  Year mock now opens with {comboToSlugs(r.jamb_subjects).join(" + ")} — English first, four subjects max, scored over 400.
+          {matches.map((r) => {
+            const combo = comboToSlugs(r.jamb_subjects);
+            const mockNames = comboSubjectNames(combo.mock);
+            return (
+              <div key={r.id} className="card p-5 sm:p-6 rise">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h2 className="text-[19px] font-semibold tracking-tight">{r.course}</h2>
+                  <span className="chip">{r.career}</span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="chip" style={{ background: "var(--ink)", color: "#fff" }}>English (compulsory)</span>
+                  {r.jamb_subjects.map((s) => {
+                    const known = Boolean(subjectSlugFromName(s));
+                    return (
+                      <span
+                        key={s}
+                        className="chip"
+                        title={known ? "Mapped to a subject in the hall" : "Not yet in the hall"}
+                        style={
+                          known
+                            ? { background: "rgba(0,113,227,0.1)", color: "var(--accent)" }
+                            : { background: "#fdecec", color: "#7a1f1f", borderColor: "#a33" }
+                        }
+                      >
+                        {s}
+                        {!known && " · not yet in the hall"}
+                      </span>
+                    );
+                  })}
+                </div>
+                <p className="mt-3 text-[14px] leading-relaxed"><strong className="font-semibold">Master key:</strong> {r.master_key}</p>
+                <p className="mt-1 text-[14px] leading-relaxed muted"><strong className="font-semibold text-[var(--ink)]">O&apos;level:</strong> {r.olevel_note}</p>
+                {r.notes && <p className="mt-2 text-[13px] muted leading-relaxed">{r.notes}</p>}
+                {combo.unmapped.length > 0 && (
+                  <p className="mt-2 text-[12.5px] leading-relaxed" style={{ color: "#7a1f1f" }} role="status">
+                    <strong>Not yet in the hall:</strong> {combo.unmapped.join(", ")}. The mock will use only the
+                    subjects Past Graph can open; nothing is silently dropped from this card.
+                  </p>
+                )}
+                <p className="mt-2 text-[11.5px] muted leading-relaxed">
+                  {r.source_url ? (
+                    <>
+                      Source:{" "}
+                      <a href={r.source_url} target="_blank" rel="noreferrer" className="underline">
+                        {r.source_year ?? "JAMB brochure"}
+                      </a>
+                      {r.checked_at ? ` · checked ${r.checked_at}` : ""}
+                    </>
+                  ) : (
+                    <>Source not recorded in this database yet. Verify these subjects against the current JAMB brochure before registering.</>
+                  )}
                 </p>
-              )}
-            </div>
-          ))}
+                <div className="mt-4 flex items-center gap-2.5 flex-wrap">
+                  <button
+                    className={`btn !py-2 !px-4 !text-[13px] ${savedCombo === r.id ? "btn-leaf" : "btn-secondary"}`}
+                    disabled={combo.mock.length < 2}
+                    onClick={() => {
+                      try { window.localStorage.setItem("pg_combo", JSON.stringify(combo.mock)); } catch { /* private mode */ }
+                      setSavedCombo(r.id);
+                      sfx("tick");
+                    }}
+                  >
+                    {savedCombo === r.id ? "Mock combo set ✓" : "Use this combo in Mock"}
+                  </button>
+                  <a href="/practice?mode=mock" className="text-[12.5px] muted hover:underline">open Year mock →</a>
+                </div>
+                <p className="text-[12.5px] muted mt-1.5">
+                  Mock opens with <strong className="text-[var(--ink)]">{mockNames.join(" + ") || "no mapped subject"}</strong>
+                  {combo.all.length > 4
+                    ? ` — the combination lists ${combo.all.length} mapped subjects; the hall opens four.`
+                    : " — English first, four subjects max, scored over 400."}
+                </p>
+                {combo.mock.length < 2 && (
+                  <p className="text-[12.5px] mt-1.5" style={{ color: "#7a1f1f" }} role="status">
+                    This combination does not map to two subjects yet, so there is no mock to save. Add its names to
+                    the subject registry before relying on it.
+                  </p>
+                )}
+                {savedCombo === r.id && (
+                  <p className="text-[12.5px] muted mt-1.5">
+                    Saved. Year mock will use {mockNames.join(" + ") || "no mapped subject"}.
+                  </p>
+                )}
+              </div>
+            );
+          })}
           {!matches.length && (
             <p className="muted text-[14px]">No combination found for “{q}”. Try a broader course name like “science”, “law” or “engineering”.</p>
           )}

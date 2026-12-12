@@ -285,7 +285,7 @@ export default function ContentPreview({
                   <p className="text-[13.5px] leading-relaxed mt-1">{target.label}</p>
                 </div>
               )}
-              <SimView sim={loaded.sim} />
+              <SimView sim={loaded.sim} topicSlug={loaded.sim.topic_slug} />
               <p className="text-[12px] muted mt-2">
                 Play with the board right here; your question stays underneath.
               </p>

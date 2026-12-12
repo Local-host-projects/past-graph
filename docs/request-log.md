@@ -1,0 +1,686 @@
+# Past Graph — request log
+
+Every product prompt from the user is recorded here, newest at the bottom.
+`TODO.md` is the working ledger; this file is the source trail so a request
+cannot get lost when the ledger is re-prioritised.
+
+Status: `queued` · `active` · `done` · `parked` (blocked or waiting on data)
+
+| ID | Date | Request | Status | Where |
+| --- | --- | --- | --- | --- |
+| REQ-001 | standing | Build the 2000–2025 JAMB/UTME catalog: real constructive 3D questions, connected videos/articles/sims, Pathfinder, premium access, ranked mobile-first feed. | active | `TODO.md`, `components/Stage3D.tsx`, `components/FeedApp.tsx` |
+| REQ-002 | standing | Expand beyond the sciences; rich hands-on video popups; agent-based role-play worlds; ambient study music — without derailing deploy/payment. | active | `TODO.md` expansion section |
+| REQ-003 | 2026-12-04 | Multistep options must be plausible transitions from the current state, never “jump ahead” or “force the answer”. Wrong picks stay visible with a reason. | done (engine), audit queued | `lib/step-moves.ts`, `components/StepScene.tsx` |
+| REQ-004 | 2026-12-04 | Ledger-style interactions: click every control repeatedly and see each decision’s effect; wrong choices may continue, stop, or reveal only at the end with a buzz. | active | `components/sims/LedgerSim.tsx`, role-play engine queued |
+| REQ-005 | 2026-12-04 | Pathfinder course combinations must be researched and correct for every course, especially Accounting and Commerce. | queued | `components/PathfinderApp.tsx` |
+| REQ-006 | 2026-12-04 | Research Jev and serious alternatives; role-play must be a deterministic world, not an LLM toy. | research started | `TODO.md` |
+| REQ-007 | 2026-12-04 | Ambient study music: solemn academic score, context-aware, not Spotify or generic music. | done (opt-in player) | `lib/ambience.ts`, `components/StudyAmbience.tsx` |
+| REQ-008 | 2026-12-04 | Correction: music must **not autoplay**. You chose to play it; it may only be suggested. | done | offer + Play button in `StudyAmbience.tsx` |
+| REQ-009 | 2026-12-04 | Videos need categories/tags: filter by subject (e.g. Economics), sort/read up by topic, and relate videos to exam years so students can find the right explainer. | active — subject/topic filters, search and sort added and building; year relevance still queued | `components/VideosIndex.tsx` |
+| REQ-010 | 2026-12-04 | Make the generated resources feel less repetitive and more unique — especially sims and multistep questions. Add more detail and more resources, and give the free plan extra value. Repetition is acceptable when each instance has real specifics; avoid copy-paste. | active — step-choice audit clean (336 questions / 1,064 steps: 0 fallbacks, 0 duplicate title sets, 0 truncated); sim/lab uniqueness continuing | `components/Sim.tsx`, `components/QuestionView.tsx`, new free field kit |
+| REQ-011 | 2026-12-04 | Build an economics macro world: goods market → IS curve, money market → LM curve, capital market, and the transitions between them; add circular flow of income and small walking agent characters. Queue after the current uniqueness/free-plan pass. | queued | economics sim family, `components/sims/` |
+| REQ-012 | 2026-12-04 | Premium iPad-first whiteboard with an AI assistant: write with stylus or finger, stick notes, place problems, pin/thread connections between them. Also wire the video-to-video popup. Last request; queue after REQ-011. | queued | new whiteboard surface, `components/VideoStage.tsx` |
+| REQ-013 | 2026-12-04 | Literature. Make sure Literature is a real, seeded subject, not only a curriculum stub. If the word was only context for the whiteboard, REQ-012 is the whole ask. | queued | `lib/curriculum.ts`, subject seed, content |
+| REQ-014 | 2026-12-04 | Research the maths topics that genuinely need visualisation — geometry/Pythagoras, integration (disc and shell methods), logarithms, projectile motion and similar — then add the missing visual labs. Target 20 new visual kinds/sets with at least 10 question variations, reusing a lab's mechanics where the maths genuinely changes. Queue after the current step audit. | active — research note and first slice (Pythagoras, logs, disc/shell, projectile variants) built | `docs/visual-maths-research.md`, `components/sims/`, `components/LocalLabs.tsx` |
+| REQ-015 | 2026-12-04 | Sign-up is missing or effectively unusable: the product lets you sign in but does not give you a clear way to create an account. Make account creation a first-class, discoverable flow and make the confirmation state actionable. | active | `components/LoginForm.tsx`, `app/login`, new `app/signup` |
+| REQ-016 | 2026-12-06 | Build a living document where an interactive artifact and its prose stay true to each other: import and semantically zoom into sources, anchor/tether parts of the page, let either the text or the artifact drive the other, and add an AI loop whose marks are visible and contestable. Apply it to Past Graph articles, sims and questions. | research done — prototype queued | `docs/mirror-research.md`, article/sim surfaces |
+| REQ-017 | 2026-12-07 | Multi-step learning: treat a problem as an autoregressive sequence of concrete domain moves. AI proposes candidate next moves; the learner samples one per step; the choice either blocks progress or carries them to a wrong artifact. Add more linear step systems in the style of Theresa/`feed.html`, showing every selected step, with 3D-heavy representations and 2D where it is clearer. Remove the step/move portion from single-step problems (clarified: the Beat My Path challenge belongs to multi-step questions only). | active — gate/scoring and full path log shipped; the AP construction now carries six authored wrong transitions; the remaining 335 step sets still need the same audit | `lib/step-moves.ts`, `components/StepScene.tsx`, `lib/attempts.ts`, `supabase/req017-authored-wrongs.sql` |
+| REQ-018 | 2026-12-07 | Research JEV and use it for feed ranking, decision selection, and role-play/simulation characters. JEV is not a typo. Free Vercel credits may be usable; confirm access and limits before wiring it. | research done — `docs/jev-research.md`; integration queued (needs API key, cache, spend cap) | feed ranking, role-play engine, `docs/jev-research.md` |
+| REQ-019 | 2026-12-07 | Mobile video viewing: landscape and full-screen support; video about 60% width with related information about 40%; pause on intercept questions and resume after answering; let the learner return to the relevant section. | active — 60/40 split, quiz pause/resume, review jump and full-screen shell built; device check queued | video surfaces, mobile layout |
+| REQ-020 | 2026-12-07 | Real collaboration: preview an article or YouTube link before sharing, attach questions to timestamps or highlighted sections, share with a teacher or peer, and show answers from every respondent when the owner returns. | active — stable `/ask` links, preview composer, server grading and grouped owner inbox built; device check queued | `lib/collab.ts`, `app/api/collab`, `app/ask/[token]`, `CollabComposer`, `CollabAsk`, `CollabResponses`, `docs/collaboration.md` |
+| REQ-021 | 2026-12-07 | Backlog activity database for feed personalization; premium monthly recap in the spirit of Spotify Wrapped, including progress and subject improvement. | active — activity ledger, feed signals, recap API and Recap UI built; progress UI and device check in progress | activity schema, feed ranking, premium recap |
+| REQ-022 | 2026-12-07 | Book and article clubs; literature summaries for the current set text; post-JAMB/6-month performance graph. | built — TypeScript and live routes verified (`/clubs`, 2027 club, `/progress`, `/recap`); phone check pending | clubs, Literature surface, progress graph |
+| REQ-023 | 2026-12-07 | Admin panel; make the user's admin account premium with full access; increase premium value by moving more content and features behind premium. | built — `/admin`, admin API, audit trail, durable self-grant, admin CSS and expanded premium shelf verified; owner still needs to add their email to `ADMIN_EMAILS` | admin route/API, pricing/entitlements |
+| REQ-024 | 2026-12-07 | Ambient music library of roughly 20 focus/flow/energy tracks. Prefer open-source/public-domain scores converted to code when YouTube downloading is not licence-safe. Keep playback strictly opt-in. | active — 20-track procedural library, picker and licence record built; phone check queued | `lib/ambience.ts`, `components/StudyAmbience.tsx`, `docs/ambience-tracks.md` |
+| REQ-025 | 2026-12-09 | Cover the Literature summary for the **2026/2027 JAMB set text** (confirm the official prescribed text and season, then publish licence-safe notes). | done — 2027 set text is *Wounds to Wings* by Samuel Adekoya; notes, club and archive label published | `lib/literature.ts`, `lib/clubs.ts`, `docs/request-log.md` |
+| REQ-026 | 2026-12-09 | Add the annotation feature — selectable highlights and margin notes on the Literature/club reading surface. | active — select-to-highlight + margin notes built, persisted on device | `components/ReadingAnnotations.tsx`, `components/ClubView.tsx` |
+| REQ-027 | 2026-12-09 | Build a clever deterministic symbolic role-play system in JavaScript/TypeScript — world facts, actor agendas, preconditions/effects, utility-scored decisions and visible reasons — instead of relying on an LLM toy. Apply it to the bill/committee role-play. | built + verified — generic engine with committee-room and policy-room labs | `lib/roleplay.ts`, `lib/roleplay-scenarios/committee-room.ts`, `lib/roleplay-scenarios/policy-room.ts`, `components/sims/RoleplayRoom.tsx` |
+| REQ-028 | 2026-12-10 | Score every remaining request by how strongly it was asked for, how much it improves the initial launch, and how well it can be executed; define a grind scope for each feature and keep iterating objectively without violating the stated principles. | done — scored matrix and grind contract written | `docs/priority-matrix.md` |
+| REQ-029 | 2026-12-10 | Admin growth console: every user metric, charts, and a feature bar that toggles every feature on/off, from core surfaces to the newest labs. | built — growth series, charts, feature registry/toggles and audit trail | `/admin`, `/api/admin`, `lib/features.ts` |
+| REQ-030 | 2026-12-10 | Homepage feature-video rail: the latest feature walkthrough plays at the top; older feature videos scroll horizontally; leave a real slot now so a video can be attached later. | built — latest + archive rail with empty-state cards and admin attach form | `components/FeatureRail.tsx`, `/api/features`, admin |
+| REQ-031 | 2026-12-10 | Web-controlled landscape cinema: rotate the page content 90° from inside the web app (not OS/accessibility rotation), lock it, flip to the other side, constrain the width, toggle 100% video vs 60/40 video + companion, and restore the page. Must work in mobile web on iOS and Android. | built — CSS-rotated cinema layer, flip, video-only and 60/40 modes, pinned companion | `components/VideoStage.tsx`, `app/globals.css` |
+| REQ-032 | 2026-12-10 | Research real public-domain/out-of-copyright classical, jazz and mood music; build a full selectable library for intellectual background work and leave room to add more tracks. | built — 40-track library: 20 room scores, 10 public-domain classical themes, 5 jazz/ragtime studies, 5 deep-work moods; licence/source note | `lib/ambience.ts`, `components/StudyAmbience.tsx`, `docs/music-library.md` |
+| REQ-033 | 2026-12-10 | Mirror: content exists to explain the artifact; text and artifact change each other, search brings in information that changes the article's context, circle anchors draw a line to a Vision-Pro-style portal preview, the underline persists and reopens, and answers are connected to the source/attention graph. | built — `/mirror` projectile prototype with readout, claim check, Wikipedia pulls, circle pins/portals, provenance graph and local persistence | `components/mirror/MirrorLab.tsx`, `app/mirror`, `app/api/mirror/search` |
+| REQ-034 | 2026-12-10 | Real collaboration: paste a YouTube link or highlight article sections, send either to someone, and receive that person's answers. | built — article highlights already shipped; added external YouTube share composer and recipient video embed | `app/share`, `components/ExternalShareComposer.tsx`, `/api/collab`, `components/CollabAsk.tsx` |
+| REQ-035 | 2026-12-10 | Two-tier pricing: ₦1,500 for 3 months and ₦3,000 for 6 months. Not ₦750 and not five months. | built — plan catalogue, pricing UI, checkout, verify/webhooks, claims and grants all read the same plan table | `lib/plans.ts`, `app/pricing`, checkout routes, `lib/premium.ts` |
+| REQ-036 | 2026-12-10 | Role-play API research/integration: investigate the USL API system and JEV, integrate an optional ranker, and provide all API keys. | built adapter — server-only ranker, timeout and authored fallback; remote provider parked until the owner supplies a real URL/key | `lib/roleplay-ranker.ts`, `app/api/roleplay/rank`, `docs/roleplay-api.md` |
+| REQ-037 | 2026-12-11 | Monthly Wrapped/progress feature: at the end of every month, show the learner their progress and the information drawn from the Backlog. Finish it correctly before starting anything else that depends on it and score it. | built — completed-month aggregation, `?month=` window, account Wrapped card with fresh stamp and premium gate | `components/AccountView.tsx`, `components/RecapApp.tsx`, `app/api/backlog` |
+
+## REQ-014 detail
+
+- Research first, then build. The point is not a wall of generic charts: each
+  visual has to make a specific JAMB/UTME construction visible.
+- Named starting points: Pythagoras and circle geometry, volume of revolution
+  (disc and shell methods), logarithms, projectile motion.
+- Candidate visual families to research: circle theorems, coordinate geometry,
+  trigonometric graphs and the unit circle, vectors, matrices/transformations,
+  mensuration and nets, probability trees/Venn diagrams, sets, bearings,
+  sequences on a number line, quadratic graphs/discriminants, inequalities,
+  function transformations, limits and tangents, area under a curve, solids of
+  revolution, and 3D trigonometry.
+- The user asked for up to 20 new kinds and 10 variations. Treat that as
+  “20 visual families if the research supports them, plus at least 10 concrete
+  question variants inside the first families” rather than padding with
+  near-duplicates.
+- Reuse a lab's mechanics only when the specific mathematical object changes
+  visibly (e.g. disc vs shell changes the slicing, not just the labels).
+- Add each lab to `SIM_LABS`, the free lab surface, and a matching seeded sim
+  where the DB kind constraint allows; otherwise surface it as an in-code
+  lab without inventing metadata.
+- Keep the step audit, economics world, whiteboard and Literature queue ahead
+  of the full 20; ship a first research-backed slice (Pythagoras, logs,
+  projectile/disc–shell) before expanding.
+
+## REQ-013 detail
+
+- `lib/curriculum.ts` already carries Literature in English with five topics:
+  drama, poetry, prose, literary devices, and African literature/oral tradition.
+- It has no live `subjects`/`topics` rows yet, so its slug is not usable by
+  questions, videos, articles or sims. Seed the subject and topics before
+  authoring content, and keep the existing JAMB Literature scope.
+- If “Literature” was only the context for the whiteboard, treat REQ-012 as the
+  complete request and leave this as a subject-expansion note.
+
+## REQ-012 detail
+
+- Premium, iPad-first whiteboard. Stylus and finger both write; palm rejection
+  and a comfortable canvas matter more than a desktop toolbar.
+- Sticky notes and placed problems are first-class objects, not screenshots.
+  Pins/threads connect one object to another so a revision board can show a
+  causal or solution path.
+- AI assistant sits beside the board: it can read the current board, suggest a
+  next step, and place a note only when the student asks. It must not silently
+  rewrite their work.
+- Video-to-video popup: while one video is playing, a timed section can open
+  another video at the exact moment, not only an article/sim.
+- Queue after REQ-011. Do not let the whiteboard delay deploy, payment,
+  verification, or the current free-plan pass.
+
+## REQ-011 detail
+
+- One connected world, not disconnected charts: goods market (IS), money market
+  (LM), capital market, then the IS–LM crossing and what shifts each curve.
+- Make the transitions visible — a change in the goods market should move the
+  IS curve and the equilibrium, not silently swap to a new screen.
+- Circular flow of income: households, firms, government and the foreign sector,
+  with small walking characters carrying money/resources between them.
+- Characters are deterministic simulation agents, not an LLM toy. Their paths
+  and the numbers must be repeatable and inspectable.
+- Keep it economics-native and premium in feel; no random decorative scenes.
+
+## REQ-009 detail
+
+- Category level: subject shelves or chips (all six current subjects, plus new
+  subjects when seeded).
+- Tags: topic on every card; later add exam-year relevance (which years a video
+  best supports) once that metadata is authored.
+- Controls: subject filter, topic filter that narrows with the subject, search,
+  and a sort control. Default should remain the curated free/premium shelves.
+- Do not hide locked videos; filtering still shows them with the premium mark.
+- Keep the video detail route and existing deck/annotations untouched.
+
+## REQ-015 detail
+
+- The signed-out entry points currently lead to a sign-in form; the only
+  create-account action is a muted text link below the form. Make the two
+  modes a visible pair (tabs or buttons) at the top, with a dedicated
+  /signup route and a Create account action on the signed-out account page.
+- Do not promise a working account when Supabase still requires email
+  confirmation. After sign-up, show the confirmation state, a resend action
+  and a clear next step; if SMTP is not configured, say so in the launch
+  checklist instead of silently failing.
+- Keep the existing password, magic-link and Google paths.
+- Root cause found: the Supabase Auth Site URL is still `http://localhost:3000`
+  and `mailer_autoconfirm` is false. A generated signup link redirects to
+  localhost, so a deployed user cannot complete confirmation.
+- Interim bridge: `POST /api/auth/signup` creates the user already confirmed
+  with the service role, gated by `AUTH_AUTO_CONFIRM=1`; the client signs in
+  immediately. This is a pre-launch bridge, not the public auth model. Turn it
+  off after fixing Site URL, redirect URLs and SMTP.
+- Add a smoke check: fresh email -> sign-up -> immediate session or
+  confirmation message -> /account.
+- 2026-12-06 local smoke test passed through the interim bridge: a fresh
+  `tester+mirror1206@pastgraph.dev` account was created confirmed, the client
+  signed in immediately, and `/account` showed the email, Free plan and Sign
+  out with no console errors.
+- The same test exposed signed-out CTAs ("Join free", footer/mobile "Create
+  account") still rendering for signed-in users. They are now hidden behind a
+  client `AuthProvider`/`AuthLinks` state; the root layout stays static.
+- Re-tested on the clean production build: sign-in with the created account,
+  sign-out, and the mobile More sheet all behave correctly (signed out shows
+  Create account; signed in hides it). No console errors.
+- Build after the chrome fix: 29 routes, `ƒ /signup`, `ƒ /api/auth/signup`.
+- Still pending: the real email-confirmation path against the deployed Site
+  URL, SMTP, and the Cloudflare `AUTH_AUTO_CONFIRM` secret.
+
+## REQ-016 detail
+
+Working name: **Mirror**. Alternatives: Living page, Tandem, Gloss. The
+document is a four-surface system, and the surfaces must stay consistent:
+
+- **Pulls (imports).** Bring in a source through search or documentation. It
+  arrives as a collapsed block you can semantically zoom into: a topic expands
+  into its parts, and each part can expand again, without losing the page you
+  were reading. Sources and scope stay visible.
+- **Tethers (anchors).** The reader underlines or circles any phrase, number,
+  table cell or artifact part and draws a tether to another part of the
+  document — imported material, a paragraph, a simulation control or a video
+  timestamp. Tapping one end highlights the other. Tethers are user-authored
+  relationships, not automatic links.
+- **Subject + readout (artifact ↔ prose).** The page has an interactive
+  artifact whose current state is the subject; the prose is a readout of that
+  state. Editing the artifact rewrites the sentences that depend on it.
+  Editing the prose is treated as a **claim to check**, not silently as a
+  command: the artifact tests the claim and shows whether it holds. Changed
+  words are highlighted briefly, and prose settles after the interaction
+  pauses rather than flickering on every tick. Text and artifact must never
+  disagree; a shared snapshot keeps the state readable when shared.
+- **Marks (model loop).** Forward: the reader thickens, stars or underlines
+  passages, and those marks steer the model through context, retrieval and
+  prompt priority — not through literal attention weights. Backward: the
+  model writes its salience and uncertainty back as marks ("I relied on this",
+  "unsure here"), which the reader can accept, erase or re-weight. A contested
+  mastery mark must be settleable by a quick check, not by argument.
+
+Applied to Past Graph:
+
+- An article on projectile range says "range peaks at 45°"; the student edits
+  it to 60°, and the simulation runs the claim and visibly disproves it. This
+  is generation/testing, not answer recognition.
+- Dragging the simulation's angle rewrites the explanation to describe the
+  current shot.
+- A student tethers "vertical component" in the question to the simulation's
+  velocity arrow and to the exact video moment. Their links become their notes.
+- Thickened lines feed targeted pop-ups and Pathfinder's picture of weak spots;
+  the system's mastery guesses appear as questions ("shaky? tap to test me"),
+  can be contested by a check, and stay sparse.
+- This extends the existing article ↔ simulation link rather than adding a
+  separate product.
+
+Build order and guardrails (from the research): prove the text ↔ artifact loop
+on one simulation first; then anchors; then imports; then the AI marks. Use a
+predict-then-edit step so the prose rewrite does not create an illusion of
+understanding. Test against a plain simulation group on a later multistep
+question before expanding.
+
+Open questions: text edit as claim vs command; when prose settles (on release,
+after a prediction, or on demand); whether model marks are visible by default;
+how much of this fits mobile and the existing 390×844 builder layout; which
+single JAMB topic is the prototype.
+
+## REQ-017 detail
+
+**Core model.** A problem is an autoregressive sequence of choices, not a single
+answer-recognition event. At each step the system proposes a small distribution
+of concrete next moves; the learner samples one. A wrong move must either block
+progress or carry the learner into a visibly wrong artifact, so the consequence
+is inspectable rather than merely marked wrong.
+
+- Candidate moves must be domain moves, not generic UI moves. Example from
+  rocket propellant loading:
+  - fill the tanks with methane;
+  - fill 60% of the tanks;
+  - fill the larger tank with methane and the smaller with oxygen;
+  - fill the larger tank with methane and the other with nitrogen.
+- The learner should see the whole path they selected, not only the final
+  answer. Each step should remain legible after it is chosen.
+- Add more linear step systems in the style of Theresa and
+  `C:\Users\Ramadan\Desktop\Theresa\ui\feed.html`: one continuous sequence,
+  explicit selected steps, and a clear next move.
+- Favour 3D representations heavily; keep 2D where the two-dimensional layout
+  is genuinely clearer (tables, circuits, timelines, parsed prose).
+- Remove the step/move portion from single-step problems. There is no value in
+  showing step choices when the question has only one step. Clarified
+  2026-12-07: the Beat My Path challenge card is the part that belongs to
+  multi-step questions; single-step questions should not offer it.
+- Preserve existing data, routes, answer rules, mobile layout, 3D quality, and
+  the free/premium shelves.
+
+**Done when:** the step choices are concrete transitions, wrong choices have
+visible consequences, the selected path is always shown, and the Theresa-style
+linear sequencer works on at least one mathematics or essay construction.
+
+### REQ-017 audit pass (2026-12-09)
+
+- The solved `StepScene` card now carries a full path log: every selected step,
+  its artifact and its working remain visible after the final answer, so the
+  learner can inspect the route rather than only the destination.
+- The 2025 AP construction (“sum of the first 15 terms of 7, 10, 13, …”) now
+  has six authored wrong transitions — two per step — instead of relying on
+  the generic derivation. Each one is a real student move: reading the gap as
+  the first term, using the term count as `d`, using `n` instead of `n − 1`,
+  halving only `a`, dropping the `n/2`, and stopping at the average term.
+  Reproducible change: `supabase/req017-authored-wrongs.sql`.
+- Audit result: 336 multi-step questions / 1,064 steps; only the AP row above
+  carries authored wrong moves, and the English shelf currently has **zero**
+  multi-step questions. The next pass should author one essay construction and
+  move the remaining step sets off generic derivations.
+- The engine still supplies two concrete derived alternatives whenever a step
+  has no authored pair; that fallback remains in place, but it is no longer the
+  only layer on the audited construction.
+
+## REQ-018 detail
+
+- Research JEV documentation before integrating. The name is intentional; do
+  not “correct” it to another product.
+- First uses: feed ranking, selecting among candidate decisions, and driving
+  role-play/simulation characters.
+- Role-play worlds must stay deterministic and inspectable; if JEV is used for
+  character decisions, the same input must produce the same character move.
+- Check whether free Vercel credits cover the required API usage and document
+  the limit. Do not put a paid dependency on the critical path until the free
+  allowance and fallback are known.
+
+## REQ-019 detail
+
+- Mobile video should work in landscape and full-screen without losing the
+  route or the learner's place.
+- Default split: video about 60% of the width, related information about 40%.
+  On narrow portrait screens, stack rather than shrink the video below a
+  usable size.
+- When an intercept question appears, pause the video. Resume only after the
+  learner answers, and offer a control that returns to the exact section or
+  timestamp that raised the question.
+- Keep the existing video detail route, annotations and premium marks intact.
+
+## REQ-020 detail
+
+- A share action must preview the article or YouTube link first: title,
+  source, section/timestamp, and the question(s) being attached.
+- Attach questions to a video timestamp or a highlighted article section. The
+  recipient should land on that exact point, not the top of the page.
+- Share with a teacher or peer through a stable link or invitation.
+- When the owner returns, show answers from every respondent, grouped by
+  question and respondent, without pretending an unanswered question was
+  answered.
+
+## REQ-021 detail
+
+- Record meaningful activity in a Backlog: questions attempted, steps chosen,
+  simulations used, videos watched, articles read, time on task, and outcomes.
+- Use the Backlog to personalize the feed; do not reduce it to a single opaque
+  score.
+- Premium monthly recap: a Wrapped-style review of progress, strongest and
+  weakest subjects, step-level improvements, and a comparison with the
+  learner's earlier months.
+- The recap must be built from real recorded activity, not fabricated
+  achievements.
+
+## REQ-022 detail
+
+- Book clubs and article clubs: a shared text, a reading window, discussion
+  prompts, and questions attached to sections.
+- Literature summaries for the current set text, with source/licence checks
+  before publishing. Do not invent plot or character details.
+- Post-JAMB/6-month performance graph: show the learner's trajectory after the
+  exam season and across the following six months, including subject-level
+  improvement and regression.
+
+## REQ-023 detail
+
+- Build an admin panel for content, users, entitlements, and premium status.
+  Keep destructive actions explicit and auditable.
+- Make the user's admin account premium with full access. The account identity
+  or email is still needed before this can be applied.
+- Increase premium value by moving more content and features behind premium;
+  keep the existing free shelf and free field kit useful enough to demonstrate
+  the product.
+- Do not break settle-once Flutterwave payments, the premium slug allowlist, or
+  the existing `premium_until` checks.
+
+### REQ-023 implementation (2026-12-09)
+
+- `app/admin/page.tsx` + `components/AdminApp.tsx`: archive counts, user lookup,
+  grant/revoke premium, one-question shelf move, durable self-grant and recent
+  audit rows. Non-admins see the exact email/user ID the deployment owner must
+  add to `ADMIN_EMAILS` or `ADMIN_USER_IDS`.
+- `app/api/admin/route.ts`: verifies the allowlist before using the service-role
+  client. Every write appends an `events` row with `kind = "admin_action"` and a
+  JSON ref containing the actor, action, target and note. No migration.
+- The admin account already inherits premium from the allowlist. The panel can
+  also write a durable ten-year `is_premium` row, which is the requested full
+  access without relying on the environment forever.
+- Premium expansion: added `terminal-voltage`, `periodic-group-first`,
+  `mitosis-bookkeeping` and `factor-first` to the article allowlist;
+  eight second-pass videos; and `market-equilibrium` to the advanced sims. The
+  existing free starter articles, recent papers and free field kit remain free.
+- Pricing copy now names the 2027 Wounds to Wings circle, the monthly recap and
+  the six-month progress graph. The Flutterwave settle-once flow and the
+  existing premium slug allowlist were not changed.
+- Remaining setup: the owner must supply the email (or user ID) to place in
+  `ADMIN_EMAILS` (`ADMIN_USER_IDS`). The panel deliberately does not bootstrap
+  the first visitor as admin.
+
+### Verification pass (2026-12-09)
+
+- `npx tsc --noEmit` exits 0 across the literature, club-deck, annotation,
+  admin, recap and progress work.
+- Live dev server on `127.0.0.1:3000` returns 200 for `/clubs`,
+  `/clubs/wounds-to-wings-reading-circle`, `/clubs/life-changer-reading-circle`,
+  `/progress`, `/recap` and `/pricing`. The 2027 club payload contains all
+  seven authored checkpoints and the *Wounds to Wings* season note.
+- Unauthenticated `/admin` redirects to sign-in; `/api/admin` returns
+  `401 {"error":"signed_out"}` rather than leaking archive data.
+- The expanded premium shelf was read back from the live database: all four
+  article slugs, all eight video IDs and both advanced sims exist.
+- The admin console styles are now in `app/globals.css`, including the
+  1080/760/430 px layouts for stats, user rows and the audit list.
+- Local payment callback was corrected from `http://localhost:3001` to
+  `http://localhost:3000` so the Flutterwave/Paystack redirect lands on the
+  running dev server. Production must set `NEXT_PUBLIC_APP_URL` to the public
+  HTTPS origin; the webhook is `/api/webhooks/flutterwave`.
+
+## REQ-024 detail
+
+- Target roughly 20 focus/flow/energy tracks, tagged by mood and study context.
+- Prefer open-source or public-domain scores converted to code or synthesized
+  locally. Do not download YouTube audio unless the licence is verified.
+- Playback remains strictly opt-in: the offer may suggest a track, but only an
+  explicit Play starts audio. Pause, volume, reduced-motion and tab-hidden
+  behaviour must continue to work.
+- Record the licence/source for every track in `docs/`.
+
+## REQ-025 detail
+
+- The Literature summary must match the text JAMB has prescribed for the
+  2026/2027 UTME, not the 2022–2025 text carried by the archive.
+- Confirm the set text and season from an official JAMB source before
+  publishing; a social post or blog is not enough. Until confirmed, the page
+  must state the season it actually covers instead of implying it is current.
+- Publish only licence-safe notes: original analysis built from Past Graph's
+  own question bank, no passages, dialogue or chapter text reproduced.
+- Update the Literature notes, the book-club season copy and the exam-fact
+  list together so the club cannot show a stale text beside fresh notes.
+- Record the source URL/date checked in `docs/request-log.md` when confirmed.
+
+### REQ-025 source check (2026-12-09)
+
+- Set text: **Wounds to Wings: A Journey of Reclamation and Rise** by
+  **Samuel Adekoya**.
+- Season: **2027 UTME Use of English**. The user reported that JAMB replaced
+  *The Lekki Headmaster* with this title; *The Lekki Headmaster* remains the
+  2025–2026 text.
+- Public source checked:
+  `https://myschoolgist.com/news/wounds-to-wings-utme-196280/` (published
+  7 December 2026) and the eleven chapter guides linked from it
+  (`/wounds-to-wings/chapter-1-196325/` through `chapter-11-196335/`).
+- The JAMB homepage still links a 404 UTME syllabus PDF, and the IBASS bundle
+  inspected on 2026-12-09 does not expose a stable novel page. The literature
+  page therefore carries a season-check line telling learners to confirm that
+  the printed copy issued at their CBT centre is the same title and author.
+- The archive mapping for *The Life Changer* remains 2022–2025 and is now
+  labelled as archive in both the notes and the club catalogue. No old rows or
+  routes were deleted.
+
+## REQ-026 detail
+
+- Selecting a sentence in the reading surface should offer two actions:
+  highlight, or add a margin note.
+- Highlights must not mutate the article text or break server rendering; the
+  note list must survive a reload and stay scoped to the shared text.
+- The margin-notes list should show the quoted passage, the note, a jump-to-text
+  control and a remove action. Notes remain on the device.
+- Keep the existing club notebook and its local persistence; annotations are
+  an addition, not a replacement.
+- Work at 390×844: the selection toolbar must stay on-screen and the note
+  editor must not overflow the viewport.
+
+## REQ-027 detail
+
+- Build the role-play as a symbolic world, not a natural-language toy: facts,
+  numeric meters, actors with agendas, actions with preconditions and effects.
+- Actors choose from the same authored candidate set using utility scores
+  derived from their agenda tags, with explicit vetoes. The same world and the
+  same turn must always produce the same move; no `Math.random()` or wall clock.
+- Every NPC move must expose its reasons: which agenda tag, veto or state
+  condition drove it. The learner should be able to inspect and replay the path.
+- Keep the engine generic enough for the queued economics agent world and for
+  the existing bill-to-law stage model. JEV may later rank or sample the
+  authored candidates, but it must never author effects or change the rules;
+  the symbolic engine remains the validator and fallback.
+- Ship one visible integration in the Government lab and document the contract
+  in `docs/roleplay-engine.md`.
+- The shared board is `components/sims/RoleplayRoom.tsx`; the engine owns
+  `takeTurn` and `listPlayerActions`, while each scenario owns its facts,
+  meters, actors, authored moves and `npcOrder`.
+- Second visible integration: **The policy room** (Economics) with inflation
+  control, credibility, growth and liquidity meters, a six-sitting decision
+  gate, a Governor easing veto and a treasurer tightening veto. This proves the
+  engine is a system rather than a single bespoke lab.
+- Verification (2026-12-10): compiled the engine and both scenarios to
+  `.temp/rp-test` and ran `.temp/test-roleplay.cjs`. Committee: winning path,
+  early-vote loss, replay equality, first NPC move and Finance veto. Policy:
+  win on the sixth sitting, blocked-decision reason, six-raise day-limit loss
+  and Governor veto. `tsc --noEmit -p tsconfig.json` exits 0.
+- Scope note: Bill-to-law remains the stage-checklist lab. The engine's two
+  visible worlds are the committee room and the policy room; both use the same
+  board and the existing `committee-*` styles.
+
+## REQ-028 detail
+
+- Score every remaining request on three axes: **demand** (how often and how
+  explicitly the owner asked for it), **launch value** (how much it improves
+  the first real release), and **executability** (how reliably it can be built
+  well in the current stack).
+- Publish the weights, the raw scores, the resulting order and the grind scope
+  in `docs/priority-matrix.md` so the ranking can be argued with rather than
+  guessed.
+- Grinding rule: each feature gets a finite first scope, an acceptance test, a
+  second pass that removes a measured defect, and a stop condition. "Better"
+  means a measured improvement (fewer dead ends, faster path, clearer evidence,
+  smaller bundle, fewer console errors, more accurate copy) — not more surface
+  area.
+- Every pass must preserve the standing principles: no fabricated content, no
+  silent data loss, no autoplay, no client-side payment trust, deterministic
+  role-play, mobile-first layouts, free/premium separation and the premium slug
+  allowlist.
+
+## REQ-029 detail
+
+- Growth metrics: sign-ups, active learners, attempts, accuracy, time/events,
+  premium conversions, revenue, pending payments and event mix over time.
+- Charts must be server-derived counts from real rows, not invented data.
+  Buckets are daily for the last 30 days and monthly for the wider window.
+- Feature bar: one registry for every feature, grouped Core / Learning /
+  Growth / Labs. Toggle writes an append-only `events` record with
+  `kind = "feature_flag"`; the latest record wins. Defaults are merged so a
+  missing flag never hides the product.
+- The public app reads the resolved flags (cached briefly) and hides disabled
+  navigation entries. Disabling a feature must not delete data or break an
+  existing deep link; it makes the entry point unavailable and the route shows
+  the feature-off notice.
+
+## REQ-030 detail
+
+- The homepage rail is an affordance now: a large latest-video card, a
+  horizontal archive, and honest empty states ("the first walkthrough lands
+  here") instead of fake thumbnails.
+- Admin can attach a feature video with a title, one-line description, YouTube
+  URL/ID and the feature it announces. The latest record becomes the hero; the
+  rest become the horizontal archive.
+- Clicking a card opens an in-page player. A missing video must never render a
+  broken embed.
+- The rail is feature-flagged (`feature-rail`) and can be pinned above the
+  homepage hero without changing routes.
+
+## REQ-031 detail
+
+- Landscape is controlled by the web page itself. No Screen Orientation API,
+  no OS rotation setting, no accessibility setting.
+- On a portrait phone the cinema layer is a fixed stage whose long axis is the
+  viewport height, rotated 90° with CSS. The stage is width-constrained to the
+  visible long edge and the page behind it is scroll-locked.
+- **Flip** rotates the stage to the other side (90° ↔ −90°). **100% video**
+  hides the companion; **60/40** keeps the video at 60% and the companion at
+  40% with an independent scroll. **Exit** restores the page, route, timestamp
+  and scroll position.
+- On a device already in landscape the stage fills the viewport without a
+  redundant quarter turn. The same controls remain.
+- iOS Safari does not expose element fullscreen or orientation lock for
+  arbitrary pages; the CSS cinema layer is the cross-platform path and does not
+  depend on either API.
+
+## REQ-032 detail
+
+- Real compositions, not a claim of studio recordings: public-domain scores
+  (composer died long enough ago for the composition to be out of copyright)
+  are transcribed as note data and rendered locally by the Web Audio engine.
+  The sound recording is therefore original and no recording licence is needed.
+- Categories: Focus, Flow, Energy, Classical, Jazz. Every track carries
+  composer/work/era/licence metadata; the picker groups by category and keeps
+  the choice persisted.
+- The library leaves room for more tracks: adding a definition to the catalogue
+  is enough, and the licence note in `docs/music-library.md` is the release
+  gate.
+- Playback remains strictly opt-in, ducks under unmuted video, suspends while
+  the tab is hidden, and never claims cognitive enhancement.
+
+## REQ-033 detail
+
+- One artifact, one readout: a projectile launcher with angle, speed and
+  gravity; the prose is generated from the current state and highlights changed
+  words after the interaction settles.
+- Prose edits become claims, not commands. The claim checker evaluates the
+  sentence against the model and shows pass/fail with the measured evidence.
+- A prediction gate asks for the expected maximum-range angle before the first
+  reveal, so watching the prose rewrite cannot masquerade as understanding.
+- Search is a real pull: Wikipedia results are fetched server-side, added as a
+  source card, and change the "living context" of the article. The context is
+  visibly attributed; removing the source removes the clause.
+- Circle anchor: select prose, choose "Circle & pin", and the selection gets a
+  hand-drawn ring plus an underline that persists. A line runs from the ring to
+  a Vision-Pro-style portal card; the portal previews an image, video or
+  explanation, opens on tap, closes without deleting the anchor, and reopens
+  from the ring or underline.
+- Answers/provenance: a source/attention graph lists which paragraphs, artifact
+  parts and pulls an answer depends on; tapping a node flashes the referenced
+  prose. The AI salience loop stays deterministic until an API key exists.
+
+## REQ-034 detail
+
+- The existing article-highlight share is retained: select prose → attach
+  questions → preview → stable `/ask/<token>` link.
+- Add an external YouTube path: paste a link, preview the real video, pick the
+  subject/topic, attach questions, send. The recipient sees the embedded video
+  cued to the chosen second and answers without an account.
+- Owner inbox groups external shares the same way as seeded videos.
+- URL parsing only accepts YouTube hosts and extracts an 11-character video id;
+  no arbitrary iframe or redirect is accepted.
+
+## REQ-035 detail
+
+- Plan catalogue is the single source of truth:
+  - **Term pass** — ₦1,500 for 3 months.
+  - **Season pass** — ₦3,000 for 6 months. This is the higher plan.
+- Checkout, verify routes, webhooks, settlement and grants must derive the
+  amount and month count from the same catalogue; no route may hardcode a
+  different price.
+- Settlement remains exactly-once even when the browser callback and webhook
+  race. Amount and currency are checked against the server-seeded payment row.
+- Manual transfer claims accept only the two plan amounts. The live
+  `transfer_claims.amount = 750` check must be widened by
+  `supabase/pricing-v2.sql` before that fallback is used.
+
+## REQ-036 detail
+
+- Research the named "USL API system" and JEV before wiring anything. JEV is
+  TypeSafe AI's System One model. USL is not assumed; record what is actually
+  available and never invent an endpoint.
+- Integration shape: an optional server-side ranker that receives the authored
+  role-play candidates and returns a ranking. The symbolic engine remains the
+  validator and the fallback; a missing key, timeout or malformed response
+  returns the deterministic order.
+- API keys are provider-issued secrets. The app can document the exact
+  environment variables and where to obtain each key, but it must not fabricate
+  keys or ship a placeholder that looks real. Until the owner supplies keys,
+  the feature is parked, not silently enabled.
+
+## REQ-037 detail
+
+- A monthly recap is a **time-based moment**, not only a page someone remembers
+  to open. When a new month starts (or the last month is complete), the account
+  surface offers "Your <Month> Wrapped" with the real numbers already computed
+  from the Backlog.
+- The recap is built only from recorded activity: questions attempted, steps
+  chosen, time on task, sims/videos/articles opened, subject accuracy, strongest
+  and weakest topics, and month-over-month movement. Never invent an achievement
+  or a streak.
+- Free learners see the existence of the recap and a truthful summary of what
+  premium adds; the full Wrapped card remains premium, matching REQ-021.
+- The month boundary is local to the learner where possible, and the payload
+  states the exact window it covers so a "monthly" label cannot lie.
+- The existing `/recap` route and `RecapApp` are reused; this request adds the
+  end-of-month surfacing, the account entry point and a clean empty state.
+- Score: demand 5, launch value 4, executability 4 → 4.40. It sits beside
+  collaboration and above the music library because it is a repeated request
+  and the data already exists.
+
+## REQ-028+ verification (2026-12-11)
+
+- `npx tsc --noEmit` exits 0 after the ranker, share, Mirror and CSS passes.
+- `/api/features` returns 200 with every default flag and `videos: []` until an
+  owner attaches a real walkthrough; no thumbnail or embed is fabricated.
+- Homepage renders the feature rail's honest empty state above the archive of
+  placeholder cards. `/admin` correctly refuses an account that is not in
+  `ADMIN_EMAILS` and shows the exact identity to add.
+- Account (premium test user) renders the Nov 2026 Wrapped card with real
+  Backlog totals; `/recap?month=2026-11` opens the same month and states its
+  window. The six-month bars match the recorded attempts.
+- `/api/roleplay/rank` with no provider returns `enabled: false` and the
+  authored symbolic order; the board stays usable.
+- External share end to end: created a YouTube share through `/share`; an
+  unauthenticated request to `/api/collab?token=…` received questions without
+  answer keys; an unauthenticated `respond` stored the answer; the owner's
+  `mine=1` view returned the respondent, the picked option and the correct
+  summary. This pass fixed a duplicate `req.json()` read in the route that had
+  made every create/respond POST return 400.
+- `/ask/<token>` renders the shared title, the nocookie YouTube embed, the
+  sender/recipient note and the attached question with no account.
+- Device pass (2026-12-11): headless Chrome at 390×844 with touch emulation
+  visited `/`, `/share`, `/mirror`, `/videos/:id` and `/sims`.
+  `documentElement.scrollWidth` never exceeded the viewport, so there is no
+  horizontal overflow on those routes.
+- Cinema entered from a real video route: `[data-cinema="left"]` applied,
+  `html`/`body` overflow became `hidden`, the 90° CSS rotation rendered, the
+  60/40 mode measured 462/308 px in an 800×582 viewport, flip side changed the
+  rotation, and Toggle back removed the controls and restored scrolling. No
+  Screen Orientation API and no OS lock are used.
+- The ambience library reports "THE STUDY LIBRARY · 40 SCORES": four groups
+  (Rooms, Classical, Jazz & ragtime, Deep work) and 40 track buttons. It stays
+  behind the explicit Play control; choosing a score replaces the current room
+  and never autoplays.
+- Mirror: the 45° prediction check passed, a Wikipedia pull for "projectile
+  motion" returned attributed sources, "Add to context" changed the Living
+  Context block, selecting a generated sentence opened "Circle & pin", and the
+  pinned tether drew one portal card plus the connector line and persisted to
+  `localStorage`. Tether geometry was corrected so a card below the prose gets
+  a downward curve from the underline instead of a suppressed line.
+- Committee room: the optional ranker request returned 200 with
+  `{enabled:false, remote:false}` and the authored order/hint stayed active.
+- Account: wrapped the initial load in `try/finally` so a failed auth or
+  backlog read still releases the loading state; the card then shows either
+  real Wrapped data or its honest empty state instead of "Loading…" forever.
+- Known non-blocking console noise: a Three.js curve in one sim canvas throws
+  `Cannot read properties of undefined (reading 'x')` on `/sims`; it does not
+  stop the committee or sim boards.
+- Subject coverage: six subjects have question banks (Biology, Chemistry,
+  Economics, English, Mathematics, Physics); the eight additional curriculum
+  subjects still need authored questions before Practice can open a paper.
+- Curriculum catalogue (2026-12-11): the eight mapped subjects and their 40
+  topics are now rows in Supabase, written reproducibly in
+  `supabase/curriculum-v2.sql`. `/practice` merges the database list with
+  `lib/curriculum.ts`, so all 14 subjects appear even in a fresh environment;
+  the eight without questions carry a "soon" badge and an honest in-authoring
+  card instead of a paper. No placeholder questions were invented.
+- Practice verification: desktop and 390-ish mobile renders list all 14
+  subjects, mark exactly the eight unseeded subjects "soon" and keep the six
+  question banks selectable. Government shows the in-authoring card, exposes
+  its five mapped topics through Wander, and never renders a year rail or a
+  "Sit this paper" button; Biology still opens its 26-year rail and 2025 paper
+  card. No horizontal overflow and no console errors were observed.
+- Rebuild check (2026-12-11): after the fresh production build, Mirror reloaded
+  its persisted anchor and portal, drew the tether once the underline was
+  active, and Account rendered the plan/Wrapped card without a stuck
+  "Loading…". Practice, Mirror and Account reported no console errors.
+
+

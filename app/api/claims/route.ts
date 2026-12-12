@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { rateLimit, clientIp } from "@/lib/ai";
+import { planByAmount } from "@/lib/plans";
 
 /**
  * Manual bank-transfer claim path for when dedicated virtual accounts aren't
- * enabled on the Paystack business: the user pays ₦750 into the app's account,
- * keeps the receipt reference, and submits it here for review.
- * Approval happens in the Supabase dashboard (service role) then grantPremium runs.
+ * enabled on the Paystack business: the user pays one of the two plan amounts
+ * into the app's account, keeps the receipt reference, and submits it here for
+ * review. Approval happens in the Supabase dashboard (service role) then
+ * grantPremium runs with the plan's month count.
+ *
+ * The live `transfer_claims.amount = 750` check must be widened by
+ * `supabase/pricing-v2.sql` before this fallback can accept the new plans.
  */
 export async function POST(req: Request) {
   const supabase = await createClient();
@@ -24,16 +29,17 @@ export async function POST(req: Request) {
   const reference = (body?.reference ?? "").trim();
   const payerName = (body?.payer_name ?? "").trim();
   const bank = (body?.bank ?? "").trim();
-  const amount = Math.round(Number(body?.amount ?? 750));
+  const amount = Math.round(Number(body?.amount));
 
-  // Business rules: a sane reference format, the exact price, bounded text.
+  // Business rules: a sane reference format, one of the two live plan prices
+  // (plus the legacy ₦750 amount for old receipts), bounded text.
   if (!/^[-_\w#/.+ ]{6,64}$/i.test(reference)) {
     return NextResponse.json({ error: "bad_reference" }, { status: 400 });
   }
   if (payerName.length < 3 || payerName.length > 60) {
     return NextResponse.json({ error: "bad_name" }, { status: 400 });
   }
-  if (amount !== 750) {
+  if (!planByAmount(amount) && amount !== 750) {
     return NextResponse.json({ error: "bad_amount" }, { status: 400 });
   }
 

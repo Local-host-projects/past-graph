@@ -6,8 +6,8 @@ import { flutterwave } from "@/lib/flutterwave";
 
 /**
  * Verifies a Flutterwave tx_ref (never trusts the client) and flips premium.
- * Ownership comes from OUR payments row — the tx_ref was minted server-side at
- * checkout, so whoever owns the row owns the payment. Then verify_by_reference
+ * Ownership and the plan both come from OUR payments row — the tx_ref was
+ * minted server-side at checkout with the plan amount. Then verify_by_reference
  * confirms status/amount/currency with Flutterwave itself.
  */
 export async function POST(req: Request) {
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const admin = createAdminClient();
   const { data: row } = await admin
     .from("payments")
-    .select("user_id")
+    .select("user_id,amount")
     .eq("reference", reference)
     .maybeSingle();
   if (!row) return NextResponse.json({ error: "bad_reference" }, { status: 400 });
@@ -50,12 +50,12 @@ export async function POST(req: Request) {
   if (trx.status !== "successful") {
     return NextResponse.json({ paid: false, status: trx.status ?? "unknown" });
   }
-  if (trx.currency !== "NGN" || typeof trx.amount !== "number" || trx.amount < 750) {
+  if (trx.currency !== "NGN" || typeof trx.amount !== "number" || Math.abs(trx.amount - Number(row.amount)) > 0.5) {
     return NextResponse.json({ error: "amount_mismatch" }, { status: 400 });
   }
 
   // Settle once: the webhook and this redirect both land on the same payment.
-  const settled = await settlePayment(reference, 6);
+  const settled = await settlePayment(reference);
   if (settled.state === "missing") return NextResponse.json({ error: "bad_reference" }, { status: 400 });
   if (settled.userId !== auth.user.id) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   if (settled.state === "grant_failed") return NextResponse.json({ error: "grant_failed" }, { status: 502 });

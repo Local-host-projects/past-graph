@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import type { Subject, Topic, Question } from "@/lib/types";
-import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
+import { ALL_SUBJECTS, NEW_SUBJECTS, SUBJECT_NAME } from "@/lib/curriculum";
+import { isLocked, isMultiStep, maxTries, triesLeft } from "@/lib/attempts";
 import { anchorText, kindIcon, kindLabel, type Connection, type PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
 import ContentPreview from "./ContentPreview";
@@ -15,7 +16,28 @@ type Mode = "paper" | "mock" | "wander";
 
 const YEARS = Array.from({ length: 26 }, (_, i) => 2000 + i);
 const FREE_FROM = 2021;
-const MOCK_ORDER = ["english", "mathematics", "physics", "chemistry", "biology"];
+/** Every subject in the hall, English first; Pathfinder may save any four. */
+const MOCK_ORDER = [
+  "english",
+  ...ALL_SUBJECTS.map((s) => s.slug).filter((slug) => slug !== "english"),
+];
+
+/* The catalogue lives in two places: the `subjects` table and
+   lib/curriculum.ts. Merge them so a fresh environment still shows every
+   subject the product has mapped, even before its rows or papers are seeded. */
+const SUBJECT_ORDER = new Map(ALL_SUBJECTS.map((s, i) => [s.slug, i]));
+function mergeSubjects(rows: Subject[]): Subject[] {
+  const map = new Map(rows.map((s) => [s.slug, s]));
+  for (const extra of NEW_SUBJECTS) {
+    if (!map.has(extra.slug)) {
+      const { slug, name, blurb, color } = extra;
+      map.set(slug, { slug, name, blurb, color });
+    }
+  }
+  return [...map.values()].sort(
+    (a, b) => (SUBJECT_ORDER.get(a.slug) ?? 99) - (SUBJECT_ORDER.get(b.slug) ?? 99)
+  );
+}
 
 export default function PracticeApp() {
   const supabase = useMemo(() => createClient(), []);
@@ -53,6 +75,14 @@ export default function PracticeApp() {
     } catch { return fallback; }
   };
   const [mockChosen, setMockChosen] = useState<string[]>(readCombo);
+  /** What Pathfinder saved, before any subject is dropped for lack of a paper. */
+  const [pathfinderCombo, setPathfinderCombo] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const raw = JSON.parse(window.localStorage.getItem("pg_combo") ?? "[]");
+      if (Array.isArray(raw)) setPathfinderCombo(raw.filter((s): s is string => typeof s === "string"));
+    } catch { /* private mode / malformed value */ }
+  }, []);
   const [access, setAccess] = useState<Access>("all");
   const [buildersOnly, setBuildersOnly] = useState<boolean>(boot.constructive);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -68,6 +98,20 @@ export default function PracticeApp() {
   const [premium, setPremium] = useState(false);
   const [user, setUser] = useState<string | null>(null);
   const [hasPaper, setHasPaper] = useState<Record<string, boolean>>({});
+
+  /* A Pathfinder combo can name a subject whose paper is still in authoring.
+     Keep the saved choice honest: drop only the subjects that cannot open,
+     and fall back to two sit-able subjects rather than an empty mock. */
+  useEffect(() => {
+    if (!Object.keys(hasPaper).length) return;
+    setMockChosen((current) => {
+      const usable = current.filter((slug) => hasPaper[slug] !== false);
+      if (usable.length === current.length) return current;
+      if (usable.length >= 2) return usable;
+      const fallback = MOCK_ORDER.filter((slug) => hasPaper[slug] !== false).slice(0, 4);
+      return fallback.length >= 2 ? fallback : current;
+    });
+  }, [hasPaper]);
 
   const [connections, setConnections] = useState<Connection[]>([]);
   const [preview, setPreview] = useState<PreviewTarget | null>(null);
@@ -103,11 +147,12 @@ export default function PracticeApp() {
     sfxInit();
     (async () => {
       const { data } = await supabase.from("subjects").select("*").order("name");
-      setSubjects((data as Subject[]) ?? []);
+      const merged = mergeSubjects((data as Subject[]) ?? []);
+      setSubjects(merged);
       setLoading(false);
-      if (data) {
+      if (merged.length) {
         const list = await Promise.all(
-          (data as Subject[]).map(async (s) => {
+          merged.map(async (s) => {
             const { count } = await supabase.from("questions").select("id", { count: "exact", head: true }).eq("subject_slug", s.slug);
             return [s.slug, (count ?? 0) > 0] as const;
           })
@@ -547,17 +592,26 @@ export default function PracticeApp() {
     </div>
   );
 
-  const subjectChips = (onPick: (slug: string) => void, activeSlug: string | null, filter?: (slug: string) => boolean) => (
+  const subjectChips = (onPick: (slug: string) => void, activeSlug: string | null) => (
     <div className="flex flex-wrap gap-2">
-      {subjects.filter((s) => (filter ? filter(s.slug) : true)).map((s) => (
-        <button
-          key={s.slug}
-          onClick={() => onPick(s.slug)}
-          className={`btn !py-2 !px-4 !text-[14px] ${activeSlug === s.slug ? "btn-primary" : "btn-secondary"}`}
-        >
-          {s.name}
-        </button>
-      ))}
+      {subjects.map((s) => {
+        const soon = hasPaper[s.slug] === false;
+        return (
+          <button
+            key={s.slug}
+            onClick={() => onPick(s.slug)}
+            className={`btn !py-2 !px-4 !text-[14px] ${activeSlug === s.slug ? "btn-primary" : "btn-secondary"}`}
+            aria-label={soon ? `${s.name} — papers coming soon` : s.name}
+          >
+            {s.name}
+            {soon && (
+              <span className="mono text-[9.5px] tracking-[0.1em] uppercase opacity-60 ml-1.5">
+                soon
+              </span>
+            )}
+          </button>
+        );
+      })}
       {!subjects.length && !loading && (
         <p className="muted text-[14px]">No subjects yet — run the seed SQL in your Supabase project (see supabase/seed.sql).</p>
       )}
@@ -572,11 +626,11 @@ export default function PracticeApp() {
       </p>
       <p className="display text-[24px] mt-2">{year} is in the archive.</p>
       <p className="muted text-[14.5px] mt-1.5 leading-relaxed">
-        Papers from 2000–2020 live behind Past Graph Premium — ₦750 for the whole six-month UTME
-        season. The five newest years stay free forever.
+        Papers from 2000–2020 live behind Past Graph Premium — ₦1,500 for a three-month term,
+        or ₦3,000 for the whole six-month UTME season. The five newest years stay free forever.
       </p>
       <div className="mt-5 flex gap-2 flex-wrap">
-        <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock for ₦750</a>
+        <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock from ₦1,500</a>
       </div>
     </div>
   );
@@ -592,7 +646,7 @@ export default function PracticeApp() {
       <h1 className="display text-[40px] sm:text-[52px]">Practice</h1>
       <p className="muted mt-2 text-[15.5px] max-w-[62ch] leading-relaxed">
         Pick a subject, pick a year, and the paper opens full-screen, one question per swipe — the way the
-        exam keeps your eyes on one thing. Five newest years free; the archive is ₦750 away.
+        exam keeps your eyes on one thing. Five newest years free; the archive starts at ₦1,500.
       </p>
 
       <div className="mt-6">{tabChips}</div>
@@ -600,14 +654,41 @@ export default function PracticeApp() {
       {/* ---- one paper ---- */}
       {mode === "paper" && (
         <div className="mt-8">
-          {subjectChips((slug) => { setSubject(slug); setYear(null); setQuestions([]); setEmptyNote(null); }, subject, (s) => hasPaper[s] !== false)}
+          {subjectChips((slug) => { setSubject(slug); setYear(null); setQuestions([]); setEmptyNote(null); }, subject)}
           {subject && (
+            hasPaper[subject] === false ? (
+              <div className="slip p-6 pl-8 mt-7 max-w-2xl">
+                <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>
+                  CURRICULUM · PAPER BANK IN AUTHORING
+                </p>
+                <p className="display text-[26px] mt-2">
+                  {activeSubject?.name} is mapped. The papers aren&apos;t here yet.
+                </p>
+                <p className="muted text-[14.5px] mt-2 leading-relaxed">
+                  Its syllabus and topics are seeded into the graph, but no past-paper questions
+                  have been authored and checked for this subject. We won&apos;t put invented
+                  questions behind a 30-question stamp.
+                </p>
+                <p className="mono text-[12px] mt-3" style={{ color: "var(--muted)" }}>
+                  READY TO SIT: {subjects.filter((s) => hasPaper[s.slug]).map((s) => s.name).join(" · ") || "loading the bank"}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="btn btn-secondary !py-2.5"
+                    onClick={() => subject && pickSubject(subject)}
+                  >
+                    Explore the mapped topics →
+                  </button>
+                </div>
+              </div>
+            ) : (
             <>
               {activeSubject && <p className="muted text-[13.5px] mt-3 max-w-[58ch]">{activeSubject.blurb}</p>}
               {yearRail((y) => { /* select-only; starting happens on the card */ }, year)}
               <p className="muted text-[13px] mt-2.5">
                 <span className="inline-block w-3 h-3 rounded-full align-[-1px] mr-1.5" style={{ background: "var(--leaf)", border: "1.5px solid var(--line)" }} />
-               	lime = free · dashed outline = the ₦750 archive
+               	lime = free · dashed outline = the paid archive
               </p>
               {loading ? (
                 <div className="card p-8 mt-6 text-center muted text-[14px]">Pulling the paper…</div>
@@ -656,6 +737,7 @@ export default function PracticeApp() {
                 <p className="muted text-[14px] mt-7">Choose a year above — every paper is exactly 30 questions, Worldwide catalog 2000–2025.</p>
               )}
             </>
+            )
           )}
         </div>
       )}
@@ -690,6 +772,18 @@ export default function PracticeApp() {
           <p className="mono text-[11px] tracking-[0.12em] mt-5 mb-2" style={{ color: "var(--muted)" }}>YEAR</p>
           {yearRail(() => {}, year)}
           <p className="muted text-[13px] mt-2.5">The same year across your chosen subjects — 30 × {mockChosen.length} = {30 * mockChosen.length} questions, subject block by block.</p>
+          {(() => {
+            const unavailable = pathfinderCombo.filter((slug) => hasPaper[slug] === false);
+            if (!pathfinderCombo.length || !unavailable.length) return null;
+            return (
+              <p className="text-[12.5px] muted mt-2 leading-relaxed" role="status">
+                Your saved Pathfinder combination also listed{" "}
+                <strong className="text-[var(--ink)]">{unavailable.map((slug) => SUBJECT_NAME[slug] ?? slug).join(", ")}</strong>.{" "}
+                {unavailable.length === 1 ? "That paper is" : "Those papers are"} still in authoring, so this mock can only
+                use the subjects above. Nothing was dropped without this notice.
+              </p>
+            );
+          })()}
           {loading ? (
             <div className="card p-8 mt-6 text-center muted text-[14px]">Assembling the mock…</div>
           ) : emptyNote ? (
@@ -781,6 +875,15 @@ export default function PracticeApp() {
                 <div className="card p-8 mt-6 text-center muted text-[14px]">Loading the pool…</div>
               ) : emptyNote ? (
                 <div className="card p-6 mt-6 text-[14px]">{emptyNote}</div>
+              ) : subject && hasPaper[subject] === false ? (
+                <div className="card p-8 mt-6 text-center">
+                  <p className="text-[17px] font-semibold">Syllabus mapped, questions in authoring</p>
+                  <p className="muted text-[14px] mt-1 max-w-[54ch] mx-auto">
+                    {topics.length} topic{topics.length === 1 ? "" : "s"} for {activeSubject?.name ?? subject} live in the graph,
+                    but its past-paper bank has no checked questions yet. Pick a ready subject to practise today —
+                    nothing is invented to fill the gap.
+                  </p>
+                </div>
               ) : !session.length ? (
                 <div className="card p-8 mt-6 text-center">
                   <p className="text-[17px] font-semibold">
@@ -911,8 +1014,8 @@ export default function PracticeApp() {
                     </p>
                     <p className="display text-[22px] mt-2">This one is in the archive</p>
                     <p className="muted text-[14.5px] mt-1.5 leading-relaxed">
-                      Questions from 2000–2020 live behind Past Graph Premium — ₦750 for the full
-                      six-month UTME season, Pathfinder included.
+                      Questions from 2000–2020 live behind Past Graph Premium — from ₦1,500 for
+                      a three-month term, Pathfinder included.
                     </p>
                     <div className="mt-5 flex gap-2 justify-center flex-wrap">
                       <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>See Premium</a>
@@ -963,16 +1066,18 @@ export default function PracticeApp() {
                     )}
                     {Boolean(picks[qq.id]?.locked) && i === idx && (
                       <>
-                        <button
-                          className="card-flat p-3.5 text-left w-full max-w-lg hover:-translate-y-0.5 transition-transform"
-                          onClick={() => shareBeat(qq)}
-                        >
-                          <span className="block text-[13px] font-semibold">⚡ Beat my path</span>
-                          <span className="block text-[11.5px] muted mt-0.5">
-                            Send this question to a friend on WhatsApp — they replay it and try to beat your{" "}
-                            {wrongRef.current[qq.id] ?? 0} wrong pick{(wrongRef.current[qq.id] ?? 0) === 1 ? "" : "s"}.
-                          </span>
-                        </button>
+                        {isMultiStep(qq) && (
+                          <button
+                            className="card-flat p-3.5 text-left w-full max-w-lg hover:-translate-y-0.5 transition-transform"
+                            onClick={() => shareBeat(qq)}
+                          >
+                            <span className="block text-[13px] font-semibold">⚡ Beat my path</span>
+                            <span className="block text-[11.5px] muted mt-0.5">
+                              Send this question to a friend on WhatsApp — they replay it and try to beat your{" "}
+                              {wrongRef.current[qq.id] ?? 0} wrong pick{(wrongRef.current[qq.id] ?? 0) === 1 ? "" : "s"}.
+                            </span>
+                          </button>
+                        )}
                         <div className="w-full max-w-lg">
                           <p className="mono text-[10.5px] tracking-[0.14em] mb-2" style={{ color: "var(--muted)" }}>
                             CONNECTED TO THIS PATH

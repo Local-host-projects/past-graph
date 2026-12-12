@@ -110,6 +110,9 @@ create table public.jamb_combos (
   jamb_subjects text[] not null,
   olevel_note  text not null default '',
   notes        text not null default '',
+  source_url   text,
+  source_year  text,
+  checked_at   date,
   created_at   timestamptz not null default now()
 );
 

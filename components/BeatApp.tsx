@@ -34,6 +34,8 @@ export default function BeatApp() {
   const [wrong, setWrong] = useState(0);
   const [busted, setBusted] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const [constructed, setConstructed] = useState(false);
+  const [runKey, setRunKey] = useState(0);
 
   useEffect(() => {
     sfxInit();
@@ -70,10 +72,17 @@ export default function BeatApp() {
     sfx("wrong");
   }
 
+  function onSlip() {
+    if (picked) return;
+    setWrong((n) => n + 1);
+  }
+
   function reset() {
     setPicked(null);
     setBusted(null);
     setWrong(0);
+    setConstructed(false);
+    setRunKey((k) => k + 1);
     sfx("tick");
   }
 
@@ -115,10 +124,10 @@ export default function BeatApp() {
           <div className="barcode mx-auto" style={{ maxWidth: 220 }} aria-hidden="true" />
           <p className="display text-[22px] mt-3">This path is in the archive</p>
           <p className="muted text-[14.5px] mt-1.5 leading-relaxed">
-            Your friend trained on a premium question (2000–2020). ₦750 unlocks the whole six-month
-            season — then you can answer the challenge.
+            Your friend trained on a premium question (2000–2020). ₦1,500 opens a three-month
+            term, or ₦3,000 the full six-month season — then you can answer the challenge.
           </p>
-          <a className="btn btn-zest mt-5" href="/pricing">Unlock for ₦750</a>
+          <a className="btn btn-zest mt-5" href="/pricing">Unlock from ₦1,500</a>
         </div>
       )}
 
@@ -136,8 +145,24 @@ export default function BeatApp() {
           </p>
 
           <div className="mt-6">
-            <QuestionView q={stage.q} answered={Boolean(picked)} picked={picked} onPick={onPick} />
+            <QuestionView
+              key={runKey}
+              q={stage.q}
+              answered={Boolean(picked)}
+              picked={picked}
+              onPick={onPick}
+              constructed={constructed}
+              onConstructed={() => setConstructed(true)}
+              onRestart={() => setConstructed(false)}
+              onSlip={onSlip}
+            />
           </div>
+
+          {!picked && !constructed && (
+            <p className="text-[12.5px] muted mt-3 leading-relaxed">
+              Build every step first. Each wrong move — step or answer — adds one to your count.
+            </p>
+          )}
 
           {busted && !picked && (
             <p className="text-[13px] mt-3" style={{ color: "var(--red)" }}>

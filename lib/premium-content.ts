@@ -37,6 +37,16 @@ export const PREMIUM_VIDEO_IDS = new Set<string>([
   "Ot4qdCs54ZE",
   "MsBbOaBcBfw",
   "VUnAr0Msx9c",
+  /* second-order explainers from the core shelf: the longer route through
+     the same syllabus, kept for the paid deep archive */
+  "vo3bMkAf9RM", // projectile graphs, frame by frame
+  "8NLzuURxFwY", // projectile formulas under time pressure
+  "1IXsgu44pMs", // conservation of charge
+  "3zmeVamEsWI", // mole-to-mole conversions
+  "CMnkSb2YsXI", // grams ↔ moles
+  "-dbRterutHY", // cell signalling
+  "iulx0z1lz8M", // quadratic formula, sign errors included
+  "27OIlnVNZqI", // grammatical, notional and proximity concord
 ]);
 
 export const PREMIUM_ARTICLE_SLUGS = new Set<string>([
@@ -52,9 +62,15 @@ export const PREMIUM_ARTICLE_SLUGS = new Set<string>([
   "market-intervention",
   "inflation-and-policy",
   "tense-system-deep-map",
+  /* the second pass through the core shelf: these sit beside the free
+     starter pieces on the same topics */
+  "terminal-voltage",
+  "periodic-group-first",
+  "mitosis-bookkeeping",
+  "factor-first",
 ]);
 
-export const PREMIUM_SIM_SLUGS = new Set<string>(["snells-law"]);
+export const PREMIUM_SIM_SLUGS = new Set<string>(["snells-law", "market-equilibrium"]);
 
 export function isPremiumVideo(youtubeId: string | undefined | null): boolean {
   return Boolean(youtubeId && PREMIUM_VIDEO_IDS.has(youtubeId));

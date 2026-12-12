@@ -31,9 +31,11 @@ Full deploy runbook: [`docs/cloudflare-setup.md`](docs/cloudflare-setup.md).
 
 1. `supabase/schema.sql` — tables, RLS, `questions.is_free` (generated: `year >= 2021`)
 2. `supabase/seed.sql` — subjects, topics, sims, articles, videos, annotations, JAMB combos
-3. `supabase/seed_questions.sql` — the question bank (30 per year per subject, era-marked)
-4. `supabase/upgrade.sql` — payments ledger, transfer claims, blanks + new sim kinds
-5. `supabase/connections.sql` — connected-content edges and article/quote anchors
+3. `supabase/curriculum-v2.sql` — the eight extra subjects and 40 topics (upsert, safe to rerun)
+4. `supabase/seed_questions.sql` — the question bank (30 per year per subject, era-marked)
+5. `supabase/upgrade.sql` — payments ledger, transfer claims, blanks + new sim kinds
+6. `supabase/pricing-v2.sql` — two-tier pricing and widened manual-claim amounts
+7. `supabase/connections.sql` — connected-content edges and article/quote anchors
 
 Never edit `is_free` by hand — it is a generated column derived from the year.
 

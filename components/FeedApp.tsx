@@ -400,9 +400,14 @@ export default function FeedApp() {
                 keys: N / P · ← / → inside the film · save ☆ · follow topics · share ↗
               </p>
               {!signedIn && (
-                <a href="/login" className="feed-pill feed-pill-soft mt-5" style={{ display: "inline-flex" }}>
-                  Sign in — the feed learns from your attempts
-                </a>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                  <a href="/signup" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
+                    Create a free account
+                  </a>
+                  <a href="/login" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
+                    Sign in
+                  </a>
+                </div>
               )}
             </div>
           </div>
@@ -451,12 +456,12 @@ export default function FeedApp() {
                 <div className="slip p-6 pl-8 w-full max-w-md">
                   <div className="barcode" style={{ maxWidth: 230 }} aria-hidden="true" />
                   <p className="mono text-[11px] tracking-[0.14em] mt-3" style={{ color: "var(--muted)" }}>NO. {it.subject_slug.toUpperCase()}-{it.year} — ARCHIVE</p>
-                  <p className="display text-[21px] mt-2">Behind the ₦750</p>
+                  <p className="display text-[21px] mt-2">Behind the paywall</p>
                   <p className="muted text-[14px] mt-1.5 leading-relaxed">
                     The 2000–2020 archive sleeps here. Six months of the whole graph is one payment.
                   </p>
                   <div className="mt-4 flex gap-2 flex-wrap">
-                    <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦750 / 6 mo</a>
+                    <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦1,500 / 3 mo</a>
                   </div>
                 </div>
               </div>

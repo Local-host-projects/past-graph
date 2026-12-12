@@ -1,5 +1,6 @@
 import Logo from "@/components/Logo";
 import MathText from "@/components/MathText";
+import FeatureRail from "@/components/FeatureRail";
 
 const YEARS = Array.from({ length: 26 }, (_, i) => 2000 + i);
 const FREE_FROM = 2021;
@@ -74,7 +75,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Year rail: lime means free, outlined means the ₦750 archive. Real info, not decoration. */}
+        {/* Year rail: lime means free, outlined means the paid archive. Real info, not decoration. */}
         <div className="mt-14">
           <div className="flex flex-wrap gap-2">
             {YEARS.map((y) => (
@@ -93,10 +94,12 @@ export default function Home() {
           </div>
           <p className="muted text-[13.5px] mt-3">
             <span className="inline-block w-3 h-3 rounded-full align-[-1px] mr-1.5" style={{ background: "var(--leaf)", border: "1.5px solid var(--line)" }} />
-            Lime years are free to practice now. The outlined archive (2000–2020) is one ₦750 subscription.
+            Lime years are free to practice now. The outlined archive (2000–2020) starts at ₦1,500 for a three-month term.
           </p>
         </div>
       </section>
+
+      <FeatureRail />
 
       {/* Two doors in */}
       <section style={{ background: "var(--paper-2)", borderTop: "1.5px solid var(--line)", borderBottom: "1.5px solid var(--line)" }}>

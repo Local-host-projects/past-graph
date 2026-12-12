@@ -3,6 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { Step } from "@/lib/types";
+import { buildChoices, type StepChoice } from "@/lib/step-moves";
+import { recordActivity } from "@/lib/backlog";
 import MathText from "./MathText";
 import { sfx } from "@/lib/sfx";
 
@@ -18,9 +20,10 @@ const Stage3D = dynamic(() => import("./Stage3D"), {
 /* ---------------------------------------------------------------------------
    StepScene — the constructive core.
 
-   Each step is a CHOICE among three tiles: one real move, two traps (jump
-   ahead / force the answer). A wrong tile STAYS marked — the world explains
-   the dependency in the coach line and refuses the move.
+   Each step is a CHOICE among three real transitions: the earned move and two
+   plausible wrong ways to transform the same state. There are no "jump
+   ahead" or "force the answer" tiles. A wrong tile STAYS marked, keeps its
+   own explanation, and the world refuses the move.
 
    The world itself is a real Three.js construction. The topic selects the
    construction family; the landed step selects the chunk that gets built.
@@ -28,7 +31,6 @@ const Stage3D = dynamic(() => import("./Stage3D"), {
 --------------------------------------------------------------------------- */
 
 type Coach = { kind: "idle" | "ok" | "bad"; msg: string };
-type Choice = { key: string; title: string; math: string; correct: boolean; why: string };
 
 /* Every topic in the catalogue gets a construction family that is actually
    about that topic. Bridge/circuit are two builders, not the model. */
@@ -202,63 +204,21 @@ function isOsmosisQuestion(steps: Step[]) {
   return /\b(osmosis|osmotic|thistle funnel|semi-?permeable|plasmolys|turgid|water potential|distilled water)\b/.test(hay);
 }
 
-/* ---------------------------------------------------------------------------
-   The decoy engine — three tiles per step: the true move plus TWO authored
-   distractors: "jump ahead to a record not yet earned" and "force the
-   answer / recall the result without building".
---------------------------------------------------------------------------- */
-
-function buildChoices(steps: Step[], i: number): Choice[] {
-  const step = steps[i];
-  const correct: Choice = {
-    key: "right",
-    title: step.title,
-    math: short(step.content, 64),
-    correct: true,
-    why: step.note ? step.note.replace(/^#\s*/, "") : "The record stands — this move is earned.",
-  };
-
-  const others = steps
-    .map((s, j) => ({ s, j }))
-    .filter((o) => o.j !== i && o.s.title !== step.title);
-
-  const traps: Choice[] = [];
-  if (others.length) {
-    const next = others.find((o) => o.j === i + 1) ?? others.find((o) => o.j === i - 1) ?? others[0];
-    const where = next.j > i ? `the very next record — step ${next.j + 1}` : `a later record — step ${next.j + 1}`;
-    traps.push({
-      key: "trap-step",
-      title: `Jump to “${short(next.s.title, 40)}”`,
-      math: `skip ahead → step ${next.j + 1}`,
-      correct: false,
-      why: `“${short(next.s.title, 36)}” is ${where} — the construction collapses without step ${i + 1} first${step.note ? `: ${step.note.replace(/^#\s*/, "")}` : "."}`,
-    });
-  }
-  traps.push({
-    key: "trap-force",
-    title: "Force the answer now",
-    math: "assume the result and move on",
-    correct: false,
-    why: step.note
-      ? `No forcing — ${step.note.replace(/^#\s*/, "")}`
-      : `There is no skipping the build — ${step.title.toLowerCase()} is the move that earns the result.`,
-  });
-
-  const all = [correct, ...traps];
-  const order = (step.content.length + i * 2) % 3;
-  const rotated = order === 1 ? [all[1], all[0], all[2]] : order === 2 ? [all[2], all[0], all[1]] : all;
-  return rotated;
-}
-
-export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, triesLeft, onConstructed, onRestart }: {
+export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, stem, triesLeft, questionId, onConstructed, onRestart, onSlip }: {
   steps: Step[];
   subjectSlug?: string;
   topicSlug?: string;
+  /** the opening state — used only when a step needs a fallback transition */
+  stem?: string;
   /** attempts remaining on the exam options, shown beside the step label */
   triesLeft?: number;
+  /** ties a step move to its question for the Backlog */
+  questionId?: string;
   onConstructed?: () => void;
   /** replay un-earns the construction, so the answer gate closes again */
   onRestart?: () => void;
+  /** a wrong step move; Beat My Path counts these toward the challenge score */
+  onSlip?: () => void;
 }) {
   const [built, setBuilt] = useState(0);
   const [tried, setTried] = useState<Record<string, boolean>>({});
@@ -272,7 +232,10 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
   const complete = built >= steps.length;
   const slipped = Object.keys(tried).length > 0;
   const currentStep = steps[Math.min(built, steps.length - 1)];
-  const choices = useMemo(() => (complete ? [] : buildChoices(steps, Math.min(built, steps.length - 1))), [built, steps, complete]);
+  const choices = useMemo(
+    () => (complete ? [] : buildChoices(steps, Math.min(built, steps.length - 1), stem, { subject: subjectSlug, topic: topicSlug })),
+    [built, steps, complete, stem, subjectSlug, topicSlug]
+  );
   const labels = useMemo(() => steps.map((s) => s.title), [steps]);
 
   const topicKey = `${subjectSlug}:${topicSlug ?? ""}`;
@@ -291,7 +254,15 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
     SUBJECT_LABEL[subjectSlug] ??
     "The world";
 
-  function land(c: Choice) {
+  function land(c: StepChoice) {
+    recordActivity({
+      type: "step",
+      ref: questionId ?? `${subjectSlug}:${topicSlug ?? ""}:${currentStep.title}`,
+      subject: subjectSlug,
+      topic: topicSlug,
+      outcome: c.correct ? "correct" : "wrong",
+      detail: currentStep.title,
+    });
     if (c.correct) {
       setTried({});
       setRingMiss(false);
@@ -312,6 +283,7 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
       setCoach({ kind: "bad", msg: c.why });
       setRingMiss(true);
       setPulse((p) => p + 1);
+      onSlip?.();
     }
   }
 
@@ -370,10 +342,22 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
           <span className="solved-line">
             The construction stands — the exam options below are earned. Built in {steps.length} step{steps.length === 1 ? "" : "s"} with {slips === 1 ? "1 slip" : `${slips} slips`}.
           </span>
-          <div className="build-chips" aria-hidden>
-            {steps.map((s, i) => (
-              <span key={i} className={`bchip${i === steps.length - 1 ? " bwin" : ""}`}>{short(s.title, 22)}</span>
-            ))}
+          <div className="path-log">
+            <div className="path-log-head">
+              <span>Path log</span>
+              <span className="path-log-count">{steps.length}/{steps.length}</span>
+            </div>
+            <ol className="path-trace" aria-label="Every step you selected, in order">
+              {steps.map((s, i) => (
+                <li key={i} className="path-step">
+                  <span className="path-i" aria-hidden>{i + 1}</span>
+                  <span className="path-body">
+                    <span className="path-title">{s.title}</span>
+                    <span className="path-art"><MathText text={s.content} /></span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
           {slips > 0 && (
             <span className="solved-slip">The steps you slipped on will come back later in your feed.</span>
@@ -402,7 +386,10 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
                   {c.title}
                   {tried[c.key] && <span className="tag">Not quite</span>}
                 </span>
-                <span className="m">{c.correct ? <MathText text={c.math} /> : c.math}</span>
+                <span className="m">{c.correct ? <MathText text={c.content} /> : c.content}</span>
+                {tried[c.key] && !c.correct && (
+                  <span className="why">{c.why}</span>
+                )}
               </button>
             ))}
           </div>

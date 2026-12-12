@@ -2,8 +2,13 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Logo from "@/components/Logo";
 import SoundToggle from "@/components/SoundToggle";
+import StudyAmbience from "@/components/StudyAmbience";
 import RegisterSW from "@/components/RegisterSW";
 import MobileNav from "@/components/MobileNav";
+import FlaggedNavLinks from "@/components/FlaggedNavLinks";
+import FeatureOffNotice from "@/components/FeatureOffNotice";
+import { AuthProvider } from "@/components/AuthProvider";
+import { HeaderJoinFree, FooterCreateAccount } from "@/components/AuthLinks";
 import "./globals.css";
 
 /* Self-hosted so a production build never waits on fonts.googleapis.com.
@@ -48,19 +53,11 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const navLinks = [
-  { href: "/practice", label: "Practice" },
-  { href: "/feed", label: "Feed" },
-  { href: "/videos", label: "Videos" },
-  { href: "/articles", label: "Articles" },
-  { href: "/sims", label: "Sims" },
-  { href: "/pathfinder", label: "Pathfinder" },
-];
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${instrument.variable} ${spline.variable}`}>
       <body>
+        <AuthProvider>
 
         {/* Floating pill chrome — content slides underneath it */}
         <div className="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-16px)]" style={{ top: "calc(12px + env(safe-area-inset-top))" }}>
@@ -75,14 +72,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Past Graph
               </span>
             </a>
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="pill-link hidden sm:inline-flex">
-                {l.label}
-              </a>
-            ))}
+            <FlaggedNavLinks />
             <span aria-hidden="true" className="hidden sm:block w-px h-5 mx-1 shrink-0" style={{ background: "rgba(245,240,228,0.25)" }} />
             <a href="/search" className="pill-link hidden sm:inline-flex shrink-0">Search</a>
             <span className="hidden sm:inline-flex shrink-0"><SoundToggle /></span>
+            <HeaderJoinFree />
             <a
               href="/account"
               className="shrink-0 ml-1 rounded-full px-4 py-1.5 text-[13.5px] font-semibold"
@@ -103,14 +97,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </span>
             <div className="flex gap-6">
               <a href="/pricing" className="link-muted">Premium</a>
+              <a href="/music" className="link-muted">Music</a>
+              <a href="/shares" className="link-muted">Study sets</a>
+              <a href="/clubs" className="link-muted">Clubs</a>
+              <a href="/progress" className="link-muted">Progress</a>
               <a href="/pathfinder" className="link-muted">Pathfinder</a>
+              <FooterCreateAccount />
               <a href="/account" className="link-muted">Account</a>
             </div>
           </div>
         </footer>
 
         <RegisterSW />
+        <StudyAmbience />
+        <FeatureOffNotice />
         <MobileNav />
+        </AuthProvider>
       </body>
     </html>
   );

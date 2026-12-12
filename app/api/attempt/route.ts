@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
   const { data: q } = await sb
     .from("questions")
-    .select("answer,kind,steps")
+    .select("answer,kind,steps,subject_slug,topic_slug")
     .eq("id", questionId)
     .maybeSingle();
   if (!q?.answer) return NextResponse.json({ ok: false, reason: "no-question" });
@@ -104,6 +104,26 @@ export async function POST(req: NextRequest) {
     .from("attempts")
     .insert({ user_id: auth.user.id, question_id: questionId, picked, correct });
   if (error) return NextResponse.json({ ok: false, reason: error.message }, { status: 200 });
+
+  /* the Backlog keeps the surrounding activity, not just the graded row:
+     the recap can show which subject moved and when, without re-deriving it */
+  void sb
+    .from("events")
+    .insert({
+      user_id: auth.user.id,
+      kind: "activity",
+      ref: JSON.stringify({
+        type: "question",
+        ref: questionId,
+        subject: (q as { subject_slug?: string }).subject_slug,
+        topic: (q as { topic_slug?: string }).topic_slug,
+        outcome: correct ? "correct" : "wrong",
+        at: new Date().toISOString(),
+      }),
+    })
+    .then(({ error: eventError }) => {
+      if (eventError) console.error("backlog attempt event failed", eventError.message);
+    });
 
   return NextResponse.json({ ok: true, correct });
 }

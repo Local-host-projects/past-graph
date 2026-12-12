@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import type { Article, Sim, Video } from "@/lib/types";
@@ -8,6 +8,9 @@ import { isPremiumArticle } from "@/lib/premium-content";
 import { parseArticleBlocks } from "@/lib/connections";
 import SimView from "./Sim";
 import MathText from "./MathText";
+import CollabComposer, { type ComposerSource } from "./CollabComposer";
+import CollabResponses from "./CollabResponses";
+import ActivityBeacon from "./ActivityBeacon";
 
 export default function ArticleView() {
   const params = useParams<{ slug: string }>();
@@ -21,6 +24,10 @@ export default function ArticleView() {
   const [qCount, setQCount] = useState<number | null>(null);
   const [premium, setPremium] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
+  const bodyRef = useRef<HTMLElement>(null);
+  const [askSource, setAskSource] = useState<ComposerSource | null>(null);
+  const [shareRefresh, setShareRefresh] = useState(0);
+  const [highlight, setHighlight] = useState<{ text: string; heading?: string } | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -69,6 +76,34 @@ export default function ArticleView() {
     return () => window.clearTimeout(t);
   }, [loading, body, section, quote]);
 
+  /* REQ-020: selecting prose offers a share anchored to the exact highlight. */
+  useEffect(() => {
+    if (loading || !article) return;
+    const read = () => {
+      const sel = window.getSelection();
+      const root = bodyRef.current;
+      if (!sel || sel.isCollapsed || !root) {
+        setHighlight(null);
+        return;
+      }
+      const text = sel.toString().replace(/\s+/g, " ").trim();
+      const node = sel.anchorNode;
+      if (text.length < 16 || text.length > 320 || !node || !root.contains(node)) {
+        setHighlight(null);
+        return;
+      }
+      let heading: string | undefined;
+      root.querySelectorAll("h2").forEach((h) => {
+        if (h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          heading = h.textContent?.trim() || heading;
+        }
+      });
+      setHighlight({ text, heading });
+    };
+    document.addEventListener("selectionchange", read);
+    return () => document.removeEventListener("selectionchange", read);
+  }, [loading, article]);
+
   if (loading) return <p className="max-w-3xl mx-auto px-6 py-16 muted text-[14px]">Loading…</p>;
   if (!article) {
     return (
@@ -87,13 +122,41 @@ export default function ArticleView() {
     : -1;
   let headingIndex = -1;
 
+  function openAsk(heading?: string, picked?: string) {
+    setAskSource({
+      kind: "article",
+      id: article!.slug,
+      title: article!.title,
+      subject: article!.subject_slug,
+      heading: heading || undefined,
+      quote: picked || undefined,
+      topicSlug: article!.topic_slug,
+    });
+    setHighlight(null);
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8">
       <a href="/articles" className="text-[13px] muted hover:text-[var(--ink)]">← Articles</a>
       <div className="mt-3 grid lg:grid-cols-[1fr_320px] gap-10 items-start">
-        <article>
+        <article ref={bodyRef}>
+          <ActivityBeacon
+            type="article"
+            refId={article.slug}
+            subject={article.subject_slug}
+            topic={article.topic_slug}
+            active={!gated}
+          />
           <h1 className="display text-[30px] sm:text-[38px]">{article.title}</h1>
           <p className="muted text-[13px] mt-1.5">{article.read_min} min read · {article.subject_slug}</p>
+          {!gated && (
+            <div className="article-ask-row">
+              <button type="button" className="watch-tool" onClick={() => openAsk(section ?? undefined, quote ?? undefined)}>
+                <span aria-hidden>⌇</span> Ask about this article
+              </button>
+              <span className="article-ask-hint">Or select a passage to attach a question to it.</span>
+            </div>
+          )}
           {(section || quote) && (
             <div className="mt-3 flex items-center gap-2 flex-wrap rounded-2xl px-3 py-2" style={{ background: "var(--paper-2)", border: "1.5px dashed rgba(32,26,17,0.28)" }}>
               <span className="mono text-[10.5px] tracking-[0.12em]" style={{ color: "var(--zest-deep)" }}>
@@ -121,10 +184,10 @@ export default function ArticleView() {
               <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>PREMIUM · ★</p>
               <p className="text-[15px] mt-2 leading-relaxed max-w-[55ch]">
                 The opening is free — the full piece, its worked examples and the linked questions live on the premium shelf.
-                ₦750 covers the whole six-month season.
+                ₦1,500 covers a three-month term; ₦3,000 covers the full six-month season.
               </p>
               <div className="flex items-center gap-3 mt-4 flex-wrap">
-                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · ₦750</a>
+                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
                 <a href="/articles" className="text-[13.5px] muted underline">Free shelf</a>
               </div>
             </div>
@@ -169,9 +232,37 @@ export default function ArticleView() {
             })}
           </div>
           )}
+          {!gated && <CollabResponses kind="article" id={article.slug} refreshKey={shareRefresh} />}
+          {!gated && (
+            <p className="share2-article-entry">
+              Sending more than one passage?{" "}
+              <a href={`/shares/new?article=${encodeURIComponent(article.slug)}`}>Build a multi-anchor study set →</a>
+            </p>
+          )}
         </article>
+        {highlight && !gated && (
+          <div className="article-highlight-bar" role="region" aria-label="Selected passage">
+            <span className="article-highlight-text">“{highlight.text.length > 96 ? highlight.text.slice(0, 95) + "…" : highlight.text}”</span>
+            <button type="button" className="btn btn-primary !py-2 !px-4 !text-[13px]" onClick={() => openAsk(highlight.heading, highlight.text)}>
+              Ask about this highlight
+            </button>
+            <a
+              href={`/shares/new?${new URLSearchParams({
+                article: article.slug,
+                ...(highlight.heading ? { heading: highlight.heading } : {}),
+                quote: highlight.text,
+              }).toString()}`}
+              className="btn btn-secondary !py-2 !px-4 !text-[13px]"
+            >
+              Build a study set
+            </a>
+            <button type="button" className="x" aria-label="Clear the highlight" onClick={() => { window.getSelection()?.removeAllRanges(); setHighlight(null); }}>
+              ✕
+            </button>
+          </div>
+        )}
         <aside className="lg:sticky lg:top-16 grid gap-4">
-          {sims[0] && <SimView sim={sims[0]} />}
+          {sims[0] && <SimView sim={sims[0]} topicSlug={sims[0].topic_slug} />}
           {videos.map((v) => (
             <a key={v.id} href={`/videos/${v.id}`} className="card-flat p-3.5 hover:shadow-md transition-shadow">
               <span className="block text-[13.5px] font-medium leading-snug">{v.title}</span>
@@ -180,6 +271,14 @@ export default function ArticleView() {
           ))}
         </aside>
       </div>
+
+      {askSource && (
+        <CollabComposer
+          source={askSource}
+          onClose={() => setAskSource(null)}
+          onCreated={() => setShareRefresh((n) => n + 1)}
+        />
+      )}
     </div>
   );
 }

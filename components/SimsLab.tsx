@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { Sim } from "@/lib/types";
 import SimView from "./Sim";
+import LocalLabs from "./LocalLabs";
 import { isPremiumSim } from "@/lib/premium-content";
+import { localLabsFor } from "@/lib/local-labs";
 
 export default function SimsLab() {
   const supabase = useMemo(() => createClient(), []);
@@ -50,7 +52,7 @@ export default function SimsLab() {
         <div className="mt-4 grid md:grid-cols-2 gap-5">
           {list.map((s) => (
             <div key={s.slug} id={s.slug} className="relative scroll-mt-24">
-              <SimView sim={s} locked={locked} />
+              <SimView sim={s} locked={locked} topicSlug={s.topic_slug} />
             </div>
           ))}
         </div>
@@ -70,7 +72,17 @@ export default function SimsLab() {
       ) : (
         <>
           {shelf(free, "Free — start here", false)}
+          <LocalLabs
+            title="Visual maths — new boards"
+            note="These boards are built in code while the sims table's kind check is widened. They are free, direct-manipulation and already carry their lab cards."
+            labs={localLabsFor("maths")}
+          />
           {shelf(paid, "Premium — advanced models", !premium)}
+          <LocalLabs
+            title="More local labs"
+            note="Science, government, economics and accounting boards from the same lab. Same rule: grab the object, not a play button."
+            labs={[...localLabsFor("science"), ...localLabsFor("civic")]}
+          />
         </>
       )}
     </div>
