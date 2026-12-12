@@ -114,6 +114,12 @@ export default function MusicRoom() {
 
   return (
     <div className="music-room">
+      <noscript>
+        <p className="card" style={{ marginBottom: 18 }}>
+          The Music Room needs JavaScript to generate sound. The 40-score library is
+          still readable below; nothing downloads or autoplays.
+        </p>
+      </noscript>
       <header className="music-head">
         <p className="music-kicker">THE MUSIC ROOM</p>
         <h1 className="display">Forty scores for deep work.</h1>
@@ -122,11 +128,11 @@ export default function MusicRoom() {
           Playback starts only when you press play.
         </p>
         <div className="music-head-badges" aria-label="Library contents">
-          <span>40 scores</span>
-          <span>20 rooms</span>
-          <span>10 classical</span>
-          <span>5 jazz &amp; ragtime</span>
-          <span>5 deep work</span>
+          <span>{ambienceTracks.length} scores</span>
+          <span>{categoryCount("rooms")} rooms</span>
+          <span>{categoryCount("classical")} classical</span>
+          <span>{categoryCount("jazz")} jazz &amp; ragtime</span>
+          <span>{categoryCount("deep")} deep work</span>
         </div>
       </header>
 

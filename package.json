@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node -e \"const fs=require('fs');fs.rmSync('.next/cache/.tsbuildinfo',{force:true})\"",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "smoke:sims": "node scripts/smoke-sims.mjs",
+    "smoke:music": "node scripts/smoke-music.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",

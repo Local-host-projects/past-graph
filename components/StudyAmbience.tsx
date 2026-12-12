@@ -81,6 +81,13 @@ export default function StudyAmbience() {
     setExpanded(false);
   }, [off]);
 
+  /* Playback can start in the Music Room. Keep the floating player visible
+     after that first note, so a pause leaves a paused pill rather than hiding
+     the only transport the learner can see. */
+  useEffect(() => {
+    if (playing && !off) setShown(true);
+  }, [playing, off]);
+
   /* The offer waits until the page has settled; it never starts audio. */
   useEffect(() => {
     if (!mounted || off || !learningSurface(pathname) || dismissed.current || shown) {

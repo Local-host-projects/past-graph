@@ -255,7 +255,7 @@ that are simply build work. This is the honest split:
 | Build-only (not marked research) | State |
 |---|---|
 | REQ-003 multistep transitions | Engine done; audit partial |
-| REQ-004 ledger consequences | Partial |
+| REQ-004 ledger consequences | Done and verified |
 | REQ-007 / REQ-008 ambience and no-autoplay | Done |
 | REQ-009 video filters | Partial — exam-year tags missing |
 | REQ-010 uniqueness/free value | Partial |
@@ -265,7 +265,7 @@ that are simply build work. This is the honest split:
 | REQ-015 sign-up | Built; production auth blocked |
 | REQ-017 multistep sequence | Engine done; content audit partial |
 | REQ-019 mobile video | Built; device check pending |
-| REQ-020 / REQ-034 collaboration | v1 built; v2 not started |
+| REQ-020 / REQ-034 collaboration | v2 built; article + video flows verified |
 | REQ-021 Backlog/recap | Built; phone check pending |
 | REQ-022 clubs/progress | Built; phone check pending |
 | REQ-023 admin | Built; owner allowlist blocked |
@@ -308,11 +308,11 @@ mean something.
 | 017 | Autoregressive multistep sequence; Theresa-style; 3D; single-step cleanup | **Partial** | Path trace; Beat gated to multi; AP set has 6 authored wrongs | 335 step sets; one English essay construction; less-common 3D family checks |
 | 018 | JEV for feed ranking, decision selection, role-play; fallback | **Blocked** | Research done; role-play ranker adapter; `/api/roleplay/rank` returns enabled:false | Feed/step adapters; cache table; spend cap; provider key |
 | 019 | Mobile video 60/40, landscape/full-screen, pause/resume, return to section | **Partial** | 60/40, quiz pause/resume, full-screen shell, cinema | Real-device pass at 390×844 and 844×390 with YouTube reachable |
-| 020 | Collaboration: preview, timestamp/highlight questions, owner sees all answers | **Partial** | v2 `/shares`, `/s/[token]`; article + video builder; owner inbox; persistence | Finish video re-test; mobile sheet; YouTube fallback proof; CSV/account card |
+| 020 | Collaboration: preview, timestamp/highlight questions, owner sees all answers | **Partial** | v2 `/shares`, `/s/[token]`; article + video builder; owner inbox; persistence; article + video flows verified | Mobile sheet; YouTube fallback proof; CSV/account card |
 | 021 | Backlog activity + premium monthly recap | **Partial** | `lib/backlog.ts`, `/api/backlog`, `/recap`, account Wrapped card | Phone/desktop check; no invented data |
 | 022 | Clubs, Literature summaries, 6-month graph | **Partial** | `/clubs`, `/clubs/[slug]`, `/progress`, notes | Phone check; Literature questions; live subject promotion |
 | 023 | Admin panel; owner premium; more premium value | **Blocked** | `/admin`, `/api/admin`, audit trail, durable grant, expanded shelf | Owner email/user ID in `ADMIN_EMAILS`/`ADMIN_USER_IDS` |
-| 024 | ~20 ambient tracks, PD/open-source, opt-in | **Partial** | 40-track library; `/music`; shared state; nav/footer/mobile links | M1–M10 phone/desktop pass; no-JS note |
+| 024 | ~20 ambient tracks, PD/open-source, opt-in | **Done** | 40-track library; `/music`; shared state; nav/footer/mobile links; M1–M10 pass | — |
 | 025 | 2026/2027 Literature set text, licence-safe notes | **Done** | *Wounds to Wings* notes, club, source URLs | — |
 | 026 | Selectable highlights + margin notes | **Partial** | `ReadingAnnotations` CSS Highlight API, local persistence | Phone check; selection toolbar, reload, no DOM mutation |
 | 027 | Deterministic symbolic role-play engine | **Done** | `lib/roleplay.ts`, committee + policy rooms, Node harness | — |
@@ -320,24 +320,24 @@ mean something.
 | 029 | Admin growth console + feature bar | **Blocked** | Growth series, charts, flag registry/toggles, audit | Owner allowlist; deployed flag check |
 | 030 | Homepage feature-video rail | **Blocked** | Hero + archive + empty state + admin attach | A real walkthrough video; no placeholder |
 | 031 | Web-controlled landscape cinema | **Done** | CSS 90° stage, flip, 100%/60-40, exit, scroll lock; verified | — |
-| 032 | Real PD classical/jazz/mood library | **Partial** | 40 tracks: 20 rooms, 10 classical, 5 jazz, 5 deep; `/music` | M1–M10 phone/desktop pass; no-JS note |
+| 032 | Real PD classical/jazz/mood library | **Done** | 40 tracks: 20 rooms, 10 classical, 5 jazz, 5 deep; `/music`; M1–M10 pass | — |
 | 033 | Mirror: artifact/prose, search, portals, provenance | **Partial** | `/mirror` prototype with all named pieces | Full four-surface system; persistence; AI loop; article/sim/question placement |
-| 034 | External YouTube collaboration | **Partial** | `/share` v1; v2 video builder with timestamps/ranges and `/s/[token]` runtime | Video crash re-test; API-failure fallback proof; mobile pass |
+| 034 | External YouTube collaboration | **Partial** | `/share` v1; v2 video builder with timestamps/ranges and `/s/[token]` runtime; video crash fixed and re-tested | API-failure fallback proof; mobile pass |
 | 035 | Two-tier pricing ₦1,500/3 mo, ₦3,000/6 mo | **Blocked** | `lib/plans.ts`, pricing, checkout/verify/webhooks, claims | Run `supabase/pricing-v2.sql`; public HTTPS; Flutterwave test/live; settle-once proof |
 | 036 | USL/JEV role-play API research/integration | **Blocked** | `lib/roleplay-ranker.ts`, `/api/roleplay/rank`, docs | Provider URL/key; USL confirmation; adapter verification |
 | 037 | Monthly Wrapped from Backlog | **Done** | Completed-month aggregation, `?month=`, account card, premium gate | Optional phone pass only |
-| Latest | Share v2, Music section, deep audit | **Built; verification in progress** | This document; `/music`, `/shares`, `LedgerSim`, coverage/Pathfinder scripts | Finish browser acceptance (video re-test, Music M1–M10), then content wave |
+| Latest | Share v2, Music section, deep audit | **Built; verification in progress** | This document; `/music`, `/shares`, `LedgerSim`, coverage/Pathfinder scripts, `smoke-music` | Share v2 mobile/fallback/CSV, then the eight zero-question subjects |
 
 ### 2.1 Counts at this audit
 
-- **Done:** 8 requests (REQ-004, 007, 008, 025, 027, 028, 031, 037).
-- **Partial:** 20 requests (REQ-001, 002, 003, 005, 006, 009, 010, 013, 014,
-  016, 017, 019, 020, 021, 022, 024, 026, 032, 033, 034).
+- **Done:** 10 requests (REQ-004, 007, 008, 024, 025, 027, 028, 031, 032, 037).
+- **Partial:** 18 requests (REQ-001, 002, 003, 005, 006, 009, 010, 013, 014,
+  016, 017, 019, 020, 021, 022, 026, 033, 034).
 - **Not started:** 2 requests (REQ-011, 012).
 - **Blocked:** 7 requests (REQ-015, 018, 023, 029, 030, 035, 036).
-- **Current wave:** Music Room built (acceptance pass pending); Share v2 core
-  built (video re-test pending); trust repairs (Pathfinder, coverage, Ledger,
-  `/sims`) landed.
+- **Current wave:** Music Room verified (M1–M10, flag off, keyboard, mobile);
+  Share v2 article + video flows verified; trust repairs landed. Next: the
+  eight zero-question subjects and the Share v2 mobile/fallback tail.
 
 ### 2.2 The three rules that keep this honest
 
@@ -811,6 +811,27 @@ Two views:
 
 Each test names the route/action and the evidence required. A checkbox is not
 ticked until the test passes against the running production build.
+
+**Verified so far (12 Dec 2026, production build):**
+
+- Article share created with a quote anchor and a section anchor (2 anchors,
+  3 questions). `/s/<token>` rendered both anchors with numbered highlights,
+  progress and question cards; a recipient answered all three, and the answers
+  survived a full reload with the name and key restored from localStorage.
+- `/shares/<token>` showed the respondent, 3 answers on record, 2 correct,
+  67% accuracy, key/explanation rows and per-anchor answer counts.
+- Closing the set disabled the recipient controls and showed “This study set is
+  closed.” Reopening restored them; the existing answers stayed on record.
+- Video share created from a hall video with two manual moments (2:30, 4:10)
+  and one question per moment; `/s/<token>` mounted the real YouTube IFrame
+  player (API and embed returned 200).
+- The first video recipient test exposed a React crash when the YouTube API
+  replaced its mount node (`removeChild` on a node the API had moved). The
+  player host is now free of React-rendered children and the loading message
+  is a sibling overlay. The post-fix re-test passed on 2026-12-12: token
+  `228254c7992c12e462f993ff2074a8a1` mounted one iframe, both moments seeked,
+  both answers saved and survived reload, and the owner sheet showed 2/2
+  correct.
 
 ### Article
 
@@ -1667,9 +1688,9 @@ owner identity.
 # 6. The Music Room — a front door for the library
 
 **Status:** the 40-score library, the `/music` route, the shared playback
-state, the navigation entries and the feature-flag wiring are built. The
-M1–M10 browser pass is the remaining verification work. **Built; acceptance
-tests pending.**
+state, the navigation entries and the feature-flag wiring are built and
+verified. **Verified 2026-12-12:** `npm run smoke:music` passes M1–M10 in a
+fresh headless profile at 390×844 and 1280×900, including the flag-off state.
 
 ## 6.1 What exists and what is missing
 
@@ -1908,28 +1929,28 @@ for the study hall”) with a Play button. Do **not** start it.
 
 ## 6.6 Acceptance tests
 
-- [ ] **M1** `/music` renders for a signed-out visitor with 40 tracks, four
+- [x] **M1** `/music` renders for a signed-out visitor with 40 tracks, four
   category counts and no autoplay. No audio starts until Play.
-- [ ] **M2** Selecting “Gymnopédie No. 1” shows Satie/1888 and the public-domain
+- [x] **M2** Selecting “Gymnopédie No. 1” shows Satie/1888 and the public-domain
   note; pressing Play produces audio; the selected track persists after reload.
-- [ ] **M3** Pausing from the page updates the floating mini-player, and
+- [x] **M3** Pausing from the page updates the floating mini-player, and
   pausing from the mini-player updates the page. Starting from either place
   does not create a second audio engine.
-- [ ] **M4** Volume set on `/music` persists to `pg_ambience_volume` and is
+- [x] **M4** Volume set on `/music` persists to `pg_ambience_volume` and is
   reflected in the floating player.
-- [ ] **M5** `ambience` flag off: `/music` shows the feature-off notice, the
+- [x] **M5** `ambience` flag off: `/music` shows the feature-off notice, the
   top/mobile/footer links disappear, the floating offer is gone, and any
   playing audio stops.
-- [ ] **M6** 390×844: header, now-playing, tabs, list and play buttons are
+- [x] **M6** 390×844: header, now-playing, tabs, list and play buttons are
   reachable; no horizontal overflow; the first row is not hidden behind the
   sticky card or mobile tabs.
-- [ ] **M7** Keyboard and screen reader: filters are announced, the list is
+- [x] **M7** Keyboard and screen reader: filters are announced, the list is
   navigable, play/pause has a name and state, and the live region announces
   track changes politely.
-- [ ] **M8** No console errors or warnings on `/music` after mount, track
+- [x] **M8** No console errors or warnings on `/music` after mount, track
   change, pause, volume change and route leave.
-- [ ] **M9** `npm run build` passes and `/music` is in the sitemap.
-- [ ] **M10** The Music link is visible on desktop without opening an overflow
+- [x] **M9** `npm run build` passes and `/music` is in the sitemap.
+- [x] **M10** The Music link is visible on desktop without opening an overflow
   menu; on mobile the top-pill `♪` and the More sheet both reach `/music`.
 
 ## 6.7 Build checkboxes
@@ -1947,9 +1968,8 @@ for the study hall”) with a Play button. Do **not** start it.
 
 ### Route and UI
 
-- [ ] `app/music/page.tsx` with metadata, sitemap entry and a no-JS intro.
-  (Metadata and sitemap are done; the explicit no-JS “enable JavaScript to
-  play” note is not present.)
+- [x] `app/music/page.tsx` with metadata, sitemap entry and an explicit
+  no-JS note inside `MusicRoom`.
 - [x] `components/MusicRoom.tsx` with now-playing, category counts, mood
   filters, search, grouped list, licence disclosure, empty state.
 - [x] Responsive CSS in `app/globals.css` using the existing design tokens;
@@ -1969,8 +1989,10 @@ for the study hall”) with a Play button. Do **not** start it.
 
 - [x] `docs/music-library.md` updated with the route, the shared-state design
   and the “no stream / no autoplay” rule.
-- [ ] `docs/request-log.md` and `TODO.md` updated after the tests pass.
-- [ ] M1–M10 recorded with screenshots and a short audio check note.
+- [x] `docs/request-log.md` and `TODO.md` updated with the M1–M10 evidence.
+- [x] M1–M10 recorded with screenshots (`docs/verification/music-*.png`)
+  and the smoke script's audio-engine count (one AudioContext per document,
+  none before Play).
 
 # 7. The unfinished work, feature by feature
 

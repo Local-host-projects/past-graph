@@ -9,6 +9,7 @@ import FlaggedNavLinks from "@/components/FlaggedNavLinks";
 import FeatureOffNotice from "@/components/FeatureOffNotice";
 import { AuthProvider } from "@/components/AuthProvider";
 import { HeaderJoinFree, FooterCreateAccount } from "@/components/AuthLinks";
+import FlaggedFooterLinks from "@/components/FlaggedFooterLinks";
 import "./globals.css";
 
 /* Self-hosted so a production build never waits on fonts.googleapis.com.
@@ -96,12 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>© {new Date().getFullYear()} Past Graph. Questions are reconstructed for study.</span>
             </span>
             <div className="flex gap-6">
-              <a href="/pricing" className="link-muted">Premium</a>
-              <a href="/music" className="link-muted">Music</a>
-              <a href="/shares" className="link-muted">Study sets</a>
-              <a href="/clubs" className="link-muted">Clubs</a>
-              <a href="/progress" className="link-muted">Progress</a>
-              <a href="/pathfinder" className="link-muted">Pathfinder</a>
+              <FlaggedFooterLinks />
               <FooterCreateAccount />
               <a href="/account" className="link-muted">Account</a>
             </div>

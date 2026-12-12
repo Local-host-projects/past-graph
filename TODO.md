@@ -622,13 +622,19 @@ The scored order and grind contract live in `docs/priority-matrix.md`.
       crash fixed; every local lab wrapped in `LabBoundary`;
       `npm run smoke:sims` passes 15 cards (9 local) with no page error.
 - [x] **Music Room (REQ-024/032).** `/music`, 40 tracks, shared Web Audio store,
-      shared player state, feature flag, desktop/mobile/footer navigation and
-      sitemap entry. M1–M10 browser pass pending.
+      shared player state, feature flag, footer/nav/mobile links, sitemap entry
+      and a no-JS note. `npm run smoke:music` passes M1–M10 in a fresh headless
+      profile at 390×844 and 1280×900, including flag-off link removal,
+      keyboard filters, one AudioContext and no console warnings. Screenshots
+      in `docs/verification/music-*.png`.
 - [ ] **Share v2 (REQ-020/034).** `/shares`, `/shares/new`, `/s/[token]`,
       `/shares/[token]`, multi-anchor article/video composer, recipient answers,
-      owner inbox and close/reopen. Article create + recipient + persistence +
-      owner sheet verified. Video create verified; recipient YouTube mount
-      crash fixed (`removeChild` from API-replaced host) and awaiting re-test.
+      owner inbox and close/reopen. Article and video create + recipient +
+      persistence + owner sheet verified on the production build. YouTube mount
+      crash fixed (`removeChild` from API-replaced host) and re-tested: 2/2
+      answers survived reload; owner sheet showed 2/2 correct. Still open:
+      mobile sheet pass, API-failure fallback, CSV export, account card and
+      rate limits.
 
 ## Later — video-to-video sections
 

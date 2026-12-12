@@ -374,6 +374,17 @@ export type AmbienceState = {
 let stateSnapshot: AmbienceState = { mode, playing, volume };
 const stateListeners = new Set<() => void>();
 
+/* Hydration must start from what the server rendered. The layout effect can
+   restore a stored track before a streamed page (such as /music) hydrates, so
+   the live snapshot may already name a different score. Returning a frozen
+   server value keeps the first client render identical; useSyncExternalStore
+   then re-renders with the restored track. */
+const serverSnapshot: AmbienceState = Object.freeze({
+  mode: "quiet-desk",
+  playing: false,
+  volume: 0.62,
+});
+
 function publishState() {
   stateSnapshot = { mode, playing, volume };
   for (const listener of stateListeners) listener();
@@ -391,7 +402,7 @@ export function ambienceSubscribe(listener: () => void): () => void {
 }
 
 export function useAmbienceState(): AmbienceState {
-  return useSyncExternalStore(ambienceSubscribe, ambienceSnapshot, ambienceSnapshot);
+  return useSyncExternalStore(ambienceSubscribe, ambienceSnapshot, () => serverSnapshot);
 }
 
 function getContext(): AudioContext | null {

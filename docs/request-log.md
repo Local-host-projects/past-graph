@@ -684,3 +684,58 @@ linear sequencer works on at least one mathematics or essay construction.
   "Loading…". Practice, Mirror and Account reported no console errors.
 
 
+
+## 2026-12-12 — Ledger consequences, Share v2, Music Room
+
+- Ledger (`/sims#ledger-lab`) now proves three outcomes in the browser:
+  a wrong-but-balanced Dr Equipment / Cr Capital entry posts, shows the live
+  wrong trial balance and offers a correcting entry; the correction restores
+  the balance and the journal shows both lines. A one-sided entry at
+  transaction 6 marks the ledger IMBALANCED and stops final accounts; deferring
+  depreciation reveals the restatement (profit N3,000 / assets N73,000 as
+  posted vs N1,800 / N71,800 with depreciation) and the deferred charge can
+  then be posted. Double-clicking post/correct/defer never duplicated a line;
+  reset mid-entry and "Try again" returned to a clean entry 1. No console
+  errors.
+- Share v2 article flow: created a two-anchor set from Ecological Pyramids
+  (quote + section, three questions), answered all three as a named recipient,
+  reloaded and saw the same answers and name restored, then opened the owner
+  answer sheet at /shares/<token>: one respondent, 3 answers, 2 correct, 67%,
+  per-anchor keys/explanations. Close disabled the recipient controls and
+  showed the closed banner; reopen restored collection without losing answers.
+- Share v2 video flow: created a two-moment set (2:30 and 4:10) from a hall
+  video and opened /s/<token>; the real YouTube IFrame player mounted (API and
+  embed 200). The first recipient click on a moment exposed a React
+  `removeChild` crash caused by the YouTube API replacing its mount node; the
+  host is now isolated from React children and the loading text is an overlay.
+  Re-test is pending the rebuilt server.
+
+## 2026-12-12 — Music Room M1–M10 and Share v2 video re-test
+
+- Music Room acceptance now runs as `npm run smoke:music` (headless Chrome,
+  fresh signed-out profile, 390×844 touch then 1280×900). M1–M10 pass: 40 rows
+  and five counts; no AudioContext before Play; Gymnopédie shows Satie/1888 and
+  the public-domain motif note; Play creates exactly one engine; the selected
+  track and `pg_ambience_volume=0.35` survive reload; page and floating player
+  pause/play each other; filters respond to Space; the status live region is
+  polite; the flag-off interception shows the closed notice, removes top,
+  mobile-More and footer Music links, and creates no AudioContext; desktop nav
+  shows Music; `/music` is in `sitemap.xml`.
+- The first run exposed a real hydration error (#418) on `/music`: the layout
+  restored a stored track before the streamed page hydrated. `useAmbienceState`
+  now returns a frozen server snapshot for hydration, then re-renders with the
+  restored track. The same run showed the footer Music link still ignored the
+  `ambience` flag; footer feature links now share `FlaggedFooterLinks`.
+  `StudyAmbience` also keeps the pill visible after playback starts elsewhere,
+  so pausing from the Music Room leaves a paused transport instead of hiding it.
+- Share v2 video re-test on the rebuilt production server: token
+  `228254c7992c12e462f993ff2074a8a1` mounts one YouTube iframe, moment 01/02
+  navigation seeks to 2:30 and 4:10, both answers save (`2/2 answered`), the
+  name and answers survive a reload, and the owner sheet reports 1 respondent,
+  2 answers, 2 correct, 100%. No `removeChild` crash and no console errors.
+- Build note: `prebuild` now removes `.next/cache/.tsbuildinfo`; the Windows
+  TypeScript worker had failed on a case-only path comparison after a cancelled
+  build. `npm run build` completes; the only output is the existing Tailwind
+  `::highlight()` pseudo-element warning. Screenshots:
+  `docs/verification/music-mobile-2026-12-12.png` and
+  `docs/verification/music-desktop-2026-12-12.png`.
