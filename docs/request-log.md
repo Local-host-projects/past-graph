@@ -739,3 +739,25 @@ linear sequencer works on at least one mathematics or essay construction.
   `::highlight()` pseudo-element warning. Screenshots:
   `docs/verification/music-mobile-2026-12-12.png` and
   `docs/verification/music-desktop-2026-12-12.png`.
+## 2026-12-13 - Authored wave 1: Government and Literature
+
+- Authored and applied 80 original practice questions: Government 40 and
+  Literature in English 40, all 2025 (therefore free under the generated
+  `is_free` rule). Each subject has eight questions on each of its five topics.
+  The SQL is `supabase/authored-2025-government-literature.sql`; provenance,
+  limits and the review record are in
+  `docs/authored-2025-government-literature.md`.
+- The answer key is balanced at ten A, ten B, ten C and ten D per subject.
+  A deterministic shuffle replaced the first draft's repeating key pattern.
+  Every item has four distinct options, one key and an explanation.
+- Live read-back after the REST upsert: Government 40 rows, Literature 40 rows,
+  questions 1-40 present, topic splits 8/8/8/8/8, key splits 10/10/10/10.
+  `scripts/coverage.mjs --no-write` now reports 4,222 questions, 951 free and
+  six zero-question subjects (Accounting, Agric, Civic, Commerce, CRS,
+  Geography).
+- These are authored practice items, not reconstructed or verbatim JAMB
+  questions. No official paper is claimed. Literature items cover genre,
+  technique and oral tradition, not a prescribed set text.
+- Still open for these two subjects: a browser smoke test that opens the paper
+  and reads an explanation; Literature notes/club linked from the subject page;
+  years other than 2025; and the remaining six subject papers.

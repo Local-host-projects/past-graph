@@ -10,12 +10,35 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## Content wave - eight newer subjects (2026-12-13)
+
+- [x] **Government (REQ-001/002).** 40 authored 2025 questions, eight on each
+      of the five topics, ten per key, all free. Live read-back: 40 rows,
+      topics 8/8/8/8/8, keys A/B/C/D 10 each. Provenance:
+      `docs/authored-2025-government-literature.md`.
+- [x] **Literature in English (REQ-013).** 40 authored 2025 questions across
+      drama, poetry, prose, devices and African/oral literature. Live read-back:
+      40 rows, topics 8/8/8/8/8, keys A/B/C/D 10 each. The notes and club are
+      still not linked from the subject page.
+- [ ] **Accounting + Commerce (REQ-001/002).** Author 40 each, five topics,
+      review keys, apply and read back.
+- [ ] **Geography + CRS (REQ-001/002).** Author 40 each, five topics, review
+      keys, apply and read back.
+- [ ] **Agric + Civic (REQ-001/002).** Author 40 each, five topics, review keys,
+      apply and read back.
+- [ ] **Subject UI smoke.** Open each new paper, answer one question and read
+      the explanation after the UI rebuild.
+- [ ] **Coverage refresh.** Re-run `scripts/coverage.mjs` and update the export
+      once all eight subjects have papers.
+
 ## Curriculum scope (measured, not guessed)
 
-Pulled live from Supabase (REST, 4,142 questions):
+Pulled live from Supabase (REST, 4,142 questions at the 2026-12-11 audit; the
+live total is now 4,222 after wave 1):
 
-- **Subjects (6):** `physics`, `chemistry`, `biology`, `mathematics`, `english`,
-  `economics`.
+- **Original subjects (6):** `physics`, `chemistry`, `biology`, `mathematics`,
+  `english`, `economics`. Wave 1 added `government` (40) and `literature` (40);
+  the remaining six newer subjects are still at zero.
 - **43 topics.** Top counts: `english:lexis-structure`, `biology:systems`,
   `english:oral-forms`, `biology:ecology`, `chemistry:organic`,
   `mathematics:geometry`, `mathematics:statistics`, `english:antonyms-synonyms`,
