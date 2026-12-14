@@ -780,3 +780,22 @@ linear sequencer works on at least one mathematics or essay construction.
   financial-statement construction paper.
 - Still open: the four remaining subject papers, a browser smoke test of the new
   practice papers, and a coverage export refresh once all eight subjects land.
+## 2026-12-14 - Authored wave 3: Geography and CRS
+
+- Authored and applied 80 more original practice questions: Geography 40 and
+  Christian Religious Studies 40, all 2025 and therefore free. Each subject has
+  eight questions on each of its five topics. SQL:
+  `supabase/authored-2025-geography-crs.sql`. Provenance and limits:
+  `docs/authored-2025-geography-crs.md`.
+- Keys are balanced at ten A, ten B, ten C and ten D per subject. Live read-back:
+  40/40 rows, questions 1-40 present, topic splits 8/8/8/8/8, key splits
+  10/10/10/10, four options and a present key on every row, no structural
+  problems.
+- `scripts/coverage.mjs --no-write` now reports 4,382 questions and 1,111 free.
+  Twelve subjects have questions. Two remain at zero: Agric and Civic, covering
+  10 topics.
+- These are authored practice items, not verbatim JAMB questions. CRS items stay
+  with widely taught curriculum material and do not claim to settle disputed
+  doctrine.
+- Still open: the Agric and Civic papers, a browser smoke test of the new
+  practice papers, and a coverage export refresh once all eight subjects land.

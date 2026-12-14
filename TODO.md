@@ -24,8 +24,10 @@ blockers.
       eight per topic, ten per key, all free. Live read-back: 40/40 rows, topic
       splits 8/8/8/8/8, key splits 10/10/10/10, no structural problems.
       Provenance: `docs/authored-2025-accounting-commerce.md`.
-- [ ] **Geography + CRS (REQ-001/002).** Author 40 each, five topics, review
-      keys, apply and read back.
+- [x] **Geography + CRS (REQ-001/002).** 40 authored 2025 questions each, eight
+      per topic, ten per key, all free. Live read-back: 40/40 rows, topic splits
+      8/8/8/8/8, key splits 10/10/10/10, no structural problems. Provenance:
+      `docs/authored-2025-geography-crs.md`.
 - [ ] **Agric + Civic (REQ-001/002).** Author 40 each, five topics, review keys,
       apply and read back.
 - [ ] **Subject UI smoke.** Open each new paper, answer one question and read
@@ -36,12 +38,13 @@ blockers.
 ## Curriculum scope (measured, not guessed)
 
 Pulled live from Supabase (REST, 4,142 questions at the 2026-12-11 audit; the
-live total is now 4,302 after waves 1-2):
+live total is now 4,382 after waves 1-3):
 
 - **Original subjects (6):** `physics`, `chemistry`, `biology`, `mathematics`,
   `english`, `economics`. Wave 1 added `government` (40) and `literature` (40);
-  wave 2 added `accounting` (40) and `commerce` (40). The remaining four newer
-  subjects are still at zero.
+  wave 2 added `accounting` (40) and `commerce` (40); wave 3 added `geography`
+  (40) and `crs` (40). The remaining two newer subjects, Agric and Civic, are
+  still at zero.
 - **43 topics.** Top counts: `english:lexis-structure`, `biology:systems`,
   `english:oral-forms`, `biology:ecology`, `chemistry:organic`,
   `mathematics:geometry`, `mathematics:statistics`, `english:antonyms-synonyms`,
