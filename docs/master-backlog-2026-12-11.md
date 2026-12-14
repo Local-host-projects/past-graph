@@ -84,14 +84,15 @@ finding is that the gaps are not all the same kind:
    way to open the library intentionally. The `ambience` feature flag also does
    not hide the floating player, because `StudyAmbience` never reads the flag.
 
-6. **The catalog promise is still content-bound.** There are 4,382 questions
-   across twelve subjects (Biology 819, Chemistry 824, Economics 106, English
-   780, Mathematics 814, Physics 799, Government 40, Literature 40, Accounting
-   40, Commerce 40, Geography 40, CRS 40), 336 multi-step questions and 1,064
-   steps. The remaining two newer subjects and their 10 topics are seeded but
-   have **zero questions**. “Complete 2000–2025 catalog” is therefore not
-   proven; it needs a subject × year coverage matrix, answer-key verification
-   and authored content, not a new page.
+6. **The catalog promise is still content-bound, but no subject is empty.**
+   There are 4,462 questions across fourteen subjects: the six original subjects
+   hold 4,142, and Government, Literature, Accounting, Commerce, Geography, CRS,
+   Agric and Civic hold 40 each. All 83 topics have connected content, and 80
+   have at least one question; three science topics still have no questions.
+   There are 336 multi-step questions and 1,064 steps. “Complete 2000–2025
+   catalog” is still not proven: the eight newer subjects each have a single
+   2025 paper, there is no year-by-year paper matrix, and answer keys have not
+   all been externally verified.
 
 7. **Pathfinder silently drops subjects it does not know.** `PathfinderApp`
    maps only English, Mathematics, Physics, Chemistry, Biology and Economics,
@@ -290,7 +291,7 @@ mean something.
 
 | REQ | Promise | State | Code / evidence | What remains |
 |---|---|---|---|---|
-| 001 | Complete 2000–2025 catalog, 3D, connected content, Pathfinder, premium, ranked mobile feed | **Partial** | 4,382 questions; 12 subjects; 336 multi; 30 Stage3D builders; year rails | Two subjects have 0 questions; no subject × year coverage proof; answer keys not all re-verified; 3D family spot-checks |
+| 001 | Complete 2000–2025 catalog, 3D, connected content, Pathfinder, premium, ranked mobile feed | **Partial** | 4,462 questions; 14 subjects; 83 topics; 336 multi; 30 Stage3D builders; year rails | Eight subjects have only a 2025 paper; no subject × year coverage proof; answer keys not all externally re-verified; 3D family spot-checks |
 | 002 | Expand beyond sciences; video popups; agent worlds; ambient music; don’t derail deploy/payments | **Partial** | Library, clubs, Mirror, role-play, local labs | Economics world, whiteboard, new-subject content, Stage3D families |
 | 003 | Plausible multistep transitions; wrong picks stay visible with a reason | **Partial** | `lib/step-moves.ts`, `StepScene`; 336 questions / 1,064 steps audited for fallbacks | 335 step sets still rely on generic derivations; English has 0 multi-step questions |
 | 004 | Ledger controls show immediate/deferred/terminal effects; wrong can continue/stop/end | **Done** | `LedgerSim` consequence state machine; continue/defer/terminal paths browser-verified 12 Dec | — |
@@ -327,7 +328,7 @@ mean something.
 | 035 | Two-tier pricing ₦1,500/3 mo, ₦3,000/6 mo | **Blocked** | `lib/plans.ts`, pricing, checkout/verify/webhooks, claims | Run `supabase/pricing-v2.sql`; public HTTPS; Flutterwave test/live; settle-once proof |
 | 036 | USL/JEV role-play API research/integration | **Blocked** | `lib/roleplay-ranker.ts`, `/api/roleplay/rank`, docs | Provider URL/key; USL confirmation; adapter verification |
 | 037 | Monthly Wrapped from Backlog | **Done** | Completed-month aggregation, `?month=`, account card, premium gate | Optional phone pass only |
-| Latest | Authored wave 3: Geography + CRS | **In progress** | 240 live 2025 questions; three provenance notes; coverage now 4,382 | Agric + Civic next; two subjects still at zero; subject UI smoke |
+| Latest | Authored wave 4: Agric + Civic | **In progress** | 320 live 2025 questions; four provenance notes; coverage now 4,462, no empty subject | Subject UI smoke; coverage export refresh; year matrix still open |
 
 ### 2.1 Counts at this audit
 
@@ -338,8 +339,9 @@ mean something.
 - **Blocked:** 7 requests (REQ-015, 018, 023, 029, 030, 035, 036).
 - **Current wave:** Music Room verified (M1–M10, flag off, keyboard, mobile);
   Share v2 article + video flows verified; trust repairs landed. Authored waves
-  1–3 landed: Government, Literature, Accounting, Commerce, Geography and CRS
-  each have 40 live 2025 questions. Next: Agric and Civic, then the Share v2
+  1–4 landed: all eight newer subjects have 40 live 2025 questions and no
+  subject is empty. Next: open each new paper in a browser after the mobile
+  layout rebuild, refresh the coverage export, then the Share v2
   mobile/fallback tail.
 
 ### 2.2 The three rules that keep this honest
@@ -2011,14 +2013,17 @@ within each area, not a claim that everything can ship at once.
 **Asked:** a complete JAMB/UTME catalog from 2000–2025, with real questions,
 connected content, 3D constructions, Pathfinder and a ranked mobile feed.
 
-**Now:** 4,382 seeded practice questions across twelve subjects: Biology 819,
-Chemistry 824, Economics 106, English 780, Mathematics 814, Physics 799,
-Government 40, Literature 40, Accounting 40, Commerce 40, Geography 40 and CRS
-40. There are 336 multi-step questions and 1,064 steps. Two newer subjects are
-seeded but have zero questions. There is no subject × year matrix proving
-coverage. Most existing rows are reconstructed practice; the wave-1 to wave-3
-papers are labelled authored practice, not a claim that every official paper is
-present.
+**Now:** 4,462 seeded practice questions across fourteen subjects. The six
+original subjects hold 4,142 (Biology 819, Chemistry 824, Economics 106, English
+780, Mathematics 814, Physics 799); the eight newer subjects hold 40 each
+(Government, Literature, Accounting, Commerce, Geography, CRS, Agric and Civic).
+All 83 topics have connected content; 80 have questions, while
+`biology/systems`, `chemistry/acids-bases` and `physics/work-energy` still have
+none. There are 336 multi-step questions and 1,064 steps. There is still no
+subject × year matrix proving coverage, and the eight newer subjects each have
+only a 2025 paper. Most existing rows are reconstructed practice; the wave-1 to
+wave-4 papers are labelled authored practice, not a claim that every official
+paper is present.
 
 **Gap:** “complete” is currently a description, not a measured fact. The
 product needs a reproducible coverage report and an honest gap list before it
@@ -2055,37 +2060,39 @@ be a real subject, not a stub.
 **Now:** Government, Literature in English, Geography, Commerce, Financial
 Accounting, Agricultural Science, CRS and Civic Education exist with five
 topics each (40 topics total) via `supabase/curriculum-v2.sql`. Practice lists
-all 14 subjects. Government, Literature, Accounting, Commerce, Geography and CRS
-now each have a 40-question authored 2025 paper, so their data condition for
-opening is met. Agric and Civic still show `SOON` and the honest authoring card;
-their question count is zero, so no paper can open.
+all 14 subjects. All eight newer subjects now have a 40-question authored 2025
+paper, so every subject meets the data condition for opening; none remains at
+zero. Whether the `SOON` badges have disappeared is checked in the rebuilt UI,
+not assumed from the database alone.
 
 **Build**
 
 - [x] Pick the first two subjects by exam demand and author a minimum viable
   paper: 40 objective questions each, spread across all five topics, with four
   options, a key, an explanation, a year, a question number and a topic.
-  Government, Literature, Accounting, Commerce, Geography and CRS are live, 40
-  each, eight per topic and ten per key.
-- [ ] Add the same for the remaining two subjects. Target: at least one full
-  paper per subject before the `SOON` badge is removed.
+  Government, Literature, Accounting, Commerce, Geography, CRS, Agric and Civic
+  are live, 40 each, eight per topic and ten per key.
+- [x] Add the same for the remaining two subjects. Agric and Civic each have 40
+  authored 2025 questions, eight per topic and ten per key. Coverage now shows
+  4,462 questions and no zero-question subjects.
 - [x] Mark each question's provenance honestly: reconstructed practice, source
-  paper, or authored. Waves 1–3 are labelled authored practice in
+  paper, or authored. Waves 1–4 are labelled authored practice in
   `docs/authored-2025-government-literature.md`,
-  `docs/authored-2025-accounting-commerce.md` and
-  `docs/authored-2025-geography-crs.md`; no official paper is claimed.
-- [x] Verify every key against a second pass (see 7.1.6). Waves 1–3 passed an
+  `docs/authored-2025-accounting-commerce.md`,
+  `docs/authored-2025-geography-crs.md` and
+  `docs/authored-2025-agric-civic.md`; no official paper is claimed.
+- [x] Verify every key against a second pass (see 7.1.6). Waves 1–4 passed an
   internal key/explanation read-back and a live structural check; external
   examiner sign-off is not claimed.
 - [x] Add at least one free-shelf sample per topic so a free learner can meet
-  the subject before paying. All 240 wave-1 to wave-3 rows are 2025 and
+  the subject before paying. All 320 wave-1 to wave-4 rows are 2025 and
   therefore free.
 - [ ] Add one article and one video per new subject only when the content is
   real; an empty connection shelf is better than a fake link.
 - [ ] Remove the `SOON` badge only when the paper opens, the count is non-zero,
-  and the subject page has a working practice entry. Government, Literature,
-  Accounting, Commerce, Geography and CRS meet the data condition; Agric and
-  Civic do not.
+  and the subject page has a working practice entry. All eight newer subjects
+  now meet the data condition; the badge is removed only after the rebuilt UI
+  smoke test opens each paper.
 - [x] Literature: build the question bank on drama, poetry, prose, devices and
   African literature.
 - [ ] Literature: connect the *Wounds to Wings* notes and club to the Literature

@@ -760,8 +760,9 @@ linear sequencer works on at least one mathematics or essay construction.
   technique and oral tradition, not a prescribed set text.
 - Still open for these two subjects: a browser smoke test that opens the paper
   and reads an explanation; Literature notes/club linked from the subject page;
-  years other than 2025; and the remaining six subject papers.
-## 2026-12-14 - Authored wave 2: Accounting and Commerce
+  years other than 2025; and the remaining six subject papers
+
+ 2: Accounting and Commerce
 
 - Authored and applied 80 more original practice questions: Financial
   Accounting 40 and Commerce 40, all 2025 and therefore free. Each subject has
@@ -779,8 +780,9 @@ linear sequencer works on at least one mathematics or essay construction.
   Accounting paper is objective single-answer practice, not a full ledger or
   financial-statement construction paper.
 - Still open: the four remaining subject papers, a browser smoke test of the new
-  practice papers, and a coverage export refresh once all eight subjects land.
-## 2026-12-14 - Authored wave 3: Geography and CRS
+  practice papers, and a coverage export refresh once all eight subjects land
+
+ 3: Geography and CRS
 
 - Authored and applied 80 more original practice questions: Geography 40 and
   Christian Religious Studies 40, all 2025 and therefore free. Each subject has
@@ -798,4 +800,24 @@ linear sequencer works on at least one mathematics or essay construction.
   with widely taught curriculum material and do not claim to settle disputed
   doctrine.
 - Still open: the Agric and Civic papers, a browser smoke test of the new
-  practice papers, and a coverage export refresh once all eight subjects land.
+  practice papers, and a coverage export refresh once all eight subjects land
+
+ 4: Agric and Civic
+
+- Authored and applied the final 80 original practice questions: Agricultural
+  Science 40 and Civic Education 40, all 2025 and therefore free. Each subject
+  has eight questions on each of its five topics. SQL:
+  `supabase/authored-2025-agric-civic.sql`. Provenance and limits:
+  `docs/authored-2025-agric-civic.md`.
+- Keys are balanced at ten A, ten B, ten C and ten D per subject. Live read-back:
+  40/40 rows, questions 1-40 present, topic splits 8/8/8/8/8, key splits
+  10/10/10/10, four options and a present key on every row, no structural
+  problems.
+- `scripts/coverage.mjs --no-write` now reports 4,462 questions and 1,191 free
+  across 14 subjects and 83 topics. No subject is empty. All 83 topics have
+  connected content, but three science topics still have no questions:
+  `biology/systems`, `chemistry/acids-bases` and `physics/work-energy`.
+- This completes the eight-subject authored-paper backlog. It does not prove a
+  complete 2000-2025 archive: each newer subject still has only a 2025 paper.
+- Still open: the mobile layout rebuild check, a browser smoke test that opens
+  each new paper and answers a question, and the refreshed coverage export.
