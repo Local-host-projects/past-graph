@@ -761,3 +761,22 @@ linear sequencer works on at least one mathematics or essay construction.
 - Still open for these two subjects: a browser smoke test that opens the paper
   and reads an explanation; Literature notes/club linked from the subject page;
   years other than 2025; and the remaining six subject papers.
+## 2026-12-14 - Authored wave 2: Accounting and Commerce
+
+- Authored and applied 80 more original practice questions: Financial
+  Accounting 40 and Commerce 40, all 2025 and therefore free. Each subject has
+  eight questions on each of its five topics. SQL:
+  `supabase/authored-2025-accounting-commerce.sql`. Provenance, review record
+  and limits: `docs/authored-2025-accounting-commerce.md`.
+- Keys are balanced at ten A, ten B, ten C and ten D per subject. Live read-back
+  after the REST upsert: 40/40 rows, questions 1-40 present, topic splits
+  8/8/8/8/8, key splits 10/10/10/10, four options and a present key on every
+  row, no structural problems.
+- `scripts/coverage.mjs --no-write` now reports 4,302 questions and 1,031 free.
+  Ten subjects have questions. Four remain at zero: Agric, Civic, CRS and
+  Geography, covering 20 topics.
+- These are authored practice items, not verbatim JAMB questions. The
+  Accounting paper is objective single-answer practice, not a full ledger or
+  financial-statement construction paper.
+- Still open: the four remaining subject papers, a browser smoke test of the new
+  practice papers, and a coverage export refresh once all eight subjects land.
