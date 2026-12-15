@@ -96,7 +96,7 @@ export default function AdvisorChat() {
           placeholder={signedIn === false ? "Sign in to ask…" : "Your question"}
           maxLength={800}
           disabled={signedIn === false || busy}
-          className="flex-1 rounded-xl border border-[var(--hairline)] bg-white px-4 py-2.5 text-[14px] outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-xl border border-[var(--hairline)] bg-white px-4 py-2.5 text-[14px] outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-60"
         />
         <button className="btn btn-primary" disabled={busy || !input.trim() || signedIn === false}>
           Ask

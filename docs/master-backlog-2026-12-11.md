@@ -328,7 +328,7 @@ mean something.
 | 035 | Two-tier pricing ₦1,500/3 mo, ₦3,000/6 mo | **Blocked** | `lib/plans.ts`, pricing, checkout/verify/webhooks, claims | Run `supabase/pricing-v2.sql`; public HTTPS; Flutterwave test/live; settle-once proof |
 | 036 | USL/JEV role-play API research/integration | **Blocked** | `lib/roleplay-ranker.ts`, `/api/roleplay/rank`, docs | Provider URL/key; USL confirmation; adapter verification |
 | 037 | Monthly Wrapped from Backlog | **Done** | Completed-month aggregation, `?month=`, account card, premium gate | Optional phone pass only |
-| Latest | Authored wave 4: Agric + Civic | **In progress** | 320 live 2025 questions; four provenance notes; coverage now 4,462, no empty subject | Subject UI smoke; coverage export refresh; year matrix still open |
+| Latest | Authored wave 4 + mobile fit | **Done (scope)** | 320 live 2025 questions in four provenance notes; coverage 4,462, no empty subject; subject UI smoke 8/8; 10 routes fit 390 and 320px | Year matrix (each newer subject has only 2025) still open |
 
 ### 2.1 Counts at this audit
 
@@ -340,9 +340,10 @@ mean something.
 - **Current wave:** Music Room verified (M1–M10, flag off, keyboard, mobile);
   Share v2 article + video flows verified; trust repairs landed. Authored waves
   1–4 landed: all eight newer subjects have 40 live 2025 questions and no
-  subject is empty. Next: open each new paper in a browser after the mobile
-  layout rebuild, refresh the coverage export, then the Share v2
-  mobile/fallback tail.
+  subject is empty. Subject UI smoke passed 8/8 and the mobile layout rebuild
+  passes 10/10 core routes at 390x844 and 320x640
+  (`scripts/smoke-mobile.mjs`); the coverage export is refreshed. Next: the
+  Share v2 mobile/fallback tail and the per-subject year matrix.
 
 ### 2.2 The three rules that keep this honest
 
@@ -2089,10 +2090,13 @@ not assumed from the database alone.
   therefore free.
 - [ ] Add one article and one video per new subject only when the content is
   real; an empty connection shelf is better than a fake link.
-- [ ] Remove the `SOON` badge only when the paper opens, the count is non-zero,
+- [x] Remove the `SOON` badge only when the paper opens, the count is non-zero,
   and the subject page has a working practice entry. All eight newer subjects
-  now meet the data condition; the badge is removed only after the rebuilt UI
-  smoke test opens each paper.
+  meet the condition: live counts are 40 each, the production UI smoke opened
+  every paper (`40` sections, answer picked, EXPLANATION shown) and the
+  practice list at 390x844 shows no `SOON` badges. Evidence:
+  `scripts/smoke-subjects.mjs`, `scripts/smoke-mobile.mjs` and
+  `docs/verification/subject-list-390-2026-12-15.png`.
 - [x] Literature: build the question bank on drama, poetry, prose, devices and
   African literature.
 - [ ] Literature: connect the *Wounds to Wings* notes and club to the Literature

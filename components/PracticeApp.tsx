@@ -221,7 +221,7 @@ export default function PracticeApp() {
     []
   );
 
-  /** subject → one year → 30 questions, straight into the hall. */
+  /** subject → one year → the full paper, straight into the hall. */
   const startPaper = useCallback(
     async (slug: string, y: number, opts?: { open?: boolean; jumpId?: string | null }) => {
       setMode("paper");
@@ -550,7 +550,7 @@ export default function PracticeApp() {
   const tabChips = (
     <div className="flex flex-wrap gap-2">
       {([
-        ["paper", "One paper", "subject → year → 30 questions"],
+        ["paper", "One paper", "subject → year → full paper"],
         ["mock", "Year mock", "one year, four subjects, like the hall"],
         ["wander", "Wander", "a topic deep-pool, builders included"],
       ] as [Mode, string, string][]).map(([m, label, blurb]) => (
@@ -700,9 +700,9 @@ export default function PracticeApp() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>PAST GRAPH — PAPER</p>
-                        <p className="mono text-[15px] font-semibold mt-1">NO&nbsp;{year}-030</p>
+                        <p className="mono text-[15px] font-semibold mt-1">NO&nbsp;{year}-FULL</p>
                       </div>
-                      <span className="sticker sticker-zest" style={{ transform: "rotate(3deg)" }}>30 QUESTIONS</span>
+                      <span className="sticker sticker-zest" style={{ transform: "rotate(3deg)" }}>FULL PAPER</span>
                     </div>
                     <div className="grid grid-cols-3 gap-x-2 gap-y-3 mt-5">
                       {[
@@ -734,7 +734,7 @@ export default function PracticeApp() {
                   </div>
                 )
               ) : (
-                <p className="muted text-[14px] mt-7">Choose a year above — every paper is exactly 30 questions, Worldwide catalog 2000–2025.</p>
+                <p className="muted text-[14px] mt-7">Choose a year above — each paper opens at its full length; the eight newer subjects have 40 questions.</p>
               )}
             </>
             )

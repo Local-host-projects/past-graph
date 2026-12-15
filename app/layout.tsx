@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Logo className="h-5 w-5" />
               <span>© {new Date().getFullYear()} Past Graph. Questions are reconstructed for study.</span>
             </span>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <FlaggedFooterLinks />
               <FooterCreateAccount />
               <a href="/account" className="link-muted">Account</a>

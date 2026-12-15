@@ -145,7 +145,7 @@ export default function Home() {
             </div>
             <p className="mt-3 text-[15.5px] font-semibold">Resolve the launch velocity</p>
             <MathText className="mt-1.5 text-[15px] muted leading-relaxed" text="A ball leaves the ground at 40 m/s, 45°. Split it first: vertical $v_y = v\sin\theta$." />
-            <MathText className="mt-2.5 text-[18px]" text="$v_y = 40 \times 0.707 = 28.3\,\text{m/s}$" />
+            <MathText className="mt-2.5 block overflow-x-auto no-scrollbar text-[18px]" text="$v_y = 40 \times 0.707 = 28.3\,\text{m/s}$" />
             <div className="mt-5 h-2 rounded-full overflow-hidden" style={{ background: "var(--paper-2)", border: "1px solid rgba(32,26,17,0.25)" }}>
               <div className="h-full rounded-full" style={{ width: "60%", background: "var(--zest)" }} />
             </div>

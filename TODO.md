@@ -32,8 +32,19 @@ blockers.
       per topic, ten per key, all free. Live read-back: 40/40 rows, topic splits
       8/8/8/8/8, key splits 10/10/10/10, no structural problems. Provenance:
       `docs/authored-2025-agric-civic.md`.
-- [ ] **Subject UI smoke.** Open each new paper, answer one question and read
-      the explanation after the UI rebuild.
+- [x] **Subject UI smoke.** Opened all eight new papers at 390x844 on the
+      production build: 40 sections each, four options, an answer picked and
+      the EXAMINER'S NOTE explanation shown. Practice list at 390x844 has no
+      `SOON` badges and names all 14 subjects; `/` and `/practice` fit 320px.
+      Script: `scripts/smoke-subjects.mjs`; screenshots:
+      `docs/verification/subject-list-390-2026-12-15.png` and
+      `docs/verification/subject-paper-government-390-2026-12-15.png`.
+- [x] **Mobile horizontal overflow.** Removed horizontal overflow at 390x844
+      and 320x640 on all ten core routes: footer links wrap
+      (`app/layout.tsx`), the homepage equation scrolls inside its card
+      (`app/page.tsx`) and the Advisor input has `min-w-0`
+      (`components/AdvisorChat.tsx`). Reusable check:
+      `scripts/smoke-mobile.mjs`.
 - [x] **Coverage refresh.** Re-ran `scripts/coverage.mjs` after wave 4. The CSV
       and readable snapshot now show 4,462 questions, 1,191 free, 336
       multi-step and 1,064 steps across 14 subjects and 83 topics. No subject is

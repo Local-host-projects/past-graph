@@ -762,7 +762,7 @@ linear sequencer works on at least one mathematics or essay construction.
   and reads an explanation; Literature notes/club linked from the subject page;
   years other than 2025; and the remaining six subject papers
 
- 2: Accounting and Commerce
+## 2026-12-13 - Authored wave 2: Accounting and Commerce
 
 - Authored and applied 80 more original practice questions: Financial
   Accounting 40 and Commerce 40, all 2025 and therefore free. Each subject has
@@ -782,7 +782,7 @@ linear sequencer works on at least one mathematics or essay construction.
 - Still open: the four remaining subject papers, a browser smoke test of the new
   practice papers, and a coverage export refresh once all eight subjects land
 
- 3: Geography and CRS
+## 2026-12-13 - Authored wave 3: Geography and CRS
 
 - Authored and applied 80 more original practice questions: Geography 40 and
   Christian Religious Studies 40, all 2025 and therefore free. Each subject has
@@ -802,7 +802,7 @@ linear sequencer works on at least one mathematics or essay construction.
 - Still open: the Agric and Civic papers, a browser smoke test of the new
   practice papers, and a coverage export refresh once all eight subjects land
 
- 4: Agric and Civic
+## 2026-12-13 - Authored wave 4: Agric and Civic
 
 - Authored and applied the final 80 original practice questions: Agricultural
   Science 40 and Civic Education 40, all 2025 and therefore free. Each subject
@@ -821,3 +821,39 @@ linear sequencer works on at least one mathematics or essay construction.
   complete 2000-2025 archive: each newer subject still has only a 2025 paper.
 - Still open: the mobile layout rebuild check, a browser smoke test that opens
   each new paper and answers a question, and the refreshed coverage export.
+
+## 2026-12-15 - Mobile fit and subject UI smoke
+
+- Request: the mobile layout overflows horizontally a little and does not fit
+  the screen. Three fixes: the footer link row now wraps with `flex-wrap` and
+  centered `gap-y-2` (`app/layout.tsx`); the homepage sample equation sits in a
+  scrollable block so it cannot widen the card (`app/page.tsx`); the Advisor
+  composer input gets `min-w-0` so its flex row fits 320px
+  (`components/AdvisorChat.tsx`).
+- Practice UI copy now tells the truth about paper length: removed the false
+  "30 questions" blurb, "NO year-030" and "30 QUESTIONS" badges, changed the
+  badge to "FULL PAPER" and noted that the eight newer subjects have 40
+  questions (`components/PracticeApp.tsx`).
+- Added `scripts/smoke-mobile.mjs`, a reusable headless-Chrome check that
+  emulates 390x844 and 320x640 phones, loads each route, requires
+  `scrollWidth <= clientWidth`, prints the widest offending elements and can
+  save screenshots. Run: `node scripts/smoke-mobile.mjs --url=http://localhost:3000 --shots=.temp/mobile-final`.
+- Result on the production build: 20/20 checks pass across `/`, `/practice`,
+  `/music`, `/pathfinder`, `/pricing`, `/sims`, `/videos`, `/ask`, `/login`
+  and `/signup`; every route reports client 390/scroll 390 and client 320/
+  scroll 320. The one console line is a benign 404 for Chrome's automatic
+  `/favicon.ico` probe; the app's declared icon is served.
+- Subject UI smoke: on the production build at 390x844 the practice list has
+  no `SOON` badges and names all 14 subjects; each of the eight newer papers
+  opens with 40 sections, four options, an answer can be picked and the
+  EXAMINER'S NOTE explanation is shown (8/8). The reusable script is
+  `scripts/smoke-subjects.mjs`; it also confirms `/` and `/practice` fit
+  320px. Evidence screenshots:
+  `docs/verification/subject-list-390-2026-12-15.png`,
+  `docs/verification/subject-paper-government-390-2026-12-15.png`; mobile:
+  `docs/verification/mobile-home-320-2026-12-15.png`,
+  `docs/verification/mobile-pathfinder-320-2026-12-15.png`,
+  `docs/verification/mobile-practice-390-2026-12-15.png`,
+  `docs/verification/mobile-music-320-2026-12-15.png`.
+- Docs updated: master backlog `SOON` checkbox ticked, Latest/Current wave
+  lines refreshed, TODO subject-smoke and mobile-overflow items ticked.
