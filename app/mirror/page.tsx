@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import MirrorLab from "@/components/mirror/MirrorLab";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Mirror — Past Graph",
-  description:
-    "An artifact and its prose explaining each other: change the shot and the readout settles; edit a sentence and it is checked as a claim.",
-};
-
+/** Old Mirror links keep working; the surface is now Live Document. */
 export default function MirrorPage() {
-  return <MirrorLab />;
+  redirect("/live-document");
 }

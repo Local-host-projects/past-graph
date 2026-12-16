@@ -174,10 +174,10 @@ export const FEATURE_DEFS: readonly FeatureDef[] = [
   },
   {
     id: "mirror",
-    label: "Mirror",
+    label: "Live Document",
     group: "labs",
-    description: "Artifact ↔ readout document with claims, pulls, circle anchors and provenance.",
-    path: "/mirror",
+    description: "Live Document: an interactive artifact and its prose that change each other, with pinned claims, sources, portals and provenance.",
+    path: "/live-document",
     defaultOn: true,
     fresh: true,
   },

@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "/pathfinder", label: "Pathfinder", flag: "pathfinder" },
   { href: "/share", label: "Share", flag: "external-share" },
   { href: "/shares", label: "Study sets", flag: "collab-v2" },
-  { href: "/mirror", label: "Mirror", flag: "mirror" },
+  { href: "/live-document", label: "Live Document", flag: "mirror" },
 ];
 
 /** Top nav entries hide when the owner switches their feature off (REQ-029). */
