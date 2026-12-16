@@ -185,7 +185,7 @@ async function screenshot(name) {
 // 1. Subject list: no SOON badges once the live counts resolve.
 await navigate(`${base}/practice`);
 await waitFor(
-  "performance.getEntriesByType('resource').filter((e) => e.name.includes('questions?select=id&subject_slug')).length >= 14 && document.querySelectorAll('button').length > 12",
+  "performance.getEntriesByType('resource').some((e) => e.name.includes('/api/practice?counts=1')) && ![...document.querySelectorAll('button')].some((b) => /\\bsoon\\b/i.test(b.textContent))",
   "practice subject counts"
 ).catch(async (error) => {
   await screenshot("debug-practice");
@@ -209,6 +209,68 @@ if (listed.scrollWidth > listed.clientWidth + 1) throw new Error(`practice list 
 if (listed.soonButtons.length || listed.soonAria.length) throw new Error(`SOON badges remain: ${[...listed.soonButtons, ...listed.soonAria].join(', ')}`);
 if (listed.missingSubjects.length) throw new Error(`subjects missing from practice list: ${listed.missingSubjects.join(', ')}`);
 await screenshot("practice-list-390");
+
+// 1b. Real click regression for the eight newer subjects:
+//     subject chip -> 2025 -> "Sit this paper" -> questions actually open.
+for (const [slug, name] of subjects) {
+  await navigate(`${base}/practice`);
+  await waitFor(
+    `performance.getEntriesByType('resource').some((e) => e.name.includes('/api/practice?counts=1')) && [...document.querySelectorAll('button')].some((b) => b.textContent.trim() === ${JSON.stringify(name)})`,
+    `${slug} entry screen`
+  );
+  await sleep(300);
+  await page.eval(`(() => {
+    const b = [...document.querySelectorAll('button')].find((x) => x.textContent.replace(/\\s+/g, ' ').trim() === ${JSON.stringify(name)});
+    if (!b) throw new Error('subject button missing: ${name}');
+    b.scrollIntoView({ block: 'center' });
+    b.click();
+  })()`);
+  await waitFor(
+    `[...document.querySelectorAll('button')].some((b) => b.textContent.trim() === '2025')`,
+    `${slug} year rail`
+  );
+  await page.eval(`(() => {
+    const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '2025');
+    if (!b) throw new Error('2025 button missing');
+    b.scrollIntoView({ block: 'center' });
+    b.click();
+  })()`);
+  await waitFor(
+    `[...document.querySelectorAll('button')].some((b) => b.textContent.replace(/\\s+/g, ' ').trim().startsWith('Sit this paper'))`,
+    `${slug} sit button`
+  );
+  await page.eval(`(() => {
+    const b = [...document.querySelectorAll('button')].find((x) => x.textContent.replace(/\\s+/g, ' ').trim().startsWith('Sit this paper'));
+    if (!b) throw new Error('sit button missing');
+    b.scrollIntoView({ block: 'center' });
+    b.click();
+  })()`);
+  await waitFor(
+    `document.querySelectorAll('.reel-section').length >= 40 || !!document.querySelector('[role="alert"]')`,
+    `${slug} clicked paper`,
+    30000
+  );
+  const clicked = await page.eval(`(() => {
+    const alert = document.querySelector('[role="alert"]')?.innerText.replace(/\\s+/g, ' ').trim() ?? '';
+    return {
+      sections: document.querySelectorAll('.reel-section').length,
+      chip: document.querySelector('.reel-chip-top')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+      firstOptions: document.querySelectorAll('.reel-section[data-i="0"] .opt').length,
+      alert,
+    };
+  })()`);
+  if (clicked.sections < 40 || clicked.firstOptions !== 4 || !clicked.chip.includes('/40')) {
+    await screenshot(`click-fail-${slug}-390`);
+    throw new Error(`${slug}: click flow did not open paper: ${JSON.stringify(clicked)}`);
+  }
+  await page.eval(`(() => {
+    const b = [...document.querySelectorAll('.reels button')].find((x) => x.textContent.replace(/\\s+/g, ' ').trim().endsWith('Exit'));
+    if (!b) throw new Error('Exit button missing');
+    b.click();
+  })()`);
+  await sleep(350);
+  console.log(`click ${slug}: ok`, JSON.stringify({ sections: clicked.sections, chip: clicked.chip }));
+}
 
 // 2. Open each paper, answer one question, read the explanation.
 const results = [];

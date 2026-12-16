@@ -88,6 +88,8 @@ export default function PracticeApp() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [emptyNote, setEmptyNote] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const reqSeq = useRef(0);
 
   const [reelsOpen, setReelsOpen] = useState(false);
   const [idx, setIdx] = useState(0);
@@ -143,22 +145,47 @@ export default function PracticeApp() {
   const reelRef = useRef<HTMLDivElement>(null);
   const enteredRef = useRef(false);
 
+  /** server route with a hard timeout; throws instead of resolving to an empty paper */
+  const apiJson = useCallback(async <T,>(url: string, ms = 15000): Promise<T> => {
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      const body = (await res.json().catch(() => ({}))) as T & { error?: string };
+      if (!res.ok) throw new Error(body?.error || `Request failed (${res.status})`);
+      return body as T;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") throw new Error("The paper bank timed out. Check your connection and try again.");
+      throw err instanceof Error ? err : new Error("The paper bank is unreachable.");
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }, []);
+
   useEffect(() => {
     sfxInit();
     (async () => {
-      const { data } = await supabase.from("subjects").select("*").order("name");
-      const merged = mergeSubjects((data as Subject[]) ?? []);
-      setSubjects(merged);
-      setLoading(false);
-      if (merged.length) {
+      let merged: Subject[] = [];
+      let counts: Record<string, number> | null = null;
+      try {
+        const data = await apiJson<{ counts: Record<string, number>; subjects: Subject[] }>("/api/practice?counts=1");
+        merged = mergeSubjects(Array.isArray(data.subjects) ? data.subjects : []);
+        counts = data.counts ?? {};
+      } catch {
+        /* fallback keeps the catalogue readable even if the API route is cold */
+        const { data } = await supabase.from("subjects").select("*").order("name");
+        merged = mergeSubjects((data as Subject[]) ?? []);
         const list = await Promise.all(
           merged.map(async (s) => {
             const { count } = await supabase.from("questions").select("id", { count: "exact", head: true }).eq("subject_slug", s.slug);
-            return [s.slug, (count ?? 0) > 0] as const;
+            return [s.slug, count ?? 0] as const;
           })
         );
-        setHasPaper(Object.fromEntries(list));
+        counts = Object.fromEntries(list);
       }
+      setSubjects(merged);
+      setHasPaper(Object.fromEntries(merged.map((s) => [s.slug, (counts?.[s.slug] ?? 0) > 0])));
+      setLoading(false);
       /* who's asking — the session lives in httpOnly cookies the browser
          client can't see, so identity and premium state both ride /api/me */
       const me = await fetch("/api/me").then((r) => r.json()).catch(() => ({ signedIn: false, premium: false }));
@@ -167,22 +194,18 @@ export default function PracticeApp() {
         setPremium(Boolean((me as { premium?: boolean }).premium));
       }
     })();
-  }, [supabase]);
+  }, [supabase, apiJson]);
 
   /* ---------------- loaders --------------------------------------- */
 
   const fetchPaper = useCallback(
     async (slug: string, y: number) => {
-      const { data } = await supabase
-        .from("questions")
-        .select("*")
-        .eq("subject_slug", slug)
-        .eq("year", y)
-        .order("qnum");
-      const rows = ((data as Question[]) ?? []).sort((a, b) => a.qnum - b.qnum);
-      return rows;
+      const data = await apiJson<{ questions: Question[] }>(
+        `/api/practice?subject=${encodeURIComponent(slug)}&year=${encodeURIComponent(String(y))}`
+      );
+      return ((data.questions as Question[]) ?? []).slice().sort((a, b) => a.qnum - b.qnum);
     },
-    [supabase]
+    [apiJson]
   );
 
   /** answered before? the sheet remembers — through the server, which owns
@@ -224,26 +247,36 @@ export default function PracticeApp() {
   /** subject → one year → the full paper, straight into the hall. */
   const startPaper = useCallback(
     async (slug: string, y: number, opts?: { open?: boolean; jumpId?: string | null }) => {
+      const seq = ++reqSeq.current;
       setMode("paper");
       setSubject(slug);
       setYear(y);
       setIdx(0);
       setEmptyNote(null);
+      setLoadError(null);
       setLoading(true);
-      const rows = await fetchPaper(slug, y);
-      setQuestions(rows);
-      void prefill(rows);
-      setLoading(false);
-      if (!rows.length) {
-        setEmptyNote(`No paper for ${slug} · ${y}. This subject may only live in the graph for now — try Surf inside Wander.`);
-        return;
-      }
-      if (opts?.open) {
-        setReelsOpen(true);
-        const i = opts.jumpId ? rows.findIndex((r) => r.id === opts.jumpId) : -1;
-        const start = i >= 0 ? i : 0;
-        setIdx(start);
-        requestAnimationFrame(() => scrollTo(start));
+      try {
+        const rows = await fetchPaper(slug, y);
+        if (seq !== reqSeq.current) return;
+        setQuestions(rows);
+        void prefill(rows);
+        setLoading(false);
+        if (!rows.length) {
+          setEmptyNote(`No paper for ${slug} · ${y}. This subject may only live in the graph for now — try Surf inside Wander.`);
+          return;
+        }
+        if (opts?.open) {
+          setReelsOpen(true);
+          const i = opts.jumpId ? rows.findIndex((r) => r.id === opts.jumpId) : -1;
+          const start = i >= 0 ? i : 0;
+          setIdx(start);
+          requestAnimationFrame(() => scrollTo(start));
+        }
+      } catch (err) {
+        if (seq !== reqSeq.current) return;
+        setLoading(false);
+        setReelsOpen(false);
+        setLoadError(err instanceof Error ? err.message : "Could not open this paper. Try again.");
       }
     },
     [fetchPaper, prefill]
@@ -252,44 +285,53 @@ export default function PracticeApp() {
   /** a full mock: one year, several subjects, exam-style blocks. */
   const startMock = useCallback(
     async (chosen: string[], y: number, opts?: { open?: boolean; jumpId?: string | null }) => {
+      const seq = ++reqSeq.current;
       setMode("mock");
       setSubject(null);
       setYear(y);
       setIdx(0);
       setEmptyNote(null);
+      setLoadError(null);
       setLoading(true);
-      const { data } = await supabase
-        .from("questions")
-        .select("*")
-        .eq("year", y)
-        .in("subject_slug", chosen);
-      const rows = (data as Question[]) ?? [];
-      // exam-hall honesty: subject block by subject block, qnum ascending inside each.
-      const session: Question[] = [];
-      for (const slug of chosen) {
-        session.push(...rows.filter((r) => r.subject_slug === slug).sort((a, b) => a.qnum - b.qnum));
-      }
-      setQuestions(session);
-      void prefill(session);
-      setLoading(false);
-      if (!session.length) {
-        setEmptyNote("No papers found for that mock yet — pick another year or subject.");
-        return;
-      }
-      if (opts?.open) {
-        setReelsOpen(true);
-        const i = opts.jumpId ? session.findIndex((r) => r.id === opts.jumpId) : -1;
-        const start = i >= 0 ? i : 0;
-        setIdx(start);
-        requestAnimationFrame(() => scrollTo(start));
+      try {
+        const data = await apiJson<{ questions: Question[] }>(
+          `/api/practice?mock=1&year=${encodeURIComponent(String(y))}&subjects=${encodeURIComponent(chosen.join(","))}`
+        );
+        if (seq !== reqSeq.current) return;
+        const rows = (data.questions as Question[]) ?? [];
+        // exam-hall honesty: subject block by subject block, qnum ascending inside each.
+        const session: Question[] = [];
+        for (const slug of chosen) {
+          session.push(...rows.filter((r) => r.subject_slug === slug).sort((a, b) => a.qnum - b.qnum));
+        }
+        setQuestions(session);
+        void prefill(session);
+        setLoading(false);
+        if (!session.length) {
+          setEmptyNote("No papers found for that mock yet — pick another year or subject.");
+          return;
+        }
+        if (opts?.open) {
+          setReelsOpen(true);
+          const i = opts.jumpId ? session.findIndex((r) => r.id === opts.jumpId) : -1;
+          const start = i >= 0 ? i : 0;
+          setIdx(start);
+          requestAnimationFrame(() => scrollTo(start));
+        }
+      } catch (err) {
+        if (seq !== reqSeq.current) return;
+        setLoading(false);
+        setReelsOpen(false);
+        setLoadError(err instanceof Error ? err.message : "Could not assemble this mock. Try again.");
       }
     },
-    [supabase, prefill]
+    [apiJson, prefill]
   );
 
   /** wander by topic across years (or constructive builders only). */
   const pickSubject = useCallback(
     async (slug: string, preTopic?: string) => {
+      const seq = ++reqSeq.current;
       setMode("wander");
       setSubject(slug);
       const t = preTopic ?? "all";
@@ -297,18 +339,25 @@ export default function PracticeApp() {
       setIdx(0);
       setReelsOpen(false);
       setEmptyNote(null);
+      setLoadError(null);
       setLoading(true);
-      const [{ data: ts }, { data: qs }] = await Promise.all([
-        supabase.from("topics").select("*").eq("subject_slug", slug).order("name"),
-        supabase.from("questions").select("*").eq("subject_slug", slug).order("year", { ascending: false }).order("qnum"),
-      ]);
-      setTopics((ts as Topic[]) ?? []);
-      const rows = ((qs as Question[]) ?? []);
-      setQuestions(rows);
-      void prefill(rows);
-      setLoading(false);
+      try {
+        const data = await apiJson<{ topics: Topic[]; questions: Question[] }>(
+          `/api/practice?wander=1&subject=${encodeURIComponent(slug)}`
+        );
+        if (seq !== reqSeq.current) return;
+        setTopics(data.topics ?? []);
+        const rows = data.questions ?? [];
+        setQuestions(rows);
+        void prefill(rows);
+        setLoading(false);
+      } catch (err) {
+        if (seq !== reqSeq.current) return;
+        setLoading(false);
+        setLoadError(err instanceof Error ? err.message : "Could not load this subject. Try again.");
+      }
     },
-    [supabase, prefill]
+    [apiJson, prefill]
   );
 
   /* boot from deep links (the feed deep-links into an exact paper/question) */
@@ -574,7 +623,7 @@ export default function PracticeApp() {
         return (
           <button
             key={y}
-            onClick={() => { setYear(y); onYear(y); }}
+            onClick={() => { setYear(y); setLoadError(null); setEmptyNote(null); onYear(y); }}
             className={`mono text-[12px] font-semibold px-3 py-1.5 rounded-full transition-transform hover:-translate-y-0.5 ${selected === y ? "shadow-sm" : ""}`}
             style={
               selected === y
@@ -654,7 +703,7 @@ export default function PracticeApp() {
       {/* ---- one paper ---- */}
       {mode === "paper" && (
         <div className="mt-8">
-          {subjectChips((slug) => { setSubject(slug); setYear(null); setQuestions([]); setEmptyNote(null); }, subject)}
+          {subjectChips((slug) => { setSubject(slug); setYear(null); setQuestions([]); setEmptyNote(null); setLoadError(null); }, subject)}
           {subject && (
             hasPaper[subject] === false ? (
               <div className="slip p-6 pl-8 mt-7 max-w-2xl">
@@ -692,6 +741,21 @@ export default function PracticeApp() {
               </p>
               {loading ? (
                 <div className="card p-8 mt-6 text-center muted text-[14px]">Pulling the paper…</div>
+              ) : loadError ? (
+                <div className="slip p-6 pl-8 mt-7 max-w-xl" role="alert">
+                  <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--zest-deep)" }}>PAPER DID NOT OPEN</p>
+                  <p className="display text-[24px] mt-1.5">The paper bank didn&apos;t answer.</p>
+                  <p className="muted text-[14px] mt-1.5 leading-relaxed">{loadError}</p>
+                  <div className="mt-4 flex gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      className="btn btn-primary !py-2.5 !px-5"
+                      onClick={() => subject && year && startPaper(subject, year, { open: true })}
+                    >
+                      Try again →
+                    </button>
+                  </div>
+                </div>
               ) : year ? (
                 paperLocked ? (
                   <div className="mt-7">{lockCard}</div>
@@ -786,6 +850,14 @@ export default function PracticeApp() {
           })()}
           {loading ? (
             <div className="card p-8 mt-6 text-center muted text-[14px]">Assembling the mock…</div>
+          ) : loadError ? (
+            <div className="slip p-6 pl-8 mt-7 max-w-xl" role="alert">
+              <p className="display text-[22px]">The mock didn&apos;t open.</p>
+              <p className="muted text-[14px] mt-1.5 leading-relaxed">{loadError}</p>
+              <button type="button" className="btn btn-primary !py-2.5 !px-5 mt-4" onClick={() => year && startMock(mockChosen, year, { open: true })}>
+                Try again →
+              </button>
+            </div>
           ) : emptyNote ? (
             <div className="card p-6 mt-6 text-[14px]">{emptyNote}</div>
           ) : year ? (
@@ -873,6 +945,14 @@ export default function PracticeApp() {
 
               {loading ? (
                 <div className="card p-8 mt-6 text-center muted text-[14px]">Loading the pool…</div>
+              ) : loadError ? (
+                <div className="slip p-6 pl-8 mt-7 max-w-xl" role="alert">
+                  <p className="display text-[22px]">The pool didn&apos;t load.</p>
+                  <p className="muted text-[14px] mt-1.5 leading-relaxed">{loadError}</p>
+                  <button type="button" className="btn btn-primary !py-2.5 !px-5 mt-4" onClick={() => subject && pickSubject(subject, topic)}>
+                    Try again →
+                  </button>
+                </div>
               ) : emptyNote ? (
                 <div className="card p-6 mt-6 text-[14px]">{emptyNote}</div>
               ) : subject && hasPaper[subject] === false ? (
