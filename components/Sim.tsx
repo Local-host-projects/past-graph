@@ -22,7 +22,7 @@ const MODELS = {
 } as const;
 
 const HINTS: Record<Sim["kind"], string> = {
-  projectile: "Drag the cannon to aim — release to fire. The arc is the prediction; the ball is the physics.",
+  projectile: "Drag the cannon to aim — release to fire. The arc is the prediction, the target keeps score, and height, gravity and air resistance are real inputs.",
   wave: "Drag the orange knob up or down for amplitude; stretch the ruler to change wavelength. The frequency readout is real: 340 / λ.",
   ohm: "Drag the cell (V) or the resistor (R). The carriers speed up with current and the lamp answers with light.",
   punnett: "Tap a parent card to cycle its genotype — the grid, the colours and the tally recompute.",

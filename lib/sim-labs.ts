@@ -13,13 +13,14 @@ export type SimLab = {
 
 export const SIM_LABS: Record<Sim["kind"], SimLab> = {
   projectile: {
-    brief: "Three things to prove with the cannon. Tick one when the board has shown it.",
+    brief: "Aim with the cannon handle or the sliders, then release. The board is the proof, not the paragraph.",
     challenges: [
-      "Hit a target on the same level with the smallest launch speed you can find.",
-      "Find two different angles that land at the same range.",
-      "Launch at 45°, then flatten to 20°; explain which range changed and why.",
+      "Hit the target at 140 m with the lowest launch speed you can.",
+      "Set the target to 200 m, then find two angles that both hit it with the same speed.",
+      "Raise the platform to 40 m; explain why the same speed now lands further.",
+      "Turn air resistance on and compare the landing point with the prediction.",
     ],
-    note: "Range peaks at 45° only when launch and landing heights match. Drag or air resistance moves the peak.",
+    note: "Range peaks near 45° only when launch and landing heights match and drag is off. Height, gravity and air resistance all move the best angle.",
   },
   wave: {
     brief: "Use the amplitude handle and the wavelength ruler, not a play button.",

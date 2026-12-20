@@ -219,7 +219,7 @@ for (const { width, height } of widths) {
       if (route.startsWith("/practice")) {
         for (let i = 0; i < 120; i++) {
           const done = await page.eval(
-            "performance.getEntriesByType('resource').filter((e) => e.name.includes('questions?select=id&subject_slug')).length >= 14"
+            "performance.getEntriesByType('resource').some((e) => e.name.includes('/api/practice?counts=1')) && ![...document.querySelectorAll('button')].some((b) => /\\bsoon\\b/i.test(b.textContent))"
           );
           if (done) break;
           await sleep(250);

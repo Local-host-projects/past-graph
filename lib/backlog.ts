@@ -110,6 +110,10 @@ export type BacklogRecap = {
   locked?: boolean;
   month: string;
   monthLabel: string;
+  /** true when the month being viewed is still in progress */
+  isCurrentMonth: boolean;
+  /** true when this is the completed month that just closed */
+  justClosed: boolean;
   totals: {
     minutes: number;
     questions: number;
@@ -140,6 +144,10 @@ export type BacklogRecap = {
     postExamMonths: number;
   };
   recent: ActivityEvent[];
+  /** generated on demand from the real totals above; null when AI is off */
+  ai?: { text: string; model: string; generatedAt: string } | null;
+  aiReady?: boolean;
+  aiError?: string;
   generatedAt: string;
 };
 

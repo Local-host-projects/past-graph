@@ -11,6 +11,7 @@ import MathText from "./MathText";
 import CollabComposer, { type ComposerSource } from "./CollabComposer";
 import CollabResponses from "./CollabResponses";
 import ActivityBeacon from "./ActivityBeacon";
+import CompanionContext from "./CompanionContext";
 import { sfx } from "@/lib/sfx";
 
 declare global {
@@ -89,7 +90,10 @@ export default function VideoStage() {
      the stage is CSS-rotated, never the OS. On an already-wide screen it fills
      the viewport without a redundant turn. */
   const [cinema, setCinema] = useState<"left" | "right" | null>(null);
-  const [cinemaMode, setCinemaMode] = useState<"video" | "split">("split");
+  /* Cinema opens on the pure video. A timed prompt above the frame is the
+     invitation to pull the 60/40 companion out; closing that pane returns to
+     the uninterrupted frame. */
+  const [cinemaMode, setCinemaMode] = useState<"video" | "split">("video");
   const [dur, setDur] = useState(0);
   const [fsAvailable, setFsAvailable] = useState(false);
   const [isFs, setIsFs] = useState(false);
@@ -404,6 +408,7 @@ export default function VideoStage() {
   /* ---- actions ------------------------------------------------------------------ */
   async function openAnnotation(a: Annotation) {
     sfx("open");
+    if (cinema) setCinemaMode("split");
     if (a.kind === "sim" && a.sim_slug) {
       const { data } = await supabase.from("sims").select("*").eq("slug", a.sim_slug).maybeSingle();
       setPanel({ kind: "sim", sim: data as Sim, from: a });
@@ -443,12 +448,20 @@ export default function VideoStage() {
   function enterCinema(side: "left" | "right" = "left") {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
     setCinema(side);
-    setCinemaMode(panel ? "split" : "video");
+    setCinemaMode("video");
+    setPanel(null);
     sfx("open");
   }
 
   function exitCinema() {
     setCinema(null);
+    sfx("tick");
+  }
+
+  /** Close the companion pane and give the whole frame back to the video. */
+  function closeCompanion() {
+    setPanel(null);
+    if (cinema) setCinemaMode("video");
     sfx("tick");
   }
 
@@ -528,6 +541,8 @@ export default function VideoStage() {
   const gated = isPremiumVideo(video.youtube_id) && premium === false;
   const cinemaSplit = Boolean(cinema) && cinemaMode === "split";
   const splitLayout = cinema ? cinemaSplit : wide && Boolean(panel);
+  const simAnnotations = annotations.filter((a) => a.kind === "sim" && a.sim_slug);
+  const firstSim = simAnnotations[0] ?? null;
 
   return (
     <div
@@ -547,7 +562,34 @@ export default function VideoStage() {
         data-mode={cinemaMode}
       >
         {/* main column: player with the note overlaid ON it, then the timestamp trail */}
-        <div className="watch-main min-w-0">
+        <div
+          className={`watch-main min-w-0 ${
+            cinema && cinemaMode === "video" && live && !quiz ? "has-cinema-prompt" : ""
+          }`}
+        >
+          {/* In pure-video cinema, the timed prompt sits ABOVE the frame. Clicking
+              it pulls the 60/40 companion out; dismissing it leaves the film alone. */}
+          {cinema && cinemaMode === "video" && live && !quiz && !gated && (
+            <div className="cinema-prompt" role="status">
+              <div className="cinema-prompt-copy">
+                <span className="cinema-prompt-kicker">
+                  AT {fmt(live.t_start)} · {live.kind === "sim" ? "HANDS-ON" : live.kind === "article" ? "READING" : "NOTE"}
+                </span>
+                <p className="cinema-prompt-title">{live.title}</p>
+              </div>
+              <button type="button" className="cinema-prompt-open" onClick={() => void openAnnotation(live)}>
+                Open beside the video →
+              </button>
+              <button
+                type="button"
+                className="cinema-prompt-x"
+                aria-label="Dismiss this prompt"
+                onClick={() => { setDismissed(live.id); sfx("tick"); }}
+              >
+                ✕
+              </button>
+            </div>
+          )}
           {!gated && (
             <ActivityBeacon
               type="video"
@@ -650,8 +692,9 @@ export default function VideoStage() {
                   </button>
                 </div>
               )}
-              {/* the pop-up lives ON the video — unmissable, never docked under it */}
-              {live && (
+              {/* the pop-up lives ON the video — unmissable, never docked under it.
+                  In cinema it moves above the frame instead. */}
+              {live && !cinema && (
                 <div className="watch-overlay" aria-live="polite">
                   <div className="dock-pill pill-arrive w-full max-w-full">
                     <button className="flex items-center gap-2.5 flex-1 text-left min-w-0" onClick={() => openAnnotation(live)}>
@@ -739,14 +782,35 @@ export default function VideoStage() {
         {/* Cinema's 60/40 companion when no sim/article/note is open yet */}
         {cinemaSplit && !panel && (
           <aside className="watch-side cinema-companion" aria-label="Cinema companion">
-            <div className="slip p-5 pl-8">
+            <div className="slip p-5 pl-8 relative">
+              <button
+                type="button"
+                className="watch-side-close"
+                onClick={closeCompanion}
+                aria-label="Close the companion and return to 100% video"
+              >
+                ✕
+              </button>
               <p className="mono text-[10.5px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>
                 COMPANION · 40%
               </p>
-              <h3 className="display text-[22px] mt-1">Pick the deeper layer</h3>
+              <h3 className="display text-[22px] mt-1">The film, with its world beside it</h3>
               <p className="text-[13px] muted mt-1.5 leading-relaxed">
-                The video keeps playing. Choose a timed note and it opens here, beside the frame.
+                The video keeps playing. Pick a timed layer: a hands-on board, a reading slice, or the real
+                place, person or picture behind the idea.
               </p>
+              {firstSim && (
+                <button
+                  type="button"
+                  className="companion-sim-cta"
+                  onClick={() => void openAnnotation(firstSim)}
+                >
+                  <span className="companion-kicker">HANDS-ON · {fmt(firstSim.t_start)}</span>
+                  <strong>{firstSim.title}</strong>
+                  <span>Open the simulation beside the video →</span>
+                </button>
+              )}
+              <CompanionContext query={`${video.title} ${video.topic_slug.replace(/-/g, " ")}`} kind="note" />
               <div className="mt-3 flex flex-col gap-1.5">
                 {annotations.slice(0, 7).map((a) => (
                   <button
@@ -795,8 +859,12 @@ export default function VideoStage() {
                   {panel.kind === "sim" && <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>SIMULATION</p>}
                   {panel.kind === "article" && <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>ARTICLE</p>}
                 </div>
-                <button className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] shrink-0" onClick={() => setPanel(null)}>
-                  ⟵ Video only
+                <button
+                  className="watch-side-close"
+                  onClick={closeCompanion}
+                  aria-label="Close the companion and return to the video"
+                >
+                  ✕
                 </button>
               </div>
 
@@ -878,6 +946,31 @@ export default function VideoStage() {
                   <p className="text-[12px] muted mt-2">The video keeps playing while you stay here.</p>
                 </div>
               )}
+
+              {firstSim && panel.kind !== "sim" && (
+                <div className="companion-related">
+                  <p className="companion-kicker">MORE HANDS-ON</p>
+                  <button type="button" className="companion-sim-link" onClick={() => void openAnnotation(firstSim)}>
+                    <span className="mono text-[10px] muted">{fmt(firstSim.t_start)}</span>
+                    <span>{firstSim.title}</span>
+                    <span aria-hidden>→</span>
+                  </button>
+                  <a href="/sims" className="companion-links">
+                    <span>Open the whole sims lab →</span>
+                  </a>
+                </div>
+              )}
+
+              <CompanionContext
+                query={`${video.title} ${
+                  panel.kind === "sim"
+                    ? panel.sim?.title ?? ""
+                    : panel.kind === "article"
+                      ? panel.article?.title ?? ""
+                      : panel.note?.title ?? ""
+                }`}
+                kind={panel.kind}
+              />
             </div>
           </aside>
         )}

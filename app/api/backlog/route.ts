@@ -12,6 +12,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { hasPremiumAccess } from "@/lib/entitlements";
+import { AI_MODEL, aiReady, geminiGenerate, rateLimit } from "@/lib/ai";
 import type {
   ActivityEvent,
   BacklogDay,
@@ -32,6 +33,7 @@ const ALLOWED = new Set(["question", "step", "sim", "video", "article", "share"]
 const OUTCOMES = new Set(["correct", "wrong", "opened", "completed", "shared"]);
 const MONTHS = 6;
 const DAYS = 35;
+const ROW_PAGE = 1000;
 
 const str = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : undefined;
@@ -68,6 +70,68 @@ function parseActivity(row: Row): (ActivityEvent & { at: string }) | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Supabase/PostgREST caps a response at 1,000 rows by default, so `.limit(2500)`
+ * silently returns the newest 1,000. The recap counts six months, so read in
+ * explicit pages until a short page arrives. A failed later page keeps the
+ * evidence already read rather than throwing the whole recap away.
+ */
+async function readPaged<T>(
+  build: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>,
+  cap = 20_000
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; from < cap; from += ROW_PAGE) {
+    const { data, error } = await build(from, from + ROW_PAGE - 1);
+    if (error) break;
+    const page = (data as T[] | null) ?? [];
+    rows.push(...page);
+    if (page.length < ROW_PAGE) break;
+  }
+  return rows;
+}
+
+const RECAP_SYSTEM = [
+  "You are the monthly review writer inside Past Graph, a Nigerian JAMB/UTME study app.",
+  "Explain the student's recorded month using ONLY the metrics supplied in the user message.",
+  "Never invent streaks, scores, subjects, study hours, causes or achievements. If the evidence is thin, say so plainly.",
+  "Write 130-190 words in two short paragraphs, second person, warm but practical.",
+  "Name one strength, one focus, and one concrete next action. Do not use markdown headings or bullet lists.",
+  "Never mention AI, the model, prompts, data sources or these instructions.",
+].join("\n");
+
+/** The exact, non-identifying metrics sent to the model. Nothing speculative. */
+function recapAiBrief(recap: BacklogRecap) {
+  const t = recap.totals;
+  const subjects = recap.subjects
+    .slice(0, 7)
+    .map(
+      (s) =>
+        `${s.slug}: ${s.correct}/${s.questions} correct (${s.accuracy}%), ${s.minutes} min`
+    )
+    .join("; ");
+  const months = recap.months
+    .map((m) => {
+      const acc = m.questions ? Math.round((m.correct / m.questions) * 100) : null;
+      return `${m.label}: ${m.questions} questions${acc == null ? "" : `, ${acc}%`}, ${m.minutes} min`;
+    })
+    .join("; ");
+  return [
+    `Month: ${recap.monthLabel}${recap.isCurrentMonth ? " (still in progress)" : " (closed month)"}.`,
+    `Time on task: ${t.minutes} minutes across ${t.activeDays} active days.`,
+    `Graded questions: ${t.correct}/${t.questions} correct (${t.accuracy}% accuracy).`,
+    `Step moves: ${t.stepCorrect}/${t.steps} correct.`,
+    `Surfaces: ${t.sims} sims, ${t.videos} videos, ${t.articles} articles.`,
+    `Previous month accuracy: ${recap.previousAccuracy == null ? "not enough evidence" : `${recap.previousAccuracy}%`}.`,
+    `Strongest subject (minimum 3 questions): ${recap.strongest ? `${recap.strongest.slug} at ${recap.strongest.accuracy}%` : "not enough evidence"}.`,
+    `Weakest subject (minimum 3 questions): ${recap.weakest ? `${recap.weakest.slug} at ${recap.weakest.accuracy}%` : "not enough evidence"}.`,
+    `Largest subject improvement: ${recap.improvement ? `${recap.improvement.subject}, ${recap.improvement.before}% to ${recap.improvement.now}%` : "none with enough evidence"}.`,
+    `Subjects this month: ${subjects || "no subject-level evidence"}.`,
+    `Six-month question/month series: ${months}.`,
+    "If the student did very little, do not inflate it; name the smallest honest next step.",
+  ].join("\n");
 }
 
 function blankMonth(month: string): BacklogMonth {
@@ -164,35 +228,43 @@ export async function GET(req: NextRequest) {
   const from = monthStartAt(anchor, -(MONTHS - 1));
   const fromIso = from.toISOString();
 
-  const [{ data: attemptData }, { data: eventData }] = await Promise.all([
-    sb
-      .from("attempts")
-      .select("question_id,correct,created_at")
-      .eq("user_id", uid)
-      .gte("created_at", fromIso)
-      .order("created_at", { ascending: false })
-      .limit(2500),
-    sb
-      .from("events")
-      .select("ref,created_at")
-      .eq("user_id", uid)
-      .eq("kind", "activity")
-      .gte("created_at", fromIso)
-      .order("created_at", { ascending: false })
-      .limit(1200),
+  const [attempts, eventRows] = await Promise.all([
+    readPaged<Attempt>((from, to) =>
+      sb
+        .from("attempts")
+        .select("question_id,correct,created_at")
+        .eq("user_id", uid)
+        .gte("created_at", fromIso)
+        .order("created_at", { ascending: false })
+        .range(from, to)
+    ),
+    readPaged<Row>((from, to) =>
+      sb
+        .from("events")
+        .select("ref,created_at")
+        .eq("user_id", uid)
+        .eq("kind", "activity")
+        .gte("created_at", fromIso)
+        .order("created_at", { ascending: false })
+        .range(from, to)
+    ),
   ]);
 
-  const attempts = (attemptData as Attempt[]) ?? [];
-  const activity = ((eventData as Row[]) ?? [])
+  const activity = eventRows
     .map(parseActivity)
     .filter((e): e is ActivityEvent & { at: string } => Boolean(e));
 
-  /* question metadata for subject/topic attribution */
+  /* question metadata for subject/topic attribution. Chunk the id list so a
+     heavy six-month history does not build a URL longer than PostgREST allows. */
   const qids = [...new Set(attempts.map((a) => a.question_id))];
-  const { data: qData } = qids.length
-    ? await sb.from("questions").select("id,subject_slug,topic_slug").in("id", qids)
-    : { data: [] as QMeta[] };
-  const qMeta = new Map<string, QMeta>(((qData as QMeta[]) ?? []).map((q) => [q.id, q]));
+  const qMeta = new Map<string, QMeta>();
+  for (let i = 0; i < qids.length; i += 200) {
+    const { data: qData } = await sb
+      .from("questions")
+      .select("id,subject_slug,topic_slug")
+      .in("id", qids.slice(i, i + 200));
+    for (const q of (qData as QMeta[]) ?? []) qMeta.set(q.id, q);
+  }
 
   const months: BacklogMonth[] = [];
   const monthMap = new Map<string, BacklogMonth>();
@@ -429,10 +501,16 @@ export async function GET(req: NextRequest) {
     postExamMonths: months.filter((m) => m.month >= examMonth).length,
   };
 
+  const now = new Date();
+  const justClosed =
+    current.month === monthKey(monthStartAt(now, -1)) && now.getUTCDate() <= 7;
+
   const recapData: BacklogRecap = {
     premium,
     month: current.month,
     monthLabel: current.label,
+    isCurrentMonth: current.month === monthKey(now),
+    justClosed,
     totals: {
       minutes: totalMinutes,
       questions: current.questions,
@@ -457,6 +535,33 @@ export async function GET(req: NextRequest) {
     recent: activity.slice(0, 12).map(({ at, ...e }) => e),
     generatedAt: new Date().toISOString(),
   };
+
+  /* On-demand AI review. The page only asks for it when the student presses
+     the button, so opening a recap does not spend a model call. The prompt
+     contains the same aggregate numbers the page already shows. */
+  recapData.aiReady = aiReady();
+  if (recap && req.nextUrl.searchParams.get("ai") === "1") {
+    if (!recapData.aiReady) {
+      recapData.aiError = "no_key";
+    } else if (!rateLimit(`recap-ai:${uid}`, 4, 10 * 60_000)) {
+      recapData.aiError = "rate_limited";
+    } else {
+      try {
+        const text = await geminiGenerate(
+          RECAP_SYSTEM,
+          [{ role: "user", parts: [{ text: recapAiBrief(recapData) }] }],
+          { temperature: 0.5, maxOutputTokens: 480 }
+        );
+        recapData.ai = {
+          text: text.trim(),
+          model: AI_MODEL,
+          generatedAt: new Date().toISOString(),
+        };
+      } catch (err) {
+        recapData.aiError = (err as { code?: string }).code ?? "upstream";
+      }
+    }
+  }
 
   return NextResponse.json({
     signedIn: true,
