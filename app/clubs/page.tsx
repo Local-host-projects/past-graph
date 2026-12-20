@@ -1,88 +1,43 @@
 import type { Metadata } from "next";
-import { CLUBS, clubStatus } from "@/lib/clubs";
+import ClubsIndex from "@/components/ClubsIndex";
+import { listClubGroups } from "@/lib/clubs-server";
 
-export const metadata: Metadata = {
-  title: "Clubs — read together · Past Graph",
-  description:
-    "Book and article clubs with shared reading windows, section prompts and checkpoint questions. Free and premium circles.",
-};
-
-/* Reading windows are real dates, so the status must be computed at request
-   time rather than frozen into a build. */
 export const dynamic = "force-dynamic";
 
-const STATUS_LABEL = { open: "Open now", upcoming: "Opens soon", closed: "Window closed" } as const;
+export const metadata: Metadata = {
+  title: "Clubs — pick a topic, join the group, race to solve it | Past Graph",
+  description:
+    "Topic clubs built from the question bank. Join a group for a topic, talk in its thread, attach notes and videos, tag questions from the feed, race to solve them and draw on the shared whiteboard.",
+};
 
-export default function ClubsPage() {
+export default async function ClubsPage() {
+  const { groups, source } = await listClubGroups();
+  const totalQuestions = groups.reduce((n, g) => n + g.count, 0);
+  const totalTopics = groups.length;
+
   return (
-    <div className="clubs-page">
-      <header className="clubs-head">
-        <p className="clubs-kicker">PAST GRAPH · CLUBS</p>
-        <h1 className="display">Read together, answer together</h1>
-        <p className="clubs-sub">
-          A book club is not a reading list with a badge. Each circle has a shared text, a real reading
-          window, section prompts and checkpoint questions pulled from the same topic. Mark passages,
-          leave margin notes, and bring the questions back to the discussion.
+    <div className="cg-page">
+      <header className="cg-head">
+        <p className="cg-kicker">Past Graph · Clubs</p>
+        <h1 className="cg-title">Pick a topic. Join its group. Race to solve it.</h1>
+        <p className="cg-sub">
+          Every group starts from real questions in the bank. Join the thread, attach a note, video or question,
+          tag questions from the feed into the group, then race to solve them on the board.
         </p>
+        <div className="cg-stats" aria-label="Club totals">
+          <span><strong>{totalTopics}</strong> topic groups</span>
+          <span><strong>{totalQuestions.toLocaleString()}</strong> questions</span>
+          <span><strong>4</strong> tools in every group</span>
+        </div>
       </header>
 
-      <section className="clubs-grid" aria-label="Club catalogue">
-        {CLUBS.map((club) => {
-          const status = clubStatus(club);
-          return (
-            <a
-              key={club.slug}
-              href={`/clubs/${club.slug}`}
-              className="club-card"
-              data-locked={club.premium ? "1" : "0"}
-              data-status={status}
-            >
-              <div className="club-card-top">
-                <span className="club-kicker">{club.kicker}</span>
-                <span className={club.premium ? "club-badge is-premium" : "club-badge is-free"}>
-                  {club.premium ? "Premium" : "Free"}
-                </span>
-              </div>
-              <h2 className="club-card-title">{club.title}</h2>
-              <p className="club-card-desc">{club.description}</p>
-              <div className="club-card-meta">
-                <span>{club.window.label}</span>
-                <span>{club.window.weeks} weeks</span>
-                <span>{club.sections.length} sections</span>
-              </div>
-              <div className="club-card-foot">
-                <span className="club-card-status" data-status={status}>
-                  <i aria-hidden="true" /> {STATUS_LABEL[status]}
-                </span>
-                <span className="club-card-open">Open the circle →</span>
-              </div>
-            </a>
-          );
-        })}
-      </section>
+      {source === "fallback" ? (
+        <p className="cg-notice" role="status">
+          The question bank is slow to respond, so this is a starter list of topics. Opening a group still reads live questions.
+        </p>
+      ) : null}
 
-      <section className="clubs-how" aria-label="How a club works">
-        <div>
-          <p className="clubs-how-n">01</p>
-          <h2>Read inside the window</h2>
-          <p>The text and section prompts sit on the same page, so the reading and the discussion stay together.</p>
-        </div>
-        <div>
-          <p className="clubs-how-n">02</p>
-          <h2>Mark what matters</h2>
-          <p>Select any sentence to highlight it or leave a margin note. Notes stay on the device you read on.</p>
-        </div>
-        <div>
-          <p className="clubs-how-n">03</p>
-          <h2>Answer the checkpoint</h2>
-          <p>Each section has a question from the same topic. Your pick is saved to the Backlog when signed in.</p>
-        </div>
-      </section>
-
-      <p className="clubs-note">
-        Literature circles use original Past Graph study notes. No passage from a set text is reproduced,
-        and the season is stated on every literature page.
-      </p>
+      <ClubsIndex groups={groups} />
     </div>
   );
 }

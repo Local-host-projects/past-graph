@@ -7,6 +7,7 @@ import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
 import type { PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
 import ContentPreview from "./ContentPreview";
+import FeedTagClub from "./FeedTagClub";
 import VideoDeck, { type DeckClip, type DeckVideo } from "./VideoDeck";
 
 /* clips: annotation slices surfaced by the ranker so a video slide reads
@@ -378,6 +379,16 @@ export default function FeedApp() {
         <span className="pulse-dot" style={{ width: 6, height: 6, borderRadius: 99, background: "var(--zest)", display: "inline-block" }} />
         {it.reason ?? "picked for your walk"}
       </p>
+      {it.type === "question" && it.id ? (
+        <div className="mt-1.5 flex items-center gap-2 flex-wrap">
+          <FeedTagClub
+            questionId={it.id}
+            subject={it.subject_slug}
+            topic={it.topic_slug}
+            stem={it.stem}
+          />
+        </div>
+      ) : null}
     </div>
   );
 
