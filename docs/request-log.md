@@ -934,7 +934,7 @@ linear sequencer works on at least one mathematics or essay construction.
   PostgREST. `lib/curriculum.ts` `NEW_SUBJECTS` fallback now lists 20 topics
   per newer subject. Snapshot `supabase/topics-expansion-2026-12-20.sql`.
   `scripts/coverage.mjs` regenerated `docs/coverage-2026-12-11.md`/`.csv`
-  (657 data rows): 14 subjects, 280 topics, 5,263 questions (1,992 free;
+  (658 data rows): 14 subjects, 280 topics, 5,263 questions (1,992 free;
   349 multi-step, 1,113 steps), 31 articles, 51 videos, 6 sims, 0 topics with
   zero questions, 0 topics with no connected content. No filler and no
   fabricated sources; public libraries were not needed for original practice

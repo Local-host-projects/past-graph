@@ -26,7 +26,7 @@ blockers.
       Civic, Commerce, CRS, Agric and Literature +1 each. Snapshot:
       `supabase/multistep-expansion-2026-12-21.sql`.
 - [x] **Coverage proof refreshed.** `docs/coverage-2026-12-11.md` and
-      `docs/coverage-2026-12-11.csv` (657 rows) regenerated from the live
+      `docs/coverage-2026-12-11.csv` (658 rows) regenerated from the live
       database at `2026-12-21T20:16:25Z`: 280 topics, 5,263 Qs, 1,992 free,
       349 multi, 1,113 steps, 31 articles, 51 videos, 6 sims, 0 empty topics.
       Years: core five 2000–2025 (26 each), Economics 2021–2025, eight newer

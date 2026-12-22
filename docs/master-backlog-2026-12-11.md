@@ -3668,7 +3668,7 @@ Chrome. Evidence screenshots were copied to `docs/verification/` with the
   5,263 questions (1,992 free; 349 multi-step with 1,113 steps), 31 articles,
   51 videos and 6 sims; every topic has at least one question and connected
   content. Snapshot `supabase/topics-expansion-2026-12-20.sql`; coverage export
-  regenerated (`docs/coverage-2026-12-11.md` / `.csv`, 657 data rows).
+  regenerated (`docs/coverage-2026-12-11.md` / `.csv`, 658 data rows).
 - **Multi-step expansion, Government first.** 13 further `kind='multi'`
   questions across 10 subjects (`scripts/multistep/*.mjs`,
   `scripts/apply-multistep.mjs`), with Government +4 (institutions, elections,
