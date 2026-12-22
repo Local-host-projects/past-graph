@@ -14,6 +14,7 @@ const tabs = [
 
 const moreLinks: { href: string; label: string; note: string; flag?: string }[] = [
   { href: "/music", label: "Music room", note: "43 local MP3s: 30 classical, 13 jazz", flag: "ambience" },
+  { href: "/steps", label: "Step feed", note: "Multi-step trails and branching role-play worlds", flag: "feed" },
   { href: "/clubs", label: "Clubs", note: "Shared texts and reading windows", flag: "clubs" },
   { href: "/sims", label: "Sims lab", note: "Interactive boards", flag: "sims" },
   { href: "/pathfinder", label: "Pathfinder", note: "Your JAMB combination", flag: "pathfinder" },

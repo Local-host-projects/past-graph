@@ -5,6 +5,7 @@ import { useFeatureFlags } from "@/lib/use-features";
 const NAV_LINKS = [
   { href: "/practice", label: "Practice", flag: "practice" },
   { href: "/feed", label: "Feed", flag: "feed" },
+  { href: "/steps", label: "Step feed", flag: "feed" },
   { href: "/videos", label: "Videos", flag: "videos" },
   { href: "/articles", label: "Articles", flag: "articles" },
   { href: "/music", label: "Music", flag: "ambience" },
