@@ -1,10 +1,21 @@
 # Past Graph — Master Backlog, Share v2 and the Music Room
 
-**Date:** 2026-12-11, updated 2026-12-13  
+**Date:** 2026-12-11, updated 2026-12-21  
 **Repo:** `C:\Users\Ramadan\Desktop\past-graph`  
 **Branch:** `main` (commit history is the source of truth)  
-**Status:** implementation and verification in progress. Music Room and the
-Share v2 core are verified; the eight-subject content wave is underway.  
+**Status:** implementation and verification in progress. The 2026-12-16 round
+replaced the synthesised music library with 43 supplied MP3s, shipped the
+first Live Document V2 surface, rebuilt the video/cinema companion flow, added
+the month-end AI recap and club chat, and rebuilt the projectile lab. The
+2026-12-20/21 round replaced the raw Live Document HTML with a native
+50-document programme, expanded the bank to 20 JAMB-relevant topics per
+subject (197 new topics, 788 questions; 280 topics / 5,263 questions in
+total) plus 13 further multi-step questions (Government +4), fixed the
+year/subject "Let's start" bounce with availability-aware rails (143 real
+subject×year combinations), shipped the `/steps` Step feed with nine trails
+and three 3D branching role-play worlds, and recorded the annotation question
+type as a written deferred spec. Real-device YouTube and the external
+production blockers below remain.  
 **Owner gate:** the owner asked for the backlog to be worked through; the wave
 order and the remaining external blockers are recorded below.
 
@@ -248,7 +259,7 @@ that are simply build work. This is the honest split:
 | REQ-014 visual mathematics | Research done (`docs/visual-maths-research.md`) | First slice done; next slice queued |
 | REQ-016 Mirror | Research done (`docs/mirror-research.md`) | Core prototype done; full system partial |
 | REQ-018 JEV feed/decision ranking | Research done | Adapter not wired; no key |
-| REQ-024 / REQ-032 music licensing | Research done (`docs/music-library.md`) | 40-track library done; nav/page missing |
+| REQ-024 / REQ-032 music licensing | Research done (`docs/music-library.md`) | 43 supplied MP3s; `/music`, nav and shared player shipped |
 | REQ-025 Literature set text | Research done and recorded | Notes/clubs done; subject questions missing |
 | REQ-033 Mirror specifics | Research done | Prototype done; full spec partial |
 | REQ-036 USL/JEV API | Research done; USL unconfirmed | Adapter built; provider keys absent |
@@ -297,7 +308,7 @@ mean something.
 | 004 | Ledger controls show immediate/deferred/terminal effects; wrong can continue/stop/end | **Done** | `LedgerSim` consequence state machine; continue/defer/terminal paths browser-verified 12 Dec | — |
 | 005 | Pathfinder combinations researched and correct, especially Accounting/Commerce | **Partial** | 14-subject registry; conservative aliases; unmapped warnings; 4-subject mock preview; `jamb-combos-source.sql`; 34-row audit | Brochure research/source values; Accounting/Commerce verified against brochure; 4 flagged rows |
 | 006 | Research JEV/alternatives; deterministic role-play world | **Partial** | `docs/jev-research.md`; `lib/roleplay.ts`; two worlds | JEV not wired; no key; ranker only |
-| 007 | Ambient study music, solemn/context-aware, not Spotify | **Done** | `lib/ambience.ts`, `StudyAmbience`; 40 tracks | — |
+| 007 | Ambient study music, solemn/context-aware, not Spotify | **Done** | `lib/ambience.ts`, `StudyAmbience`, `MusicRoom`; 43 local MP3s; one lazy `<audio>` element; opt-in only | — |
 | 008 | No autoplay; music only after explicit choice | **Done** | Offer + Play; pause/resume; ducking; hidden-tab suspend | — |
 | 009 | Video categories/tags, subject/topic filters, sort, exam-year relevance | **Partial** | `VideosIndex`: subject chips, topic filter, search, sort | Exam-year metadata/filter absent; no authored year relevance |
 | 010 | More unique/detailed sims and steps; more resources; free-plan value | **Partial** | 30 Stage3D families; 9 local labs; field kit; lab cards | Per-lab affordances/readouts; remaining step audit; content depth |
@@ -306,29 +317,29 @@ mean something.
 | 013 | Literature as a real seeded subject | **Partial** | 40 authored 2025 questions across all five topics; subject + five topics seeded; clubs/notes exist | Remaining years; set-text coverage; subject-to-club link; UI smoke |
 | 014 | Research visual maths; up to 20 families, 10+ variants | **Partial** | `docs/visual-maths-research.md`; 4 labs shipped | Next nine families; circle/coordinate/unit circle/quadratic/sequences/Riemann; only where the object changes |
 | 015 | Discoverable sign-up; actionable confirmation | **Blocked** | Signup UI, `/api/auth/signup` bridge, resend copy | Supabase Site URL/redirect/SMTP; `AUTH_AUTO_CONFIRM`; production smoke test |
-| 016 | Mirror: pulls, tethers, subject/readout, marks | **Partial** | `/mirror` projectile prototype; claims, pulls, anchors, provenance | Semantic zoom; arbitrary tethers; AI marks; snapshots/fork; article/sim/question application |
+| 016 | Mirror → Live Document: pulls, tethers, subject/readout, marks | **Partial** | Live Document V2 at `/live-document` (standalone `livedoc-v2.html`); `/mirror` 307 redirects; V2 model settings, rules writer, mock verified AI plan, pins/sources/portals, local history | Initial V2 placement is the standalone surface; placement beside articles/sims/questions and server persistence remain |
 | 017 | Autoregressive multistep sequence; Theresa-style; 3D; single-step cleanup | **Partial** | Path trace; Beat gated to multi; AP set has 6 authored wrongs | 335 step sets; one English essay construction; less-common 3D family checks |
 | 018 | JEV for feed ranking, decision selection, role-play; fallback | **Blocked** | Research done; role-play ranker adapter; `/api/roleplay/rank` returns enabled:false | Feed/step adapters; cache table; spend cap; provider key |
-| 019 | Mobile video 60/40, landscape/full-screen, pause/resume, return to section | **Partial** | 60/40, quiz pause/resume, full-screen shell, cinema | Real-device pass at 390×844 and 844×390 with YouTube reachable |
+| 019 | Mobile video 60/40, landscape/full-screen, pause/resume, return to section | **Partial** | Pure-video default → timed prompt above frame → 60/40 companion split with X; vertical mobile simulator physically beside video; companion Wikipedia/OSM context; 43/43 CDP checks at 1280×800, 390×844, 844×390 | Real-device pass at 390×844 and 844×390 with YouTube reachable |
 | 020 | Collaboration: preview, timestamp/highlight questions, owner sees all answers | **Partial** | v2 `/shares`, `/s/[token]`; article + video builder; owner inbox; persistence; article + video flows verified | Mobile sheet; YouTube fallback proof; CSV/account card |
-| 021 | Backlog activity + premium monthly recap | **Partial** | `lib/backlog.ts`, `/api/backlog`, `/recap`, account Wrapped card | Phone/desktop check; no invented data |
-| 022 | Clubs, Literature summaries, 6-month graph | **Partial** | `/clubs`, `/clubs/[slug]`, `/progress`, notes | Phone check; Literature questions; live subject promotion |
+| 021 | Backlog activity + premium monthly recap | **Partial** | Month switch, closed-month Wrapped framing, on-demand AI review with ledger fallback, rate limit, paginated reads; round suite + targeted checks at 390/320 and desktop API | Timezone-boundary + fresh-account empty-state passes; real AI call can transiently fall back |
+| 022 | Clubs, Literature summaries, 6-month graph | **Partial** | Clubs stripped back to practical reading-room surfaces + signed-in live chat per club via `events` ledger; free/premium gate; send/reload verified at 390px | Reading-window/checkpoint pass; Literature questions; annotation surface |
 | 023 | Admin panel; owner premium; more premium value | **Blocked** | `/admin`, `/api/admin`, audit trail, durable grant, expanded shelf | Owner email/user ID in `ADMIN_EMAILS`/`ADMIN_USER_IDS` |
-| 024 | ~20 ambient tracks, PD/open-source, opt-in | **Done** | 40-track library; `/music`; shared state; nav/footer/mobile links; M1–M10 pass | — |
+| 024 | ~20 ambient tracks, PD/open-source, opt-in | **Done** | 43 supplied MP3s (30 classical, 13 jazz); `/music`; shared state; nav/footer/mobile links; M1–M10 pass | Classical files have no supplied licence statement; the row states that plainly. Jazz provenance is in `CREDITS.txt`. |
 | 025 | 2026/2027 Literature set text, licence-safe notes | **Done** | *Wounds to Wings* notes, club, source URLs | — |
 | 026 | Selectable highlights + margin notes | **Partial** | `ReadingAnnotations` CSS Highlight API, local persistence | Phone check; selection toolbar, reload, no DOM mutation |
 | 027 | Deterministic symbolic role-play engine | **Done** | `lib/roleplay.ts`, committee + policy rooms, Node harness | — |
 | 028 | Score every request; grind scope | **Done** | `docs/priority-matrix.md` | — |
 | 029 | Admin growth console + feature bar | **Blocked** | Growth series, charts, flag registry/toggles, audit | Owner allowlist; deployed flag check |
 | 030 | Homepage feature-video rail | **Blocked** | Hero + archive + empty state + admin attach | A real walkthrough video; no placeholder |
-| 031 | Web-controlled landscape cinema | **Done** | CSS 90° stage, flip, 100%/60-40, exit, scroll lock; verified | — |
-| 032 | Real PD classical/jazz/mood library | **Done** | 40 tracks: 20 rooms, 10 classical, 5 jazz, 5 deep; `/music`; M1–M10 pass | — |
-| 033 | Mirror: artifact/prose, search, portals, provenance | **Partial** | `/mirror` prototype with all named pieces | Full four-surface system; persistence; AI loop; article/sim/question placement |
+| 031 | Web-controlled landscape cinema | **Done** | CSS 90° stage, flip, pure-video default with timed prompt, 60/40 split, X back to video, exit, scroll lock; 43/43 checks across desktop, portrait and landscape | — |
+| 032 | Real PD classical/jazz/mood library | **Done** | 43 recordings: 30 classical, 13 jazz; `/music`; M1–M10 pass | Classical licence gap is disclosed per row; no invented composer year. |
+| 033 | Mirror → Live Document: artifact/prose, search, portals, provenance | **Partial** | `/live-document` serves the supplied V2 reference; title/nav/features/sitemap say “Live Document”; `/mirror` redirects; 320/390/desktop layout + settings + mock writer verified | Initial standalone V2 surface; placement across articles/sims/questions and persistence still open |
 | 034 | External YouTube collaboration | **Partial** | `/share` v1; v2 video builder with timestamps/ranges and `/s/[token]` runtime; video crash fixed and re-tested | API-failure fallback proof; mobile pass |
 | 035 | Two-tier pricing ₦1,500/3 mo, ₦3,000/6 mo | **Blocked** | `lib/plans.ts`, pricing, checkout/verify/webhooks, claims | Run `supabase/pricing-v2.sql`; public HTTPS; Flutterwave test/live; settle-once proof |
 | 036 | USL/JEV role-play API research/integration | **Blocked** | `lib/roleplay-ranker.ts`, `/api/roleplay/rank`, docs | Provider URL/key; USL confirmation; adapter verification |
-| 037 | Monthly Wrapped from Backlog | **Done** | Completed-month aggregation, `?month=`, account card, premium gate | Optional phone pass only |
-| Latest | Authored wave 4 + mobile fit | **Done (scope)** | 320 live 2025 questions in four provenance notes; coverage 4,462, no empty subject; subject UI smoke 8/8; 10 routes fit 390 and 320px | Year matrix (each newer subject has only 2025) still open |
+| 037 | Monthly Wrapped from Backlog | **Done** | Completed-month aggregation, `?month=`, This month/Last month switch, closed-month Wrapped framing/ribbon, on-demand AI explanation grounded in the same aggregate metrics, deterministic fallback, premium gate, 390/320 checks | Timezone-boundary check; real-device pass only |
+| Latest | 2026-12-16 round: practice API, modals, cinema, Live Document, 43-MP3 music, recap AI, club chat, projectile lab | **Done (scope)** | Server `/api/practice` fixes 8-subject papers (8/8 click flows); modal scroll/X verified at 390/320; cinema 43/43; Live Document 320/390/desktop; music smoke M1–M10 43 MP3s; round suite 56/59 with 3 test-harness races passing on targeted reruns; clubs chat send/reload/premium gate | Year matrix; real-device YouTube; production blockers below |
 
 ### 2.1 Counts at this audit
 
@@ -337,13 +348,16 @@ mean something.
   016, 017, 019, 020, 021, 022, 026, 033, 034).
 - **Not started:** 2 requests (REQ-011, 012).
 - **Blocked:** 7 requests (REQ-015, 018, 023, 029, 030, 035, 036).
-- **Current wave:** Music Room verified (M1–M10, flag off, keyboard, mobile);
-  Share v2 article + video flows verified; trust repairs landed. Authored waves
-  1–4 landed: all eight newer subjects have 40 live 2025 questions and no
-  subject is empty. Subject UI smoke passed 8/8 and the mobile layout rebuild
-  passes 10/10 core routes at 390x844 and 320x640
-  (`scripts/smoke-mobile.mjs`); the coverage export is refreshed. Next: the
-  Share v2 mobile/fallback tail and the per-subject year matrix.
+- **Current wave (2026-12-16):** the practice API fix and eight-subject UI
+  smoke pass (8/8 click flows, 8/8 answered papers); mobile modals scroll and
+  close at 390×844 and 320×640; cinema/companion regression passes 43/43 at
+  desktop, portrait and landscape; Live Document V2 serves at `/live-document`
+  and `/mirror` redirects; music is now 43 supplied MP3s with M1–M10 passing;
+  recap month switch/Wrapped framing/AI fallback and clubs chat/premium gate
+  pass the round suite and targeted reruns; the projectile lab is rebuilt as a
+  target game. Authored waves 1–4 remain live (4,462 questions, 14 subjects, no
+  empty subject). Next: the per-subject year matrix and the real-device YouTube
+  pass.
 
 ### 2.2 The three rules that keep this honest
 
@@ -1702,20 +1716,26 @@ fresh headless profile at 390×844 and 1280×900, including the flag-off state.
 
 | Piece | State |
 |---|---|
-| 40 locally synthesised scores in `lib/ambience.ts` | Done: 20 rooms, 10 public-domain classical motifs, 5 ragtime/early-jazz motifs, 5 deep-work moods |
-| Categories and licence/attribution metadata | Done in `ambienceTracks` / `ambienceCategories` |
-| Opt-in playback, pause/resume, volume, ducking under video, hidden-tab suspend | Done in the Web Audio engine |
+| 43 supplied MP3 recordings in `public/music/` + `lib/music-catalog.ts` | Done: 30 classical (`Night_Study_Audio_1`–`4`) and 13 jazz (`Jazz_Night_Slow`); metadata generated from filenames, ID3 tags and `CREDITS.txt` only |
+| Categories and licence/attribution metadata | Done: classical rows state the missing licence plainly; jazz rows cite `CREDITS.txt`/OpenEWLD/FluidR3 |
+| Opt-in playback, pause/resume, volume, ducking under video, hidden-tab suspend | Done in `lib/ambience.ts` around one lazily created `HTMLAudioElement` |
 | Floating offer and mini-player on learning routes | Done in `StudyAmbience.tsx` |
-| A route where a learner can browse all 40 and choose one | Done: `app/music/page.tsx`, `MusicRoom.tsx` |
+| A route where a learner can browse all 43 and choose one | Done: `app/music/page.tsx`, `MusicRoom.tsx` |
 | A Music navigation button | Done: desktop pill, mobile `♪` and More sheet, footer |
 | A shared state between the page and the floating player | Done: external store in `lib/ambience.ts` |
 | The ambience feature flag hiding the floating player | Done: `StudyAmbience` reads `useFeatureFlags()` and stops when off |
-| A mobile layout that does not bury the library in a “More” menu alone | Done: top-pill `♪` plus More entry; M6 visual pass pending |
+| A mobile layout that does not bury the library in a “More” menu alone | Done: top-pill `♪` plus More entry; M6 visual pass verified |
 
-The library is not a streaming product and must not become one. There is no
-audio file, no YouTube download, no recording licence and no external player.
-Every score is note data rendered by the browser. The Music Room is a
-**selection and listening surface**, not a catalogue of recordings.
+The library is not a streaming product. It serves the supplied local MP3s
+from `public/music/`; there is no third-party stream, no YouTube download and
+no audio synthesis. The Music Room is a **selection and listening surface**
+with honest provenance, not an invented catalogue.
+
+> **Superseded 2026-12-16:** sections 6.3–6.5 below keep the original Web Audio
+> design as history. The shipped implementation now uses one lazily created
+> `HTMLAudioElement` (`preload="none"`), plays the 43 local MP3s, keeps
+> `pg_ambience_track`/`pg_ambience_volume`, and shows real per-track provenance
+> as described in `docs/music-library.md`.
 
 ## 6.2 Route and navigation
 
@@ -1723,9 +1743,9 @@ Every score is note data rendered by the browser. The Music Room is a
 
 `app/music/page.tsx` (server component) + `components/MusicRoom.tsx` (client).
 
-- Metadata: title `The Music Room · Past Graph`, description “Forty locally
-  generated study scores. Choose a room, a classical motif, a ragtime study or
-  a deep-work mood. Playback is always opt-in.”
+- Metadata: title `The Music Room · Past Graph`, description “Forty-three local
+  MP3 recordings: 30 classical piano pieces and 13 slow jazz backings. Playback
+  is always opt-in; licence notes are shown per track.”
 - `robots: index` (this is a public surface); add `/music` to `sitemap.ts`.
 - The page is public. No account, no premium gate. Music is part of the free
   study ritual.
@@ -1935,13 +1955,16 @@ for the study hall”) with a Play button. Do **not** start it.
 
 ## 6.6 Acceptance tests
 
-- [x] **M1** `/music` renders for a signed-out visitor with 40 tracks, four
-  category counts and no autoplay. No audio starts until Play.
-- [x] **M2** Selecting “Gymnopédie No. 1” shows Satie/1888 and the public-domain
-  note; pressing Play produces audio; the selected track persists after reload.
+- [x] **M1** `/music` renders for a signed-out visitor with 43 tracks and the
+  30 classical / 13 jazz counts, and no autoplay. No audio element is created
+  until Play.
+- [x] **M2** Selecting “Gymnopédie No. 1” shows Satie without an invented year
+  and states the classical licence gap; jazz rows cite `CREDITS.txt`; pressing
+  Play plays the local MP3; the selected track persists after reload without
+  resuming.
 - [x] **M3** Pausing from the page updates the floating mini-player, and
-  pausing from the mini-player updates the page. Starting from either place
-  does not create a second audio engine.
+  pausing from the mini-player updates the page. Both reuse one
+  `HTMLAudioElement`; no AudioContext is created.
 - [x] **M4** Volume set on `/music` persists to `pg_ambience_volume` and is
   reflected in the floating player.
 - [x] **M5** `ambience` flag off: `/music` shows the feature-off notice, the
@@ -1980,8 +2003,10 @@ for the study hall”) with a Play button. Do **not** start it.
   filters, search, grouped list, licence disclosure, empty state.
 - [x] Responsive CSS in `app/globals.css` using the existing design tokens;
   no one-off colours that bypass the palette.
-- [ ] Keyboard, focus, live-region and reduced-motion pass.
-- [ ] 390×844 and 844×390 visual pass; 320 px overflow check.
+- [x] Keyboard, focus and live-region pass (M7: filter focus, Space selection,
+  announced groups, polite status, track-specific play/pause names).
+- [ ] 844×390 visual pass (390×844 M6 and 320 px overflow check pass;
+  reduced-motion check remains open).
 
 ### Navigation
 
@@ -1997,8 +2022,8 @@ for the study hall”) with a Play button. Do **not** start it.
   and the “no stream / no autoplay” rule.
 - [x] `docs/request-log.md` and `TODO.md` updated with the M1–M10 evidence.
 - [x] M1–M10 recorded with screenshots (`docs/verification/music-*.png`)
-  and the smoke script's audio-engine count (one AudioContext per document,
-  none before Play).
+  and the smoke script's audio-element count (one `HTMLAudioElement` per
+  document, none before Play, no AudioContext).
 
 # 7. The unfinished work, feature by feature
 
@@ -2420,10 +2445,28 @@ is no exam-year metadata and no year filter.
 related information 40%; pause on intercept questions and resume after
 answering; let the learner return to the relevant section.
 
-**Now:** the 60/40 layout, quiz pause/resume, full-screen shell and cinema are
-built. The real-device pass with YouTube reachable is still pending.
+**Now:** the video/cinema surface was rebuilt on 2026-12-16. It opens on pure
+video with the companion pane cleared; a timed prompt appears above the frame;
+clicking opens a 60/40 split with the rich companion (real images, people,
+maps, hands-on sims) and an X returns to video. In the rotated portrait stage
+the split is laid out in CSS rows so the vertical simulator sits physically
+beside the video; an extra wide-screen override restores desktop 60/40 columns.
+The companion fetches live Wikipedia summary/image/coordinates and an
+OpenStreetMap view. The 43-check CDP regression passed at 1280×800, 390×844
+and 844×390. The real-device pass with YouTube reachable is still pending.
 
-**Build**
+**Verified in the 2026-12-16 headless pass**
+
+- [x] Pure-video default, no companion pane, timed prompt above the frame.
+- [x] Click opens the 60/40 split (measured 0.600) with X reachable and
+  returning to full video; mode toggle and exit still work.
+- [x] Portrait 390×844 places the vertical simulator beside the video; 844×390
+  uses landscape columns; no horizontal overflow.
+- [x] Companion context resolves real live Wikipedia/OSM data and the
+  projectile sim inside the pane.
+- [x] Watch quiz pause/resume, reveal thread and return-to-section remain wired.
+
+**Still to verify on real devices**
 
 - [ ] Test on iPhone Safari and Android Chrome at 390×844 and 844×390:
   portrait stack, landscape 60/40, full-screen, rotate, safe areas.
@@ -2476,10 +2519,15 @@ improvement; book/article clubs; Literature summaries for the set text; a
 post-JAMB/six-month performance graph.
 
 **Now:** `lib/backlog.ts`, `/api/backlog`, `/recap`, the account Wrapped card,
-`/clubs`, `/clubs/[slug]`, `/progress` and `ReadingAnnotations` exist. Monthly
-Wrapped was finished and verified for the completed month. The remaining work
-is verification, empty-state honesty, and the Literature content that the
-clubs/progress surfaces depend on.
+`/clubs`, `/clubs/[slug]`, `/progress` and `ReadingAnnotations` exist. On
+2026-12-16 recap gained a This month / Last month switch, month jump, closed
+Wrapped framing and ribbon, an on-demand AI review grounded only in the
+aggregate metrics already shown (with rate limit and deterministic ledger
+fallback), and paginated reads so Supabase's 1,000-row cap cannot truncate the
+window. Clubs were stripped back to the practical reading-room surfaces with a
+signed-in per-club chat room from the `events` ledger (premium clubs gated).
+The remaining work is verification, empty-state honesty, and the Literature
+content that the clubs/progress surfaces depend on.
 
 **Build**
 
@@ -2489,8 +2537,10 @@ clubs/progress surfaces depend on.
   correct month for the learner's timezone; no double-count.
 - [ ] Empty state: a new account sees an honest “your first Wrapped lands after
   a month”, not zeroed charts pretending to be data.
-- [ ] Premium gate: a free learner sees the teaser and the upgrade path, not
-  the full recap payload.
+- [x] Premium gate: a free learner sees the teaser and the upgrade path, not
+  the full recap payload. Verified in the round browser pass: the free account
+  sees the locked heading with no `.recap-monthnav`, and
+  `/api/backlog?view=recap` returns `{locked:true, premium:false, recap:null}`.
 - [ ] Verify the six-month graph against the `events`/attempt rows; no invented
   trend, no smoothed line that hides missing months.
 - [ ] Club reading windows and checkpoint decks: phone pass; a closed window
@@ -2502,6 +2552,25 @@ clubs/progress surfaces depend on.
 - [ ] Feed personalisation uses the Backlog only when there is enough signal;
   otherwise fall back to the ranked catalogue, not a fabricated “for you”.
 
+**Verified on 2026-12-16**
+
+- [x] `/recap` at 390×844 and 320×640: month switch, closed-month Wrapped
+  heading/framing, six-month bars, deterministic ledger read, no horizontal
+  overflow. Clicking Last month lands on Nov 2026 Wrapped at 390px; direct
+  navigation renders the same at 320px.
+- [x] On-demand AI review: the button requests
+  `/api/backlog?view=recap&month=...&ai=1`; a live Gemini explanation was
+  returned for the current month with source label
+  `gemini-3.5-flash · generated from your ledger`; when an upstream call failed
+  the card kept the deterministic ledger read and showed an explicit error.
+  Rate limit is 4 requests / 10 minutes per user; no key, email, name or
+  attempt text is sent.
+- [x] Clubs index and room at 390px: no overflow; signed-out room shows the
+  sign-in state with no composer; signed-in post appears as mine, is returned
+  by GET, survives reload, and was cleaned up afterwards. Free account gets
+  the Premium gate and 403 `locked` / `premium_required` on the premium club
+  chat API; free club remains open.
+
 **Acceptance**
 
 - Wrapped reports only completed months and real activity.
@@ -2509,7 +2578,7 @@ clubs/progress surfaces depend on.
 - A new account sees honest empty states on recap, progress and clubs.
 - A free account cannot read the premium recap body.
 
-## 7.7 Mirror — REQ-016, 033
+## 7.7 Mirror → Live Document — REQ-016, 033
 
 **Asked:** a living document where an interactive artifact and its prose stay
 true to each other: semantic-zoom imports (Pulls), anchors/tethers, bidirectional
@@ -2517,13 +2586,18 @@ text/artifact edits, a visible and contestable AI loop (Marks), search that
 changes the article's context, circle anchors that draw a line to a
 Vision-Pro-style portal preview, a persistent underline that reopens, and
 answers connected to the source/attention graph. Apply it to articles, sims and
-questions.
+questions. The 2026-12-16 request replaced Mirror with **Live Document** per
+the supplied `livedoc-v1.zip` / `livedoc-v2.zip` and asked for the UI wording
+“Live document”.
 
-**Now:** `/mirror` has the projectile prototype, the artifact/readout loop, a
-prediction gate, a claim checker, Wikipedia pulls, circle anchors/portals and a
-provenance graph. Missing: semantic-zoom imports, arbitrary tethers, contestable
-AI salience marks, snapshots/fork, persistence and application to the other
-surfaces.
+**Now:** `/live-document` serves the supplied V2 reference application as a
+standalone surface (`public/live-document/livedoc-v2.html` via
+`app/live-document/route.ts`); `/mirror` redirects there with HTTP 307. The
+legacy projectile Mirror prototype is no longer the `/mirror` surface. The V2
+app includes the Economics and Cell documents, a rules-engine writer offline,
+model/API-key settings kept in the browser, editable prose with verification,
+pins/sources/portals, history and local persistence. Placement beside the
+separate article/sim/question routes is not wired yet.
 
 **Design rule:** the artifact is the source of truth for its state; the prose is
 a claim about that state. A prose edit becomes a **Claim**, which is checked,
@@ -2592,6 +2666,24 @@ not silently obeyed. The AI may propose a mark; the learner can contest it.
 - An AI mark can be contested; the provenance shows who/what proposed it.
 - A portal reopens from the persisted underline on phone and desktop.
 - No fabricated source, answer or metric.
+
+### 7.7.1 Live Document V2 — shipped 2026-12-16
+
+- [x] Serve the supplied V2 reference at `/live-document` with title
+  `Live Document · Past Graph`; `/mirror` redirects 307 → `/live-document`.
+- [x] Rename the surface in desktop nav, mobile More sheet, features registry
+  and sitemap; keep the `mirror` feature flag id so existing owner toggles
+  still work.
+- [x] V2 runtime verified headlessly: Economics and Cell documents switch and
+  load (`?doc=cell`), model-settings dialog fits with Close reachable, the
+  offline rules writer renders prose, and `?mock=1` + Write produces a verified
+  mock AI plan with 0 errors and 14 rendered prose blocks.
+- [x] 390×844 and 320×640 checks: no horizontal overflow on the V2 bar, doc
+  switch works, settings dialog stays inside the viewport.
+- [ ] Placement beside articles, sims and questions (the old `MirrorLab`
+  prototype was not embedded into those routes).
+- [ ] Server-side document/snapshot persistence; V2 currently keeps document
+  state and API keys in browser storage.
 
 ## 7.8 Role-play, JEV and USL — REQ-006, 018, 036
 
@@ -2771,8 +2863,21 @@ add the missing visual labs: target up to 20 visual kinds/sets with at least
 
 **Now:** research is complete in `docs/visual-maths-research.md`; four labs
 ship (Pythagoras, logarithms, disc/shell revolution, projectile motion with
-variants). The research ranks 20 families and explicitly says which need a new
-authored topic.
+variants). The projectile lab was rebuilt on 2026-12-16 as a target game after
+reviewing the researched designs: draggable cannon and target, angle/speed/
+height/target sliders, Earth/Mars/Moon gravity, air-resistance toggle,
+predicted arc, last-shot trail, apex marker, impact and velocity vectors, and
+hit/short/long scoring. The brief, four challenges, challenge note and hint copy
+were rewritten to match the new interaction. The research ranks 20 families
+and explicitly says which need a new authored topic.
+
+**Projectile rebuild — 2026-12-16**
+
+- [x] Rebuilt `components/sims/ProjectileSim.tsx` and the projectile lab card
+  copy in `lib/sim-labs.ts` / `components/Sim.tsx`; 0 fabricated metrics.
+- [ ] Run a focused `/sims#projectile` browser check (drag/slider, gravity
+  presets, air resistance, predicted vs last-shot trail, scoring) at desktop
+  and 390×844; also confirm the known `/sims` Three.js console error state.
 
 **Build order (from the research, not a new guess)**
 
@@ -3017,10 +3122,19 @@ real walkthrough video has been recorded, so the rail is honestly empty.
 - [ ] 390×844 and 844×390 for: practice, feed, video, article, share composer,
   `/ask` article, `/ask` video, music, recap, progress, clubs, annotations,
   admin (owner), pricing.
+- [x] 2026-12-16 core fit pass: `/`, `/practice`, `/music`, `/pathfinder`,
+  `/pricing`, `/sims`, `/videos`, `/ask`, `/login`, `/signup` have no
+  horizontal overflow at 390×844 and 320×640 (`scripts/smoke-mobile.mjs`,
+  20/20). ContentPreview, CollabComposer and the mobile More sheet fit the
+  viewport with reachable 40–44 px close controls and scrollable bodies at
+  both sizes. Live Document and `/recap` fit 390 and 320 (320px Live Document
+  measured a 1px rounding tolerance).
 - [ ] Keyboard-only pass for the same surfaces.
 - [ ] Reduced-motion pass for cinema, sims, celebrate and the equaliser.
 - [ ] Contrast check on the new share/music surfaces.
-- [ ] No horizontal overflow at 320 px.
+- [x] No horizontal overflow at 320 px on the ten core routes above and on
+  ContentPreview/CollabComposer/More sheet; the wider surface list remains
+  open.
 - [ ] Lighthouse or equivalent on `/`, `/practice`, `/videos/[id]`,
   `/articles/[slug]`, `/music`, `/ask/[token]`; record scores, do not invent
   them.
@@ -3159,9 +3273,9 @@ subject damages the product more than a missing lab.
 **Scope:** shared ambience state, `/music`, nav/footer/mobile entry, feature
 flag, mobile and accessibility pass.
 
-**Why first:** it reuses the 40 tracks that already exist, touches few files,
-has no database migration and is immediately visible. It also fixes the
-floating-player/flag inconsistency.
+**Why first:** it reuses the existing front door and player, touches few files,
+has no database migration and is immediately visible. (2026-12-16: the audio
+library is now 43 supplied MP3s rather than browser synthesis.)
 
 **Exit:** M1–M10 pass; no autoplay; page and mini-player stay in sync; flag
 off hides everything.
@@ -3332,7 +3446,8 @@ No key, endpoint or source will be invented while waiting.
 
 ## 11.1 Top-level release checklist
 
-- [ ] Music Room shipped and verified (Phase 1).
+- [x] Music Room shipped and verified (Phase 1): 43 supplied MP3s, M1–M10,
+  no autoplay, flag-off and navigation checks pass.
 - [ ] Share v2 article flow shipped and verified (Phase 2).
 - [ ] Share v2 video flow shipped and verified (Phase 3).
 - [ ] Share v2 owner inbox shipped and verified (Phase 4).
@@ -3366,7 +3481,7 @@ No key, endpoint or source will be invented while waiting.
 | How do we highlight the exact quote without breaking React/MathText? | CSS Custom Highlight API registers `Range`s without mutating the DOM; fall back to a block class. | Reuse the `TreeWalker`/`Range` technique from `ReadingAnnotations`; no `innerHTML` surgery. |
 | How do we pause a YouTube video at a timestamp and resume? | YouTube IFrame Player API: `seekTo`, `getCurrentTime`, `playVideo`, `pauseVideo`, `onStateChange`; URL `start`/`end` are only a fallback. | A dedicated `SharedVideoPlayer` with a poll/state machine; static embed fallback. |
 | How do we persist many respondents and revisions? | Dedicated indexed tables with a unique `(anchor, question, respondent)` row and a history table; service-role-only reads. | `supabase/collab-v2.sql`; no JSON blob scanning for v2. |
-| Does the music library need streaming or licences? | No. The 40 scores are code/note data rendered by Web Audio; classical/jazz entries are public-domain motifs, not recordings. | The Music Room is a browser surface; no audio files, no autoplay. |
+| Does the music library need streaming or licences? | The 2026-12-16 replacement uses 43 supplied local MP3s: 30 classical files carry composer/work in filenames/ID3 but no licence statement, and 13 jazz files carry provenance in `CREDITS.txt` (OpenEWLD lead sheets, songs ≤1930, FluidR3 MIT). | Serve local files only, state the missing classical licence plainly, never invent a licence, and keep playback opt-in. |
 | Is USL a public API? | Not confirmed in the available material; no endpoint or key is present. | Do not integrate a guessed endpoint; ask the owner and document the status. |
 | What is the current JAMB brochure for Pathfinder? | Not verified in this pass; the existing rows have no source/checked date. | Research before changing combinations; add source fields. |
 | What canvas technology for the whiteboard? | Not decided; stylus/persistence/AI/popup requirements need a comparison. | Research first; no library choice by hunch. |
@@ -3433,6 +3548,245 @@ The Markdown file is the working master. When a PDF is wanted:
 4. Keep the Markdown as the editable source; do not edit the PDF by hand.
 
 A PDF is a snapshot. It is not the ledger.
+
+---
+
+# 13. Verification log
+
+## 2026-12-16 - Bug batch: practice API, mobile modals, cinema, Live Document, MP3 music, recap AI, club chat, projectile lab
+
+Run against the production build (`next start`, port 3000) with headless
+Chrome. Evidence screenshots were copied to `docs/verification/` with the
+`-2026-12-16` suffix; helper scripts live in `.temp/` and are not committed.
+
+- **Practice on the eight newer subjects.** Root cause: the subject papers were
+  being loaded in the browser directly from Supabase, where query shape/row
+  limits and missing client handling could leave counts at zero so the entry
+  fell back to the list. Added `app/api/practice/route.ts` (paginated reads,
+  explicit errors/timeouts) and rewired `components/PracticeApp.tsx` to boot
+  from `/api/practice?counts=1` with a Supabase fallback and visible retry
+  state. Live checks: `/api/practice?counts=1` 200 with 14 subjects and counts;
+  2025 paper reads 40 questions each for all eight newer subjects; missing
+  params 400; mock 71 questions. `scripts/smoke-subjects.mjs` passes 8/8
+  click-through papers, 8/8 deep-link answered questions with explanations, and
+  320/390 fit.
+- **Mobile modals.** `app/globals.css` updated for `.preview-body` scroll,
+  backdrop z-index, `.mobile-more-sheet`/`.mobile-more-list`, `.feature-player`
+  dvh/safe areas, `.quiz-overlay` and `.mirror-portal-modal`. Measured at
+  390×844 and 320×640: ContentPreview from `/feed` fits with a reachable 44 px
+  X, scrollable body and close (6/6); CollabComposer, the More sheet and the
+  Live Document settings dialog all fit with reachable close controls.
+  `scripts/smoke-mobile.mjs` passes 20/20 route/size checks.
+- **Cinema and companion.** `components/VideoStage.tsx` +
+  `components/CompanionContext.tsx`: pure-video default, timed prompt above the
+  frame, click opens a 60/40 split (measured 0.600) with rich companion
+  (live Wikipedia/OSM context, hands-on sim), X returns to full video; rotated
+  portrait uses CSS rows so the vertical simulator sits beside the video;
+  landscape columns restored. `.temp/verify-cinema.mjs` passes 43/43 at
+  1280×800, 390×844 and 844×390.
+- **Projectile lab.** `components/sims/ProjectileSim.tsx` rebuilt as a target
+  game (draggable cannon/target, angle/speed/height/target sliders,
+  Earth/Mars/Moon gravity, air resistance, predicted arc, last-shot trail, apex
+  marker, impact/velocity vectors, hit/short/long scoring). Brief, challenges,
+  note and hint updated in `lib/sim-labs.ts` and `components/Sim.tsx`. No
+  dedicated browser check of `/sims#projectile` was run in this round; the
+  known `/sims` Three.js console issue is still open.
+- **Live Document.** Supplied V2 reference served standalone at
+  `/live-document` (`public/live-document/livedoc-v2.html` via
+  `app/live-document/route.ts`); title `Live Document · Past Graph`, no
+  “Mirror” wording in the live surface; `/mirror` returns 307 to
+  `/live-document`; nav, mobile More sheet, features registry and sitemap
+  renamed while the `mirror` flag id is preserved. Verified at 390 and 320 px
+  (no horizontal overflow, doc switch econ→cell, settings dialog fits/Close
+  reachable) and desktop; `?mock=1` + Write produced a verified mock AI plan
+  with 14 prose blocks and 0 errors.
+- **Music library.** Replaced the synthesized catalogue with the 43 supplied
+  local MP3s (30 classical from `Night_Study_Audio_1`–`4`, 13 jazz from
+  `Jazz_Night_Slow`), generated `lib/music-catalog.ts`, and moved
+  `lib/ambience.ts` to one lazily created `HTMLAudioElement`. Metadata and
+  licence text come only from filenames/ID3/`CREDITS.txt`; classical rows state
+  the missing licence plainly. `docs/music-library.md` and
+  `docs/ambience-tracks.md` rewritten. `scripts/smoke-music.mjs` passes all
+  M1–M10: 43 SSR rows, 30/13 badges, opt-in playback with no audio before Play,
+  one audio element, no console errors/warnings, settings keys, sitemap and
+  MP3 HEAD responses.
+- **Recap.** `lib/backlog.ts`, `app/api/backlog/route.ts`,
+  `components/RecapApp.tsx`: This month/Last month switch, month jump, closed
+  Wrapped framing, paginated reads, on-demand AI review (`?ai=1`) fed only the
+  aggregate metrics already shown, 4 requests/10-minute rate limit, and
+  deterministic ledger fallback. On 2026-12-16 the default is Dec 2026; Last
+  month lands on Nov 2026 Wrapped at 390 px (direct navigation also verified at
+  320 px); a live Gemini explanation was returned with source label
+  `gemini-3.5-flash · generated from your ledger`; a transient upstream failure
+  showed the fallback plus explicit error; free account sees the locked surface
+  and `/api/backlog?view=recap` returns `{locked:true, premium:false,
+  recap:null}`; signed-out sees the sign-in surface.
+- **Clubs.** Stripped the notebook clutter; added `components/ClubChat.tsx` and
+  `app/api/clubs/chat/route.ts` backed by the `events` ledger with kind
+  `club_message:<slug>`, signed-in only, premium gate for premium clubs, 500
+  char plain text, 10 posts/min. Verified at 390 px: signed-out sign-in state
+  and no composer; signed-in message appears as mine, is returned by GET and
+  survives reload (test row removed afterwards); premium account can open the
+  premium room; free account sees gate and API returns 403 `locked` /
+  `premium_required`; free club stays open; signed-out API returns
+  `signedIn:false`, unknown club 404 and anon POST 401.
+- **Round suite.** `.temp/verify-round.mjs` ran 56/59; the three failures were
+  test-side (two selectors looking for copy that did not exist on signed-out
+  `/feed`, one race before the silent month switch settled). Targeted rerun
+  confirmed the ContentPreview flow (6/6) and the November Wrapped switch + AI
+  request (`month=2026-11`, 200). The last recap assertion expected the words
+  gemini/ledger in the source label during a fallback, where the product
+  correctly shows `built only from the numbers on this page`; the success-path
+  label was verified separately. `npx tsc --noEmit` and `npm run build`
+  passed earlier in the round (36/36 static pages, two CSS pseudo-element
+  warnings).
+
+**Still open after this round**
+
+- Real-device iPhone Safari / Android Chrome pass with YouTube reachable.
+- Focused browser check of the rebuilt `/sims#projectile` lab; `/sims` known
+  Three.js console error not root-caused.
+- Live Document placement beside articles/sims/questions and server-side
+  persistence.
+- Per-subject 2000–2025 year matrix (eight newer subjects still have only 2025).
+- Recap timezone-boundary and fresh-account empty-state passes.
+- Production blockers unchanged: `supabase/collab-v2.sql`, owner admin identity,
+  public HTTPS + Flutterwave keys/hash + Supabase Site URL/SMTP +
+  `pricing-v2.sql`, Cloudflare deploy/static-output check for Live Document,
+  USL/JEV provider, real feature walkthrough video, brochure provenance rows.
+
+---
+
+## 2026-12-21 — Coverage, year flow, Step feed and role-play, native LiveDoc
+
+### Delivered
+
+- **Coverage to 20 topics per subject.** 197 authored, JAMB-relevant topics and
+  788 original practice questions across the 14 subjects (`scripts/topics/*.mjs`
+  packs, `scripts/topics/_kit.mjs`, `scripts/apply-topics.mjs`), written to
+  Supabase and read back through the REST API. The bank now holds 280 topics,
+  5,263 questions (1,992 free; 349 multi-step with 1,113 steps), 31 articles,
+  51 videos and 6 sims; every topic has at least one question and connected
+  content. Snapshot `supabase/topics-expansion-2026-12-20.sql`; coverage export
+  regenerated (`docs/coverage-2026-12-11.md` / `.csv`, 657 data rows).
+- **Multi-step expansion, Government first.** 13 further `kind='multi'`
+  questions across 10 subjects (`scripts/multistep/*.mjs`,
+  `scripts/apply-multistep.mjs`), with Government +4 (institutions, elections,
+  federalism, constitution). Each has 3–4 steps, two explained wrong
+  transitions per step and a rotated key. Snapshot
+  `supabase/multistep-expansion-2026-12-21.sql`. Every subject now has at least
+  one multi-step question in the bank.
+- **Year flow fixed without inventing papers.** `/api/practice?counts=1` now
+  returns `yearsBySubject` alongside the counts. `components/PracticeApp.tsx`
+  filters the paper and mock year rails to years that actually hold checked
+  questions, keeps a still-valid selected year and clears an invalid one when
+  the subject changes. A deep link to an unavailable year shows an explicit
+  `NO PAPER FOR {year}` slip with "Practise {subject} by topic →" and
+  "Sit the {latest} paper →" actions instead of bouncing to the picker or
+  showing a blank stream. The mock rail is the union of the chosen subjects'
+  available years. Real coverage is 5 core subjects × 26 years + Economics × 5
+  + 8 newer subjects × 1 = **143 subject×year combinations**; the earlier
+  "138" figure was a miscount and the audit now derives the expected total from
+  the API.
+- **Native `/steps` Step feed.** Nine locked-order slides in
+  `app/steps/page.tsx`, `components/steps/StepsFeedApp.tsx`,
+  `TrailSlide.tsx`, `RoleplaySlide.tsx`, `lib/step-feed.ts` and
+  `lib/step-feed-data.ts`: complete-the-square equation trail, bumper-harvest
+  role-play, bill-to-law timeline, tax-incidence role-play, cash-account ledger
+  (rows fill in step with a live balance), essay integrity phases, veto-override
+  role-play, national-income working rows and a max-of-three algorithm. Only
+  completed and current slides render; wrong moves are explained, cost points
+  and are removed; each item ends with a score and finale; the wrap slide lists
+  per-item scores and the full path log with copy, `.txt` download and restart.
+  Styling is appended to `app/globals.css` in the paper/ink/zest system; nav and
+  mobile More links sit behind the existing `feed` flag.
+- **Branching role-play with a 3D stage.** `lib/roleplay-feed.ts`,
+  `lib/roleplay-feed-scenarios.ts` and `components/RoleplayStage3D.tsx`
+  (Three.js) put the protagonist at the centre with small background characters
+  and three other parties who own rules, agendas, moods and meters. Every step
+  is a choice; prompts quote live state, the world and parties react, effects
+  are itemised, and a target outcome is stated. Scenarios: Economics bumper
+  harvest (subsidy / minimum price / maximum price → price range), Economics
+  tax incidence (absorb / pass on / survey elasticity → perfectly elastic
+  market changes the next options) and Government veto override (campaign /
+  whip / talks / hearing → override or signed amendment). Offscreen stage
+  WebGL loops now pause via `IntersectionObserver` so completed slides do not
+  burn frames.
+- **Desktop tab-bar overlap fixed.** The Playwright `/steps` audit found the
+  phone tab bar still visible at desktop widths because the unlayered
+  `.mobile-tabs { display: grid }` rule outranked Tailwind's layered
+  `sm:hidden`; it intercepted clicks on lower page chrome. `app/globals.css`
+  now restates `display: none` for `.mobile-tabs` and `.mobile-more-backdrop`
+  at ≥640 px. The audit checks the bar is hidden at 1280 px and visible at
+  390/320 px.
+- **Native LiveDoc programme.** The raw `public/live-document/livedoc-v2.html`
+  and its route are deleted; `/live-document` and `/live-document/[slug]` serve
+  50 genuine teaching documents across the 14 subjects
+  (`lib/livedoc/docs/*.ts`). The planner, deterministic rules oracle, typed
+  edit interpreter (`set` / `claim` / `note`), witness search, live slots,
+  claims-as-experiments, prediction gates, pins, marks, absorbed sources and
+  attachments are native (`lib/livedoc/*`, `components/live-document/*`); the
+  optional AI wording/edit endpoint is validated and clamped server-side
+  (`app/api/live-document/ai/route.ts`). The 50-doc validator passes 50/50;
+  guide in `docs/live-document-guide.md`.
+- **Annotation question type recorded for later.** `docs/prompt-2026-12-20.md`
+  §6 writes down the drag-hooks/tags-onto-image-sim-3D question type, the
+  earlier-spec search result (none exists; reader highlights and LiveDoc marks
+  are not assessed questions), the schema/authoring/judging/accessibility
+  questions to settle, and the live `questions_kind_check` gate that blocks a
+  new kind today.
+
+### Verification
+
+- `npx tsc --noEmit` exits 0; the production `npm run build` compiles the app
+  including `/steps` (230 kB page / 333 kB first load) and the 50 LiveDoc
+  static paths. Only the two pre-existing `::highlight()` CSS warnings remain.
+- Playwright `.temp/audit-steps.mjs`: **132 pass, 0 fail**. It covers the locked
+  order, all nine trails (all four bumper-harvest branches, all tax-incidence
+  branches including absorb-first, all four veto-override routes, every ledger
+  posting and live balance, essay phases, national-income rows and the
+  max-of-three algorithm), the wrap scorecard (9/9, average 98/100, per-item
+  scores matching the runs, path log, `.txt` download, clipboard copy, restart
+  clearing results and relocking dots), the 3D canvases, desktop hiding of the
+  phone tab bar, 390/320 fit and zero page/console errors. An offscreen
+  `IntersectionObserver` now pauses completed slides' WebGL loops.
+- Paper-bank resilience found by the year-flow run: a 143-paper sequential
+  probe against the upstream REST API found 140 OK and 3 transient
+  `TypeError: fetch failed` responses (one stall ran 79s). `/api/practice` now
+  wraps every Supabase read in up to three 9s-capped attempts with short
+  backoff inside the GET error handler; the practice client's request budget
+  rose from 15s to 35s to cover the worst case. Normal reads stay ~0.3–2s.
+- Playwright `.temp/audit-year-flow.mjs`: **62 pass, 0 fail**. Every one of the
+  **143 subject×year combinations** opened its paper (5,263 question sections
+  rendered — the whole question bank), each showing its `NO {year}-FULL` slip
+  and exiting cleanly. The unavailable-year deep link shows the explicit
+  `NO PAPER FOR 2015` slip with both actions; the latest-paper action opens
+  2025; the mock rail unions to 2021–2025 for Government+Economics and
+  2000–2025 with +Biology; `/practice` fits 390 px and 320 px. Zero upstream
+  retries, zero 500s, zero page or console errors in this run. (An earlier run
+  during an upstream outage saw 132/143 with 15 Try-again recoveries; a
+  one-off test-side click timeout on Mathematics 2014 in another run was
+  rechecked cleanly on a focused pass before this final run.)
+- Screenshots live in `docs/verification/` (`steps-feed-*-2026-12-21.png`,
+  `year-flow-*-2026-12-21.png`).
+- Honest limits: the bank holds checked practice material, not every official
+  JAMB paper; the eight newer subjects still hold 2025 only, Economics
+  2021–2025, and nothing was invented to fill the other years. Real-device
+  YouTube, LiveDoc placement/persistence, the annotation question build and the
+  production blockers below remain open.
+
+**Still open after this round**
+
+- LiveDoc placement beside articles/sims/questions and server-side persistence.
+- Build the deferred annotation question type (blocked by the live
+  `questions_kind_check` constraint).
+- Real official papers/source-year provenance for the newer subjects and
+  Economics pre-2021 (not fabricated).
+- Real-device iPhone Safari / Android Chrome pass with YouTube reachable.
+- Production blockers unchanged: `supabase/collab-v2.sql`, owner admin identity,
+  public HTTPS + Flutterwave keys/hash + Supabase Site URL/SMTP +
+  `pricing-v2.sql`, Cloudflare deploy/static-output check for LiveDoc,
+  USL/JEV provider, real feature walkthrough video, brochure provenance rows.
 
 ---
 

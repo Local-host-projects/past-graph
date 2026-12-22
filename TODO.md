@@ -10,6 +10,127 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-20/21 round — coverage, year flow, step feed & role-play, LiveDoc
+
+- [x] **20 topics for every subject (no filler).** Authored 197 JAMB-relevant
+      topics and 788 questions across all 14 subjects (`scripts/topics/*.mjs`,
+      `scripts/apply-topics.mjs`) and read them back from Supabase. Live totals
+      now 14 subjects, 280 topics, 5,263 questions (1,992 free; 349 multi-step,
+      1,113 steps), 0 topics with zero questions. Snapshot:
+      `supabase/topics-expansion-2026-12-20.sql`.
+- [x] **Multi-step expansion, Government first.** Added 13 authored
+      constructive questions (3–4 steps, two explained wrongs per step, keys
+      rotated A–D) through `scripts/multistep/*.mjs` and
+      `scripts/apply-multistep.mjs`: Government +4 (institutions, elections,
+      federalism, constitution); English, Accounting, Economics, Geography,
+      Civic, Commerce, CRS, Agric and Literature +1 each. Snapshot:
+      `supabase/multistep-expansion-2026-12-21.sql`.
+- [x] **Coverage proof refreshed.** `docs/coverage-2026-12-11.md` and
+      `docs/coverage-2026-12-11.csv` (657 rows) regenerated from the live
+      database at `2026-12-21T20:16:25Z`: 280 topics, 5,263 Qs, 1,992 free,
+      349 multi, 1,113 steps, 31 articles, 51 videos, 6 sims, 0 empty topics.
+      Years: core five 2000–2025 (26 each), Economics 2021–2025, eight newer
+      subjects 2025 → 143 real subject×year combinations; nothing invented.
+- [x] **Year → subject → start no longer bounces.** `/api/practice?counts=1`
+      returns `yearsBySubject`; `components/PracticeApp.tsx` filters paper and
+      mock year rails to years that actually hold questions, keeps or clears
+      the selected year sensibly on subject switch, and an unavailable year
+      shows an explicit `NO PAPER FOR {year}` slip with "Practise {subject} by
+      topic →" and "Sit the {latest} paper →" actions. Mock rail is the union
+      of chosen subjects' available years.
+- [x] **`/steps` native Step feed (Theresa `feed.html` mechanics).**
+      `lib/step-feed.ts`, `lib/step-feed-data.ts`, `components/steps/*`,
+      `app/steps/page.tsx`: nine locked-order slides — complete-the-square
+      equation trail, bumper-harvest role-play, bill-to-law timeline,
+      tax-incidence role-play, cash-account ledger (rows fill with a live
+      balance), essay integrity phases, veto-override role-play, national-income
+      working rows, max-of-three algorithm. Wrong moves are explained and
+      removed; only completed + current slides render; each slide has a score
+      and finale; the wrap slide shows per-item scores, full trace log, copy,
+      `.txt` download and restart. Native paper/ink/zest CSS appended to
+      `app/globals.css`; nav + mobile More links under the `feed` flag.
+- [x] **Role-play worlds with 3D stage.** `lib/roleplay-feed.ts`,
+      `lib/roleplay-feed-scenarios.ts`, `components/steps/RoleplaySlide.tsx`,
+      `components/RoleplayStage3D.tsx` (Three.js scene): protagonist centred,
+      small background characters, other parties with own rules, agendas and
+      meters, state-reactive prompts, protagonist/world reactions, per-party
+      effects and a stated target outcome. Economics bumper harvest (subsidy /
+      minimum price / maximum price → price range) and tax incidence (absorb /
+      pass on / check elasticity → perfectly elastic market changes the next
+      options), plus Government veto override (whip count, campaign, talks).
+- [x] **Desktop phone-tab overlap fixed.** The phone tab bar was still showing
+      at ≥640 px because the unlayered `.mobile-tabs { display: grid }` rule
+      outranked Tailwind's layered `sm:hidden`, covering lower page chrome (the
+      Playwright `/steps` audit caught it intercepting `.steps-next`). Restated
+      `display: none` for `.mobile-tabs` and `.mobile-more-backdrop` at
+      ≥640 px in `app/globals.css`.
+- [x] **LiveDoc programme (REQ-016/033).** Native `/live-document` +
+      `/live-document/[slug]` replace the raw `livedoc-v2.html` (deleted, never
+      served); 50 genuine teaching docs across the 14 subjects
+      (`lib/livedoc/docs/*.ts`); planner + deterministic rules oracle
+      (`lib/livedoc/engine.ts`, `edits.ts`) with validated optional AI wording /
+      typed edit interpretation (`app/api/live-document/ai/route.ts`);
+      forward live numbers, settled structure, wet ink, ghosts, claim witnesses
+      and prediction gates, pins, marks, absorbed sources and attachments.
+      Validator passes 50/50; guide in `docs/live-document-guide.md`.
+- [x] **Annotation question type deferred with a written spec.**
+      `docs/prompt-2026-12-20.md` §6 records the drag hooks/tags onto an
+      image/simulation/3D artifact question type (judged placement), confirms
+      no earlier spec exists in the docs, and lists the open design items; not
+      shipped because the live `questions_kind_check` constraint still gates
+      new kinds.
+- [x] **Desktop phone-tab regression check.** Added to `.temp/audit-steps.mjs`:
+      tab bar hidden at 1280 px, visible at 390/320 px.
+- [x] **Audit evidence + paper-bank resilience.** Playwright
+      `.temp/audit-steps.mjs` 132 pass / 0 fail; Playwright
+      `.temp/audit-year-flow.mjs` 62 pass / 0 fail with all 143/143
+      subject×year papers opened (5,263 question sections rendered — the whole
+      bank), the unavailable-year deep link and fallback actions, mock union
+      rail and 390/320 fit, zero upstream retries, 500s, page or console
+      errors. A 143-paper API probe found 140 OK and 3 transient upstream
+      `fetch failed` responses (one 79s stall); `/api/practice` now wraps each
+      Supabase read in up to three 9s-capped attempts with short backoff and
+      the practice client waits up to 35s. Screenshots:
+      `docs/verification/steps-feed-*-2026-12-21.png`,
+      `year-flow-*-2026-12-21.png`.
+
+## 2026-12-16 bug/feature round
+
+- [x] **Practice papers on the eight newer subjects.** Added server route
+      `app/api/practice/route.ts` (paginated reads, timeouts, explicit
+      errors); `components/PracticeApp.tsx` boots from `/api/practice?counts=1`
+      with Supabase fallback and retry. `scripts/smoke-subjects.mjs` passes 8/8
+      UI click-through papers, 8/8 deep-link answered questions and 320/390 fit.
+- [x] **Mobile modals.** Scrollable `.preview-body`, reachable X/cancel, fixed
+      sheet/overlay CSS for ContentPreview, CollabComposer, More sheet, quiz
+      overlay, feature player and Live Document settings. Verified 6/6
+      ContentPreview checks and 20/20 `smoke-mobile` checks at 390/320.
+- [x] **Cinema/companion rework.** Pure-video default → timed prompt above the
+      frame → click opens 60/40 split with rich companion and X close; vertical
+      mobile simulator beside video; landscape columns restored. 43/43 CDP
+      checks at 1280×800, 390×844, 844×390.
+- [x] **Projectile simulation rebuilt** as a target game with draggable cannon,
+      sliders, Earth/Mars/Moon gravity, air resistance, predicted arc, trail,
+      apex, vectors and hit/short/long scoring. (Focused browser check still
+      open.)
+- [x] **Live Document.** Supplied V2 reference served at `/live-document`;
+      `/mirror` 307 redirects; nav/features/sitemap renamed. Verified 390/320/
+      desktop, settings dialog and `?mock=1` writer. (Placement beside content
+      and server persistence open.)
+- [x] **Music catalogue replaced.** 43 supplied MP3s (30 classical, 13 jazz) in
+      `public/music/`, `lib/music-catalog.ts`, single lazy `HTMLAudioElement`
+      player, honest provenance docs. `scripts/smoke-music.mjs` M1–M10 passes.
+- [x] **Recap AI + month switch.** Last month Wrapped framing, on-demand AI
+      review grounded in aggregate metrics, rate limit, ledger fallback;
+      premium/free/signed-out states verified. (Timezone boundary and
+      fresh-account empty state still open.)
+- [x] **Clubs simplified + chat.** Notebook clutter removed; signed-in chat per
+      club via `events` ledger, premium gate, 500-char/10-per-min limits;
+      send/reload and gate verified. (Reading windows/Literature content open.)
+- [x] **Docs/evidence refreshed.** Master backlog status matrix, sections,
+      verification log; `docs/request-log.md` entry; six screenshots in
+      `docs/verification/`.
+
 ## Content wave - eight newer subjects (2026-12-13)
 
 - [x] **Government (REQ-001/002).** 40 authored 2025 questions, eight on each

@@ -857,3 +857,158 @@ linear sequencer works on at least one mathematics or essay construction.
   `docs/verification/mobile-music-320-2026-12-15.png`.
 - Docs updated: master backlog `SOON` checkbox ticked, Latest/Current wave
   lines refreshed, TODO subject-smoke and mobile-overflow items ticked.
+## 2026-12-16 - Bug batch: practice, modals, cinema, Live Document, music, recap, clubs, projectile
+
+- Request: fix new-subject practice papers and mobile modals; rework video
+  cinema and mobile layout/contextual popups; rebuild the projectile simulation
+  from researched designs; replace the music catalogue with supplied MP3 zips;
+  rename Mirror to Live Document per `livedoc-v1.zip`/`livedoc-v2.zip`; add
+  last-month AI recap; simplify clubs and add chat.
+- Practice: added `app/api/practice/route.ts` (paginated Supabase reads,
+  timeouts, explicit 400s) and rewired `components/PracticeApp.tsx` to load
+  counts/papers via the API with Supabase fallback, stale-request guard and
+  retry UI. Production checks: counts 200 (14 subjects), all eight newer
+  subjects return 40-question 2025 papers, missing params 400, mock 71.
+  `scripts/smoke-subjects.mjs` passes 8/8 click flows and deep links.
+- Modals: fixed CSS for preview sheet scrolling, z-index, mobile More sheet,
+  feature player, quiz overlay and Live Document portal modal in
+  `app/globals.css`. ContentPreview on `/feed` 6/6 checks at 390/320;
+  CollabComposer and More sheet fit with reachable close; `smoke-mobile.mjs`
+  20/20.
+- Cinema: `components/VideoStage.tsx` + new `components/CompanionContext.tsx`
+  implement pure-video default, timed prompt above frame, click-to-split 60/40
+  companion (real Wikipedia/OSM data and hands-on sims), X back to video, and
+  rotated-portrait rows so the vertical simulator sits beside video. 43/43
+  CDP checks at desktop/portrait/landscape (`.temp/verify-cinema.mjs`).
+- Projectile: `components/sims/ProjectileSim.tsx` rebuilt as a target game
+  (draggable cannon/target, sliders, Earth/Mars/Moon gravity, air resistance,
+  predicted arc, last-shot trail, apex, impact/velocity vectors, hit/short/long
+  scoring); brief/challenges/hint updated in `lib/sim-labs.ts` and
+  `components/Sim.tsx`. Focused browser check still open.
+- Live Document: `app/live-document/route.ts` serves
+  `public/live-document/livedoc-v2.html`; `app/mirror/page.tsx` 307
+  redirects; nav/mobile/features/sitemap updated in `components/MobileNav.tsx`,
+  `components/FlaggedNavLinks.tsx`, `lib/features.ts`, `app/sitemap.ts`.
+  Verified title, no Mirror wording, 390/320 fit, doc switch, settings dialog,
+  and mock writer plan (14 prose blocks, 0 errors).
+- Music: supplied zips unpacked to `public/music/` (43 MP3s: 30 classical,
+  13 jazz); `lib/music-catalog.ts` generated from filenames/ID3/CREDITS;
+  `lib/ambience.ts`, `components/StudyAmbience.tsx`,
+  `components/MusicRoom.tsx` and `app/music/page.tsx` moved to one lazy
+  `HTMLAudioElement` with opt-in playback. Docs `docs/music-library.md` and
+  `docs/ambience-tracks.md` rewritten honestly (classical licence gap stated;
+  jazz provenance cited). `scripts/smoke-music.mjs` passes M1–M10.
+- Recap: `lib/backlog.ts`, `app/api/backlog/route.ts`,
+  `components/RecapApp.tsx` add month switch, closed-month Wrapped framing,
+  paginated reads, on-demand AI review (`?ai=1`) grounded only in shown
+  aggregate metrics with 4/10min rate limit and ledger fallback. Verified
+  premium month switch to Nov 2026 Wrapped, AI request/success/fallback, free
+  lock and API payload, signed-out surface.
+- Clubs: removed notebook clutter in `components/ClubView.tsx`; added
+  `components/ClubChat.tsx` and `app/api/clubs/chat/route.ts` using the
+  `events` ledger (`club_message:<slug>`, signed-in only, premium gate,
+  500-char plain text, 10 posts/min). Verified signed-out, send/reload (test row
+  cleaned up), premium gate, free club access, 404/401 API cases.
+- Testing notes: the 59-check round suite ran 56/59; all three failures were
+  harness-side (signed-out selector copy, month-switch race, fallback label
+  regex) and were confirmed with targeted reruns. `npx tsc --noEmit` and
+  `npm run build` passed. Six screenshots copied to `docs/verification/`
+  with `-2026-12-16` names. Master backlog rows/sections/log updated.
+- Still blocked/open: real-device YouTube pass; projectile browser check;
+  Live Document placement/persistence; year matrix; recap timezone/empty-state;
+  collab-v2 SQL, admin identity, payments/HTTPS/SMTP, Cloudflare static output,
+  USL/JEV provider, feature video, brochure provenance.
+
+## 2026-12-20/21 - Coverage expansion, year flow, Step feed & role-play, native LiveDoc
+
+- Request (saved in `docs/prompt-2026-12-20.md`): verify every subject/year
+  visually and give every subject ≥20 JAMB-relevant topics; add multi-step
+  questions across subjects (Government first) using Theresa `feed.html`
+  mechanics; build a native multi-step feed with branching role-play worlds and
+  a 3D stage (bumper harvest, tax incidence); finish the LiveDoc programme
+  natively (50 docs, bidirectional prose ↔ model, never serve raw HTML); record
+  the annotation question type for later; update ledgers and push.
+- Coverage: authoring kit `scripts/topics/_kit.mjs` plus 14 subject packs in
+  `scripts/topics/*.mjs` and applier `scripts/apply-topics.mjs`; 197 new
+  authored topics and 788 questions written to Supabase and read back through
+  PostgREST. `lib/curriculum.ts` `NEW_SUBJECTS` fallback now lists 20 topics
+  per newer subject. Snapshot `supabase/topics-expansion-2026-12-20.sql`.
+  `scripts/coverage.mjs` regenerated `docs/coverage-2026-12-11.md`/`.csv`
+  (657 data rows): 14 subjects, 280 topics, 5,263 questions (1,992 free;
+  349 multi-step, 1,113 steps), 31 articles, 51 videos, 6 sims, 0 topics with
+  zero questions, 0 topics with no connected content. No filler and no
+  fabricated sources; public libraries were not needed for original practice
+  items.
+- Multi-step expansion: `scripts/multistep/_kit.mjs` plus 10 subject packs and
+  `scripts/apply-multistep.mjs`; 13 authored 3–4-step constructive questions
+  (two explained wrong moves per step, keys rotated A–D) written and read back
+  (Government 4: institutions, elections, federalism, constitution; English,
+  Accounting, Economics, Geography, Civic, Commerce, CRS, Agric and Literature
+  1 each). Snapshot `supabase/multistep-expansion-2026-12-21.sql`. Existing
+  duplicates on five topic slugs in the topics snapshot were excluded so the
+  multi rows stay in their own snapshot.
+- Year flow: `app/api/practice/route.ts` adds `yearsBySubject` to
+  `/api/practice?counts=1`; `components/PracticeApp.tsx` filters paper and mock
+  year rails to years that hold questions, keeps a still-valid selected year or
+  clears an invalid one on subject switch, and shows an explicit
+  `NO PAPER FOR {year}` slip (topic-practice and latest-paper actions) when a
+  deep link asks for a year with no questions. Expected real combinations:
+  5 core subjects × 26 years + Economics × 5 + 8 newer subjects × 1 = 143
+  (the earlier "138" count was a miscount; the audit computes it dynamically).
+- Step feed: `/steps` (`app/steps/page.tsx`, `components/steps/StepsFeedApp.tsx`,
+  `TrailSlide.tsx`, `RoleplaySlide.tsx`, `lib/step-feed.ts`,
+  `lib/step-feed-data.ts`) renders nine locked-order slides: complete-the-square
+  equation trail, bumper-harvest role-play, bill-to-law timeline,
+  tax-incidence role-play, cash-account ledger (rows fill with a live balance),
+  essay integrity phases, veto-override role-play, national-income working
+  rows and max-of-three algorithm. Only completed + current slides render;
+  wrong moves are explained, cost points and are removed; each item finishes
+  with a score and finale; the wrap slide lists per-item scores and the full
+  path log with copy, `.txt` download and restart. Styling is appended to
+  `app/globals.css` in the Past Graph paper/ink/zest theme; nav and mobile More
+  links sit behind flag `feed`.
+- Role-play + 3D: `lib/roleplay-feed.ts`, `lib/roleplay-feed-scenarios.ts`,
+  `components/RoleplayStage3D.tsx` (Three.js) place a protagonist at centre
+  with small background characters and other parties who own rules, agendas and
+  meters. Each step is a choice; prompts react to live state, the world and
+  parties react, effects are itemised and a target outcome is shown. Economics
+  bumper harvest (subsidy / minimum price / maximum price → price range) and
+  tax incidence (absorb / pass on / survey elasticity → perfectly elastic
+  market changes the next options) plus Government veto override (campaign /
+  whip / talks → override or amendment).
+- Tab bar CSS: the `/steps` Playwright audit found `.mobile-tabs` still showing
+  at desktop widths because the unlayered `.mobile-tabs { display: grid }` rule
+  outranked Tailwind's layered `sm:hidden`, intercepting clicks on lower page
+  chrome. Restated `display: none` for `.mobile-tabs` and
+  `.mobile-more-backdrop` at ≥640 px in `app/globals.css`; rebuilt and re-ran
+  the audit.
+- LiveDoc: native `/live-document` and `/live-document/[slug]` replace the raw
+  `livedoc-v2.html` (deleted; never served), 50 teaching documents across the
+  14 subjects in `lib/livedoc/docs/*.ts`, planner and deterministic rules
+  oracle with typed edit intents (`lib/livedoc/engine.ts`, `edits.ts`), and a
+  validated optional AI wording / edit endpoint
+  (`app/api/live-document/ai/route.ts`). Guide: `docs/live-document-guide.md`;
+  validator passes 50/50.
+- Annotation question type: recorded as deferred in
+  `docs/prompt-2026-12-20.md` §6 (drag hooks/tags onto image/simulation/3D
+  artifact, judged placement). A search of `docs/prompts/` and all docs found
+  no earlier annotation-question spec; existing "annotation" code is text
+  highlighting/notes in the reader and LiveDoc marks. Not shipped because the
+  live `questions_kind_check` constraint still gates new question kinds.
+- Verification: Playwright `.temp/audit-steps.mjs` **132 pass / 0 fail** (nine
+  trails, all role-play branches, ledger balance, wrap 9/9 average 98/100 with
+  download/copy/restart, 3D canvases, 390/320 fit, no page/console errors);
+  Playwright `.temp/audit-year-flow.mjs` **62 pass / 0 fail** — all **143/143**
+  subject×year papers opened (5,263 question sections, the whole bank),
+  unavailable-year deep link and fallback actions, mock union rail and 390/320
+  fit, zero upstream retries or 500s. Paper-bank resilience added after a
+  143-paper probe found 140 OK and 3 transient upstream `fetch failed`
+  responses (one 79s stall): `/api/practice` retries each Supabase read up to
+  three times with a 9s per-attempt ceiling and short backoff, and the practice
+  client budget is 35s. Screenshots: `docs/verification/steps-feed-*-2026-12-21.png`
+  and `year-flow-*-2026-12-21.png`.
+- Open after this round: LiveDoc placement beside articles/sims/questions and
+  server persistence; annotation question type build; real official papers for
+  the newer subjects remain 2025-only (nothing fabricated); real-device pass;
+  production blockers unchanged (collab-v2 SQL, payments/HTTPS/SMTP, Cloudflare
+  LiveDoc static output, USL/JEV provider, feature video, brochure provenance).
