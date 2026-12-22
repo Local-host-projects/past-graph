@@ -1,0 +1,17 @@
+Lead sheets: OpenEWLD (github.com/00sapo/OpenEWLD), from the old Wikifonia archive; its maintainer describes them as free of copyright.
+All songs date from 1930 or earlier, so the compositions are public domain in the US. Elsewhere (including life-plus-70 countries) some may still be protected: check before releasing.
+Backing arranged from the lead-sheet chords. Sounds: FluidR3 GM (MIT).
+
+01 (What Did I Do to Be So) Black and Blue? (1929) | Andy Razaf, Fats Waller, Harry Brooks | dataset/Andy_Razaf-Fats_Waller-Harry_Brooks/(What_Did_I_Do_to_Be_So)_Black_and_Blue?/(What_Did_I_Do_to_Be_So)_Black_and_Blue?.mxl
+02 Ain't Misbehavin' (1929) | Andy Razaf, Fats Waller, Harry Brooks | dataset/Andy_Razaf-Fats_Waller-Harry_Brooks/Ain't_Misbehavin'/Ain't_Misbehavin'.mxl
+03 Mean to Me (1929) | Fred E. Ahlert, Roy Turk | dataset/Fred_E._Ahlert-Roy_Turk/Mean_to_Me/Mean_to_Me.mxl
+04 Trouble in Mind Blues (1924) | Richard M. Jones | dataset/Richard_M._Jones/Trouble_in_Mind_Blues/Trouble_in_Mind_Blues.mxl
+05 Tin Roof Blues (1923) | Ben Pollack, George Brunies, Leon Roppolo, Mel Stitzel, Paul Mares, Walter Melrose | dataset/Ben_Pollack-George_Brunies-Leon_Roppolo-Mel_Stitzel-Paul_Mares-Walter_Melrose/Tin_Roof_Blues/Tin_Roof_Blues.mxl
+06 Black and Tan Fantasy (1927) | Bubber Miley, Duke Ellington | dataset/Bubber_Miley-Duke_Ellington/Black_and_Tan_Fantasy/Black_and_Tan_Fantasy.mxl
+07 Am I Blue? (1929) | Grant Clarke, Harry Akst | dataset/Grant_Clarke-Harry_Akst/Am_I_Blue?/Am_I_Blue?.mxl
+08 Makin' Whoopee! (1928) | Gus Kahn, Walter Donaldson | dataset/Gus_Kahn-Walter_Donaldson/Makin'_Whoopee!/Makin'_Whoopee!.mxl
+09 Somebody Loves Me (1924) | B.G. DeSylva, Ballard MacDonald, George Gershwin | dataset/B.G._DeSylva-Ballard_MacDonald-George_Gershwin/Somebody_Loves_Me/Somebody_Loves_Me.mxl
+10 She's Funny That Way (1928) | Charles N. Daniels, Richard A. Whiting | dataset/Charles_N._Daniels-Richard_A._Whiting/She's_Funny_That_Way/She's_Funny_That_Way.mxl
+11 Limehouse Blues (1921) | Douglas Furber, Philip Braham | dataset/Douglas_Furber-Philip_Braham/Limehouse_Blues/Limehouse_Blues.mxl
+12 My Ideal (1930) | Leo Robin, Newell Chase, Richard A. Whiting | dataset/Leo_Robin-Newell_Chase-Richard_A._Whiting/My_Ideal/My_Ideal.mxl
+13 Time on My Hands (1930) | Harold Adamson, Mack Gordon, Vincent Youmans | dataset/Harold_Adamson-Mack_Gordon-Vincent_Youmans/Time_on_My_Hands/Time_on_My_Hands.mxl
