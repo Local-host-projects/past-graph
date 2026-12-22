@@ -204,8 +204,8 @@ export default function StudyAmbience() {
         <section className="amb-library-panel" aria-label="Ambience library">
           <div className="amb-library-top">
             <div>
-              <span className="amb-kicker">THE STUDY LIBRARY · {ambienceTracks.length} SCORES</span>
-              <p className="amb-library-sub">Generated locally · public-domain motifs, no recordings streamed</p>
+              <span className="amb-kicker">THE STUDY LIBRARY · {ambienceTracks.length} RECORDINGS</span>
+              <p className="amb-library-sub">Local MP3s · 30 classical + 13 jazz, nothing autoplays</p>
             </div>
             <label className="amb-volume amb-library-volume">
               <span className="sr-only">Ambience volume</span>
@@ -242,7 +242,7 @@ export default function StudyAmbience() {
                       >
                         <span className="amb-track-name">{track.label}</span>
                         <span className="amb-track-ctx">
-                          {track.original ? track.contextLabel : `${track.composer} · ${track.year}`}
+                          {track.year ? `${track.composer} · ${track.year}` : track.composer}
                         </span>
                       </button>
                     ))}

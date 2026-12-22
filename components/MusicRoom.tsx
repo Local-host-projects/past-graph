@@ -20,13 +20,24 @@ const MOODS: { id: "all" | AmbienceMood; label: string }[] = [
   { id: "all", label: "All moods" },
   { id: "focus", label: "Focus" },
   { id: "flow", label: "Flow" },
-  { id: "energy", label: "Energy" },
   { id: "classical", label: "Classical" },
   { id: "jazz", label: "Jazz" },
 ];
 
 function categoryCount(id: AmbienceCategory) {
   return ambienceTracks.filter((track) => track.category === id).length;
+}
+
+function trackMeta(track: (typeof ambienceTracks)[number]) {
+  return track.year
+    ? `${track.composer} · ${track.work} · ${track.year}`
+    : `${track.composer} · ${track.work}`;
+}
+
+function mmss(sec: number) {
+  const m = Math.floor(sec / 60);
+  const s = Math.max(0, Math.round(sec % 60));
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 export default function MusicRoom() {
@@ -94,7 +105,7 @@ export default function MusicRoom() {
           <p className="music-kicker">THE MUSIC ROOM</p>
           <h1 className="display">The room is closed.</h1>
           <p className="music-sub">
-            The owner has switched the Music Room off. Your selected score and volume are still remembered on
+            The owner has switched the Music Room off. Your selected track and volume are still remembered on
             this device; nothing was deleted.
           </p>
         </header>
@@ -116,23 +127,21 @@ export default function MusicRoom() {
     <div className="music-room">
       <noscript>
         <p className="card" style={{ marginBottom: 18 }}>
-          The Music Room needs JavaScript to generate sound. The 40-score library is
-          still readable below; nothing downloads or autoplays.
+          The Music Room plays local MP3 files. All {ambienceTracks.length} tracks are listed
+          below; nothing loads or autoplays until you press play.
         </p>
       </noscript>
       <header className="music-head">
         <p className="music-kicker">THE MUSIC ROOM</p>
-        <h1 className="display">Forty scores for deep work.</h1>
+        <h1 className="display">Forty-three recordings for deep work.</h1>
         <p className="music-sub">
-          No recordings. Each score is a short motif or a room texture rendered locally by the Web Audio engine.
-          Playback starts only when you press play.
+          Local MP3 playback only: 30 solo classical piano recordings and 13 slow jazz lead-sheet
+          backings. Nothing streams from a third party, and playback starts only when you press play.
         </p>
         <div className="music-head-badges" aria-label="Library contents">
-          <span>{ambienceTracks.length} scores</span>
-          <span>{categoryCount("rooms")} rooms</span>
+          <span>{ambienceTracks.length} recordings</span>
           <span>{categoryCount("classical")} classical</span>
-          <span>{categoryCount("jazz")} jazz &amp; ragtime</span>
-          <span>{categoryCount("deep")} deep work</span>
+          <span>{categoryCount("jazz")} jazz</span>
         </div>
       </header>
 
@@ -141,14 +150,12 @@ export default function MusicRoom() {
           <p className="music-kicker">{state.playing ? "PLAYING NOW" : "SELECTED"}</p>
           <h2 className="display">{current.label}</h2>
           <p className="music-now-meta">
-            {current.original
-              ? `${current.contextLabel} · original procedural score`
-              : `${current.composer} · ${current.work} · ${current.year}`}
+            {trackMeta(current)} · {mmss(current.durationSec)}
           </p>
           <div className="music-now-tags">
-            <span className="chip chip-soft">{current.category === "deep" ? "deep work" : current.category}</span>
+            <span className="chip chip-soft">{current.category}</span>
             <span className="chip chip-soft">{current.mood}</span>
-            <span className="music-loop">Looping locally</span>
+            <span className="music-loop">Local MP3 · loops</span>
           </div>
         </div>
         <div className="music-controls">
@@ -228,18 +235,18 @@ export default function MusicRoom() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a room, composer or work…"
+            placeholder="Search a composer, work or mood…"
           />
         </label>
       </section>
 
       <div className="music-list-head">
-        <p className="music-kicker">{visibleCount} {visibleCount === 1 ? "SCORE" : "SCORES"}</p>
+        <p className="music-kicker">{visibleCount} {visibleCount === 1 ? "TRACK" : "TRACKS"}</p>
         <p className="muted text-[12px]">Tap a row to select · press play to listen</p>
       </div>
 
       {groups.length === 0 ? (
-        <p className="music-empty card">No score matches that filter. Try another mood or clear the search.</p>
+        <p className="music-empty card">No track matches that filter. Try another mood or clear the search.</p>
       ) : (
         groups.map((group) => (
           <section className="music-group" key={group.id} aria-label={group.label}>
@@ -275,14 +282,12 @@ export default function MusicRoom() {
                         )}
                       </span>
                       <span className="music-row-meta">
-                        {track.original
-                          ? `${track.contextLabel} · original score`
-                          : `${track.composer} · ${track.work} · ${track.year}`}
+                        {trackMeta(track)} · {mmss(track.durationSec)}
                       </span>
                     </button>
                     <span className="music-row-tags">
                       <span className="chip chip-soft">{track.mood}</span>
-                      <span className="chip chip-soft">{track.category === "deep" ? "deep" : track.category}</span>
+                      <span className="chip chip-soft">{track.category}</span>
                     </span>
                     <button
                       type="button"
@@ -303,9 +308,15 @@ export default function MusicRoom() {
                     </button>
                     {source && (
                       <p className="music-row-licence">
-                        <strong>{track.original ? "Original procedural score" : "Public-domain composition"}</strong>
+                        <strong>
+                          {track.category === "jazz"
+                            ? "Jazz backing · CREDITS.txt"
+                            : "Classical recording · no licence statement supplied"}
+                        </strong>
                         {" · "}
                         {track.licence} {track.source}
+                        {track.id3Title ? ` · ID3 title: ${track.id3Title}` : ""}
+                        {track.id3Artist ? ` · ID3 artist: ${track.id3Artist}` : ""}
                       </p>
                     )}
                   </li>
@@ -319,10 +330,13 @@ export default function MusicRoom() {
       <details className="music-how card">
         <summary>How this works</summary>
         <p>
-          The library is code, not a stream: no audio file is downloaded. Classical and ragtime entries are
-          short, public-domain motifs transcribed into note data. Original rooms and deep-work scores are
-          generated from the same Web Audio engine. Nothing autoplays, and the engine stops scheduling while
-          the tab is hidden.
+          The library is 43 MP3 files served from this site: 30 classical piano recordings from
+          Night_Study_Audio_1–4 and 13 slow jazz backings from Jazz_Night_Slow. Nothing autoplays, and
+          playback pauses while the tab is hidden. The classical files carried no licence statement, so
+          their composer and work are reported from the filename and ID3 tags without inventing rights.
+          The jazz credits come from CREDITS.txt: OpenEWLD/Wikifonia lead sheets, compositions dated 1930
+          or earlier (public domain in the US only; check local law), backing arranged from lead-sheet
+          chords, FluidR3 GM sounds (MIT).
         </p>
       </details>
     </div>

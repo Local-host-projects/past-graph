@@ -4,7 +4,7 @@ import MusicRoom from "@/components/MusicRoom";
 export const metadata: Metadata = {
   title: "The Music Room · Past Graph",
   description:
-    "Forty locally generated study scores: rooms, public-domain classical motifs, ragtime studies and deep-work moods. Playback is always opt-in.",
+    "Forty-three local MP3 recordings: 30 classical piano pieces and 13 slow jazz backings. Playback is always opt-in; licence notes are shown per track.",
   robots: { index: true, follow: true },
 };
 

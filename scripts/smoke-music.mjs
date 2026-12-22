@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * scripts/smoke-music.mjs — the Music Room acceptance pass (M1–M10).
+ * scripts/smoke-music.mjs — the Music Room acceptance pass for the supplied
+ * MP3 library (43 tracks: 30 classical + 13 jazz).
  *
  * Launches a fresh headless Chrome profile, so "signed out" is real, at
- * 390×844 with touch emulation. It then walks the public Music Room:
- * renders 40 scores without autoplay, checks the Satie provenance, starts and
- * pauses from the page and the floating player, persists volume, exercises
- * keyboard filters, intercepts `/api/features` to prove the closed state and
- * hidden links, checks landscape overflow, and finally checks desktop nav and
- * the sitemap.
+ * 390x844 with touch emulation. It then walks the public Music Room:
+ * renders 43 real recordings without autoplay, checks truthful provenance for
+ * a classical row (no invented licence) and a jazz row (CREDITS.txt), starts
+ * and pauses from the page and the floating player using a detached
+ * HTMLAudioElement, persists volume and selection, exercises keyboard filters,
+ * intercepts `/api/features` to prove the closed state and hidden links,
+ * checks landscape overflow, and finally checks desktop nav and the sitemap.
  *
  * Usage:
  *   node scripts/smoke-music.mjs
@@ -223,17 +225,30 @@ await page.send("Log.enable");
 await page.send("Page.addScriptToEvaluateOnNewDocument", {
   source: `
     window.__pgAudioContexts = 0;
+    window.__pgAudios = [];
     try {
-      const Native = window.AudioContext;
-      if (Native) {
+      const NativeContext = window.AudioContext;
+      if (NativeContext) {
         function CountedAudioContext(...args) {
           window.__pgAudioContexts += 1;
-          return new Native(...args);
+          return new NativeContext(...args);
         }
-        CountedAudioContext.prototype = Native.prototype;
+        CountedAudioContext.prototype = NativeContext.prototype;
         window.AudioContext = CountedAudioContext;
       }
     } catch { /* counting is best-effort */ }
+    try {
+      const NativeAudio = window.Audio;
+      if (NativeAudio) {
+        function TrackedAudio(...args) {
+          const el = new NativeAudio(...args);
+          window.__pgAudios.push(el);
+          return el;
+        }
+        TrackedAudio.prototype = NativeAudio.prototype;
+        window.Audio = TrackedAudio;
+      }
+    } catch { /* tracking is best-effort */ }
   `,
 });
 
@@ -296,10 +311,10 @@ await metrics(390, 844, true);
 console.log("M1 — signed-out render and no autoplay");
 const html = await (await fetch(musicUrl)).text();
 const ssrRows = (html.match(/class="music-row"/g) ?? []).length;
-check(ssrRows >= 40, "fresh signed-out HTML contains 40 score rows", `found ${ssrRows}`);
+check(ssrRows >= 43, "fresh signed-out HTML contains 43 track rows", `found ${ssrRows}`);
 
 await navigate(musicUrl);
-await waitFor("document.querySelectorAll('.music-row').length >= 40", "the 40-score library");
+await waitFor("document.querySelectorAll('.music-row').length >= 43", "the 43-track library");
 await sleep(500);
 
 const first = await page.eval(`(() => ({
@@ -309,31 +324,39 @@ const first = await page.eval(`(() => ({
   kicker: document.querySelector('.music-now .music-kicker')?.textContent.trim() ?? '',
   play: document.querySelector('.music-play')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
   media: document.querySelectorAll('audio, iframe').length,
+  audios: window.__pgAudios.length,
   contexts: window.__pgAudioContexts,
   pill: !!document.querySelector('.study-amb'),
   overflow: document.documentElement.scrollWidth - window.innerWidth,
 }))()`);
-check(first.rows === 40, "40 score rows rendered", String(first.rows));
-check(first.badges.length === 5 && first.badges[0] === "40 scores", "category counts show 40 / 20 / 10 / 5 / 5", first.badges.join(" · "));
+check(first.rows === 43, "43 track rows rendered", String(first.rows));
+check(
+  first.badges.length === 3 &&
+    first.badges[0] === "43 recordings" &&
+    first.badges[1] === "30 classical" &&
+    first.badges[2] === "13 jazz",
+  "badges show 43 recordings / 30 classical / 13 jazz",
+  first.badges.join(" · ")
+);
 check(first.playing === 0 && /Play/.test(first.play) && first.kicker === "SELECTED", "nothing plays until Play", `${first.kicker} / ${first.play}`);
-check(first.media === 0, "no audio element or stream iframe", String(first.media));
+check(first.media === 0 && first.audios === 0, "no audio element created on mount", `${first.media} DOM / ${first.audios} Audio()`);
 check(first.contexts === 0, "no AudioContext created on mount", String(first.contexts));
 check(first.pill === false, "no ambience pill before the learner starts audio");
-check(first.overflow <= 1, "no horizontal overflow at 390×844", String(first.overflow));
+check(first.overflow <= 1, "no horizontal overflow at 390x844", String(first.overflow));
 
-await screenshot("music-mobile-2026-12-12.png");
+await screenshot("music-mobile-2026-12-15.png");
 
 /* ------------------------------------------------------------------ */
-/* M2 — Satie provenance, audio, selected track survives reload         */
+/* M2 — provenance, HTMLAudio playback, selection persistence          */
 /* ------------------------------------------------------------------ */
-console.log("M2 — Gymnopédie provenance, audio and selection persistence");
+console.log("M2 — provenance, playback and selection persistence");
 const selected = await page.eval(`(() => {
   const row = [...document.querySelectorAll('.music-row')].find((r) => r.textContent.includes('Gymnop'));
   if (!row) return false;
   row.querySelector('.music-row-main').click();
   return true;
 })()`);
-check(selected, "Gymnopédie row can be selected");
+check(selected, "Gymnopedie row can be selected");
 await sleep(300);
 await page.eval(`(() => {
   const row = [...document.querySelectorAll('.music-row')].find((r) => r.textContent.includes('Gymnop'));
@@ -341,7 +364,7 @@ await page.eval(`(() => {
   return true;
 })()`);
 await sleep(250);
-const satie = await page.eval(`(() => {
+const classical = await page.eval(`(() => {
   const row = [...document.querySelectorAll('.music-row')].find((r) => r.textContent.includes('Gymnop'));
   return {
     heading: document.querySelector('.music-now h2')?.textContent.trim() ?? '',
@@ -349,31 +372,58 @@ const satie = await page.eval(`(() => {
     licence: row.querySelector('.music-row-licence')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
   };
 })()`);
-check(satie.heading === "Gymnopédie No. 1", "selected score is Gymnopédie No. 1", satie.heading);
-check(/Erik Satie/.test(satie.meta) && /1888/.test(satie.meta), "metadata names Satie and 1888", satie.meta);
-check(/public domain/i.test(satie.licence) && /not a recording/i.test(satie.licence), "public-domain note distinguishes motif from recording", satie.licence);
+check(classical.heading === "Gymnopedie No 1", "selected track is Gymnopedie No 1", classical.heading);
+check(/Erik Satie/.test(classical.meta) && !/1888/.test(classical.meta), "metadata names Satie without an invented year", classical.meta);
+check(
+  /no licence statement/i.test(classical.licence) && /Night_Study_Audio_1/.test(classical.licence) && /ID3 title/i.test(classical.licence),
+  "classical licence gap is stated plainly with filename/ID3 provenance",
+  classical.licence.slice(0, 140)
+);
+
+await page.eval(`(() => {
+  const row = [...document.querySelectorAll('.music-row')].find((r) => r.textContent.includes("Ain't") || r.textContent.includes('Misbehav'));
+  row.querySelector('.music-row-source').click();
+  return true;
+})()`);
+await sleep(250);
+const jazz = await page.eval(`(() => {
+  const row = [...document.querySelectorAll('.music-row')].find((r) => r.textContent.includes("Ain't") || r.textContent.includes('Misbehav'));
+  return row.querySelector('.music-row-licence')?.textContent.replace(/\\s+/g, ' ').trim() ?? '';
+})()`);
+check(
+  /OpenEWLD/i.test(jazz) && /public domain/i.test(jazz) && /CREDITS\.txt/.test(jazz) && /FluidR3/.test(jazz),
+  "jazz provenance cites CREDITS.txt, OpenEWLD and the FluidR3 sounds",
+  jazz.slice(0, 140)
+);
 
 await page.eval("document.querySelector('.music-play').click()");
 await sleep(900);
-const playing = await page.eval(`(() => ({
-  button: document.querySelector('.music-play')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
-  row: document.querySelector('.music-row[data-playing="1"]')?.textContent.includes('Gymnop') ?? false,
-  contexts: window.__pgAudioContexts,
-  stored: localStorage.getItem('pg_ambience_track'),
-}))()`);
+const playing = await page.eval(`(() => {
+  const el = window.__pgAudios[0];
+  return {
+    button: document.querySelector('.music-play')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
+    row: document.querySelector('.music-row[data-playing="1"]')?.textContent.includes('Gymnop') ?? false,
+    audios: window.__pgAudios.length,
+    src: el?.src ?? '',
+    paused: el?.paused,
+    contexts: window.__pgAudioContexts,
+    stored: localStorage.getItem('pg_ambience_track'),
+  };
+})()`);
 check(/Pause/.test(playing.button) && playing.row, "Play produces a playing state", playing.button);
-check(playing.contexts === 1, "exactly one audio engine is created", String(playing.contexts));
-check(playing.stored === "gymnopedie", "selected track is stored locally", playing.stored ?? "missing");
+check(playing.audios === 1 && /\/music\/classical\/01-satie-gymnopedie-no-1\.mp3$/.test(playing.src) && playing.paused === false, "one HTMLAudioElement plays the local MP3", playing.src);
+check(playing.contexts === 0, "playback uses audio elements, not Web Audio synthesis", String(playing.contexts));
+check(playing.stored === "satie-gymnopedie-no-1", "selected track is stored locally", playing.stored ?? "missing");
 
 await navigate(musicUrl);
-await waitFor("document.querySelectorAll('.music-row').length >= 40", "the library after reload");
+await waitFor("document.querySelectorAll('.music-row').length >= 43", "the library after reload");
 const reloaded = await page.eval(`(() => ({
   heading: document.querySelector('.music-now h2')?.textContent.trim() ?? '',
   playing: document.querySelectorAll('.music-row[data-playing="1"]').length,
-  contexts: window.__pgAudioContexts,
+  audios: window.__pgAudios.length,
 }))()`);
-check(reloaded.heading === "Gymnopédie No. 1", "selected track survives reload", reloaded.heading);
-check(reloaded.playing === 0 && reloaded.contexts === 0, "reload does not resume audio", `${reloaded.playing} playing / ${reloaded.contexts} contexts`);
+check(reloaded.heading === "Gymnopedie No 1", "selected track survives reload", reloaded.heading);
+check(reloaded.playing === 0 && reloaded.audios === 0, "reload does not resume or load audio", `${reloaded.playing} playing / ${reloaded.audios} Audio()`);
 
 /* ------------------------------------------------------------------ */
 /* M3 — page and floating player stay in sync                          */
@@ -391,20 +441,21 @@ const paused = await page.eval(`(() => ({
   pill: !!document.querySelector('.study-amb'),
   paused: document.querySelector('.study-amb')?.getAttribute('data-paused') ?? '',
   text: document.querySelector('.study-amb')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
-  contexts: window.__pgAudioContexts,
+  audios: window.__pgAudios.length,
+  elPaused: window.__pgAudios[0]?.paused,
 }))()`);
 check(/Play/.test(paused.page) && paused.pill && paused.paused === "1" && /paused/i.test(paused.text), "pausing from the page leaves a paused mini-player", paused.text.slice(0, 90));
-check(paused.contexts === 1, "pause does not create a second engine", String(paused.contexts));
+check(paused.audios === 1 && paused.elPaused === true, "pause reuses the same single audio element", `${paused.audios} / paused=${paused.elPaused}`);
 
 await page.eval("document.querySelector('.amb-play').click()");
 await sleep(400);
 const resumed = await page.eval(`(() => ({
   page: document.querySelector('.music-play')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
   playing: document.querySelectorAll('.music-row[data-playing="1"]').length,
-  contexts: window.__pgAudioContexts,
+  audios: window.__pgAudios.length,
 }))()`);
 check(/Pause/.test(resumed.page) && resumed.playing === 1, "playing from the mini-player updates the page", resumed.page);
-check(resumed.contexts === 1, "still one engine after mini-player play", String(resumed.contexts));
+check(resumed.audios === 1, "still one audio element after mini-player play", String(resumed.audios));
 
 await page.eval("document.querySelector('.amb-play').click()");
 await sleep(400);
@@ -437,7 +488,7 @@ check(volume.stored === "0.35" && volume.page === "0.35", "volume is stored and 
 check(volume.pill === "0.35", "floating player reflects the same volume", volume.pill || "no pill slider");
 
 await navigate(musicUrl);
-await waitFor("document.querySelectorAll('.music-row').length >= 40", "the library after volume reload");
+await waitFor("document.querySelectorAll('.music-row').length >= 43", "the library after volume reload");
 const volumeReloaded = await page.eval(`(() => ({
   stored: localStorage.getItem('pg_ambience_volume'),
   page: document.querySelector('.music-volume input')?.value ?? '',
@@ -447,10 +498,17 @@ check(volumeReloaded.stored === "0.35" && volumeReloaded.page === "0.35", "volum
 /* ------------------------------------------------------------------ */
 /* M6 — mobile layout                                                 */
 /* ------------------------------------------------------------------ */
-console.log("M6 — 390×844 layout");
+console.log("M6 — 390x844 layout");
+await page.eval("document.querySelector('.music-row').scrollIntoView({ block: 'center' })");
+// The global stylesheet uses smooth scrolling; wait for the row to settle.
+for (let i = 0; i < 30; i++) {
+  const top = await page.eval("document.querySelector('.music-row').getBoundingClientRect().top");
+  if (top >= 0 && top < 844 - 64) break;
+  await sleep(100);
+}
+await sleep(250);
 const mobile = await page.eval(`(() => {
   const row = document.querySelector('.music-row');
-  row.scrollIntoView({ block: 'center' });
   const rect = row.getBoundingClientRect();
   const at = document.elementFromPoint(rect.left + 20, rect.top + rect.height / 2);
   const play = row.querySelector('.music-row-play')?.getBoundingClientRect();
@@ -469,10 +527,10 @@ const mobile = await page.eval(`(() => {
     filters: !!document.querySelector('.music-filters'),
   };
 })()`);
-check(mobile.heading === "Forty scores for deep work." && mobile.now && mobile.filters, "header, now-playing and filters are reachable");
-check(mobile.overflow <= 1, "no horizontal overflow at 390×844", String(mobile.overflow));
-check(mobile.rowVisible && mobile.hitRow, "first score row is visible and not covered", `top ${Math.round(mobile.rowTop)}`);
-check(mobile.playHeight >= 40 && mobile.filterHeight >= 36, "score and filter controls keep usable heights", `${mobile.playHeight}/${mobile.filterHeight}`);
+check(mobile.heading === "Forty-three recordings for deep work." && mobile.now && mobile.filters, "header, now-playing and filters are reachable", mobile.heading);
+check(mobile.overflow <= 1, "no horizontal overflow at 390x844", String(mobile.overflow));
+check(mobile.rowVisible && mobile.hitRow, "first track row is visible and not covered", `top ${Math.round(mobile.rowTop)}`);
+check(mobile.playHeight >= 40 && mobile.filterHeight >= 36, "track and filter controls keep usable heights", `${mobile.playHeight}/${mobile.filterHeight}`);
 check(mobile.tabs && parseFloat(mobile.padBottom) >= 80, "mobile tabs exist and the list has bottom clearance", `${mobile.padBottom}`);
 
 /* ------------------------------------------------------------------ */
@@ -508,10 +566,10 @@ const filtered = await page.eval(`(() => ({
   playName: document.querySelector('.music-play')?.getAttribute('aria-label') ?? '',
   rowButtons: [...document.querySelectorAll('.music-row')].every((r) => r.querySelectorAll('button').length === 3),
 }))()`);
-check(filtered.pressed === "true" && filtered.rows === 10, "Space selects the Classical filter", `${filtered.pressed} / ${filtered.rows} rows`);
+check(filtered.pressed === "true" && filtered.rows === 30, "Space selects the Classical filter", `${filtered.pressed} / ${filtered.rows} rows`);
 check(filtered.groupLabels.includes("Categories") && filtered.groupLabels.includes("Moods"), "filter groups are announced", filtered.groupLabels.join(" · "));
 check(filtered.live === "polite", "status text is a polite live region", filtered.live);
-check(/^(Play|Pause) Gymnopédie No\. 1$/.test(filtered.playName), "play/pause has a track-specific name", filtered.playName);
+check(/^(Play|Pause) Gymnopedie No 1$/.test(filtered.playName), "play/pause has a track-specific name", filtered.playName);
 check(filtered.rowButtons, "every row exposes select, play and source buttons");
 
 /* ------------------------------------------------------------------ */
@@ -548,13 +606,14 @@ const off = await page.eval(`(() => ({
   notice: document.querySelector('.music-off')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
   rows: document.querySelectorAll('.music-row').length,
   contexts: window.__pgAudioContexts,
+  audios: window.__pgAudios.length,
   pill: !!document.querySelector('.study-amb, .study-amb-offer'),
   topLinks: [...document.querySelectorAll('a[aria-label="Open the Music Room"], nav a[href="/music"]')].length,
   footer: document.querySelectorAll('footer a[href="/music"]').length,
 }))()`);
 check(/Music is switched off for now/i.test(off.notice), "closed notice explains the owner switch", off.notice.slice(0, 90));
 check(off.rows === 0, "no playable rows in the closed state", String(off.rows));
-check(off.contexts === 0, "no AudioContext is created while closed", String(off.contexts));
+check(off.contexts === 0 && off.audios === 0, "no audio engine is created while closed", `${off.contexts} contexts / ${off.audios} audios`);
 check(off.pill === false, "the floating offer is gone", "pill present");
 check(off.topLinks === 0, "top and mobile Music links are hidden", `${off.topLinks} left`);
 check(off.footer === 0, "footer Music link is hidden", `${off.footer} left`);
@@ -575,7 +634,7 @@ await page.eval("document.querySelector('button[aria-label=\"Close menu\"]')?.cl
 offMode = false;
 await page.send("Fetch.disable");
 await navigate(musicUrl);
-await waitFor("document.querySelectorAll('.music-row').length >= 40", "the library after the flag is restored");
+await waitFor("document.querySelectorAll('.music-row').length >= 43", "the library after the flag is restored");
 const restored = await page.eval(`(() => ({
   footer: document.querySelectorAll('footer a[href="/music"]').length,
   top: document.querySelectorAll('nav a[href="/music"]').length,
@@ -602,15 +661,15 @@ const mobileMore = await page.eval(`(() => ({
   sheet: !!document.querySelector('.mobile-more-sheet'),
   music: document.querySelector('.mobile-more-sheet a[href="/music"]')?.textContent.replace(/\\s+/g, ' ').trim() ?? '',
 }))()`);
-check(mobileMore.sheet && /Music room/.test(mobileMore.music), "mobile More sheet reaches the Music Room", mobileMore.music.slice(0, 60));
+check(mobileMore.sheet && /Music room/.test(mobileMore.music), "mobile More sheet reaches the Music Room", mobileMore.music.slice(0, 70));
 await page.eval("document.querySelector('button[aria-label=\"Close menu\"]')?.click()");
 
 await metrics(1280, 900, false);
 await navigate(musicUrl);
-await waitFor("document.querySelectorAll('.music-row').length >= 40", "the desktop library");
+await waitFor("document.querySelectorAll('.music-row').length >= 43", "the desktop library");
 const desktop = await page.eval(`(() => {
-  const links = [...document.querySelectorAll('nav a[href="/music"]')].filter((a) => getComputedStyle(a).display !== 'none');
-  const footer = [...document.querySelectorAll('footer a[href="/music"]')].filter((a) => getComputedStyle(a).display !== 'none');
+  const links = [...document.querySelectorAll('nav a[href="/music"]')].filter((a) => getComputedStyle(a).display !== "none");
+  const footer = [...document.querySelectorAll('footer a[href="/music"]')].filter((a) => getComputedStyle(a).display !== "none");
   return {
     top: links.map((a) => a.textContent.trim()),
     footer: footer.length,
@@ -621,17 +680,34 @@ const desktop = await page.eval(`(() => {
 check(desktop.top.includes("Music"), "desktop nav shows Music without an overflow menu", desktop.top.join(" · "));
 check(desktop.footer >= 1, "desktop footer shows Music", String(desktop.footer));
 check(desktop.overflow <= 1, "desktop layout does not overflow", String(desktop.overflow));
-await screenshot("music-desktop-2026-12-12.png");
+await screenshot("music-desktop-2026-12-15.png");
 
 /* ------------------------------------------------------------------ */
-/* M9 — sitemap                                                       */
+/* M9 — sitemap and real local MP3 assets                              */
 /* ------------------------------------------------------------------ */
-console.log("M9 — sitemap");
+console.log("M9 — sitemap and local MP3 files");
 try {
   const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
   check(sitemap.includes("/music"), "sitemap lists /music");
 } catch (error) {
   check(false, "sitemap is reachable", String(error));
+}
+try {
+  const credits = await (await fetch(`${origin}/music/CREDITS-jazz.txt`)).text();
+  check(
+    credits.includes("OpenEWLD") && credits.includes("public domain in the US"),
+    "jazz CREDITS.txt is served beside the MP3s"
+  );
+  const head = await fetch(`${origin}/music/classical/01-satie-gymnopedie-no-1.mp3`, { method: "HEAD" });
+  check(
+    head.ok && Number(head.headers.get("content-length") ?? 0) > 100000,
+    "first classical MP3 resolves with real bytes",
+    `${head.status} / ${head.headers.get("content-length")}`
+  );
+  const jazzHead = await fetch(`${origin}/music/jazz/02-ain-t-misbehavin.mp3`, { method: "HEAD" });
+  check(jazzHead.ok && Number(jazzHead.headers.get("content-length") ?? 0) > 100000, "jazz MP3 resolves with real bytes", `${jazzHead.status}`);
+} catch (error) {
+  check(false, "local MP3 assets are reachable", String(error));
 }
 
 /* ------------------------------------------------------------------ */
@@ -647,6 +723,6 @@ if (problems.length) {
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 } else {
-  console.log("\nsmoke-music: PASS — M1–M10, no console errors or warnings");
+  console.log("\nsmoke-music: PASS — 43 real MP3s, opt-in playback, honest provenance, no console errors or warnings");
   process.exit(0);
 }
