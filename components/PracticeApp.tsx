@@ -100,6 +100,9 @@ export default function PracticeApp() {
   const [premium, setPremium] = useState(false);
   const [user, setUser] = useState<string | null>(null);
   const [hasPaper, setHasPaper] = useState<Record<string, boolean>>({});
+  /** subject → sorted years that actually hold checked questions (from /api/practice?counts=1).
+      Null/absent means "not known yet": rails fall back to showing every year. */
+  const [yearsBySubject, setYearsBySubject] = useState<Record<string, number[]>>({});
 
   /* A Pathfinder combo can name a subject whose paper is still in authoring.
      Keep the saved choice honest: drop only the subjects that cannot open,
@@ -146,7 +149,7 @@ export default function PracticeApp() {
   const enteredRef = useRef(false);
 
   /** server route with a hard timeout; throws instead of resolving to an empty paper */
-  const apiJson = useCallback(async <T,>(url: string, ms = 15000): Promise<T> => {
+  const apiJson = useCallback(async <T,>(url: string, ms = 35000): Promise<T> => {
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), ms);
     try {
@@ -168,9 +171,10 @@ export default function PracticeApp() {
       let merged: Subject[] = [];
       let counts: Record<string, number> | null = null;
       try {
-        const data = await apiJson<{ counts: Record<string, number>; subjects: Subject[] }>("/api/practice?counts=1");
+        const data = await apiJson<{ counts: Record<string, number>; subjects: Subject[]; yearsBySubject?: Record<string, number[]> }>("/api/practice?counts=1");
         merged = mergeSubjects(Array.isArray(data.subjects) ? data.subjects : []);
         counts = data.counts ?? {};
+        if (data.yearsBySubject && typeof data.yearsBySubject === "object") setYearsBySubject(data.yearsBySubject);
       } catch {
         /* fallback keeps the catalogue readable even if the API route is cold */
         const { data } = await supabase.from("subjects").select("*").order("name");
@@ -615,9 +619,12 @@ export default function PracticeApp() {
     </div>
   );
 
-  const yearRail = (onYear: (y: number) => void, selected: number | null, extra?: (y: number) => string | null) => (
+  const yearRail = (onYear: (y: number) => void, selected: number | null, extra?: (y: number) => string | null, available?: number[] | null) => {
+    const list = available ? YEARS.filter((y) => available.includes(y)) : YEARS;
+    if (!list.length) return null;
+    return (
     <div className="flex flex-wrap gap-1.5 mt-6">
-      {YEARS.map((y) => {
+      {list.map((y) => {
         const free = y >= FREE_FROM;
         const tag = extra?.(y) ?? null;
         return (
@@ -640,6 +647,24 @@ export default function PracticeApp() {
       })}
     </div>
   );
+  };
+
+  /** years with papers for a subject (null = unknown yet → show all) */
+  const paperYearsFor = (slug: string | null): number[] | null => {
+    if (!slug) return null;
+    const ys = yearsBySubject[slug];
+    return Array.isArray(ys) ? ys : null;
+  };
+  const latestPaperYear = (slug: string | null): number | null => {
+    const ys = paperYearsFor(slug);
+    return ys && ys.length ? ys[ys.length - 1] : null;
+  };
+  /** mock rail: a year is offered only if at least one chosen subject has questions in it */
+  const mockYears: number[] | null = (() => {
+    if (!Object.keys(yearsBySubject).length) return null;
+    if (!mockChosen.some((s) => yearsBySubject[s])) return null;
+    return [...new Set(mockChosen.flatMap((s) => yearsBySubject[s] ?? []))].sort((a, b) => a - b);
+  })();
 
   const subjectChips = (onPick: (slug: string) => void, activeSlug: string | null) => (
     <div className="flex flex-wrap gap-2">
@@ -703,7 +728,11 @@ export default function PracticeApp() {
       {/* ---- one paper ---- */}
       {mode === "paper" && (
         <div className="mt-8">
-          {subjectChips((slug) => { setSubject(slug); setYear(null); setQuestions([]); setEmptyNote(null); setLoadError(null); }, subject)}
+          {subjectChips((slug) => {
+            setSubject(slug); setQuestions([]); setEmptyNote(null); setLoadError(null);
+            const avail = yearsBySubject[slug];
+            setYear((cur) => (cur && (!avail || avail.includes(cur)) ? cur : null));
+          }, subject)}
           {subject && (
             hasPaper[subject] === false ? (
               <div className="slip p-6 pl-8 mt-7 max-w-2xl">
@@ -734,7 +763,13 @@ export default function PracticeApp() {
             ) : (
             <>
               {activeSubject && <p className="muted text-[13.5px] mt-3 max-w-[58ch]">{activeSubject.blurb}</p>}
-              {yearRail((y) => { /* select-only; starting happens on the card */ }, year)}
+              {yearRail((y) => { /* select-only; starting happens on the card */ }, year, undefined, paperYearsFor(subject))}
+              {activeSubject && paperYearsFor(subject) && paperYearsFor(subject)!.length > 0 && paperYearsFor(subject)!.length < YEARS.length && (
+                <p className="muted text-[12.5px] mt-2.5">
+                  Checked {paperYearsFor(subject)!.length === 1 ? "paper" : "papers"} in the bank for {activeSubject.name}:{" "}
+                  <span className="mono font-semibold">{paperYearsFor(subject)!.join(", ")}</span>. Other years are still in authoring.
+                </p>
+              )}
               <p className="muted text-[13px] mt-2.5">
                 <span className="inline-block w-3 h-3 rounded-full align-[-1px] mr-1.5" style={{ background: "var(--leaf)", border: "1.5px solid var(--line)" }} />
                	lime = free · dashed outline = the paid archive
@@ -754,6 +789,30 @@ export default function PracticeApp() {
                     >
                       Try again →
                     </button>
+                  </div>
+                </div>
+              ) : emptyNote ? (
+                <div className="slip p-6 pl-8 mt-7 max-w-xl" role="status">
+                  <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--zest-deep)" }}>NO PAPER FOR {year}</p>
+                  <p className="display text-[24px] mt-1.5">{activeSubject?.name ?? subject} has no checked questions for {year} yet.</p>
+                  <p className="muted text-[14px] mt-1.5 leading-relaxed">{emptyNote}</p>
+                  <div className="mt-4 flex gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      className="btn btn-primary !py-2.5 !px-5"
+                      onClick={() => subject && pickSubject(subject)}
+                    >
+                      Practise {activeSubject?.name ?? "this subject"} by topic →
+                    </button>
+                    {subject && latestPaperYear(subject) && latestPaperYear(subject) !== year && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary !py-2.5 !px-5"
+                        onClick={() => subject && startPaper(subject, latestPaperYear(subject)!, { open: true })}
+                      >
+                        Sit the {latestPaperYear(subject)} paper →
+                      </button>
+                    )}
                   </div>
                 </div>
               ) : year ? (
@@ -834,7 +893,7 @@ export default function PracticeApp() {
             })}
           </div>
           <p className="mono text-[11px] tracking-[0.12em] mt-5 mb-2" style={{ color: "var(--muted)" }}>YEAR</p>
-          {yearRail(() => {}, year)}
+          {yearRail(() => {}, year, undefined, mockYears)}
           <p className="muted text-[13px] mt-2.5">The same year across your chosen subjects — 30 × {mockChosen.length} = {30 * mockChosen.length} questions, subject block by block.</p>
           {(() => {
             const unavailable = pathfinderCombo.filter((slug) => hasPaper[slug] === false);

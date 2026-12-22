@@ -25,28 +25,68 @@ function clean(value: string | null) {
   return String(value ?? "").trim();
 }
 
+/* Upstream REST occasionally drops or stalls a request. Give each attempt a
+   hard ceiling and retry with a short backoff instead of turning a blip into a
+   500 (worst case ~28s, inside the client's 35s budget). */
+const ATTEMPT_MS = 9000;
+const ATTEMPTS = 3;
+
+async function read<T>(
+  label: string,
+  run: (signal: AbortSignal) => PromiseLike<{ data: T | null; error: { message: string } | null }>
+): Promise<T | null> {
+  let last = "";
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      const { data, error } = await run(AbortSignal.timeout(ATTEMPT_MS));
+      if (!error) return data;
+      last = error.message;
+    } catch (err) {
+      last = err instanceof Error ? err.message : String(err);
+    }
+    if (attempt < ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
+  }
+  throw new Error(`${label}: ${last || "paper bank unavailable"}`);
+}
+
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
-  const sb = await reader();
 
   try {
+    const sb = await reader();
+
     if (sp.get("counts") === "1") {
       const counts: Record<string, number> = {};
+      const yearSets: Record<string, Set<number>> = {};
       const PAGE = 1000;
       for (let from = 0; from < 50000; from += PAGE) {
-        const { data, error } = await sb
-          .from("questions")
-          .select("subject_slug")
-          .order("id")
-          .range(from, from + PAGE - 1);
-        if (error) throw new Error(error.message);
-        const rows = (data as { subject_slug: string }[]) ?? [];
-        for (const row of rows) counts[row.subject_slug] = (counts[row.subject_slug] ?? 0) + 1;
+        const rows =
+          (await read<{ subject_slug: string; year: number }[]>("question index", (signal) =>
+            sb
+              .from("questions")
+              .select("subject_slug,year")
+              .order("id")
+              .range(from, from + PAGE - 1)
+              .abortSignal(signal)
+          )) ?? [];
+        for (const row of rows) {
+          counts[row.subject_slug] = (counts[row.subject_slug] ?? 0) + 1;
+          const y = Number(row.year);
+          if (Number.isFinite(y)) {
+            (yearSets[row.subject_slug] ??= new Set<number>()).add(y);
+          }
+        }
         if (rows.length < PAGE) break;
       }
-      const { data: subjectRows, error: sErr } = await sb.from("subjects").select("*").order("name");
-      if (sErr) throw new Error(sErr.message);
-      return NextResponse.json({ counts, subjects: (subjectRows as unknown[]) ?? [] });
+      const yearsBySubject: Record<string, number[]> = {};
+      for (const [slug, set] of Object.entries(yearSets)) {
+        yearsBySubject[slug] = [...set].sort((a, b) => a - b);
+      }
+      const subjectRows =
+        (await read<unknown[]>("subjects", (signal) =>
+          sb.from("subjects").select("*").order("name").abortSignal(signal)
+        )) ?? [];
+      return NextResponse.json({ counts, subjects: subjectRows, yearsBySubject });
     }
 
     if (sp.get("mock") === "1") {
@@ -59,25 +99,31 @@ export async function GET(req: NextRequest) {
       if (!Number.isFinite(year) || !chosen.length) {
         return NextResponse.json({ error: "year and subjects are required" }, { status: 400 });
       }
-      const { data, error } = await sb
-        .from("questions")
-        .select("*")
-        .eq("year", year)
-        .in("subject_slug", chosen);
-      if (error) throw new Error(error.message);
-      return NextResponse.json({ questions: (data as unknown[]) ?? [] });
+      const rows =
+        (await read<unknown[]>("mock", (signal) =>
+          sb.from("questions").select("*").eq("year", year).in("subject_slug", chosen).abortSignal(signal)
+        )) ?? [];
+      return NextResponse.json({ questions: rows });
     }
 
     if (sp.get("wander") === "1") {
       const subject = clean(sp.get("subject"));
       if (!subject) return NextResponse.json({ error: "subject is required" }, { status: 400 });
-      const [{ data: topics, error: tErr }, { data: questions, error: qErr }] = await Promise.all([
-        sb.from("topics").select("*").eq("subject_slug", subject).order("name"),
-        sb.from("questions").select("*").eq("subject_slug", subject).order("year", { ascending: false }).order("qnum"),
+      const [topics, questions] = await Promise.all([
+        read<unknown[]>("topics", (signal) =>
+          sb.from("topics").select("*").eq("subject_slug", subject).order("name").abortSignal(signal)
+        ),
+        read<unknown[]>("questions", (signal) =>
+          sb
+            .from("questions")
+            .select("*")
+            .eq("subject_slug", subject)
+            .order("year", { ascending: false })
+            .order("qnum")
+            .abortSignal(signal)
+        ),
       ]);
-      if (tErr) throw new Error(tErr.message);
-      if (qErr) throw new Error(qErr.message);
-      return NextResponse.json({ topics: (topics as unknown[]) ?? [], questions: (questions as unknown[]) ?? [] });
+      return NextResponse.json({ topics: topics ?? [], questions: questions ?? [] });
     }
 
     const subject = clean(sp.get("subject"));
@@ -85,17 +131,20 @@ export async function GET(req: NextRequest) {
     if (!subject || !Number.isFinite(year)) {
       return NextResponse.json({ error: "subject and year are required" }, { status: 400 });
     }
-    const { data, error } = await sb
-      .from("questions")
-      .select("*")
-      .eq("subject_slug", subject)
-      .eq("year", year)
-      .order("qnum");
-    if (error) throw new Error(error.message);
-    const rows = ((data as unknown[]) ?? []).slice().sort(
+    const rows =
+      (await read<unknown[]>("paper", (signal) =>
+        sb
+          .from("questions")
+          .select("*")
+          .eq("subject_slug", subject)
+          .eq("year", year)
+          .order("qnum")
+          .abortSignal(signal)
+      )) ?? [];
+    const sorted = rows.slice().sort(
       (a, b) => Number((a as { qnum?: number }).qnum ?? 0) - Number((b as { qnum?: number }).qnum ?? 0)
     );
-    return NextResponse.json({ questions: rows });
+    return NextResponse.json({ questions: sorted });
   } catch (err) {
     const message = err instanceof Error ? err.message : "paper bank unavailable";
     return NextResponse.json({ error: message }, { status: 500 });
