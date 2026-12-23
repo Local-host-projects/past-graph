@@ -1012,3 +1012,34 @@ linear sequencer works on at least one mathematics or essay construction.
   the newer subjects remain 2025-only (nothing fabricated); real-device pass;
   production blockers unchanged (collab-v2 SQL, payments/HTTPS/SMTP, Cloudflare
   LiveDoc static output, USL/JEV provider, feature video, brochure provenance).
+
+## 2026-12-22 - Cinema layout and popup side-by-side fix
+
+- Request: on a vertical/portrait screen the video popup/companion should sit
+  below the video (there is no room beside it); on a horizontal/landscape
+  screen or 90° cinema it must be beside the video at 60/40, not below it.
+- Root cause: `VideoStage` sets `data-cinema="off"` outside cinema, but the CSS
+  used the attribute-presence selector `[data-cinema]`, which still matches
+  `data-cinema="off"`. Cinema-only rules leaked onto the normal video page:
+  `.watch-side` was hidden in `data-mode="video"`, `.video-frame` collapsed to
+  zero height, and the grid overrides blocked the normal landscape split.
+- Fix: all 14 `[data-cinema]` selectors in `app/globals.css` are scoped with
+  `:not([data-cinema="off"])`. `components/VideoStage.tsx` also carries a
+  request-sequence guard so a pending sim/article lookup cannot reopen a
+  companion after close, 100% video, enter or exit; the cinema 100% video
+  control now clears the pane (and its pending lookups) before returning to
+  pure video.
+- Verification: `npx tsc --noEmit` exits 0. Playwright
+  `.temp/audit-cinema-fix.mjs` **18 pass / 0 fail** — portrait normal 390×844
+  (336×189 video frame, companion below, close button reachable); rotate with
+  popup already open (60/40 beside, ratio 0.600, 844/844 fit); fresh landscape
+  normal 844×390 (beside video, ratio 0.600, frame 438×247, close button in
+  viewport, closing restores 766px video); rotated portrait cinema 60/40;
+  landscape cinema 60/40; 100% video removes the companion and 60/40 returns a
+  side-by-side companion; zero horizontal overflow and zero page errors.
+  Hardened `.temp/verify-cinema.mjs` (waits for the new document and hydrated
+  player, then polls real Wikipedia context) **43/43** with no console errors.
+  Production build and restart clean. Screenshots:
+  `docs/verification/cinema-fix-portrait-below-2026-12-22.png`,
+  `cinema-fix-landscape-6040-2026-12-22.png`,
+  `cinema-fix-rotated-split-2026-12-22.png`.

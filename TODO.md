@@ -10,6 +10,28 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-22 — cinema layout and popup fix
+
+- [x] **Cinema-only CSS scoped to active cinema.** `[data-cinema]` also matched
+      `data-cinema="off"`, leaking cinema rules into the normal video page:
+      the video frame collapsed, the companion stayed hidden, and the landscape
+      split could not sit beside the video. All 14 selectors in
+      `app/globals.css` now use `[data-cinema]:not([data-cinema="off"])`.
+- [x] **Stale companion fetch guard.** `components/VideoStage.tsx` now
+      invalidates pending sim/article fetches and drops the pane on close,
+      100% video, enter and exit, so a late lookup cannot reopen a closed
+      companion. The cinema segmented control routes through that helper.
+- [x] **Verification.** `npx tsc --noEmit` exits 0. Playwright
+      `.temp/audit-cinema-fix.mjs` **18 pass / 0 fail**: portrait normal video
+      renders (336×189 frame) with companion below; rotating with the popup
+      open and fresh landscape normal both switch to 60/40 beside (ratio
+      0.600); rotated portrait and landscape cinema stay 60/40; 100% video
+      drops the companion and 60/40 brings it back; no horizontal overflow or
+      page errors. Hardened `.temp/verify-cinema.mjs` **43/43** (desktop,
+      rotated portrait, landscape; no console errors). Screenshots:
+      `docs/verification/cinema-fix-*-2026-12-22.png`. Production rebuilt and
+      restarted.
+
 ## 2026-12-20/21 round — coverage, year flow, step feed & role-play, LiveDoc
 
 - [x] **20 topics for every subject (no filler).** Authored 197 JAMB-relevant

@@ -3790,6 +3790,29 @@ Chrome. Evidence screenshots were copied to `docs/verification/` with the
 
 ---
 
+## 2026-12-22 — Cinema layout and popup fix
+
+- **Bug:** portrait should put the video companion below; landscape / 90°
+  cinema should place it beside the video at 60/40. Instead the normal video
+  frame was collapsed and the landscape companion never sat beside the video.
+- **Cause:** `[data-cinema]` matched `data-cinema="off"`, so cinema-only rules
+  (100%-frame sizing, hidden `.watch-side` in video mode, row/column
+  overrides) leaked into the normal page.
+- **Fix:** scoped all 14 selectors in `app/globals.css` to
+  `[data-cinema]:not([data-cinema="off"])`; added a stale-fetch guard in
+  `components/VideoStage.tsx` and routed the cinema 100% video control through
+  it so closing the pane or switching to 100% video drops the companion and
+  cannot be undone by a late sim/article lookup.
+- **Verified:** `npx tsc --noEmit` exits 0; Playwright
+  `.temp/audit-cinema-fix.mjs` **18 pass / 0 fail** (portrait below, dynamic
+  rotate to 60/40, fresh landscape 60/40, rotated portrait cinema 60/40,
+  landscape cinema 60/40, 100% video drops companion and 60/40 restores it, no
+  overflow/page errors); hardened `.temp/verify-cinema.mjs` **43/43** with no
+  console errors. Screenshots
+  `docs/verification/cinema-fix-*-2026-12-22.png`.
+
+---
+
 *End of the master backlog. The next action is the owner's: say **“start”** to
 build in the recommended order, or **“start and research”** to complete the
 research-marked items first.*

@@ -78,6 +78,8 @@ export default function VideoStage() {
   const shellRef = useRef<HTMLDivElement>(null);
   /** true when the video was playing at the instant a quiz intercepted it */
   const quizWasPlaying = useRef(false);
+  /** stale companion fetches must not reopen a pane the reader already closed */
+  const panelReq = useRef(0);
 
   const [video, setVideo] = useState<Video | null>(null);
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
@@ -407,13 +409,16 @@ export default function VideoStage() {
 
   /* ---- actions ------------------------------------------------------------------ */
   async function openAnnotation(a: Annotation) {
+    const seq = ++panelReq.current;
     sfx("open");
     if (cinema) setCinemaMode("split");
     if (a.kind === "sim" && a.sim_slug) {
       const { data } = await supabase.from("sims").select("*").eq("slug", a.sim_slug).maybeSingle();
+      if (seq !== panelReq.current) return;
       setPanel({ kind: "sim", sim: data as Sim, from: a });
     } else if (a.kind === "article" && a.article_slug) {
       const { data } = await supabase.from("articles").select("*").eq("slug", a.article_slug).maybeSingle();
+      if (seq !== panelReq.current) return;
       setPanel({ kind: "article", article: data as Article, from: a });
     } else {
       setPanel({ kind: "note", note: a, from: a });
@@ -447,6 +452,7 @@ export default function VideoStage() {
 
   function enterCinema(side: "left" | "right" = "left") {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    panelReq.current++;
     setCinema(side);
     setCinemaMode("video");
     setPanel(null);
@@ -454,14 +460,26 @@ export default function VideoStage() {
   }
 
   function exitCinema() {
+    panelReq.current++;
     setCinema(null);
     sfx("tick");
   }
 
   /** Close the companion pane and give the whole frame back to the video. */
   function closeCompanion() {
+    panelReq.current++;
     setPanel(null);
     if (cinema) setCinemaMode("video");
+    sfx("tick");
+  }
+
+  /** Cinema layout control: pure video drops the companion and ignores late lookups. */
+  function chooseCinemaMode(mode: "video" | "split") {
+    if (mode === "video") {
+      panelReq.current++;
+      setPanel(null);
+    }
+    setCinemaMode(mode);
     sfx("tick");
   }
 
@@ -519,7 +537,7 @@ export default function VideoStage() {
   /* Esc closes the companion; O opens the live pill. */
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape" && panel && !cinema) setPanel(null);
+      if (e.key === "Escape" && panel && !cinema) { panelReq.current++; setPanel(null); }
       if ((e.key === "o" || e.key === "O") && live && !cinema) openAnnotation(live);
     }
     window.addEventListener("keydown", onKey);
@@ -982,10 +1000,10 @@ export default function VideoStage() {
             <span aria-hidden>⟳</span> CINEMA · {cinema === "left" ? "90°" : "−90°"}
           </span>
           <div className="cinema-seg" role="group" aria-label="Cinema layout">
-            <button type="button" data-on={cinemaMode === "video" ? "1" : "0"} onClick={() => setCinemaMode("video")}>
+            <button type="button" data-on={cinemaMode === "video" ? "1" : "0"} onClick={() => chooseCinemaMode("video")}>
               100% video
             </button>
-            <button type="button" data-on={cinemaMode === "split" ? "1" : "0"} onClick={() => setCinemaMode("split")}>
+            <button type="button" data-on={cinemaMode === "split" ? "1" : "0"} onClick={() => chooseCinemaMode("split")}>
               60 / 40
             </button>
           </div>

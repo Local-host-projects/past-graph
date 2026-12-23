@@ -4816,13 +4816,13 @@ button.chip, a.chip { cursor: pointer; }
   border-radius: 0;
   transform: translate(-50%, -50%);
 }
-[data-cinema] .watch-grid[data-mode="split"] {
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="split"] {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
-[data-cinema] .watch-grid[data-mode="video"] { grid-template-columns: minmax(0, 1fr); }
-[data-cinema] .watch-grid[data-mode="video"] > .watch-side { display: none; }
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="video"] { grid-template-columns: minmax(0, 1fr); }
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="video"] > .watch-side { display: none; }
 
-[data-cinema] .watch-main {
+[data-cinema]:not([data-cinema="off"]) .watch-main {
   min-height: 0;
   min-width: 0;
   height: 100%;
@@ -4830,7 +4830,7 @@ button.chip, a.chip { cursor: pointer; }
   grid-template-rows: minmax(0, 1fr);
   align-content: stretch;
 }
-[data-cinema] .video-shell {
+[data-cinema]:not([data-cinema="off"]) .video-shell {
   height: 100%;
   width: 100%;
   padding: 0;
@@ -4839,13 +4839,13 @@ button.chip, a.chip { cursor: pointer; }
   box-shadow: none;
   background: #000;
 }
-[data-cinema] .video-frame {
+[data-cinema]:not([data-cinema="off"]) .video-frame {
   height: 100%;
   width: 100%;
   aspect-ratio: auto;
   border-radius: 12px;
 }
-[data-cinema] .watch-grid > .watch-side {
+[data-cinema]:not([data-cinema="off"]) .watch-grid > .watch-side {
   position: static;
   top: auto;
   align-self: stretch;
@@ -4855,7 +4855,7 @@ button.chip, a.chip { cursor: pointer; }
   padding: 2px 2px 2px 0;
   scrollbar-width: thin;
 }
-[data-cinema] .watch-side .slip { box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.25); }
+[data-cinema]:not([data-cinema="off"]) .watch-side .slip { box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.25); }
 
 .cinema-controls {
   position: fixed;
@@ -7103,7 +7103,7 @@ button.chip, a.chip { cursor: pointer; }
   height: 100dvh;
   max-height: 100dvh;
 }
-[data-cinema] .watch-main.has-cinema-prompt {
+[data-cinema]:not([data-cinema="off"]) .watch-main.has-cinema-prompt {
   grid-template-rows: auto minmax(0, 1fr);
 }
 .cinema-prompt {
@@ -7650,16 +7650,16 @@ button.chip, a.chip { cursor: pointer; }
 
 /* In the rotated cinema, local rows become screen columns. The 60/40 split
    must therefore run across rows, not the (now vertical) columns. */
-[data-cinema] .watch-grid[data-mode="split"] {
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="split"] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
 }
-[data-cinema] .watch-grid[data-mode="video"] {
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="video"] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
 }
-[data-cinema] .watch-grid[data-mode="split"] > .watch-main,
-[data-cinema] .watch-grid[data-mode="split"] > .watch-side {
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="split"] > .watch-main,
+[data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="split"] > .watch-side {
   min-height: 0;
   min-width: 0;
 }
@@ -7667,7 +7667,7 @@ button.chip, a.chip { cursor: pointer; }
 /* The rotated portrait stage maps rows onto the screen's horizontal axis, so
    the companion sits beside the video. An unrotated (wide) cinema keeps the
    ordinary 60/40 columns. */
-[data-wide="1"][data-cinema] .watch-grid[data-mode="split"] {
+[data-wide="1"][data-cinema]:not([data-cinema="off"]) .watch-grid[data-mode="split"] {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   grid-template-rows: minmax(0, 1fr);
 }
