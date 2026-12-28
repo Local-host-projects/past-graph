@@ -1,0 +1,92 @@
+{
+  "when": "2026-12-28T17:21:00.129Z",
+  "base": "https://past-graph.salaudeenramadan8.workers.dev",
+  "total": 8,
+  "pass": 8,
+  "fail": 0,
+  "results": [
+    {
+      "name": "live mobile 390 /clubs fits without overflow",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "cards": 24,
+        "overflowX": 0,
+        "offenders": [],
+        "submitVisible": true
+      }
+    },
+    {
+      "name": "live mobile 390 goal room feed fits without overflow",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "slides": 13,
+        "overflowX": 0,
+        "slideOverflowX": 0,
+        "bodyScroll": 0,
+        "qvW": 351,
+        "bodyW": 375,
+        "fontPx": 16.5
+      }
+    },
+    {
+      "name": "live mobile 390 goal chat guest state fits, zero POSTs",
+      "result": "PASS",
+      "detail": {
+        "view": "chat",
+        "taDisabled": true,
+        "notices": [
+          "Live chat isn't connected on this deployment yet, so messages, voice notes and tags can't be stored. The club feed and its questions still work."
+        ],
+        "overflowX": 0,
+        "posts": []
+      }
+    },
+    {
+      "name": "live mobile 390 /literature/wounds-to-wings renders without overflow",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "len": 8567,
+        "overflowX": 0,
+        "text": "Past Graph ♪ Account ← Clubs Clubs → CURRENT SET TEXT · 2027 UTME Wounds to Wings: A Journey of Reclamation and Rise Samuel Adekoya · prose "
+      }
+    },
+    {
+      "name": "live mobile 390 /pricing renders plans without overflow",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "overflowX": 0,
+        "bank": true,
+        "has1500": true,
+        "has3000": true
+      }
+    },
+    {
+      "name": "live mobile: no page/console errors",
+      "result": "PASS",
+      "detail": []
+    },
+    {
+      "name": "live 320x640 goal room fits without overflow",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "overflowX": 0,
+        "slideOverflowX": 0,
+        "bodyScroll": 0,
+        "cardH": 415,
+        "bodyH": 586,
+        "cardOver": -157,
+        "cardW": 281
+      }
+    },
+    {
+      "name": "live 320: no page/console errors",
+      "result": "PASS",
+      "detail": []
+    }
+  ]
+}

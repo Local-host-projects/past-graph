@@ -1096,6 +1096,20 @@ linear sequencer works on at least one mathematics or essay construction.
   complete questions); fresh screenshots in
   `docs/verification/clubs-*-2026-12-27.png` and
   `docs/verification/chat-*-2026-12-28.png`.
+- Live audit after Cloudflare deploy of `0d36f1d`: `/clubs` home, goal and
+  topic rooms, `/feed` (20 snap sections with trail + reaction), `/steps` →
+  `/feed`, `/literature` shelf and both readers, `/pricing` (₦1,500/₦3,000 +
+  Bank transfer), `/auth/callback` → `/login?error=auth`, LiveDocs 50/50,
+  `livedoc-v2.html` 404, `/api/feed` 21 mixed items (4/4 complete questions),
+  `/api/clubs/groups` 280/5,277 db, `/api/clubs/group` complete, `/api/clubs/create`
+  400/422/200 stable slug, mobile 390/320 fit, 0 page/console errors; desktop/
+  API sweep 43/43 non-mobile checks and separate mobile sweep 8/8 (two mobile
+  gates hit a local connection drop in the desktop run). Degraded until Worker
+  secrets are added: checkout/webhook/verify return 503 `not_configured` and
+  chat shows "Live chat isn't connected on this deployment yet"
+  (`socialUnavailable: true`, missing `SUPABASE_SERVICE_ROLE_KEY` alongside
+  Flutterwave keys/hash). Evidence
+  `docs/verification/live-audit-*-2026-12-28.json`, `live-*-2026-12-28.png`.
 - Still owner-blocked: Supabase Auth URL Configuration/SMTP and removing
   `AUTH_AUTO_CONFIRM`; `supabase/upgrade.sql` + `pricing-v2.sql` (+ optional
   `prompt-clubs.sql`); Worker secrets `SUPABASE_SERVICE_ROLE_KEY`,

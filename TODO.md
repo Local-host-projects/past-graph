@@ -71,6 +71,26 @@ blockers.
       visits clean, LiveDocs **50/50**, `/steps` 307 → `/feed`, `/api/feed` 21
       mixed items (4/4 complete questions + trails, role-plays, reactions,
       sims, videos, articles).
+- [x] **Live audit after Cloudflare deploy (`0d36f1d`, 2026-12-28).** New
+      `/clubs` home (8 examples, 24 of 280 rooms, 5,277 questions, 2027
+      *Wounds to Wings* + *The Life Changer* cards); goal room feed (13 slides,
+      10 questions) and topic room (25 slides) render; guest chat disabled with
+      zero POSTs; `/feed` 20 snap sections incl. trail + reaction; `/steps` →
+      `/feed`; `/literature` shelf + both readers; `/pricing` shows ₦1,500 /
+      ₦3,000 + Bank transfer; `/auth/callback` → `/login?error=auth`; LiveDocs
+      50/50; `livedoc-v2.html` 404; `/api/feed` 21 mixed items (4/4 complete
+      questions); `/api/clubs/groups` 280/5,277 db; `/api/clubs/group` goal +
+      topic complete; `/api/clubs/create` 400 generic / 422 nonsense / 200 same
+      slug; mobile 390 + 320 fit clean; 0 page/console errors. Desktop/API
+      sweep 43/43 non-mobile checks (two mobile gates hit a local connection
+      drop in that run) + separate mobile sweep 8/8. Degraded until owner
+      secrets: checkout + webhook return 503 `not_configured`, verify 503, chat
+      shows "Live chat isn't connected on this deployment yet"
+      (`socialUnavailable: true`) because the Worker lacks
+      `SUPABASE_SERVICE_ROLE_KEY` and Flutterwave keys/hash. Evidence:
+      `docs/verification/live-audit-desktop-api-2026-12-28.json`,
+      `live-audit-mobile-2026-12-28.json`, `live-livedocs-2026-12-28.json`,
+      `live-*-2026-12-28.png`.
 - [ ] **Owner side, still blocked live.** Set Supabase Auth Site URL +
       Redirect URLs + SMTP and remove `AUTH_AUTO_CONFIRM`; run
       `supabase/upgrade.sql` + `pricing-v2.sql` (+ optional

@@ -1,0 +1,656 @@
+{
+  "when": "2026-12-28T17:16:24.723Z",
+  "base": "https://past-graph.salaudeenramadan8.workers.dev",
+  "tag": "live",
+  "total": 45,
+  "pass": 43,
+  "fail": 2,
+  "results": [
+    {
+      "name": "live /api/feed POST returns hydrated mixed items",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "ms": 6234,
+        "items": 21,
+        "types": {
+          "question": 4,
+          "video": 3,
+          "trail": 3,
+          "article": 3,
+          "roleplay": 3,
+          "reaction": 2,
+          "sim": 3
+        },
+        "qCount": 4,
+        "qFull": 4,
+        "qBad": [],
+        "signedIn": false,
+        "premium": false
+      }
+    },
+    {
+      "name": "live /api/clubs/groups lists 280 topic rooms + 5,277 questions",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "ms": 427,
+        "groups": 280,
+        "totalQ": 5277,
+        "source": "db"
+      }
+    },
+    {
+      "name": "live club group GET (goal) returns complete questions",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "ms": 542,
+        "ok": true,
+        "questions": 10,
+        "complete": 10,
+        "messages": 0,
+        "goal": {
+          "title": "Titration Mole Calculations",
+          "topics": 2
+        }
+      }
+    },
+    {
+      "name": "live club group GET (topic) returns complete questions",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "ms": 540,
+        "ok": true,
+        "questions": 24,
+        "complete": 24,
+        "messages": 0,
+        "goal": null
+      }
+    },
+    {
+      "name": "live /api/clubs/create generic prompt -> 400 prompt_too_generic",
+      "result": "PASS",
+      "detail": {
+        "status": 400,
+        "body": {
+          "error": "prompt_too_generic"
+        },
+        "ms": 585
+      }
+    },
+    {
+      "name": "live /api/clubs/create nonsense prompt -> 422 no_match",
+      "result": "PASS",
+      "detail": {
+        "status": 422,
+        "body": {
+          "error": "no_match",
+          "prompt": "xylophone banana zeppelin"
+        },
+        "ms": 1873
+      }
+    },
+    {
+      "name": "live /api/clubs/create valid prompt -> 200 stateless goal slug + complete questions",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "ms": 256,
+        "slug": "goal--titration-mole-calculations--teqs3",
+        "n": 10,
+        "complete": 10,
+        "kinds": {
+          "blanks": 1,
+          "single": 5,
+          "steps": 4
+        }
+      }
+    },
+    {
+      "name": "live /auth/callback without params -> /login?error=auth",
+      "result": "PASS",
+      "detail": {
+        "status": 307,
+        "location": "https://past-graph.salaudeenramadan8.workers.dev/login?error=auth"
+      }
+    },
+    {
+      "name": "live /auth/callback invalid code -> /login?error=auth (no open redirect)",
+      "result": "PASS",
+      "detail": {
+        "status": 307,
+        "location": "https://past-graph.salaudeenramadan8.workers.dev/login?error=auth"
+      }
+    },
+    {
+      "name": "live /steps redirects to /feed",
+      "result": "PASS",
+      "detail": {
+        "status": 307,
+        "location": "/feed"
+      }
+    },
+    {
+      "name": "live never serves livedoc-v2.html",
+      "result": "PASS",
+      "detail": {
+        "status": 404,
+        "ctype": "text/html; charset=utf-8",
+        "bytes": 20716
+      }
+    },
+    {
+      "name": "live checkout without session refuses (no payment created)",
+      "result": "PASS",
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "not_configured"
+        }
+      }
+    },
+    {
+      "name": "live webhook without signature refuses",
+      "result": "PASS",
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "not_configured"
+        }
+      }
+    },
+    {
+      "name": "live webhook with wrong signature refuses",
+      "result": "PASS",
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "not_configured"
+        }
+      }
+    },
+    {
+      "name": "live all LiveDoc routes render (50/50)",
+      "result": "PASS",
+      "detail": {
+        "indexStatus": 200,
+        "total": 50,
+        "ok": 50,
+        "failures": []
+      }
+    },
+    {
+      "name": "live home renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Past Graph — Every JAMB question, connected",
+        "h1": "Every JAMB question, connected.",
+        "len": 2789,
+        "overflowX": 0,
+        "links": 39
+      }
+    },
+    {
+      "name": "live /clubs shows new ClubsHome with prompt + 24 topic cards + literature",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "st": 1,
+        "title": "Say what you want to master. Get a club built around it.",
+        "examples": 8,
+        "cards": 24,
+        "total": "Showing 24 of 280 topic rooms · 5,277 questions",
+        "lit": [
+          {
+            "href": "/literature/wounds-to-wings",
+            "text": "Wounds to Wings: A Journey of Reclamation and Rise Samuel Adekoya · 2027 set text · current 7 chapter notes checkpoint questions r"
+          },
+          {
+            "href": "/literature/the-life-changer",
+            "text": "The Life Changer Khadija Abubakar Jalli · 2022–2025 archive 5 chapter notes checkpoint questions reading circle"
+          }
+        ],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /clubs generic prompt shows inline error, stays on page",
+      "result": "PASS",
+      "detail": {
+        "err": "Give the goal a little more shape — say what you want to master.",
+        "url": "/clubs",
+        "posts": [
+          "/api/clubs/create"
+        ]
+      }
+    },
+    {
+      "name": "live goal room (stateless slug) opens blended Club Feed",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "mode": "goal",
+        "qcount": "10",
+        "title": "Titration Mole Calculations",
+        "slides": 13,
+        "qviews": 10,
+        "snap": "y mandatory",
+        "feedSub": "Club Feed · 1 / 13",
+        "overflowX": 0,
+        "tabChat": true
+      }
+    },
+    {
+      "name": "live goal chat guest state explains sign-in, composer disabled, zero POSTs",
+      "result": "PASS",
+      "detail": {
+        "view": "chat",
+        "search": "?tab=chat",
+        "signedIn": "0",
+        "taDisabled": true,
+        "attDisabled": true,
+        "voiceDisabled": true,
+        "notices": [
+          "Live chat isn't connected on this deployment yet, so messages, voice notes and tags can't be stored. The club feed and its questions still work."
+        ],
+        "overflowX": 0,
+        "posts": []
+      }
+    },
+    {
+      "name": "live topic room opens Club Feed",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "mode": "topic",
+        "slides": 25,
+        "title": "Lexis & Structure",
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live topic chat guest state, zero POSTs",
+      "result": "PASS",
+      "detail": {
+        "view": "chat",
+        "taDisabled": true,
+        "notices": [
+          "Live chat isn't connected on this deployment yet, so messages, voice notes and tags can't be stored. The club feed and its questions still work."
+        ],
+        "overflowX": 0,
+        "posts": []
+      }
+    },
+    {
+      "name": "live /feed renders snap feed with slides",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/feed",
+        "slides": 20,
+        "sections": 20,
+        "bodyLen": 11731,
+        "snap": "y mandatory",
+        "overflowX": 0,
+        "hasTrail": true,
+        "hasReaction": true
+      }
+    },
+    {
+      "name": "live /steps lands on /feed",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "url": "/feed"
+      }
+    },
+    {
+      "name": "live /literature shelf shows current 2027 Wounds to Wings + The Life Changer",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "text": "Past Graph Practice Feed Videos Articles Music Clubs Literature Sims Pathfinder Share Study sets Live Document Search Sound on Join free Account PAST GRAPH · LITERATURE ← Clubs Main feed Practice LITERATURE IN ENGLISH · THE BOOK OF THE YEAR Notes for the book ",
+        "has2027": true,
+        "hasWounds": true,
+        "hasLife": true,
+        "wounds": true,
+        "life": true,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /literature/wounds-to-wings renders notes + checkpoints",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "h1": "Wounds to Wings: A Journey of Reclamation and Rise",
+        "len": 8663,
+        "hasCheckpoint": true,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /literature/the-life-changer renders notes + checkpoints",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "h1": "The Life Changer",
+        "len": 4962,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /pricing shows Term 1,500 / Season 3,000 + Bank transfer",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "has1500": true,
+        "has3000": true,
+        "bank": true,
+        "overflowX": 0,
+        "text": "Past Graph Practice Feed Videos Articles Music Clubs Literature Sims Pathfinder Share Study sets Live Document Search Sound on Join free Account Past Graph Premium Two ways in. One full archive. ₦1,500 for three months, or ₦3,000 for the whole six-month UTME s"
+      }
+    },
+    {
+      "name": "live /pricing/success handles tx_ref without crashing",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "text": "Past Graph Practice Feed Videos Articles Music Clubs Literature Sims Pathfinder Share Study sets Live Document Search Sound on Join free Account Verifying One moment… Making sure with your payment provider… Enter the archive Back to pricing"
+      }
+    },
+    {
+      "name": "live /login renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "len": 748,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live browser /auth/callback no params lands on /login?error=auth",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "url": "/login?error=auth"
+      }
+    },
+    {
+      "name": "live /live-document index lists docs",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "cards": 50,
+        "links": 50,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /live-document/cell-in-water renders interactive LiveDoc (not raw livedoc-v2)",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "header": true,
+        "svg": 1,
+        "len": 3989,
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "live /practice renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Practice — Past Graph",
+        "len": 807,
+        "overflowX": 0,
+        "h1": "Practice"
+      }
+    },
+    {
+      "name": "live /articles renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Articles — Past Graph",
+        "len": 394,
+        "overflowX": 0,
+        "h1": "Articles"
+      }
+    },
+    {
+      "name": "live /videos renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Videos — Past Graph",
+        "len": 541,
+        "overflowX": 0,
+        "h1": "Video index"
+      }
+    },
+    {
+      "name": "live /sims renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Sims — Past Graph",
+        "len": 437,
+        "overflowX": 0,
+        "h1": "Sims lab"
+      }
+    },
+    {
+      "name": "live /music renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "The Music Room · Past Graph",
+        "len": 5156,
+        "overflowX": 0,
+        "h1": "Forty-three recordings for deep work."
+      }
+    },
+    {
+      "name": "live /pathfinder renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Pathfinder — Past Graph",
+        "len": 700,
+        "overflowX": 0,
+        "h1": "Pathfinder"
+      }
+    },
+    {
+      "name": "live /account renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Account — Past Graph",
+        "len": 361,
+        "overflowX": 0,
+        "h1": "Account"
+      }
+    },
+    {
+      "name": "live /recap renders",
+      "result": "PASS",
+      "detail": {
+        "status": 200,
+        "title": "Monthly recap · Past Graph",
+        "len": 439,
+        "overflowX": 0,
+        "h1": "A month worth keeping"
+      }
+    },
+    {
+      "name": "live mobile checks",
+      "result": "FAIL",
+      "detail": "Error: page.goto: net::ERR_CONNECTION_CLOSED at https://past-graph.salaudeenramadan8.workers.dev/clubs\nCall log:\n\u001b[2m  - navigating to \"https://past-graph.salaudeenramadan8.workers.dev/clubs\", waiting until \"domcontentlo"
+    },
+    {
+      "name": "live 320x640 goal room fits without overflow",
+      "result": "FAIL",
+      "detail": "Error: page.goto: net::ERR_CONNECTION_CLOSED at https://past-graph.salaudeenramadan8.workers.dev/clubs/goal--titration-mole-calculations--teqs3\nCall log:\n\u001b[2m  - navigating to \"https://past-graph.sala"
+    },
+    {
+      "name": "live desktop: no page/console errors across routes",
+      "result": "PASS",
+      "detail": []
+    },
+    {
+      "name": "live desktop: no unexpected HTTP >=400 or failed same-origin requests",
+      "result": "PASS",
+      "detail": {
+        "unexpectedBad": [],
+        "expectedDegradedOrProbe": [
+          "400 /api/clubs/create",
+          "503 /api/checkout/flutterwave/verify"
+        ],
+        "failed": []
+      }
+    }
+  ],
+  "routeReport": {
+    "home": {
+      "status": 200,
+      "title": "Past Graph — Every JAMB question, connected",
+      "h1": "Every JAMB question, connected.",
+      "len": 2789,
+      "overflowX": 0,
+      "links": 39
+    },
+    "clubs": {
+      "status": 200,
+      "st": 1,
+      "title": "Say what you want to master. Get a club built around it.",
+      "examples": 8,
+      "cards": 24,
+      "total": "Showing 24 of 280 topic rooms · 5,277 questions",
+      "lit": [
+        {
+          "href": "/literature/wounds-to-wings",
+          "text": "Wounds to Wings: A Journey of Reclamation and Rise Samuel Adekoya · 2027 set text · current 7 chapter notes checkpoint questions r"
+        },
+        {
+          "href": "/literature/the-life-changer",
+          "text": "The Life Changer Khadija Abubakar Jalli · 2022–2025 archive 5 chapter notes checkpoint questions reading circle"
+        }
+      ],
+      "overflowX": 0
+    },
+    "goal": {
+      "status": 200,
+      "mode": "goal",
+      "qcount": "10",
+      "title": "Titration Mole Calculations",
+      "slides": 13,
+      "qviews": 10,
+      "snap": "y mandatory",
+      "feedSub": "Club Feed · 1 / 13",
+      "overflowX": 0,
+      "tabChat": true
+    },
+    "goalChat": {
+      "view": "chat",
+      "search": "?tab=chat",
+      "signedIn": "0",
+      "taDisabled": true,
+      "attDisabled": true,
+      "voiceDisabled": true,
+      "notices": [
+        "Live chat isn't connected on this deployment yet, so messages, voice notes and tags can't be stored. The club feed and its questions still work."
+      ],
+      "overflowX": 0
+    },
+    "topic": {
+      "status": 200,
+      "mode": "topic",
+      "slides": 25,
+      "title": "Lexis & Structure",
+      "overflowX": 0
+    },
+    "feed": {
+      "status": 200,
+      "path": "/feed",
+      "slides": 20,
+      "sections": 20,
+      "bodyLen": 11731,
+      "snap": "y mandatory",
+      "overflowX": 0,
+      "hasTrail": true,
+      "hasReaction": true
+    },
+    "literature": {
+      "status": 200,
+      "text": "Past Graph Practice Feed Videos Articles Music Clubs Literature Sims Pathfinder Share Study sets Live Document Search Sound on Join free Account PAST GRAPH · LITERATURE ← Clubs Main feed Practice LITERATURE IN ENGLISH · THE BOOK OF THE YEAR Notes for the book ",
+      "has2027": true,
+      "hasWounds": true,
+      "hasLife": true,
+      "wounds": true,
+      "life": true,
+      "overflowX": 0
+    },
+    "practice": {
+      "status": 200,
+      "title": "Practice — Past Graph",
+      "len": 807,
+      "overflowX": 0,
+      "h1": "Practice"
+    },
+    "articles": {
+      "status": 200,
+      "title": "Articles — Past Graph",
+      "len": 394,
+      "overflowX": 0,
+      "h1": "Articles"
+    },
+    "videos": {
+      "status": 200,
+      "title": "Videos — Past Graph",
+      "len": 541,
+      "overflowX": 0,
+      "h1": "Video index"
+    },
+    "sims": {
+      "status": 200,
+      "title": "Sims — Past Graph",
+      "len": 437,
+      "overflowX": 0,
+      "h1": "Sims lab"
+    },
+    "music": {
+      "status": 200,
+      "title": "The Music Room · Past Graph",
+      "len": 5156,
+      "overflowX": 0,
+      "h1": "Forty-three recordings for deep work."
+    },
+    "pathfinder": {
+      "status": 200,
+      "title": "Pathfinder — Past Graph",
+      "len": 700,
+      "overflowX": 0,
+      "h1": "Pathfinder"
+    },
+    "account": {
+      "status": 200,
+      "title": "Account — Past Graph",
+      "len": 361,
+      "overflowX": 0,
+      "h1": "Account"
+    },
+    "recap": {
+      "status": 200,
+      "title": "Monthly recap · Past Graph",
+      "len": 439,
+      "overflowX": 0,
+      "h1": "A month worth keeping"
+    }
+  }
+}
