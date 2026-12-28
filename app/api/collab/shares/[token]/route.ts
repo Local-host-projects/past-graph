@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { tryCreateAdminClient } from "@/utils/supabase/admin";
 import { hasPremiumAccess } from "@/lib/entitlements";
 import {
   COLLAB_V2_STATE_KIND,
@@ -29,7 +29,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
   if (!isShareV2Token(token)) {
     return NextResponse.json({ error: "This study-set link is not valid." }, { status: 404 });
   }
-  const admin = createAdminClient();
+  const admin = tryCreateAdminClient();
+  if (!admin) return NextResponse.json({ error: "Sharing needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet." }, { status: 503 });
   const found = await loadShare(admin, token);
   if (!found) return NextResponse.json({ error: "This study set has expired or is not valid." }, { status: 404 });
   const { share } = found;
@@ -83,7 +84,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ to
   const user = await whoAmI();
   if (!user) return NextResponse.json({ error: "Sign in to change this study set." }, { status: 401 });
 
-  const admin = createAdminClient();
+  const admin = tryCreateAdminClient();
+  if (!admin) return NextResponse.json({ error: "Sharing needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet." }, { status: 503 });
   const found = await loadShare(admin, token);
   if (!found) return NextResponse.json({ error: "This study set has expired or is not valid." }, { status: 404 });
   if (found.share.owner !== user.id) {

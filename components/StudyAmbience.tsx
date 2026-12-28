@@ -23,6 +23,10 @@ import {
 
 const SESSION_KEY = "pg_ambience_offered";
 const LEARNING = /^\/(practice|feed|beat|videos|articles|sims|pathfinder)(\/|$)/;
+/* Full-viewport snap feeds own every pixel: the ambience pill and its
+   auto-offer would sit over the slide caption / rail, so they stay off
+   those surfaces (music is still opt-in from the Music Room). */
+const SNAP_FEED = /^\/(feed|clubs)(\/|$)/;
 
 function contextFor(pathname: string): AmbienceContext {
   if (pathname.startsWith("/articles")) return "archive";
@@ -49,6 +53,7 @@ export default function StudyAmbience() {
   const [expanded, setExpanded] = useState(false);
   const dismissed = useRef(false);
   const off = flags?.ambience === false;
+  const snapFeed = SNAP_FEED.test(pathname);
 
   const label = useMemo(() => ambienceModeLabel(mode), [mode]);
   const mood = useMemo(() => ambienceModeMood(mode), [mode]);
@@ -90,13 +95,13 @@ export default function StudyAmbience() {
 
   /* The offer waits until the page has settled; it never starts audio. */
   useEffect(() => {
-    if (!mounted || off || !learningSurface(pathname) || dismissed.current || shown) {
+    if (!mounted || off || snapFeed || !learningSurface(pathname) || dismissed.current || shown) {
       setSuggest(false);
       return;
     }
     const view = window.setTimeout(() => setSuggest(true), 4200);
     return () => window.clearTimeout(view);
-  }, [mounted, pathname, shown, off]);
+  }, [mounted, pathname, shown, off, snapFeed]);
 
   useEffect(() => {
     if (!shown) return;
@@ -141,7 +146,7 @@ export default function StudyAmbience() {
     try { window.sessionStorage.setItem(SESSION_KEY, "1"); } catch { /* private mode */ }
   }
 
-  if (!mounted || off) return null;
+  if (!mounted || off || snapFeed) return null;
 
   if (shown || playing) {
     return (

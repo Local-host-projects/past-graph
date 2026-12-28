@@ -13,11 +13,12 @@
  */
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { createAdminClient, tryCreateAdminClient } from "@/utils/supabase/admin";
 import { safeDisplayName } from "@/lib/collab";
 import { rateLimit } from "@/lib/ai";
 import {
   cleanAttachment,
+  CLUB_VOICE_MAX_B64,
   parseGroupSlug,
   type ClubAttachment,
   type ClubBoardStroke,
@@ -29,18 +30,24 @@ import {
   type ClubTag,
 } from "@/lib/clubs";
 import {
+  buildGoalClub,
   findClubGroup,
+  getCompleteQuestions,
   getQuestionAnswers,
   getQuestionRecord,
   getQuestionsByIds,
   getTopicQuestions,
 } from "@/lib/clubs-server";
+import { isGoalSlug, type GoalClubQuestion } from "@/lib/goal-clubs";
+import { shareableExtra } from "@/lib/club-extras";
 
 export const dynamic = "force-dynamic";
 
 type EventRow = { id: number | string; user_id: string | null; ref: string | null; created_at: string };
 
 const MAX_BODY = 600;
+const MAX_PAYLOAD = 700_000;
+const MAX_VOICE_CHARS = 400_000;
 
 function kindFor(slug: string, kind: "msg" | "tag" | "solve" | "board") {
   return `club_group:${slug}:${kind}`;
@@ -95,8 +102,13 @@ function publicQuestion(r: Record<string, unknown>): ClubQuestion {
 
 export async function GET(req: NextRequest) {
   const slug = text(req.nextUrl.searchParams.get("group"), 100);
-  if (!parseGroupSlug(slug)) return NextResponse.json({ error: "bad_group" }, { status: 400 });
-  const group = await findClubGroup(slug);
+  /* Goal clubs (`goal--<words>--<hash>`) share this room API: the slug
+     re-derives topics and complete questions without any stored row. */
+  const goalRoom = isGoalSlug(slug);
+  if (!goalRoom && !parseGroupSlug(slug)) return NextResponse.json({ error: "bad_group" }, { status: 400 });
+  const goalBuild = goalRoom ? await buildGoalClub(slug).catch(() => null) : null;
+  if (goalRoom && !goalBuild) return NextResponse.json({ error: "unknown_group" }, { status: 404 });
+  const group = goalBuild ? goalBuild.group : await findClubGroup(slug);
   if (!group) return NextResponse.json({ error: "unknown_group" }, { status: 404 });
 
   let uid: string | null = null;
@@ -112,43 +124,52 @@ export async function GET(req: NextRequest) {
     /* anonymous viewing still works */
   }
 
-  let admin: ReturnType<typeof createAdminClient>;
-  try {
-    admin = createAdminClient();
-  } catch {
-    return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
-  }
+  /* The events ledger is service-role only. When the Worker has no service
+     key — or the ledger read fails transiently — still open the room with its
+     live topic questions and mark the social layer as unavailable instead of
+     failing the whole page. */
+  let admin: ReturnType<typeof tryCreateAdminClient> = tryCreateAdminClient();
 
+  type EventRes = { data: EventRow[] | null; error: { message?: string } | null };
+  const emptyRes = Promise.resolve<EventRes>({ data: [], error: null });
   const select = "id,user_id,ref,created_at";
   const [mRes, tRes, sRes, bRes, topicQuestions] = await Promise.all([
     admin
-      .from("events")
-      .select(select)
-      .eq("kind", kindFor(slug, "msg"))
-      .order("created_at", { ascending: false })
-      .limit(250),
+      ? admin
+          .from("events")
+          .select(select)
+          .eq("kind", kindFor(slug, "msg"))
+          .order("created_at", { ascending: false })
+          .limit(250)
+      : emptyRes,
     admin
-      .from("events")
-      .select(select)
-      .eq("kind", kindFor(slug, "tag"))
-      .order("created_at", { ascending: true })
-      .limit(400),
+      ? admin
+          .from("events")
+          .select(select)
+          .eq("kind", kindFor(slug, "tag"))
+          .order("created_at", { ascending: true })
+          .limit(400)
+      : emptyRes,
     admin
-      .from("events")
-      .select(select)
-      .eq("kind", kindFor(slug, "solve"))
-      .order("created_at", { ascending: true })
-      .limit(500),
+      ? admin
+          .from("events")
+          .select(select)
+          .eq("kind", kindFor(slug, "solve"))
+          .order("created_at", { ascending: true })
+          .limit(500)
+      : emptyRes,
     admin
-      .from("events")
-      .select(select)
-      .eq("kind", kindFor(slug, "board"))
-      .order("created_at", { ascending: false })
-      .limit(600),
-    getTopicQuestions(group.subject, group.topic, 24),
+      ? admin
+          .from("events")
+          .select(select)
+          .eq("kind", kindFor(slug, "board"))
+          .order("created_at", { ascending: false })
+          .limit(600)
+      : emptyRes,
+    goalBuild ? Promise.resolve<ClubQuestion[]>([]) : getTopicQuestions(group.subject, group.topic, 24),
   ]);
 
-  if (mRes.error) return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
+  const socialUnavailable = !admin || Boolean(mRes.error || tRes.error || sRes.error || bRes.error);
 
   /* ---------- messages ---------- */
   const msgRows = ((mRes.data as EventRow[]) ?? []).slice().reverse();
@@ -253,16 +274,34 @@ export async function GET(req: NextRequest) {
   }
 
   /* ---------- question feed: tagged first, then the topic ---------- */
-  const taggedInFeed = topicQuestions.filter((q) => tagMap.has(q.id));
-  const restOfTopic = topicQuestions.filter((q) => !tagMap.has(q.id));
-  const extraIds = tags.map((t) => t.questionId).filter((id) => !topicQuestions.some((q) => q.id === id));
-  const extraQuestions = extraIds.length ? await getQuestionsByIds(extraIds) : [];
-  const seenQ = new Set<string>();
-  const questions: ClubQuestion[] = [];
-  for (const q of [...taggedInFeed, ...extraQuestions, ...restOfTopic]) {
-    if (seenQ.has(q.id)) continue;
-    seenQ.add(q.id);
-    questions.push(publicQuestion(q as unknown as Record<string, unknown>));
+  let questions: Array<ClubQuestion | GoalClubQuestion>;
+  if (goalBuild) {
+    /* Goal room: the blended playlist arrives complete (answer + explanation
+       + steps) so each slide can mark and explain like the practice feed.
+       Tagged questions outside the blend are hydrated the same way. */
+    const byId = new Map<string, ClubQuestion | GoalClubQuestion>();
+    for (const q of goalBuild.questions) byId.set(q.id, q);
+    const extraIds = tags.map((t) => t.questionId).filter((id) => !byId.has(id));
+    const extras = extraIds.length ? await getCompleteQuestions(extraIds) : [];
+    for (const q of extras) if (!byId.has(q.id)) byId.set(q.id, q);
+    questions = [...byId.values()];
+  } else {
+    const taggedInFeed = topicQuestions.filter((q) => tagMap.has(q.id));
+    const restOfTopic = topicQuestions.filter((q) => !tagMap.has(q.id));
+    const extraIds = tags.map((t) => t.questionId).filter((id) => !topicQuestions.some((q) => q.id === id));
+    const extraQuestions = extraIds.length ? await getQuestionsByIds(extraIds) : [];
+    const seenQ = new Set<string>();
+    const merged: ClubQuestion[] = [];
+    for (const q of [...taggedInFeed, ...extraQuestions, ...restOfTopic]) {
+      if (seenQ.has(q.id)) continue;
+      seenQ.add(q.id);
+      merged.push(publicQuestion(q as unknown as Record<string, unknown>));
+    }
+    /* Hydrate the club feed with complete rows (answer + explanation + steps)
+       just like /api/feed and goal rooms. Fall back to public rows if the
+       hydration read fails; the workspace keeps its complete server copy. */
+    const full = merged.length ? await getCompleteQuestions(merged.map((q) => q.id)) : [];
+    questions = full.length ? full : merged;
   }
 
   /* ---------- whiteboard ---------- */
@@ -289,6 +328,7 @@ export async function GET(req: NextRequest) {
   const payload: ClubGroupData = {
     ok: true,
     group,
+    ...(goalBuild ? { goal: goalBuild.goal } : {}),
     signedIn: Boolean(uid),
     me,
     messages,
@@ -298,14 +338,16 @@ export async function GET(req: NextRequest) {
     leaders,
     solveCounts,
     board,
+    socialUnavailable,
   };
   return NextResponse.json(payload);
 }
 
 export async function POST(req: NextRequest) {
   const rawText = await req.text().catch(() => "");
-  if (!rawText || rawText.length > 120_000) {
-    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  if (!rawText) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  if (rawText.length > MAX_PAYLOAD) {
+    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
   }
   let src: Record<string, unknown>;
   try {
@@ -317,8 +359,12 @@ export async function POST(req: NextRequest) {
   }
 
   const slug = text(src.group, 100);
-  if (!parseGroupSlug(slug)) return NextResponse.json({ error: "bad_group" }, { status: 400 });
-  const group = await findClubGroup(slug);
+  const goalRoom = isGoalSlug(slug);
+  if (!goalRoom && !parseGroupSlug(slug)) return NextResponse.json({ error: "bad_group" }, { status: 400 });
+  /* Goal rooms re-derive their group from the slug; topic rooms resolve the
+     catalogue row. Writes must not 404 for a valid shared goal link. */
+  const goalBuild = goalRoom ? await buildGoalClub(slug).catch(() => null) : null;
+  const group = goalBuild ? goalBuild.group : await findClubGroup(slug);
   if (!group) return NextResponse.json({ error: "unknown_group" }, { status: 404 });
 
   const sb = await createClient();
@@ -345,6 +391,7 @@ export async function POST(req: NextRequest) {
     const body = text(src.body, MAX_BODY);
     const parentId = text(src.parentId, 30);
     const attachments: ClubAttachment[] = [];
+    let voiceChars = 0;
     if (Array.isArray(src.attachments)) {
       for (const raw of src.attachments.slice(0, 4)) {
         const a = cleanAttachment(raw);
@@ -353,6 +400,22 @@ export async function POST(req: NextRequest) {
           const q = await getQuestionRecord(a.questionId);
           if (!q) continue;
           attachments.push({ kind: "question", questionId: q.id, stem: q.stem.slice(0, 260) });
+        } else if (a.kind === "extra") {
+          /* Only authored practice extras migrate into the room ledger. */
+          const known = shareableExtra(a.extraType, a.id);
+          if (!known) continue;
+          attachments.push({
+            kind: "extra",
+            extraType: known.extraType,
+            id: known.id,
+            title: known.title,
+            href: known.href,
+          });
+        } else if (a.kind === "voice") {
+          /* A message carries at most one compact voice note (<= ~300 KB). */
+          if (voiceChars > 0 || voiceChars + a.data.length > MAX_VOICE_CHARS || a.data.length > CLUB_VOICE_MAX_B64) continue;
+          voiceChars += a.data.length;
+          attachments.push(a);
         } else {
           attachments.push(a);
         }

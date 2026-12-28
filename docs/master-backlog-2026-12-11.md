@@ -3813,6 +3813,53 @@ Chrome. Evidence screenshots were copied to `docs/verification/` with the
 
 ---
 
+## 2026-12-26/28 — Literature, Clubs workspace, fit and Flutterwave payments
+
+- **Literature:** `/literature` shelf and reader (`/literature/[slug]`),
+  chapter notes, checkpoint questions and reading circles. Current 2027 set
+  text *Wounds to Wings* and archive *The Life Changer* (2022–2025) rendered
+  and live-tested; `lib/literature-data.ts` snapshot cache with fallback.
+  Nothing fabricated for years without an official text or paper.
+- **Clubs:** `/clubs` prompt→club home, 280 topic rooms / 5,277 questions
+  directory, literature cards. `/api/clubs/create` mints stateless
+  `goal--<words>--<hash>` slugs (400 `prompt_too_generic`, 422 `no_match`,
+  optional best-effort `prompt_clubs`). Goal and topic rooms share one
+  `ClubWorkspace` with Club Feed (regular snap-scroll question walk) and
+  WhatsApp-style Club Chat on a Chat ↔ Feed tab (`?tab=chat`, `?q=`/`?x=`
+  deep links). Signed-out chat explains sign-in first and sends zero POSTs.
+  Chat: replies, notes, voice notes, question/simulation/role-play/walk-through/
+  3D attachments (4 max), tagging, leaderboard, video links and feed→chat
+  sharing. `/api/feed` cache/hydration/completeness filtering retained.
+- **Fit/layout:** multi-step desktop ≥900px splits stage/visual left and
+  choices/earned options right; compact built/locked state folds to a 48px
+  outline strip; mobile stacks with short-phone density and outer-scroller
+  fallback, no tiny scaling or inner scrolling.
+- **Payments/auth:** Term ₦1,500/3 months and Season ₦3,000/6 months (legacy
+  ₦750/6 months stays settleable); Flutterwave hosted checkout requests
+  `banktransfer` or `card,banktransfer`; webhook verifies `verif-hash`
+  constant-time and settles `pending→success` once before `grantPremium`
+  (stacking, rollback on grant failure); verify route checks ownership;
+  `/pricing/success` polls/retries; `/auth/callback` handles PKCE `?code=` and
+  `?token_hash=&type=` with sanitised `next`. Operator guide
+  `docs/payments-auth-dashboard-setup.md`.
+- **Verified (build11, local production server):** build exit 0; premium
+  settle-once unit test 28/28; payments/auth/webhook route checks 22 pass /
+  0 warn / 0 fail; Clubs home harness 24/24; signed-in chat harness 50/50;
+  workspace inspect (goal/topic/steps desktop/390/320) all fit, rail/caption
+  no overlap, 0 console errors, guest 0 POSTs; multi-step click-through clean;
+  static extras audit 0 issues; `verify-app` feed/docs/rest 264 pass / 0 fail
+  (22 visits clean, LiveDocs 50/50, `/steps` 307 → `/feed`, `/api/feed` 21
+  mixed items with 4/4 complete questions). Fresh screenshots
+  `docs/verification/clubs-*-2026-12-27.png`,
+  `docs/verification/chat-*-2026-12-28.png`.
+- **Owner-blocked live:** Supabase URL Configuration/SMTP and removing
+  `AUTH_AUTO_CONFIRM`; `supabase/upgrade.sql` + `pricing-v2.sql` (+ optional
+  `prompt-clubs.sql`); Worker secrets `SUPABASE_SERVICE_ROLE_KEY`,
+  `FLW_SECRET_KEY`, `FLW_SECRET_HASH` and build var `NEXT_PUBLIC_APP_URL`;
+  Flutterwave webhook registration and live test payment verification.
+
+---
+
 *End of the master backlog. The next action is the owner's: say **“start”** to
 build in the recommended order, or **“start and research”** to complete the
 research-marked items first.*

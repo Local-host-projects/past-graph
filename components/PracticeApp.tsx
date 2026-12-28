@@ -770,6 +770,12 @@ export default function PracticeApp() {
                   <span className="mono font-semibold">{paperYearsFor(subject)!.join(", ")}</span>. Other years are still in authoring.
                 </p>
               )}
+              {activeSubject && (
+                <p className="muted text-[12.5px] mt-2.5">
+                  Beyond 2025: no 2026 or later paper is in the bank yet. A year is only added once its
+                  questions can be checked against a real paper — we never invent one to fill the gap.
+                </p>
+              )}
               <p className="muted text-[13px] mt-2.5">
                 <span className="inline-block w-3 h-3 rounded-full align-[-1px] mr-1.5" style={{ background: "var(--leaf)", border: "1.5px solid var(--line)" }} />
                	lime = free · dashed outline = the paid archive

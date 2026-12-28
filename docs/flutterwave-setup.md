@@ -5,15 +5,28 @@ already wired; everything below is dashboard + secret configuration. Start in
 **Test Mode** even though a live key exists. A live key cannot process test
 cards, and test keys cannot move real money.
 
+## Exact URLs for the live Worker
+
+Base URL: `https://past-graph.salaudeenramadan8.workers.dev`
+
+| Purpose | URL |
+|---|---|
+| Flutterwave webhook (bank transfer + card) | `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave` |
+| Payment return / verify page | `https://past-graph.salaudeenramadan8.workers.dev/pricing/success` |
+| Supabase auth callback | `https://past-graph.salaudeenramadan8.workers.dev/auth/callback` |
+
+The Supabase dashboard steps are in
+[`payments-auth-dashboard-setup.md`](payments-auth-dashboard-setup.md).
+
 ## How the code behaves
 
 | Piece | Path | What it does |
 |---|---|---|
-| Checkout | `POST /api/checkout/flutterwave` | Signs the user in, mints `pgflw-<uuid>`, creates a hosted `/v3/payments` link for NGN 750, seeds a `payments` row as `pending` |
-| Hosted page | Flutterwave | Card or dedicated bank-transfer account, depending on the button pressed |
-| Return | `/pricing/success?tx_ref=pgflw-...` | Calls `POST /api/checkout/flutterwave/verify`, which re-checks status/amount/currency with Flutterwave |
-| Webhook | `POST /api/webhooks/flutterwave` | Verifies the `verif-hash` header, then flips premium for `charge.completed` + `successful` |
-| Entitlement | `lib/premium.ts` | Sets `profiles.is_premium = true` and `premium_until = now + 6 months` (stacks from an existing future date) |
+| Checkout | `POST /api/checkout/flutterwave` | Signs the user in, mints `pgflw-<uuid>`, creates a hosted `/v3/payments` link for the chosen plan (₦1,500 / 3 months or ₦3,000 / 6 months), seeds a `payments` row as `pending` |
+| Hosted page | Flutterwave | Bank transfer (`payment_options: "banktransfer"`) or card + transfer (`"card,banktransfer"`), depending on the button pressed |
+| Return | `/pricing/success?tx_ref=pgflw-...` | Calls `POST /api/checkout/flutterwave/verify`, which re-checks status/amount/currency with Flutterwave; pending transfers poll for two minutes |
+| Webhook | `POST /api/webhooks/flutterwave` | Verifies the `verif-hash` header, then flips premium for `charge.completed` + `successful` — the primary confirmation path for bank transfers |
+| Entitlement | `lib/premium.ts` | Sets `profiles.is_premium = true` and `premium_until = now + the plan's months` (3 or 6, stacking from any future date) |
 
 Only the **secret key** and **webhook secret hash** are needed. The public key
 and encryption key are not used because checkout is hosted and created
@@ -151,8 +164,9 @@ from public.profiles
 where email = 'tester@pastgraph.dev';
 ```
 
-Expected: `payments.status = 'success'` and `premium_until` roughly six months
-out. Calling verify twice must not add another six months.
+Expected: `payments.status = 'success'` and `premium_until` roughly 3 months out
+for the ₦1,500 plan (6 months for ₦3,000). Calling verify twice or receiving
+both verify and webhook must not add a second period.
 
 ## 5. Deploy the secrets to the Worker
 
@@ -188,7 +202,7 @@ Only after test mode passes end to end:
 |---|---|---|
 | `not_configured` (503) | `FLW_SECRET_KEY` missing in that runtime | Add it to `.env.local` (dev) or Worker secrets (prod), then restart/redeploy |
 | `bad_signature` (401) | `verif-hash` does not match `FLW_SECRET_HASH` | Copy the same value into dashboard and Worker secret; no trailing spaces |
-| `amount_mismatch` | Currency is not NGN or amount < 750 | Checkout must send `amount: 750`, `currency: "NGN"` |
+| `amount_mismatch` | Currency is not NGN or the paid amount does not match the plan row | Checkout must send `amount: 1500` (Term pass) or `3000` (Season pass) with `currency: "NGN"`; plan amounts live in `lib/plans.ts` |
 | Checkout opens then errors | Test card used with a live key, or live card with test key | Match the key mode to the card |
 | Webhook never arrives | URL not public, or wrong path | Use the tunnel/Worker URL ending in `/api/webhooks/flutterwave` |
 | Redirect lands on `localhost` in production | `NEXT_PUBLIC_APP_URL` was not set at build time | Set the Build variable and trigger a new build, not just a retry |

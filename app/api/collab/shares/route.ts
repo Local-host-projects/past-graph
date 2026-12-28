@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { tryCreateAdminClient } from "@/utils/supabase/admin";
 import { safeDisplayName } from "@/lib/collab";
 import { youtubeIdFromUrl } from "@/lib/features";
 import {
@@ -37,7 +37,8 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.get("mine") !== "1") {
     return NextResponse.json({ error: "Nothing to load." }, { status: 400 });
   }
-  const admin = createAdminClient();
+  const admin = tryCreateAdminClient();
+  if (!admin) return NextResponse.json({ error: "Sharing needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet." }, { status: 503 });
   const shares = await loadOwnerShares(admin, user.id);
   return NextResponse.json({ shares });
 }
@@ -52,7 +53,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Choose an article or a video first." }, { status: 400 });
   }
 
-  const admin = createAdminClient();
+  const admin = tryCreateAdminClient();
+  if (!admin) return NextResponse.json({ error: "Sharing needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet." }, { status: 503 });
   let target: CollabV2Target;
   let articleBody = "";
   let topicSlug = "";

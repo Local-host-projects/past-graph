@@ -11,3 +11,12 @@ export function createAdminClient() {
   if (!key) throw Object.assign(new Error("SUPABASE_SERVICE_ROLE_KEY is not configured"), { code: "no_admin_key" });
   return createSupabaseClient(url, key, { auth: { persistSession: false } });
 }
+
+/** Nullable variant for routes that must degrade instead of throwing a 500. */
+export function tryCreateAdminClient() {
+  try {
+    return createAdminClient();
+  } catch {
+    return null;
+  }
+}

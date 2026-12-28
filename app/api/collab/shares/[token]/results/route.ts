@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { tryCreateAdminClient } from "@/utils/supabase/admin";
 import { isShareV2Token } from "@/lib/collab-v2";
 import {
   buildResults,
@@ -22,7 +22,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ tok
   const user = auth.user;
   if (!user) return NextResponse.json({ error: "Sign in to see the answers." }, { status: 401 });
 
-  const admin = createAdminClient();
+  const admin = tryCreateAdminClient();
+  if (!admin) return NextResponse.json({ error: "Sharing needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet." }, { status: 503 });
   const found = await loadShare(admin, token);
   if (!found) return NextResponse.json({ error: "This study set has expired or is not valid." }, { status: 404 });
   if (found.share.owner !== user.id) {

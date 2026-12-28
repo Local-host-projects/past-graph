@@ -1,0 +1,1169 @@
+/* ================================================================== */
+/* Goal clubs + prompt-first Clubs home. ASCII-only.                  */
+/* Loaded after globals.css and feed-fit.css.                         */
+/* ================================================================== */
+
+/* Embedded topic discovery feed below the prompt studio */
+.cg-feed.cg-feed-embedded {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  height: 100dvh;
+  min-height: 520px;
+}
+
+/* ---------- Clubs home: prompt composer leads --------------------- */
+.clubs-home {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100dvh;
+}
+.clubs-hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 18px 22px;
+}
+.clubs-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.clubs-hero-brand {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zest-deep);
+}
+.clubs-hero-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clubs-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.clubs-hero-links a:hover {
+  border-color: var(--zest-deep);
+  color: var(--zest-deep);
+}
+.clubs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 18px;
+  margin-top: 16px;
+  align-items: start;
+}
+.clubs-prompt-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: 7px 9px 0 rgba(32, 26, 17, 0.12);
+}
+.clubs-prompt-card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(200, 245, 91, 0.55), rgba(200, 245, 91, 0));
+  pointer-events: none;
+}
+.clubs-prompt-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zest-deep);
+}
+.clubs-prompt-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.clubs-prompt-sub {
+  margin: 10px 0 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.clubs-prompt-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.clubs-prompt-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.clubs-prompt-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.clubs-prompt-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-family: inherit;
+}
+.clubs-prompt-row input:focus-visible {
+  outline: 2px solid var(--zest-deep);
+  outline-offset: 1px;
+}
+.clubs-prompt-row button {
+  flex: none;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clubs-prompt-row button:hover:not(:disabled) {
+  background: var(--zest);
+  color: var(--ink);
+}
+.clubs-prompt-row button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.clubs-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.clubs-example {
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5px 10px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.clubs-example:hover {
+  border-color: var(--zest-deep);
+  color: var(--zest-deep);
+}
+.clubs-prompt-note {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.clubs-prompt-err {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(160, 50, 20, 0.3);
+  border-radius: 10px;
+  background: #fff1e6;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7a2a10;
+}
+.clubs-prompt-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--zest-deep);
+}
+
+.clubs-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.clubs-side-card {
+  padding: 14px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: 4px 5px 0 rgba(32, 26, 17, 0.09);
+  min-width: 0;
+}
+.clubs-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.clubs-side-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  color: var(--zest-deep);
+  text-transform: uppercase;
+}
+.clubs-side-link {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--zest);
+  text-underline-offset: 2px;
+}
+.clubs-saved-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.clubs-saved-item a {
+  display: block;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(32, 26, 17, 0.14);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.clubs-saved-item a:hover {
+  border-color: var(--zest-deep);
+}
+.clubs-saved-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.clubs-saved-prompt {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clubs-saved-meta {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.clubs-saved-empty {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.clubs-lit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.clubs-lit-card:hover .clubs-lit-title {
+  color: var(--zest-deep);
+}
+.clubs-lit-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.clubs-lit-sub {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.clubs-lit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.clubs-lit-tags span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(32, 26, 17, 0.16);
+  background: var(--paper);
+}
+
+.clubs-discover {
+  max-width: 1080px;
+  margin: 14px auto 0;
+  padding: 16px 18px 4px;
+  border-top: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.clubs-discover-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--zest-deep);
+}
+.clubs-discover-line {
+  margin: 0;
+  max-width: 76ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Topic-room directory on /clubs (replaces the embedded 280-slide feed) */
+.topic-rooms {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 18px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.topic-rooms-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  color: var(--zest-deep);
+}
+.topic-rooms-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 30px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.topic-rooms-sub {
+  margin: 5px 0 0;
+  max-width: 70ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.topic-rooms-note {
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid #ecd27a;
+  border-radius: 10px;
+  background: #fff3c4;
+  color: #5c4300;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.topic-rooms-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.topic-rooms-search input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+.topic-rooms-search input:focus-visible {
+  outline: 2px solid var(--zest-deep);
+  outline-offset: 1px;
+}
+.topic-rooms-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.topic-rooms-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.topic-rooms-chip span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  opacity: 0.6;
+}
+.topic-rooms-chip:hover {
+  border-color: var(--zest-deep);
+  color: var(--zest-deep);
+}
+.topic-rooms-chip[data-on="1"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.topic-rooms-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.topic-rooms-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.topic-room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-bg);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 3px 4px 0 rgba(32, 26, 17, 0.08);
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+.topic-room-card:hover {
+  border-color: var(--zest-deep);
+  transform: translateY(-1px);
+}
+.topic-room-subject {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zest-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topic-room-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.topic-room-meta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+.topic-rooms-more {
+  display: flex;
+  justify-content: center;
+}
+.topic-rooms-more-btn,
+.topic-rooms-reset {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.topic-rooms-more-btn:hover,
+.topic-rooms-reset:hover {
+  background: var(--zest);
+  color: var(--ink);
+}
+.topic-rooms-empty {
+  padding: 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+.topic-rooms-empty p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .clubs-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .clubs-hero {
+    padding: 16px 12px 16px;
+  }
+  .clubs-prompt-row {
+    flex-direction: column;
+  }
+  .clubs-prompt-row button {
+    width: 100%;
+  }
+  .clubs-prompt-title {
+    font-size: 28px;
+  }
+  .clubs-discover {
+    padding: 14px 12px 2px;
+  }
+  .topic-rooms {
+    padding: 6px 12px 40px;
+  }
+  .topic-rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .topic-room-card {
+    padding: 8px 9px;
+    border-radius: 12px;
+  }
+  .topic-room-name {
+    font-size: 14px;
+  }
+  .topic-room-meta {
+    font-size: 8px;
+  }
+}
+
+/* ---------- Goal club snap-feed slides ----------------------------- */
+.goal-feed .reel-body.feed-step-body {
+  max-width: 660px;
+}
+.goal-cover,
+.goal-chat {
+  width: 100%;
+  min-width: 0;
+}
+.goal-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--zest-deep);
+}
+.goal-title {
+  margin: 5px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4.4vw, 34px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.goal-prompt {
+  margin: 6px 0 0;
+  font-size: clamp(12.5px, 1.8vw, 14.5px);
+  line-height: 1.45;
+  color: var(--ink);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.goal-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.goal-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.goal-topic:hover {
+  border-color: var(--zest-deep);
+}
+.goal-topic-sub {
+  font-size: 7.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.goal-topic strong {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.goal-topic-count {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--muted);
+}
+.goal-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.goal-stats strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+.goal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.goal-actions .btn,
+.goal-chat-foot .btn {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  text-decoration: none;
+}
+.goal-fine {
+  margin: 9px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.goal-chat-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.goal-chat-title {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.goal-chat-count {
+  flex: none;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid rgba(32, 26, 17, 0.16);
+}
+.goal-note {
+  margin: 7px 0 0;
+  padding: 6px 8px;
+  border: 1.5px solid rgba(160, 120, 0, 0.35);
+  border-radius: 10px;
+  background: #fff6d6;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.goal-note-soft {
+  background: var(--paper-2);
+  border-color: rgba(32, 26, 17, 0.16);
+}
+.goal-note a {
+  color: var(--ink);
+  font-weight: 700;
+}
+.goal-messages {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+}
+.goal-msg {
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  border: 1px solid rgba(32, 26, 17, 0.1);
+  min-width: 0;
+}
+.goal-msg.is-mine {
+  background: rgba(200, 245, 91, 0.22);
+  border-color: rgba(61, 106, 18, 0.25);
+}
+.goal-msg-name {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.goal-msg p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.goal-empty {
+  margin: 0;
+  padding: 8px;
+  border: 1.5px dashed rgba(32, 26, 17, 0.22);
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+.goal-composer {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 7px;
+}
+.goal-composer textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  resize: none;
+  padding: 7px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-family: inherit;
+}
+.goal-composer textarea:focus-visible {
+  outline: 2px solid var(--zest-deep);
+  outline-offset: 1px;
+}
+.goal-send {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.goal-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.goal-err {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #8a2410;
+}
+.goal-leaders {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(32, 26, 17, 0.18);
+}
+.goal-leaders ol {
+  list-style: none;
+  margin: 3px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+.goal-leaders li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.goal-leaders li span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+.goal-newgoal {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(32, 26, 17, 0.18);
+}
+.goal-newgoal-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.goal-newgoal-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-family: inherit;
+}
+.goal-newgoal-row .btn {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+.goal-chat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(32, 26, 17, 0.18);
+}
+.goal-chat-foot .btn {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+/* ---------- Phone compact ----------------------------------------- */
+@media (max-width: 639px) {
+  .goal-feed .reel-section {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .feed-step-card .goal-title {
+    font-size: 23px;
+  }
+  .feed-step-card .goal-topics {
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .feed-step-card .goal-topic {
+    padding: 4px 7px;
+  }
+  .feed-step-card .goal-topic strong {
+    font-size: 11.5px;
+  }
+  .feed-step-card .goal-actions {
+    margin-top: 8px;
+    gap: 5px;
+  }
+  .feed-step-card .goal-actions .btn {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+  .feed-step-card .goal-fine {
+    margin-top: 6px;
+    font-size: 9.5px;
+  }
+}
+
+/* Short portrait phones (320x640): every authored detail stays on screen */
+@media (max-width: 639px) and (max-height: 740px) {
+  .goal-feed .reel-section {
+    padding-top: 62px;
+    padding-bottom: 28px;
+  }
+  .feed-step-card .goal-kicker {
+    font-size: 8px;
+  }
+  .feed-step-card .goal-title {
+    font-size: 20px;
+    margin-top: 3px;
+  }
+  .feed-step-card .goal-prompt {
+    font-size: 11.5px;
+    margin-top: 4px;
+  }
+  .feed-step-card .goal-topics {
+    margin-top: 6px;
+    gap: 3px;
+  }
+  .feed-step-card .goal-topic {
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+  .feed-step-card .goal-topic-sub {
+    font-size: 6.5px;
+  }
+  .feed-step-card .goal-topic strong {
+    font-size: 10.5px;
+  }
+  .feed-step-card .goal-topic-count {
+    font-size: 7.5px;
+  }
+  .feed-step-card .goal-stats {
+    margin-top: 6px;
+    font-size: 10px;
+    gap: 3px 8px;
+  }
+  .feed-step-card .goal-stats strong {
+    font-size: 13px;
+  }
+  .feed-step-card .goal-actions {
+    margin-top: 6px;
+    gap: 4px;
+  }
+  .feed-step-card .goal-actions .btn {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+  .feed-step-card .goal-fine {
+    margin-top: 5px;
+    font-size: 8.5px;
+    line-height: 1.35;
+  }
+  .feed-step-card .goal-chat-title {
+    font-size: 16px;
+  }
+  .feed-step-card .goal-note {
+    font-size: 9px;
+    padding: 4px 6px;
+    margin-top: 5px;
+  }
+  .feed-step-card .goal-msg {
+    padding: 4px 6px;
+  }
+  .feed-step-card .goal-msg p {
+    font-size: 10.5px;
+  }
+  .feed-step-card .goal-empty {
+    font-size: 10px;
+    padding: 5px 6px;
+  }
+  .feed-step-card .goal-composer {
+    margin-top: 5px;
+    gap: 4px;
+  }
+  .feed-step-card .goal-composer textarea {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .feed-step-card .goal-send {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .feed-step-card .goal-newgoal {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+  .feed-step-card .goal-newgoal-row input {
+    min-height: 30px;
+    font-size: 11px;
+  }
+  .feed-step-card .goal-newgoal-row .btn {
+    min-height: 30px;
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+  .feed-step-card .goal-chat-foot {
+    margin-top: 6px;
+    padding-top: 5px;
+    gap: 4px;
+  }
+  .feed-step-card .goal-chat-foot .btn {
+    min-height: 28px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .goal-feed .feed-rail {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .goal-feed .feed-caption {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Landscape phones (short + wide) ----------------------- */
+@media (max-height: 620px) and (min-width: 600px) {
+  .goal-feed .reel-body.feed-step-body {
+    max-width: 860px;
+  }
+  .goal-feed .reel-section {
+    padding-top: 50px;
+    padding-bottom: 56px;
+  }
+  .feed-step-card .goal-kicker {
+    font-size: 7.5px;
+  }
+  .feed-step-card .goal-title {
+    font-size: 18px;
+    margin-top: 2px;
+  }
+  .feed-step-card .goal-prompt {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  .feed-step-card .goal-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "kicker topics"
+      "title topics"
+      "prompt stats"
+      "prompt actions"
+      "fine fine";
+    column-gap: 12px;
+    align-items: start;
+  }
+  .feed-step-card .goal-cover .goal-kicker {
+    grid-area: kicker;
+  }
+  .feed-step-card .goal-cover .goal-title {
+    grid-area: title;
+  }
+  .feed-step-card .goal-cover .goal-prompt {
+    grid-area: prompt;
+  }
+  .feed-step-card .goal-cover .goal-topics {
+    grid-area: topics;
+    margin-top: 0;
+    gap: 4px;
+  }
+  .feed-step-card .goal-cover .goal-stats {
+    grid-area: stats;
+    margin-top: 5px;
+    font-size: 9.5px;
+  }
+  .feed-step-card .goal-cover .goal-actions {
+    grid-area: actions;
+    margin-top: 5px;
+    gap: 4px;
+  }
+  .feed-step-card .goal-cover .goal-fine {
+    grid-area: fine;
+    margin-top: 4px;
+    font-size: 8px;
+  }
+  .feed-step-card .goal-topic {
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+  .feed-step-card .goal-topic strong {
+    font-size: 10px;
+  }
+  .feed-step-card .goal-topic-count {
+    font-size: 7.5px;
+  }
+  .feed-step-card .goal-actions .btn {
+    min-height: 26px;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+  .feed-step-card .goal-chat-title {
+    font-size: 15px;
+  }
+  .feed-step-card .goal-note {
+    font-size: 8.5px;
+    padding: 3px 6px;
+    margin-top: 4px;
+  }
+  .feed-step-card .goal-messages {
+    margin-top: 4px;
+    gap: 3px;
+  }
+  .feed-step-card .goal-msg p {
+    font-size: 10px;
+  }
+  .feed-step-card .goal-composer {
+    margin-top: 4px;
+  }
+  .feed-step-card .goal-composer textarea {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+  .feed-step-card .goal-send {
+    min-height: 30px;
+    font-size: 10.5px;
+    padding: 4px 10px;
+  }
+  .feed-step-card .goal-newgoal {
+    margin-top: 5px;
+    padding-top: 4px;
+  }
+  .feed-step-card .goal-newgoal-row input {
+    min-height: 28px;
+    font-size: 10.5px;
+  }
+  .feed-step-card .goal-newgoal-row .btn {
+    min-height: 28px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .feed-step-card .goal-chat-foot {
+    margin-top: 5px;
+    padding-top: 4px;
+  }
+  .feed-step-card .goal-chat-foot .btn {
+    min-height: 26px;
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+  .goal-feed .feed-rail {
+    bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  .goal-feed .feed-caption {
+    bottom: 8px;
+  }
+  .goal-feed .feed-rail .rail-cap {
+    display: none;
+  }
+}

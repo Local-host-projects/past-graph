@@ -1,4 +1,5 @@
 import type { TrailItem } from "./step-feed";
+import { EXTRA_TRAILS } from "./feed-extra-trails";
 
 /**
  * Authored step-feed trails. Every option is a legal-looking move from the
@@ -324,7 +325,7 @@ const ESSAY: TrailItem = {
   id: "essay-integrity",
   kind: "essay",
   subject: "english",
-  topic: "essay-writing",
+  topic: "lexis-structure",
   kicker: "English · Essay construction",
   title: "Build an argumentative essay: hook → evidence → synthesis",
   goal: "Construct a coherent argumentative essay on examination malpractice: a hook with a clear thesis, integrated evidence, and a synthesis that closes the argument.",
@@ -880,4 +881,5 @@ export const TRAIL_ITEMS: TrailItem[] = [
   ALGORITHM,
   LEDGER,
   NATIONAL_INCOME,
+  ...EXTRA_TRAILS,
 ];

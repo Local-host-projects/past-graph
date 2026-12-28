@@ -4,14 +4,15 @@ import { rateLimit, clientIp } from "@/lib/ai";
 import { planByAmount } from "@/lib/plans";
 
 /**
- * Manual bank-transfer claim path for when dedicated virtual accounts aren't
- * enabled on the Paystack business: the user pays one of the two plan amounts
- * into the app's account, keeps the receipt reference, and submits it here for
- * review. Approval happens in the Supabase dashboard (service role) then
- * grantPremium runs with the plan's month count.
+ * Manual bank-transfer claim path when the provider's dedicated virtual
+ * accounts aren't enabled for the business: the user pays one of the two plan
+ * amounts into the app's account, keeps the receipt reference, and submits it
+ * here for review. Approval happens in the Supabase dashboard (service role)
+ * then grantPremium runs with the plan's month count.
  *
- * The live `transfer_claims.amount = 750` check must be widened by
- * `supabase/pricing-v2.sql` before this fallback can accept the new plans.
+ * The live `transfer_claims.amount` constraint must allow 1500 / 3000 via
+ * `supabase/pricing-v2.sql` before this fallback can accept the new plans
+ * (legacy ₦750 receipts stay settleable).
  */
 export async function POST(req: Request) {
   const supabase = await createClient();

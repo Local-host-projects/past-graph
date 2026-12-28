@@ -358,12 +358,24 @@ async function respond(admin: Admin, body: any) {
 }
 
 /* --------------------------------------------------------------------- GET */
+const NO_ADMIN_ERROR =
+  "Collaboration needs the server service key (SUPABASE_SERVICE_ROLE_KEY), which this deployment has not been given yet.";
+
+function adminOrNull(): Admin | null {
+  try {
+    return createAdminClient();
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(req: NextRequest) {
-  const admin = createAdminClient();
   const sp = req.nextUrl.searchParams;
   const token = sp.get("token") ?? "";
 
   if (token) {
+    const admin = adminOrNull();
+    if (!admin) return NextResponse.json({ error: NO_ADMIN_ERROR }, { status: 503 });
     const found = await loadShare(admin, token);
     if (!found) return NextResponse.json({ error: "This share link has expired or is not valid." }, { status: 404 });
     const { share } = found;
@@ -401,8 +413,10 @@ export async function GET(req: NextRequest) {
   const mine = sp.get("mine");
   const target = sp.get("target") ?? "";
   if (sp.get("owner") || mine) {
-    const user = await whoAmI();
+    const user = await whoAmI().catch(() => null);
     if (!user) return NextResponse.json({ error: "Sign in to see the answers." }, { status: 401 });
+    const admin = adminOrNull();
+    if (!admin) return NextResponse.json({ error: NO_ADMIN_ERROR }, { status: 503 });
 
     const { data } = await admin
       .from("events")
@@ -433,7 +447,8 @@ export async function GET(req: NextRequest) {
 
 /* -------------------------------------------------------------------- POST */
 export async function POST(req: NextRequest) {
-  const admin = createAdminClient();
+  const admin = adminOrNull();
+  if (!admin) return NextResponse.json({ error: NO_ADMIN_ERROR }, { status: 503 });
   const body = await req.json().catch(() => null);
   const action = text(body?.action, 20);
 

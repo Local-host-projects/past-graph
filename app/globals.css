@@ -4175,7 +4175,7 @@ button.chip, a.chip { cursor: pointer; }
 }
 
 /* ------------------------------------------------------------------ */
-/* Premium plans — two-tier pricing (REQ-035)                          */
+/* Premium plans ï¿½ two-tier pricing (REQ-035)                          */
 /* ------------------------------------------------------------------ */
 .plan-picker {
   display: grid;
@@ -4931,7 +4931,7 @@ button.chip, a.chip { cursor: pointer; }
 .amb-library-scroll { max-height: min(54vh, 420px); overflow-y: auto; }
 
 /* ------------------------------------------------------------------ */
-/* Mirror (REQ-033) — artifact/readout, tethers and portals            */
+/* Mirror (REQ-033) ï¿½ artifact/readout, tethers and portals            */
 /* ------------------------------------------------------------------ */
 .mirror-page {
   max-width: 1240px;
@@ -8774,4 +8774,283 @@ button.chip, a.chip { cursor: pointer; }
    above outranks Tailwind's layered sm:hidden utility, so restate it. */
 @media (min-width: 640px) {
   .mobile-tabs, .mobile-more-backdrop { display: none; }
+}
+/* ------------------------------------------------------------------ */
+/* Feed-native interactive slides: trails, role-play and live 3D.     */
+/* They sit inside the regular .reel-section snap feed, on a paper     */
+/* card so the feed's dark background never swallows their text.       */
+/* ------------------------------------------------------------------ */
+
+.reel-body.feed-step-body {
+  max-width: 720px;
+}
+
+.feed-step-card {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 24px);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.28);
+  overflow-wrap: anywhere;
+}
+.feed-step-card .steps-slide {
+  display: block;
+}
+.feed-step-card .rps-stage {
+  height: clamp(170px, 30svh, 250px);
+}
+.feed-step-card .steps-slide-inner {
+  max-width: none;
+}
+.feed-step-card .ts-title {
+  font-size: clamp(19px, 2.6vw, 27px);
+}
+.feed-step-card .ts-tag {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Live 3D reaction inside a feed card */
+.feed-reaction {
+  width: 100%;
+  min-width: 0;
+}
+
+.reaction-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 34svh, 310px);
+  max-height: 46svh;
+  min-height: 170px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 20%, rgba(200, 245, 91, 0.08), transparent 58%),
+    radial-gradient(100% 80% at 50% 100%, rgba(255, 99, 32, 0.07), transparent 62%),
+    #17130d;
+  box-shadow: 3px 4px 0 rgba(32, 26, 17, 0.22);
+}
+.reaction-frame .stage3d {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 0;
+}
+.reaction-frame .stage3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+.reaction-frame .stage3d-loading {
+  position: absolute;
+  inset: 0;
+}
+
+.reaction-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px 14px;
+  background: linear-gradient(to bottom, rgba(23, 19, 13, 0.92), rgba(23, 19, 13, 0));
+  pointer-events: none;
+}
+.reaction-hud-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.reaction-hud .segs {
+  flex: none;
+  width: 84px;
+}
+.reaction-hud .seg {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(245, 240, 228, 0.24);
+  display: block;
+}
+.reaction-hud .seg-full { background: var(--leaf); }
+.reaction-hud .seg-cur { background: var(--zest); }
+
+.reaction-tap {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  z-index: 3;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 240, 228, 0.24);
+  background: rgba(23, 19, 13, 0.62);
+  color: rgba(245, 240, 228, 0.8);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+.reaction-caption {
+  margin: 10px 0 0;
+  padding: 11px 13px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 4px 0 rgba(32, 26, 17, 0.18);
+}
+.reaction-caption figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.reaction-caption-tag {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--leaf);
+}
+.reaction-caption-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(245, 240, 228, 0.94);
+}
+.reaction-caption-done {
+  margin: 2px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(245, 240, 228, 0.24);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--leaf);
+}
+
+.reaction-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.reaction-btn {
+  min-height: 38px;
+  padding: 8px 14px !important;
+  font-size: 12.5px !important;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.reaction-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.reaction-note {
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.reaction-summary {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 639px) {
+  .feed-step-card {
+    padding: 13px;
+    border-radius: 18px;
+  }
+  .reaction-frame {
+    height: clamp(180px, 30svh, 240px);
+    min-height: 160px;
+    max-height: 40svh;
+  }
+  .reaction-caption-text { font-size: 12.5px; }
+  .reaction-note { flex-basis: 100%; }
+}
+
+@media (max-height: 620px) {
+  .reaction-frame {
+    height: clamp(140px, 26svh, 190px);
+    min-height: 130px;
+  }
+  .reaction-caption-text { font-size: 12px; line-height: 1.45; }
+  .reaction-summary { display: none; }
+}
+
+/* Short landscape phones: the slide is only ~228px tall between the top chip
+   and the bottom rail/music band, so the reaction switches to a two-column
+   card (frame left, caption right) and everything stays inside the slide
+   without internal scrolling. */
+@media (max-height: 620px) and (min-width: 600px) {
+  .feed-step-card:has(.feed-reaction) {
+    padding: 10px 12px;
+    border-radius: 18px;
+  }
+  .feed-reaction {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      "head head"
+      "frame caption"
+      "controls controls";
+    gap: 6px 10px;
+    align-items: stretch;
+  }
+  .feed-reaction .ts-head {
+    grid-area: head;
+    margin-bottom: 0;
+    align-items: center;
+  }
+  .feed-reaction .ts-kicker { font-size: 9px; }
+  .feed-reaction .ts-title { font-size: 17px; line-height: 1.1; margin-top: 1px; }
+  .feed-reaction .ts-score { padding: 3px 8px 2px; border-radius: 10px; }
+  .feed-reaction .ts-score strong { font-size: 17px; }
+  .feed-reaction .reaction-frame {
+    grid-area: frame;
+    height: auto;
+    min-height: 110px;
+    max-height: 150px;
+  }
+  .feed-reaction .reaction-caption {
+    grid-area: caption;
+    margin: 0;
+    padding: 7px 9px;
+    border-radius: 12px;
+    box-shadow: none;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .feed-reaction .reaction-caption figcaption { gap: 3px; }
+  .feed-reaction .reaction-caption-tag { font-size: 8px; }
+  .feed-reaction .reaction-caption-text { font-size: 10.5px; line-height: 1.38; }
+  .feed-reaction .reaction-caption-done { font-size: 10px; line-height: 1.35; padding-top: 4px; margin-top: 1px; }
+  .feed-reaction .reaction-controls {
+    grid-area: controls;
+    margin-top: 0;
+    gap: 5px 6px;
+    flex-wrap: nowrap;
+  }
+  .feed-reaction .reaction-btn {
+    min-height: 30px;
+    padding: 5px 11px !important;
+    font-size: 11px !important;
+  }
+  .feed-reaction .reaction-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-frame .stage3d-canvas { transition: none; }
 }

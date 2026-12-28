@@ -10,6 +10,76 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-26/28 — Literature, Clubs workspace, fit and Flutterwave payments
+
+- [x] **Literature book of the year.** `/literature` shelf plus reader
+      (`/literature/[slug]`), chapter notes, checkpoint questions and reading
+      circles backed by `lib/literature-data.ts` snapshot cache with fallback.
+      Current 2027 set text *Wounds to Wings* and archive *The Life Changer*
+      (2022–2025) render live-tested. No later-year text or papers are invented
+      where no official source exists.
+- [x] **Clubs redesign.** `/clubs` prompt→club home (8 examples, 280 topic
+      rooms / 5,277 questions directory with search/show-all, literature cards).
+      Stateless goal slugs `goal--<words>--<hash>` via `/api/clubs/create`
+      (400 `prompt_too_generic`, 422 `no_match`, optional best-effort
+      `prompt_clubs`). Goal and topic rooms share one two-sided workspace
+      (`ClubWorkspace`): regular snap-scroll `ClubFeed` + WhatsApp-style
+      `ClubChat`, Chat ↔ Feed tab (`?tab=chat`, `?q=`/`?x=` deep links). Guest
+      chat explains sign-in/sign-up before auth with no doomed POSTs (401/403);
+      no answer leak from public/tag responses. Chat covers replies, notes,
+      voice notes, question/simulation/role-play/walk-through/3D attachments
+      (4 max), tagging, leaderboard, video links and feed→chat sharing.
+- [x] **Feed/API hardening.** `/api/feed` cache/hydration/completeness
+      filtering; `/api/clubs/group` GET goal+topic hydration via
+      `getCompleteQuestions`, POST rebuild/message/extras validation and caps
+      (`MAX_PAYLOAD=700_000` → 413). Static extras audit: 12 trails/49
+      stages/147 options, 5 role-plays/32 nodes/18 outcomes, 2 reactions/10
+      stages, 6 sim labs, 0 issues
+      (`docs/verification/static-extras-audit-2026-12-27.*`). Question kinds
+      vary across single, fill-in blanks and multi-step.
+- [x] **Fit + layout.** Desktop ≥900px multi-step splits stage/visual left and
+      step choices/earned options right (`QuestionView compact`); built/locked
+      compact state folds the stage to a 48px outline strip; ≤899px stacked
+      with short-phone density rules in `app/feed-fit.css`. Multi-step
+      click-through m390/s320/d1280: open→built→answered bodyScroll 0,
+      cardBottomInView true, no rail/caption hit. `measure-fit`: all 13 goal
+      slides fit at 390/320/1280 with overflowX 0 and no inner scrolling; 320
+      blanks card 415px vs body 419px.
+- [x] **Flutterwave bank-transfer payments + auth callback.** `lib/plans.ts`
+      Term ₦1,500/3 months and Season ₦3,000/6 months (legacy ₦750/6 months
+      still settleable). `POST /api/checkout/flutterwave` creates a pending
+      ledger row and Flutterwave hosted payment (`payment_options`
+      `banktransfer` or `card,banktransfer`); verify route checks ownership +
+      Flutterwave verify; `POST /api/webhooks/flutterwave` checks `verif-hash`
+      constant-time, handles `charge.completed` + successful in NGN for known
+      amounts, settles once (`pending→success`) then `grantPremium` (stacks
+      from later of now/existing `premium_until`, releases claim on failure).
+      `/pricing/success` polls and retries transient errors. `/auth/callback`
+      supports PKCE `?code=` and `?token_hash=&type=`, sanitises `next`,
+      redirects `/account` or `/login?error=auth`. Operator guide
+      `docs/payments-auth-dashboard-setup.md`; stale ₦750 copy fixed in
+      docs/README/comments.
+- [x] **Verification (build11, local production server).** Build exit 0;
+      premium settle-once unit test 28/28 (amounts, months, legacy, stacking,
+      missing row, profile-write failure rollback + retry, concurrent settle,
+      hash cases, unconfigured env); payments/auth/webhook route checks 22
+      pass / 0 warn / 0 fail; Clubs home harness 24/24; signed-in chat harness
+      50/50 (messages, replies, notes, voice, attachments/cap, tags, share,
+      errors, mobile, deep links); workspace inspect goal/topic desktop/390/320
+      all fit, rail/caption no overlap, 0 console errors, guest 0 POSTs.
+      Regression `verify-app` feed/docs/rest: **264 pass / 0 fail**, 22 route
+      visits clean, LiveDocs **50/50**, `/steps` 307 → `/feed`, `/api/feed` 21
+      mixed items (4/4 complete questions + trails, role-plays, reactions,
+      sims, videos, articles).
+- [ ] **Owner side, still blocked live.** Set Supabase Auth Site URL +
+      Redirect URLs + SMTP and remove `AUTH_AUTO_CONFIRM`; run
+      `supabase/upgrade.sql` + `pricing-v2.sql` (+ optional
+      `prompt-clubs.sql`); add Worker secrets `SUPABASE_SERVICE_ROLE_KEY`,
+      `FLW_SECRET_KEY`, `FLW_SECRET_HASH` and build variable
+      `NEXT_PUBLIC_APP_URL`; register the Flutterwave webhook, then verify a
+      live test payment. `.env.local` holds a live-mode Flutterwave key, so
+      test-mode checkout cannot be validated locally.
+
 ## 2026-12-22 — cinema layout and popup fix
 
 - [x] **Cinema-only CSS scoped to active cinema.** `[data-cinema]` also matched

@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-26T22:39:59.720Z",
+  "trails": {
+    "total": 12,
+    "byKind": {
+      "equation": 6,
+      "timeline": 2,
+      "essay": 1,
+      "algorithm": 1,
+      "ledger": 1,
+      "national-income": 1
+    },
+    "stages": 49,
+    "options": 147,
+    "bad": [],
+    "durations": [
+      4,
+      6,
+      3,
+      4,
+      5,
+      4,
+      3,
+      3,
+      4,
+      6,
+      4,
+      3
+    ]
+  },
+  "roleplays": {
+    "total": 5,
+    "nodes": 32,
+    "choices": 190,
+    "outcomes": 18,
+    "walked": [
+      {
+        "id": "bumper-harvest",
+        "steps": 3,
+        "outcome": "won",
+        "status": "won"
+      },
+      {
+        "id": "tax-incidence",
+        "steps": 3,
+        "outcome": "won-elastic",
+        "status": "won"
+      },
+      {
+        "id": "veto-override",
+        "steps": 2,
+        "outcome": "won-assent",
+        "status": "won"
+      },
+      {
+        "id": "revenue-sharing",
+        "steps": 3,
+        "outcome": "won",
+        "status": "won"
+      },
+      {
+        "id": "armyworm-field",
+        "steps": 3,
+        "outcome": "won",
+        "status": "won"
+      }
+    ],
+    "bySetting": {
+      "farm": 2,
+      "market": 1,
+      "chamber": 2
+    },
+    "bad": []
+  },
+  "reactions": {
+    "total": 2,
+    "stages": 10,
+    "bad": []
+  },
+  "simLabs": {
+    "labs": 6,
+    "bad": []
+  },
+  "issueCount": 0,
+  "issues": []
+}

@@ -9,6 +9,14 @@ import QuestionView from "./QuestionView";
 import ContentPreview from "./ContentPreview";
 import FeedTagClub from "./FeedTagClub";
 import VideoDeck, { type DeckClip, type DeckVideo } from "./VideoDeck";
+import TrailSlide from "./steps/TrailSlide";
+import RoleplaySlide from "./steps/RoleplaySlide";
+import ReactionSlide from "./ReactionSlide";
+import FeedStepCard from "./FeedStepCard";
+import { TRAIL_ITEMS } from "@/lib/step-feed-data";
+import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
+import { LIVE_REACTIONS } from "@/lib/feed-extras";
+import { buildFeedSignalPayload, recordFeedSignal } from "@/lib/feed-signals";
 
 /* clips: annotation slices surfaced by the ranker so a video slide reads
    sectionally — each chip is a watcher deep-link at that timestamp. */
@@ -25,7 +33,7 @@ type Clip = {
 };
 
 type FeedItem = {
-  type: "question" | "video" | "article" | "sim";
+  type: "question" | "video" | "article" | "sim" | "trail" | "roleplay" | "reaction";
   id?: string; slug?: string;
   subject_slug: string; topic_slug: string;
   year?: number; qnum?: number; stem?: string; kind?: string; is_free?: boolean; difficulty?: number;
@@ -35,19 +43,27 @@ type FeedItem = {
   steps?: Step[] | null;
   youtube_id?: string; title?: string; channel?: string; blurb?: string; annotations?: number; clips?: Clip[];
   summary?: string; read_min?: number;
+  kicker?: string;
   reason?: string;
 };
 
 type SectionDef = { key: string; node: ReactNode; item?: FeedItem; deck?: FeedItem[] };
 
 function itemKey(it: FeedItem) {
-  return it.type === "question" ? `q:${it.id}` : it.type === "video" ? `v:${it.id}` : it.type === "article" ? `a:${it.slug}` : `s:${it.slug}`;
+  if (it.type === "question") return `q:${it.id}`;
+  if (it.type === "video") return `v:${it.id}`;
+  if (it.type === "article") return `a:${it.slug}`;
+  if (it.type === "trail") return `t:${it.id}`;
+  if (it.type === "roleplay") return `r:${it.id}`;
+  if (it.type === "reaction") return `x:${it.id}`;
+  return `sim:${it.slug}`;
 }
 function itemHref(it: FeedItem) {
   if (it.type === "question") return `/practice?mode=paper&subject=${it.subject_slug}&year=${it.year}&q=${it.id}&enter=1`;
   if (it.type === "video") return `/videos/${it.id}`;
   if (it.type === "article") return `/articles/${it.slug}`;
-  return "/sims";
+  if (it.type === "sim") return "/sims";
+  return `/feed#${it.type}-${it.id ?? ""}`;
 }
 
 /** a feed question becomes a real Question when the API shipped the answer data */
@@ -119,7 +135,7 @@ export default function FeedApp() {
       const res = await fetch("/api/feed", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ seen: seenRef.current.slice(-40) }),
+        body: JSON.stringify({ seen: seenRef.current.slice(-40), signals: buildFeedSignalPayload() }),
       });
       const data = (await res.json()) as {
         items?: Array<{ item: FeedItem; reason: string }>;
@@ -177,6 +193,7 @@ export default function FeedApp() {
       const locked = isLocked(qq, tries, correct);
       setAnswers((m) => ({ ...m, [qq.id]: { letter, correct, tries, locked } }));
       sfx(correct ? "correct" : "wrong");
+      recordFeedSignal("pick", qq.topic_slug, qq.subject_slug, correct);
       if (!correct && !locked) {
         const left = triesLeft(qq, tries);
         setToast(`Not quite — ${left} ${left === 1 ? "try" : "tries"} left on this builder.`);
@@ -201,6 +218,11 @@ export default function FeedApp() {
     if (constructedRef.current[id]) return;
     constructedRef.current[id] = true;
     setConstructed((m) => ({ ...m, [id]: true }));
+  }, []);
+  const onExtraComplete = useCallback((score: number, log: string) => {
+    const line = log.split(/\r?\n/)[0] ?? `score ${score}/100`;
+    setToast(`Logged · ${line} (${score}/100)`);
+    window.setTimeout(() => setToast(null), 3200);
   }, []);
   /* replay re-hides the answer options until the picture is rebuilt */
   const unmarkConstructed = useCallback((id: string) => {
@@ -231,6 +253,7 @@ export default function FeedApp() {
 
   const openChapter = useCallback((v: DeckVideo, c: DeckClip) => {
     sfx("open");
+    recordFeedSignal("clip", v.topic_slug, v.subject_slug);
     setPreview({
       kind: "video",
       id: v.id,
@@ -243,6 +266,7 @@ export default function FeedApp() {
 
   const openDetails = useCallback((v: DeckVideo) => {
     sfx("open");
+    recordFeedSignal("video", v.topic_slug, v.subject_slug);
     const c = v.clips?.[0];
     setPreview({
       kind: "video",
@@ -348,7 +372,13 @@ export default function FeedApp() {
         data-on={saved[itemKey(it)] ? "1" : "0"}
         aria-pressed={Boolean(saved[itemKey(it)])}
         aria-label="Save"
-        onClick={() => { sfx("tick"); toggleIn("pg_feed_saved", setSaved, itemKey(it)); }}
+        onClick={() => {
+          sfx("tick");
+          const key = itemKey(it);
+          const nextOn = !saved[key];
+          toggleIn("pg_feed_saved", setSaved, key);
+          recordFeedSignal(nextOn ? "save" : "unsave", it.topic_slug, it.subject_slug);
+        }}
       >
         {saved[itemKey(it)] ? "★" : "☆"}
       </button>
@@ -359,7 +389,13 @@ export default function FeedApp() {
         data-on={follows["t:" + it.topic_slug] ? "1" : "0"}
         aria-pressed={Boolean(follows["t:" + it.topic_slug])}
         aria-label="Follow topic"
-        onClick={() => { sfx("tick"); toggleIn("pg_feed_follows", setFollows, "t:" + it.topic_slug); }}
+        onClick={() => {
+          sfx("tick");
+          const key = "t:" + it.topic_slug;
+          const nextOn = !follows[key];
+          toggleIn("pg_feed_follows", setFollows, key);
+          recordFeedSignal(nextOn ? "follow" : "unfollow", it.topic_slug, it.subject_slug);
+        }}
       >
         {follows["t:" + it.topic_slug] ? "✓" : "+"}
       </button>
@@ -538,6 +574,33 @@ export default function FeedApp() {
         return;
       }
 
+      if (it.type === "trail" || it.type === "roleplay" || it.type === "reaction") {
+        const key = itemKey(it);
+        const trail = it.type === "trail" ? TRAIL_ITEMS.find((t) => t.id === it.id) : null;
+        const role = it.type === "roleplay" ? ROLE_SCENARIOS.find((r) => r.id === it.id) : null;
+        const reaction = it.type === "reaction" ? LIVE_REACTIONS.find((x) => x.id === it.id) : null;
+        if (trail || role || reaction) {
+          list.push({
+            key,
+            item: it,
+            node: (
+              <section key={key} className="reel-section" data-i={sectionIndex}>
+                <div className="reel-body feed-step-body">
+                  <FeedStepCard>
+                    {trail && <TrailSlide item={trail} onComplete={onExtraComplete} />}
+                    {role && <RoleplaySlide scenario={role} onComplete={onExtraComplete} />}
+                    {reaction && <ReactionSlide item={reaction} />}
+                  </FeedStepCard>
+                </div>
+                {rail(it)}
+                {captionBox(it)}
+              </section>
+            ),
+          });
+          return;
+        }
+      }
+
       if (it.type === "article") {
         list.push({
           key: `a:${it.slug}`,
@@ -554,6 +617,7 @@ export default function FeedApp() {
                     className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5"
                     onClick={() => {
                       sfx("open");
+                      recordFeedSignal("article", it.topic_slug, it.subject_slug);
                       setPreview({ kind: "article", id: it.slug!, title: it.title, anchor: { type: "full" } });
                     }}
                   >
@@ -584,6 +648,7 @@ export default function FeedApp() {
                   className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3.5"
                   onClick={() => {
                     sfx("open");
+                    recordFeedSignal("sim", it.topic_slug, it.subject_slug);
                     setPreview({ kind: "sim", id: it.slug!, title: it.title, anchor: { type: "full" } });
                   }}
                 >
@@ -601,7 +666,7 @@ export default function FeedApp() {
     sectionsRef.current = list;
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, premium, signedIn, saved, follows, answers, constructed, deckActive, deckVideos, seek, changeDeck, openChapter, openDetails]);
+  }, [items, premium, signedIn, saved, follows, answers, constructed, deckActive, deckVideos, seek, changeDeck, openChapter, openDetails, onExtraComplete]);
 
   const chrome = (
     <div className="reel-chip-top">

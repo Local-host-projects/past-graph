@@ -7,8 +7,8 @@ import { planById } from "@/lib/plans";
 
 /**
  * Creates a Flutterwave hosted checkout for the selected plan.
- * transfer → payment_options "bank_transfer": Flutterwave shows the customer
- * a dedicated account number on the hosted page. card → card + bank_transfer.
+ * transfer → payment_options "banktransfer": Flutterwave shows the customer
+ * a dedicated account number on the hosted page. card → card,banktransfer.
  * Returns the hosted link; premium flips only via verify / webhook, never here.
  *
  * The plan is validated against `lib/plans.ts`; the naira amount is stored on
@@ -45,14 +45,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "ledger_error" }, { status: 500 });
     }
 
+    const redirectBase = (
+      process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin
+    ).replace(/\/+$/, "");
+
     const { ok, data } = await flutterwave<{ data?: { link?: string } }>("/payments", {
       method: "POST",
       body: {
         tx_ref: txRef,
         amount: plan.amount, // naira — Flutterwave takes the major unit (Paystack wanted kobo)
         currency: "NGN",
-        payment_options: wantsTransfer ? "bank_transfer" : "card,bank_transfer",
-        redirect_url: `${process.env.NEXT_PUBLIC_APP_URL ?? new URL(req.url).origin}/pricing/success`,
+        /* Flutterwave v3 hosted checkout spells the bank-transfer channel
+           "banktransfer" (no underscore). Passing "bank_transfer" silently
+           leaves the transfer option off the hosted page. */
+        payment_options: wantsTransfer ? "banktransfer" : "card,banktransfer",
+        redirect_url: `${redirectBase}/pricing/success`,
         customer: {
           email: auth.user.email,
           name: (auth.user.user_metadata?.full_name as string | undefined) || "Past Graph student",

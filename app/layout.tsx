@@ -11,6 +11,7 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { HeaderJoinFree, FooterCreateAccount } from "@/components/AuthLinks";
 import FlaggedFooterLinks from "@/components/FlaggedFooterLinks";
 import "./globals.css";
+import "./feed-fit.css";
 
 /* Self-hosted so a production build never waits on fonts.googleapis.com.
    The woff2 files are the variable latin subsets. */

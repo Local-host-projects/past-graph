@@ -142,8 +142,10 @@ Once the Worker responds:
 
 1. **Supabase → Authentication → URL Configuration**
    - **Site URL:** `https://<worker-domain>`
-   - **Redirect URLs:** `https://<worker-domain>/**` plus the localhost URLs
-     used for development. The auth callback is `/auth/callback`.
+   - **Redirect URLs:** `https://<worker-domain>/auth/callback`,
+     `https://<worker-domain>/auth/callback**`, `http://localhost:3000/auth/callback`,
+     `http://localhost:3000/auth/callback**`. (Full clicks in
+     [`payments-auth-dashboard-setup.md`](payments-auth-dashboard-setup.md).)
 2. **Flutterwave → Settings → Webhooks**
    - **URL:** `https://<worker-domain>/api/webhooks/flutterwave`
    - **Secret hash:** the exact same string as `FLW_SECRET_HASH`
@@ -152,8 +154,9 @@ Once the Worker responds:
    custom domain, then update `NEXT_PUBLIC_APP_URL`, redeploy, and update the
    Supabase and Flutterwave URLs.
 4. **Checkout sanity:** `/pricing` → hosted Flutterwave page → return to
-   `/pricing/success`. Card payments verify on the redirect; bank transfers
-   flip premium **only** via the webhook.
+   `/pricing/success`. Card payments verify on the redirect; for bank
+   transfers the webhook is the primary confirmation (the success page also
+   re-checks for two minutes).
 
 ## 6. Payments: test mode first
 

@@ -257,7 +257,34 @@ export default function RoleplaySlide({ scenario, onComplete }: Props) {
         </div>
 
         <div className="rps-grid">
-          <aside className="rps-side" aria-label="State of play">
+          <details className="rps-fold">
+            <summary className="rps-fold-sum">
+              <span className="rps-fold-title mono">STATE OF PLAY</span>
+              <span className="rps-fold-meters">
+                {scenario.meters.map((meter) => {
+                  const value = state.meters[meter.key] ?? meter.start;
+                  return (
+                    <span key={meter.key} className="rps-fold-meter" data-tone={meterTone(value)}>
+                      {meter.label} <strong>{value}</strong>
+                    </span>
+                  );
+                })}
+              </span>
+              <span className="rps-fold-parties">
+                {scenario.parties.map((party) => {
+                  const mood = moods[party.id] ?? "uneasy";
+                  return (
+                    <span key={party.id} className="rps-fold-party" style={{ borderLeftColor: party.color }}>
+                      <span aria-hidden="true">{MOOD_META[mood].emoji}</span> {party.name}
+                    </span>
+                  );
+                })}
+              </span>
+              <span className="rps-fold-toggle mono" aria-hidden="true">
+                full board ▾
+              </span>
+            </summary>
+            <aside className="rps-side" aria-label="State of play">
             <div className="rps-card">
               <h3 className="rps-card-title">
                 <span className="mono">STATE OF PLAY</span>
@@ -316,7 +343,8 @@ export default function RoleplaySlide({ scenario, onComplete }: Props) {
                 })}
               </ul>
             </div>
-          </aside>
+            </aside>
+          </details>
 
           <div className="rps-main">
             {open ? (

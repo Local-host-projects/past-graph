@@ -348,11 +348,15 @@ export async function POST(req: Request) {
 
   /* --------------------------- write mode --------------------------- */
 
+  /* Optional AI failure is a handled fallback state, not a page error: answer
+     200 with ok:false so the client switches back to rules wording without a
+     failed network request in the browser console. Malformed requests above
+     still return 400/404. */
   if (aiUnavailable()) {
-    return NextResponse.json({ ok: false, error: "no_key" }, { status: 503 });
+    return NextResponse.json({ ok: false, error: "no_key", fallback: "rules" });
   }
   if (!rateLimit(`livedoc-ai:${clientIp(req)}`, 15, 60_000)) {
-    return NextResponse.json({ ok: false, error: "rate_limit" }, { status: 429 });
+    return NextResponse.json({ ok: false, error: "rate_limit", fallback: "rules" });
   }
 
   // The rules plan is always computed as the deterministic reference.
@@ -423,7 +427,7 @@ export async function POST(req: Request) {
     const text = await geminiGenerate(system, turns, { temperature: 0.35, maxOutputTokens: 1400 });
     const parsed = extractJson(text);
     if (!parsed || typeof parsed !== "object" || !parsed.sections || typeof parsed.sections !== "object") {
-      return NextResponse.json({ ok: false, error: "bad_model_output" }, { status: 502 });
+      return NextResponse.json({ ok: false, error: "bad_model_output", fallback: "rules" });
     }
 
     const report: Report = { bad: 0, fixed: 0, loose: 0 };
@@ -448,7 +452,7 @@ export async function POST(req: Request) {
     }
 
     if (!Object.keys(sections).length) {
-      return NextResponse.json({ ok: false, error: "bad_model_output" }, { status: 502 });
+      return NextResponse.json({ ok: false, error: "bad_model_output", fallback: "rules" });
     }
 
     const notes: string[] = [];
@@ -470,7 +474,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     const code = (err as { code?: string }).code;
-    if (code === "no_key") return NextResponse.json({ ok: false, error: "no_key" }, { status: 503 });
-    return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
+    if (code === "no_key") return NextResponse.json({ ok: false, error: "no_key", fallback: "rules" });
+    return NextResponse.json({ ok: false, error: "upstream", fallback: "rules" });
   }
 }

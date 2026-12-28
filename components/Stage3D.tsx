@@ -1841,7 +1841,18 @@ export default function Stage3D({
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let inView = true;
     const clock = new THREE.Clock();
+
+    function start() {
+      if (!raf && inView && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
 
     function resize() {
       const w = Math.max(1, hostEl.clientWidth);
@@ -1858,7 +1869,8 @@ export default function Stage3D({
     let camLook = 0;
 
     function frame() {
-      raf = requestAnimationFrame(frame);
+      raf = 0;
+      if (!inView || document.hidden) return;
       const now = performance.now();
       const t = reduce ? 0 : clock.getElapsedTime();
 
@@ -1917,11 +1929,32 @@ export default function Stage3D({
 
       build.tick?.(t, builtNow, completeRef.current);
       renderer.render(scene, camera);
+      raf = requestAnimationFrame(frame);
     }
-    frame();
+
+    /* Offscreen slides stay mounted in feeds, so stop their WebGL loop while
+       clipped out of the scroller (or while the tab is hidden) and resume as
+       soon as they come back into view. This keeps scrolling cheap and cool. */
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        if (inView) start();
+        else stop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(hostEl);
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    start();
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       ro.disconnect();
       apiRef.current = null;
       clearMarkers();

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import StepsFeedApp from "@/components/steps/StepsFeedApp";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Step feed — Past Graph",
+  title: "Feed — Past Graph",
   description:
-    "Multi-step trails and branching role-play worlds: transform equations, order a bill into law, post a ledger, compute national income, and steer a market through subsidies, ceilings and tax incidence.",
+    "Multi-step trails, branching role-play worlds and live 3D reactions now ride the regular ranked Graph feed.",
 };
 
+/** The separate step room is retired: all step/role-play/3D content lives in /feed. */
 export default function Page() {
-  return <StepsFeedApp />;
+  redirect("/feed");
 }

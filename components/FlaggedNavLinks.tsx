@@ -5,11 +5,11 @@ import { useFeatureFlags } from "@/lib/use-features";
 const NAV_LINKS = [
   { href: "/practice", label: "Practice", flag: "practice" },
   { href: "/feed", label: "Feed", flag: "feed" },
-  { href: "/steps", label: "Step feed", flag: "feed" },
   { href: "/videos", label: "Videos", flag: "videos" },
   { href: "/articles", label: "Articles", flag: "articles" },
   { href: "/music", label: "Music", flag: "ambience" },
   { href: "/clubs", label: "Clubs", flag: "clubs" },
+  { href: "/literature", label: "Literature", flag: "clubs" },
   { href: "/sims", label: "Sims", flag: "sims" },
   { href: "/pathfinder", label: "Pathfinder", flag: "pathfinder" },
   { href: "/share", label: "Share", flag: "external-share" },

@@ -1043,3 +1043,62 @@ linear sequencer works on at least one mathematics or essay construction.
   `docs/verification/cinema-fix-portrait-below-2026-12-22.png`,
   `cinema-fix-landscape-6040-2026-12-22.png`,
   `cinema-fix-rotated-split-2026-12-22.png`.
+
+## 2026-12-26/28 - Literature, Clubs workspace, fit and Flutterwave payments
+
+- Request: repair and evolve Past Graph so all authored surfaces render live;
+  finish the redesigned Clubs workspace (WhatsApp-style Chat + regular-feed
+  Club Feed, shared goal/topic rooms); set up bank-transfer payment with
+  Flutterwave plus the payment callback/webhook and Supabase auth callback, and
+  explain how to add them in the Supabase dashboard; improve desktop
+  side-by-side layout for interactive slides and mobile vertical-space use
+  without tiny scaling or inner scrolling.
+- Literature: shelf + reader at `/literature` and `/literature/[slug]` with
+  chapter notes, checkpoint questions and reading circles; current 2027 set
+  text *Wounds to Wings* and archive *The Life Changer* (2022–2025) rendered
+  and live-tested; `lib/literature-data.ts` snapshot cache/fallback; years
+  beyond 2025 remain honest (no invented texts or papers).
+- Clubs: `/clubs` prompt-to-club home, 280-topic-room directory (5,277
+  questions), literature cards; `/api/clubs/create` returns stateless
+  `goal--<words>--<hash>` slug (400 `prompt_too_generic`, 422 `no_match`,
+  optional best-effort `prompt_clubs` table). Goal and topic rooms render one
+  `ClubWorkspace`: Club Feed (regular snap-scroll question walk with
+  walk-through/role-play/reaction extras) and WhatsApp-style Club Chat on a
+  right-side Chat ↔ Feed tab (`?tab=chat`, `?q=`/`?x=` deep links). Guest chat
+  explains sign-in before auth and sends zero POSTs; tagged/public payloads do
+  not leak answers. Chat supports replies, notes, voice notes, question/extra/
+  note/video attachments (4 max), tags, leaderboard and feed→chat sharing;
+  `/api/clubs/group` handles goal+topic GET hydration and POST validation/caps.
+  `/api/feed` cache/hydration/completeness filtering retained.
+- Fit/layout: multi-step desktop ≥900px uses stage/visual left + choices/earned
+  options right; compact built/locked state folds stage to a 48px outline
+  strip; mobile stacks with short-phone density and outer-scroller fallback;
+  no tiny scaling or inner scrolling. Static extras audit clean (12 trails/49
+  stages/147 options, 5 role-plays/32 nodes/18 outcomes, 2 reactions/10 stages,
+  6 sim labs, 0 issues).
+- Payments/auth: Term ₦1,500/3 months and Season ₦3,000/6 months (legacy ₦750
+  stays settleable); hosted Flutterwave checkout requests `banktransfer` or
+  `card,banktransfer`; webhook verifies `verif-hash` constant-time and settles
+  `pending→success` once before `grantPremium`; verify route checks ownership;
+  `/pricing/success` polls/retries; `/auth/callback` handles PKCE `?code=` and
+  `?token_hash=&type=`, sanitises `next`; operator guide
+  `docs/payments-auth-dashboard-setup.md` gives exact URLs and dashboard steps;
+  stale ₦750 copy corrected in `docs/flutterwave-setup.md`, `README.md` and
+  route comments.
+- Verification (build11, local production server): build exit 0; premium
+  settle-once unit test 28/28; payments/auth/webhook route checks 22 pass /
+  0 warn / 0 fail; Clubs home harness 24 pass / 0 fail; signed-in chat harness
+  50 pass / 0 fail; workspace inspect goal/topic/steps at desktop/390/320 all
+  fit with rail/caption no overlap, 0 console errors, guest 0 POSTs; multi-step
+  click-through clean (bodyScroll 0, cardBottomInView, no rail/caption hit);
+  `verify-app` feed/docs/rest regression 264 pass / 0 fail (22 visits clean,
+  LiveDocs 50/50, `/steps` 307 → `/feed`, `/api/feed` 21 mixed items with 4/4
+  complete questions); fresh screenshots in
+  `docs/verification/clubs-*-2026-12-27.png` and
+  `docs/verification/chat-*-2026-12-28.png`.
+- Still owner-blocked: Supabase Auth URL Configuration/SMTP and removing
+  `AUTH_AUTO_CONFIRM`; `supabase/upgrade.sql` + `pricing-v2.sql` (+ optional
+  `prompt-clubs.sql`); Worker secrets `SUPABASE_SERVICE_ROLE_KEY`,
+  `FLW_SECRET_KEY`, `FLW_SECRET_HASH` and build var `NEXT_PUBLIC_APP_URL`;
+  registering the Flutterwave webhook; live Flutterwave verification (local
+  `.env.local` key is live-mode, so test-mode checkout is unverified).

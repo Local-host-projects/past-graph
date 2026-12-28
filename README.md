@@ -64,11 +64,14 @@ publishable key, payment provider) because they ship to browsers anyway.
 ## Payments
 
 - **Flutterwave (current):** `/pricing` calls `/api/checkout/flutterwave`, which
-  mints a hosted checkout link server-side (₦750 — Flutterwave takes the major
-  unit, unlike Paystack) for card and bank transfer. Card payments verify on the
-  redirect to `/pricing/success`; transfers have no browser callback and flip
-  premium via the webhook. Both paths settle the same payment exactly once, so
-  premium is never granted twice.
+  mints a hosted checkout link server-side for the chosen plan (₦1,500 / 3
+  months or ₦3,000 / 6 months — Flutterwave takes the major unit, unlike
+  Paystack) with `banktransfer` (or `card,banktransfer`) enabled. Card payments
+  verify on the redirect to `/pricing/success`; transfers flip premium via the
+  `charge.completed` webhook (the success page also re-checks for two minutes).
+  Both paths settle the same payment exactly once, so premium is never granted
+  twice. Dashboard steps for Supabase + Flutterwave are in
+  [`docs/payments-auth-dashboard-setup.md`](docs/payments-auth-dashboard-setup.md).
 - **Webhook:** `/api/webhooks/flutterwave` checks the `verif-hash` header against
   `FLW_SECRET_HASH`. Register the deployed URL in Flutterwave Dashboard →
   Settings → Webhooks and use the same secret hash. The full test-mode
@@ -81,11 +84,14 @@ publishable key, payment provider) because they ship to browsers anyway.
   operator approves in Supabase Studio (`transfer_claims.status = 'approved'`) then runs:
   ```sql
   -- In Supabase Studio: flip the claim, then grant premium server-style
-  -- (stacks onto any existing premium_until rather than overwriting it):
+  -- (stacks onto any existing premium_until rather than overwriting it;
+  -- ₦3,000 and legacy ₦750 receipts get 6 months, ₦1,500 gets 3 months):
   update public.profiles p
      set is_premium = true,
-         premium_until = greatest(coalesce(p.premium_until, now()), now()) + interval '6 months'
-   where p.id in (select user_id from public.transfer_claims where status = 'approved');
+         premium_until = greatest(coalesce(p.premium_until, now()), now())
+           + make_interval(months => case when c.amount in (3000, 750) then 6 else 3 end)
+    from public.transfer_claims c
+   where c.user_id = p.id and c.status = 'approved';
   update public.transfer_claims set status = 'done' where status = 'approved';
   ```
 - Premium flips are **always server-side** (`lib/premium.ts` stamps `premium_until` =

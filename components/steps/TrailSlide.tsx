@@ -70,7 +70,7 @@ function TimelineBoard({ item, progress }: { item: TrailItem; progress: TrailPro
   return (
     <div className="ts-board ts-board-paper" data-kind={item.kind}>
       <div className="ts-board-head">
-        <span className="ts-board-tag mono">TIMELINE · BILL TO LAW</span>
+        <span className="ts-board-tag mono">TIMELINE · ORDER THE STAGES</span>
         <span className="ts-board-state mono">
           {progress.applied.length}/{item.steps.length} stages placed
         </span>

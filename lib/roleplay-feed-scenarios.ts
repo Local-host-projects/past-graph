@@ -1,4 +1,5 @@
 import type { RoleChoice, RoleScenario, RoleState } from "./roleplay-feed";
+import { EXTRA_ROLE_SCENARIOS } from "./feed-extra-roleplays";
 
 /**
  * Authored role-play scenarios for the step feed.
@@ -1297,4 +1298,4 @@ const VETO_OVERRIDE: RoleScenario = {
   ],
 };
 
-export const ROLE_SCENARIOS: RoleScenario[] = [BUMPER_HARVEST, TAX_INCIDENCE, VETO_OVERRIDE];
+export const ROLE_SCENARIOS: RoleScenario[] = [BUMPER_HARVEST, TAX_INCIDENCE, VETO_OVERRIDE, ...EXTRA_ROLE_SCENARIOS];

@@ -51,6 +51,8 @@ function errLabel(code: string) {
       return "This topic group could not be found.";
     case "bad_stroke":
       return "That stroke could not be read. Try a shorter one.";
+    case "clubs_unavailable":
+      return "Live messages, tags and solves need the server service key, which this deployment does not have yet. The topic questions are still live.";
     default:
       return "The group could not reach the server. Try again.";
   }
@@ -468,24 +470,28 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
   }, []);
 
   if (!data) {
-    return (
-      <div className="cg-page">
-        <a href="/clubs" className="cg-back">← All topic groups</a>
-        {loadError ? (
-          <div className="cg-empty" role="alert">
-            <h1 className="cg-title">Could not open this group</h1>
-            <p>{loadError}</p>
-            <button type="button" className="cg-btn cg-btn-ink" onClick={() => void load(false)}>
-              Retry
-            </button>
+      if (loadError) {
+        return (
+          <div className="cg-page">
+            <a href="/clubs" className="cg-back">← All topic groups</a>
+            <div className="cg-empty" role="alert">
+              <h1 className="cg-title">Could not open this group</h1>
+              <p>{loadError}</p>
+              <button type="button" className="cg-btn cg-btn-ink" onClick={() => void load(false)}>
+                Retry
+              </button>
+            </div>
           </div>
-        ) : (
+        );
+      }
+      return (
+        <div className="cg-page">
+          <a href="/clubs" className="cg-back">← All topic groups</a>
           <p className="cg-loading" role="status">
             Opening the {group.topicName} group…
           </p>
-        )}
-      </div>
-    );
+        </div>
+      );
   }
 
   const room = data;
@@ -520,6 +526,28 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
     if (a.kind === "video") {
       return <VideoAttachmentCard key={key} title={a.title} url={a.url} youtubeId={a.youtubeId} />;
     }
+    if (a.kind === "extra") {
+      return (
+        <div className="cg-att cg-att-question" key={key}>
+          <span className="cg-att-kind">{a.extraType === "sim" ? "Simulation" : a.extraType === "roleplay" ? "Role-play" : a.extraType === "trail" ? "Walk-through" : "Live 3D"}</span>
+          <strong className="cg-att-title">{a.title}</strong>
+          <div className="cg-att-actions">
+            <a className="cg-linkbtn" href={a.href}>
+              Open activity →
+            </a>
+          </div>
+        </div>
+      );
+    }
+    if (a.kind === "voice") {
+      return (
+        <div className="cg-att cg-att-note" key={key}>
+          <span className="cg-att-kind">Voice note · {Math.max(1, Math.round(a.durationMs / 1000))}s</span>
+          <audio controls preload="metadata" src={`data:${a.mime};base64,${a.data}`} />
+        </div>
+      );
+    }
+    if (a.kind !== "question") return null;
     const q = room.questions.find((x) => x.id === a.questionId);
     const stem = a.stem || q?.stem || "Question from the bank";
     return (
@@ -583,9 +611,11 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
     let label = "";
     if (a.kind === "note") label = `Note · ${a.title}`;
     else if (a.kind === "video") label = `Video · ${a.title}`;
+    else if (a.kind === "extra") label = `${a.title}`;
+    else if (a.kind === "voice") label = `Voice note · ${Math.max(1, Math.round(a.durationMs / 1000))}s`;
     else {
       const q = room.questions.find((x) => x.id === a.questionId);
-      label = `Question · ${(q?.stem ?? "from the bank").slice(0, 64)}`;
+      label = `Question · ${(a.stem || q?.stem || "from the bank").slice(0, 64)}`;
     }
     return (
       <li className="cg-draft-item" key={`${a.kind}-${i}`}>
@@ -877,6 +907,13 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
           <button type="button" className="cg-linkbtn" onClick={() => void load(false)}>
             Retry
           </button>
+        </p>
+      ) : null}
+
+      {room.socialUnavailable ? (
+        <p className="cg-notice" role="status">
+          The shared thread, tags, race solves and whiteboard are unavailable right now. They need the server&apos;s
+          service role key and a reachable social store. The topic questions below are live from the question bank.
         </p>
       ) : null}
 

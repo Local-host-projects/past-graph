@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CollabShareView } from "@/lib/collab";
 import { fmtTime } from "@/lib/connections";
+import { useAuthState } from "./AuthProvider";
 import MathText from "./MathText";
 
 function when(iso: string) {
@@ -36,11 +37,18 @@ export default function CollabResponses({
   refreshKey?: number;
   compact?: boolean;
 }) {
+  const { signedIn } = useAuthState();
   const [views, setViews] = useState<CollabShareView[] | null>(null);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState("");
 
   useEffect(() => {
+    /* Signed-out readers should never hit an owner-only endpoint: wait until
+       the session is known and skip the request when there is no account. */
+    if (!signedIn) {
+      setViews(null);
+      return;
+    }
     let dead = false;
     const url = kind && id ? `/api/collab?owner=1&target=${kind}:${encodeURIComponent(id)}` : "/api/collab?mine=1";
     fetch(url)
@@ -54,7 +62,7 @@ export default function CollabResponses({
     return () => {
       dead = true;
     };
-  }, [kind, id, refreshKey]);
+  }, [kind, id, refreshKey, signedIn]);
 
   if (!views || views.length === 0) return null;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import type { Step } from "@/lib/types";
 import { buildChoices, type StepChoice } from "@/lib/step-moves";
@@ -204,7 +204,7 @@ function isOsmosisQuestion(steps: Step[]) {
   return /\b(osmosis|osmotic|thistle funnel|semi-?permeable|plasmolys|turgid|water potential|distilled water)\b/.test(hay);
 }
 
-export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, stem, triesLeft, questionId, onConstructed, onRestart, onSlip }: {
+export default function StepScene({ steps, subjectSlug = "mathematics", topicSlug, stem, triesLeft, questionId, onConstructed, onRestart, onSlip, compact = false, side }: {
   steps: Step[];
   subjectSlug?: string;
   topicSlug?: string;
@@ -219,11 +219,18 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
   onRestart?: () => void;
   /** a wrong step move; Beat My Path counts these toward the challenge score */
   onSlip?: () => void;
+  /** feed density: compact solved state + optional side slot (the earned options) */
+  compact?: boolean;
+  /** rendered in the action column after the step choices (or after completion) */
+  side?: ReactNode;
 }) {
+  const idleCoach = compact
+    ? "Tap the next step."
+    : "Tap the next step. The world rebuilds as you go.";
   const [built, setBuilt] = useState(0);
   const [tried, setTried] = useState<Record<string, boolean>>({});
   const [slips, setSlips] = useState(0);
-  const [coach, setCoach] = useState<Coach>({ kind: "idle", msg: "Tap the next step. The world rebuilds as you go." });
+  const [coach, setCoach] = useState<Coach>({ kind: "idle", msg: idleCoach });
   const [ringMiss, setRingMiss] = useState(false);
   const [pulse, setPulse] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -292,13 +299,14 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
     setBuilt(0);
     setTried({});
     setSlips(0);
-    setCoach({ kind: "idle", msg: "Tap the next step. The world rebuilds as you go." });
+    setCoach({ kind: "idle", msg: idleCoach });
     setRingMiss(false);
     onRestart?.();
   }
 
   return (
-    <div className={`stepcard${complete ? " is-complete" : ""}`}>
+    <div className={`stepcard${complete ? " is-complete" : ""}${compact ? " stepcard-compact" : ""}`}>
+      <div className="step-visual">
       <div className="stage">
         <div className="stage-head">
           <span className="stage-label">{worldLabel}</span>
@@ -336,7 +344,22 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
         <span>{coach.msg}</span>
       </div>
 
-      {complete ? (
+      {complete && compact && (
+        <div className="s-solved-compact">
+          <span className="solved-lead">Constructed ✓</span>
+          <span className="s-solved-count">
+            {steps.length} step{steps.length === 1 ? "" : "s"}
+            {slips > 0 ? ` · ${slips === 1 ? "1 slip" : `${slips} slips`}` : ""}
+          </span>
+          <button type="button" className="s-replay-btn" onClick={replay}>
+            Replay
+          </button>
+        </div>
+      )}
+      </div>
+
+      <div className="step-action">
+      {complete ? compact ? null : (
         <div className="solved card">
           <span className="solved-lead">Constructed ✓</span>
           <span className="solved-line">
@@ -395,6 +418,8 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
           </div>
         </div>
       )}
+      {side}
+      </div>
     </div>
   );
 }

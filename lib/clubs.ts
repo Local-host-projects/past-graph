@@ -62,11 +62,28 @@ export function makeGroup(subject: string, topic: string, topicName: string | nu
   };
 }
 
-/** A note, video or question attached to a thread message. */
+/** A note, video, question, voice note or authored practice extra attached to a chat message. */
+export type ClubExtraType = "trail" | "roleplay" | "reaction" | "sim";
+
 export type ClubAttachment =
   | { kind: "note"; title: string; text: string }
   | { kind: "video"; title: string; url: string; youtubeId?: string }
-  | { kind: "question"; questionId: string; stem?: string };
+  | { kind: "question"; questionId: string; stem?: string }
+  | { kind: "voice"; mime: string; data: string; durationMs: number }
+  | { kind: "extra"; extraType: ClubExtraType; id: string; title: string; href: string };
+
+export const CLUB_VOICE_MIMES = [
+  "audio/webm",
+  "audio/ogg",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/x-wav",
+  "audio/aac",
+] as const;
+
+export const CLUB_VOICE_MAX_MS = 60_000;
+export const CLUB_VOICE_MAX_B64 = 360_000;
 
 export type ClubMessage = {
   id: string;
@@ -131,9 +148,13 @@ export type ClubSolveResult = {
   alreadySolved?: boolean;
 };
 
+import type { GoalClubGroup } from "./goal-clubs";
+
 export type ClubGroupData = {
   ok: true;
   group: ClubGroup;
+  /** Present when the room is a prompt-created goal club (`goal--...`). */
+  goal?: GoalClubGroup;
   signedIn: boolean;
   me: string;
   messages: ClubMessage[];
@@ -143,6 +164,20 @@ export type ClubGroupData = {
   leaders: ClubLeader[];
   solveCounts: Record<string, number>;
   board: ClubBoardStroke[];
+  /** True when the server has no service key, so only question reads work. */
+  socialUnavailable?: boolean;
+};
+
+/** Client-side room snapshot shared by the workspace, chat and feed. */
+export type ClubRoomState = {
+  loaded: boolean;
+  signedIn: boolean;
+  me: string;
+  socialUnavailable: boolean;
+  messages: ClubMessage[];
+  leaders: ClubLeader[];
+  tags: ClubTag[];
+  error: string | null;
 };
 
 export type ClubGroupsResponse = {
@@ -196,6 +231,28 @@ export function cleanAttachment(raw: unknown): ClubAttachment | null {
     if (!questionId) return null;
     const stem = typeof a.stem === "string" ? a.stem.trim().slice(0, 260) : undefined;
     return { kind: "question", questionId, stem };
+  }
+  if (a.kind === "voice") {
+    const mime = typeof a.mime === "string" ? a.mime.trim().toLowerCase().split(";")[0].trim() : "";
+    if (!(CLUB_VOICE_MIMES as readonly string[]).includes(mime)) return null;
+    const data = typeof a.data === "string" ? a.data.trim() : "";
+    if (data.length < 8 || data.length > CLUB_VOICE_MAX_B64) return null;
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return null;
+    const dur = Number(a.durationMs);
+    if (!Number.isFinite(dur)) return null;
+    const durationMs = Math.max(100, Math.min(90_000, Math.round(dur)));
+    return { kind: "voice", mime, data, durationMs };
+  }
+  if (a.kind === "extra") {
+    const extraType = typeof a.extraType === "string" ? a.extraType : "";
+    if (!["trail", "roleplay", "reaction", "sim"].includes(extraType)) return null;
+    const id = typeof a.id === "string" ? a.id.trim().slice(0, 70) : "";
+    if (!/^[a-z0-9][a-z0-9-]{0,69}$/.test(id)) return null;
+    const title = typeof a.title === "string" ? a.title.trim().slice(0, 140) : "";
+    if (!title) return null;
+    const href = typeof a.href === "string" ? a.href.trim().slice(0, 200) : "";
+    if (!/^\/[A-Za-z0-9#/?=&_.-]*$/.test(href) || href.startsWith("//")) return null;
+    return { kind: "extra", extraType: extraType as ClubExtraType, id, title, href };
   }
   return null;
 }
