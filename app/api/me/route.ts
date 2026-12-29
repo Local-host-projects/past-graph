@@ -16,6 +16,7 @@ export async function GET() {
   return NextResponse.json({
     signedIn: true,
     userId: auth.user.id,
+    email: auth.user.email ?? null,
     premium: hasPremiumAccess(p, auth.user),
     until: p?.premium_until ?? null,
     admin: isAdminIdentity(auth.user),

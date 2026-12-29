@@ -1,18 +1,19 @@
 import { NextResponse } from "next/server";
-import type { EmailOtpType } from "@supabase/supabase-js";
-import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import type { EmailOtpType } from "@supabase/supabase-js";
 
 const OTP_TYPES: EmailOtpType[] = ["signup", "invite", "magiclink", "recovery", "email_change", "email"];
 
 /**
  * Supabase Auth callback — the redirect target for:
  *   - OAuth (Google): ?code=...
- *   - email confirmation / magic link / password recovery with the PKCE
- *     flow: ?code=...
+ *   - email links with the PKCE flow: ?code=...
  *   - custom email templates that use {{ .TokenHash }}: ?token_hash=...&type=...
  *
- * Register BOTH the production and local URLs in Supabase Dashboard ->
+ * Cookies are applied directly to the redirect response so the session is
+ * guaranteed to be present on the very next request (/account). Register BOTH
+ * the production and local URLs in Supabase Dashboard ->
  * Authentication -> URL Configuration -> Redirect URLs:
  *   https://past-graph.salaudeenramadan8.workers.dev/auth/callback
  *   http://localhost:3000/auth/callback
@@ -38,23 +39,46 @@ export async function GET(request: Request) {
       ? (rawType as EmailOtpType)
       : null;
 
-  if (code || (tokenHash && type)) {
-    const cookieStore = await cookies();
-    const supabase = await createClient(cookieStore as any);
-    const { error, data } =
-      code
-        ? await supabase.auth.exchangeCodeForSession(code)
-        : await supabase.auth.verifyOtp({ token_hash: tokenHash!, type: type! });
-
-    if (!error && data.user) {
-      // ensure a profile row exists (user metadata only; premium is server-controlled)
-      await supabase.from("profiles").upsert(
-        { id: data.user.id, email: data.user.email },
-        { onConflict: "id", ignoreDuplicates: true }
-      );
-      return NextResponse.redirect(`${origin}${next}`);
-    }
+  if (!code && !(tokenHash && type)) {
+    return NextResponse.redirect(`${origin}/login?error=auth`);
   }
 
-  return NextResponse.redirect(`${origin}/login?error=auth`);
+  const cookieStore = await cookies();
+  const outgoing: { name: string; value: string; options?: CookieOptions }[] = [];
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
+          outgoing.push(...cookiesToSet);
+        },
+      },
+    }
+  );
+
+  const { error, data } = code
+    ? await supabase.auth.exchangeCodeForSession(code)
+    : await supabase.auth.verifyOtp({ token_hash: tokenHash!, type: type! });
+
+  if (!error && data.user) {
+    // ensure a profile row exists (user metadata only; premium is server-controlled)
+    await supabase.from("profiles").upsert(
+      { id: data.user.id, email: data.user.email },
+      { onConflict: "id", ignoreDuplicates: true }
+    );
+  }
+
+  const destination =
+    !error && data.user
+      ? new URL(next, origin)
+      : new URL("/login?error=auth", origin);
+  const response = NextResponse.redirect(destination);
+  for (const { name, value, options } of outgoing) {
+    response.cookies.set(name, value, options);
+  }
+  return response;
 }

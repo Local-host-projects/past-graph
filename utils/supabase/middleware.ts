@@ -5,6 +5,25 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export async function updateSession(request: NextRequest) {
+  /* If Supabase falls back to the bare Site URL on an auth redirect (for
+     example because a redirect URL is not allow-listed yet), the code/token
+     lands on `/`. Forward it to the callback route so the session is still
+     exchanged instead of silently dropping the login. */
+  const { pathname, searchParams } = request.nextUrl;
+  if (
+    pathname === "/" &&
+    (searchParams.has("code") ||
+      (searchParams.has("token_hash") && searchParams.has("type")) ||
+      searchParams.has("error") ||
+      searchParams.has("error_code") ||
+      searchParams.has("error_description"))
+  ) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/auth/callback";
+    if (!target.searchParams.has("next")) target.searchParams.set("next", "/account");
+    return NextResponse.redirect(target);
+  }
+
   let supabaseResponse = NextResponse.next({
     request: {
       headers: request.headers,

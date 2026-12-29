@@ -10,6 +10,39 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-29 — Auth callback session fix + direct email/password sign-in
+
+- [x] **Auth callback session.** `/auth/callback` now collects Supabase's
+      outgoing cookies and sets them directly on the redirect response so the
+      session is guaranteed on the next request. Middleware forwards a bare
+      Site URL fallback (`/?code=...`, `?token_hash=&type=...`,
+      `?error_code=...`) to `/auth/callback?next=/account`, so a Google/email
+      redirect that lands on `/` still exchanges the code. `/login?error=auth`
+      shows a clear expired-link message.
+- [x] **Account page no longer hangs after login.** `/api/me` returns the
+      signed-in email; `AccountView` renders the account from `/api/me` first
+      and loads practice stats + monthly recap independently with timeouts, so
+      a slow Supabase REST query cannot leave `/account` stuck on "Loading…".
+- [x] **Email/password direct sign-in, no email code.** `/api/auth/signup` no
+      longer depends on `AUTH_AUTO_CONFIRM`; it creates already-confirmed users
+      with the service-role key and confirms legacy unconfirmed accounts so
+      sign-in can retry immediately. `LoginForm` removes the magic-link /
+      confirmation / resend UI; the `signUp` fallback signs in directly when
+      Supabase "Confirm email" is off, and first password sign-in also confirms
+      a legacy unconfirmed account before retrying.
+- [x] **Verification.** `npx tsc --noEmit` exit 0; `npm run build` exit 0
+      (build13); local production harness `.temp/verify-auth-fix.mjs` **6/6**:
+      no email-code UI, direct signup + `/account` email shown, existing
+      unconfirmed account confirmed + signed in, token_hash callback to
+      `/account` shows email, root `/?code=` -> `/auth/callback` ->
+      `/login?error=auth`, Google OAuth start has PKCE verifier +
+      `/auth/callback?next=/account`.
+- [ ] **Owner step for direct signup on live.** Live Worker still lacks
+      `SUPABASE_SERVICE_ROLE_KEY`; until it is added, turn **Confirm email OFF**
+      in Supabase Dashboard -> Authentication -> Providers (labelled
+      Sign In / Providers in newer builds) -> Email -> Save so the fallback
+      signs users in directly.
+
 ## 2026-12-26/28 — Literature, Clubs workspace, fit and Flutterwave payments
 
 - [x] **Literature book of the year.** `/literature` shelf plus reader

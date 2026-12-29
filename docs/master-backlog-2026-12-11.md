@@ -3877,3 +3877,28 @@ Chrome. Evidence screenshots were copied to `docs/verification/` with the
 *End of the master backlog. The next action is the owner's: say **“start”** to
 build in the recommended order, or **“start and research”** to complete the
 research-marked items first.*
+
+---
+
+## 2026-12-29 - Auth callback session fix + direct email/password sign-in
+
+- **Auth callback:** `/auth/callback` collects Supabase's outgoing cookies and
+  applies them directly to the redirect response. Middleware forwards a bare
+  Site URL fallback (`/?code=...`, `?token_hash=&type=...`, `?error_code=...`)
+  to `/auth/callback?next=/account`; `/login?error=auth` shows an expired-link
+  message.
+- **Account page:** `/api/me` returns the signed-in email; `AccountView` renders
+  from `/api/me` first and loads practice stats + monthly recap independently
+  with timeouts, so a slow Supabase REST query cannot leave `/account` stuck on
+  "Loading...".
+- **Direct email/password:** `/api/auth/signup` no longer uses
+  `AUTH_AUTO_CONFIRM`; with the service-role key it creates confirmed users and
+  confirms legacy unconfirmed accounts. `LoginForm` removes magic-link,
+  confirmation and resend UI; the `signUp` fallback signs in directly when
+  Supabase Confirm email is off, and first sign-in confirms a legacy
+  unconfirmed account before retrying.
+- **Verified locally:** `npx tsc --noEmit` exit 0; `npm run build` exit 0
+  (build13); `.temp/verify-auth-fix.mjs` **6 pass / 0 fail**.
+- **Owner step on live:** Worker still lacks `SUPABASE_SERVICE_ROLE_KEY`; turn
+  Confirm email OFF in Supabase -> Authentication -> Providers -> Email (or add
+  the Worker secret) so fallback direct signup works.

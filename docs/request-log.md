@@ -1116,3 +1116,28 @@ linear sequencer works on at least one mathematics or essay construction.
   `FLW_SECRET_KEY`, `FLW_SECRET_HASH` and build var `NEXT_PUBLIC_APP_URL`;
   registering the Flutterwave webhook; live Flutterwave verification (local
   `.env.local` key is live-mode, so test-mode checkout is unverified).
+
+### 2026-12-29 - Auth callback session fix + direct email/password sign-in
+
+- Auth callback: `/auth/callback` collects Supabase's outgoing cookies and sets
+  them directly on the redirect response. Middleware forwards a bare Site URL
+  fallback (`/?code=...`, `?token_hash=&type=...`, `?error_code=...`) to
+  `/auth/callback?next=/account`; `/login?error=auth` explains an expired link.
+- Account page: `/api/me` returns the signed-in email; `AccountView` renders
+  from `/api/me` first and loads attempts stats + recap independently with
+  timeouts, so a slow Supabase REST query cannot leave `/account` on Loading.
+- Direct email/password: `/api/auth/signup` no longer uses
+  `AUTH_AUTO_CONFIRM`; with the service-role key it creates confirmed users and
+  confirms legacy unconfirmed accounts. `LoginForm` drops the magic-link,
+  confirmation and resend UI; the `signUp` fallback signs in directly when
+  Supabase Confirm email is off, and first sign-in confirms a legacy
+  unconfirmed account before retrying.
+- Verified locally: `npx tsc --noEmit` exit 0; `npm run build` exit 0
+  (build13); `.temp/verify-auth-fix.mjs` **6 pass / 0 fail** (login UI no email
+  code, direct signup + `/account` email shown, legacy unconfirmed account
+  confirmed + signed in, token_hash callback -> `/account` email shown, root
+  `/?code=` -> `/auth/callback` -> `/login?error=auth`, Google OAuth start
+  includes PKCE verifier and `/auth/callback?next=/account`).
+- Owner step for live: Worker lacks `SUPABASE_SERVICE_ROLE_KEY`; turn Confirm
+  email OFF in Supabase -> Authentication -> Providers -> Email (or add the
+  Worker secret) so fallback direct signup works.

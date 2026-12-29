@@ -68,16 +68,18 @@ Redirect URLs); Flutterwave's server *confirming a payment* →
    `/auth/callback?next=/account` entries above.
 5. Left sidebar: **Authentication → Providers → Email**:
    - Enable **Email**.
-   - Keep **Confirm email** on if you want confirmation links (the login page
-     handles both cases; the confirmation link uses `/auth/callback`).
-   - Set up **Custom SMTP** (Authentication → Emails → SMTP Settings) before
-     relying on production emails; the built-in sender is rate-limited.
-6. Left sidebar: **Authentication → Emails** (templates): the default
-   **Confirm signup**, **Magic Link** and **Reset Password** templates use
-   `{{ .ConfirmationURL }}`, which already forwards to your `redirectTo` URL.
-   No change is needed for the built-in flow. (Optional: if you prefer a
-   token-hash link, point it to
-   `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/account`.)
+   - Turn **Confirm email** **OFF** for direct email/password sign-up: new
+     accounts get a session immediately, with no email code step.
+   - `/api/auth/signup` also creates already-confirmed users via
+     `SUPABASE_SERVICE_ROLE_KEY`, so direct sign-up works even if Confirm email
+     is left on — but turning it off keeps the fallback and dashboard aligned.
+   - Custom SMTP (Authentication → Emails → SMTP Settings) is now optional for
+     sign-in; configure it only if you later want password-reset emails, which
+     still route through `/auth/callback`.
+6. Left sidebar: **Authentication → Emails** (templates): sign-up no longer
+   sends a confirmation mail. Password-reset emails use `/auth/callback`
+   through the URL Configuration above; optional token-hash template:
+   `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/account`.
 7. Optional — Google sign-in: **Authentication → Providers → Google** → enable
    and paste your Google OAuth Client ID/Secret. In Google Cloud Console add
    this Authorized redirect URI:
@@ -86,13 +88,14 @@ Redirect URLs); Flutterwave's server *confirming a payment* →
    allows `/auth/callback`; the login page requests
    `${origin}/auth/callback?next=/account`.
 
-### Turn off the temporary sign-up bridge after the above is saved
+### AUTH_AUTO_CONFIRM is no longer used
 
-`.env.local` and the Worker currently set `AUTH_AUTO_CONFIRM=1`, which lets
-`/api/auth/signup` create already-confirmed users while email delivery is not
-configured. Once Supabase SMTP + URL Configuration are live, remove
-`AUTH_AUTO_CONFIRM` (or set it to `0`) from `.env.local` and the Worker
-secrets/variables and redeploy.
+`/api/auth/signup` now always creates an already-confirmed user when
+`SUPABASE_SERVICE_ROLE_KEY` is present, and the login page signs in
+immediately; no email code is sent. If an older unconfirmed account exists for
+that email, the route confirms it so the user can sign in with their password.
+`AUTH_AUTO_CONFIRM` is deprecated — remove it from `.env.local` and the Worker
+variables if present.
 
 ## 3. Run the payment database migrations in Supabase
 
@@ -174,6 +177,9 @@ secrets as well.
 |---|---|
 | Auth link redirects to `localhost` or shows `redirect_uri mismatch` | Add the production `/auth/callback` URLs in Supabase → Authentication → URL Configuration and set Site URL to the Worker origin |
 | `/auth/callback` lands on `/login?error=auth` | The link expired or was opened in a different browser than the one that requested it; request a fresh link. Also confirm the Supabase project URL/key in the environment match |
+| `/account` stays on “Loading…” or does not show the signed-in email | Fixed: `/account` now reads `/api/me` first and loads practice stats/recap with timeouts, so it shows the account immediately once the callback cookie is set |
+| Auth redirect lands on `/` with `?code=...` instead of `/auth/callback` | Middleware now forwards `/` auth params to `/auth/callback`, but still add the `/auth/callback` Redirect URLs above so Supabase targets the route directly |
+| Email/password sign-up still asks for a confirmation code | Ensure `SUPABASE_SERVICE_ROLE_KEY` is set on the Worker (direct confirmed signup) and **Confirm email** is OFF in Supabase → Authentication → Providers → Email |
 | Checkout returns `unauthenticated` | Sign in first; premium is tied to the Supabase user |
 | Checkout returns `ledger_error` | Run `supabase/upgrade.sql` to create `public.payments` |
 | Checkout returns `flutterwave_error` | Secret key wrong or in the wrong mode (test card with live key, etc.) |

@@ -11,6 +11,22 @@ function minutesLabel(n: number) {
   return m ? `${h}h ${m}m` : `${h}h`;
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race<T | null>([
+    promise,
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
+  ]).catch(() => null);
+}
+
+type MeResponse = {
+  signedIn?: boolean;
+  userId?: string;
+  email?: string | null;
+  premium?: boolean;
+  until?: string | null;
+  admin?: boolean;
+};
+
 export default function AccountView() {
   const supabase = useMemo(() => createClient(), []);
   const [loading, setLoading] = useState(true);
@@ -22,38 +38,66 @@ export default function AccountView() {
   const [wrapped, setWrapped] = useState<BacklogWrapped | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       try {
-        const me = (await fetch("/api/me")
-          .then((response) => response.json())
-          .catch(() => null)) as
-          | { signedIn?: boolean; premium?: boolean; until?: string | null; admin?: boolean }
-          | null;
-        const { data: auth } = await supabase.auth.getUser();
-        if (auth?.user) {
-          setEmail(auth.user.email ?? null);
-          setPremium(Boolean(me?.premium));
-          setAdmin(Boolean(me?.admin));
-          setUntil(me?.until ?? null);
-          const { data: attempts } = await supabase
-            .from("attempts")
-            .select("correct")
-            .eq("user_id", auth.user.id);
-          const total = attempts?.length ?? 0;
-          const correct = attempts?.filter((a) => a.correct).length ?? 0;
-          setStats({ total, correct });
-
-          const backlog = (await fetch("/api/backlog")
-            .then((response) => response.json())
-            .catch(() => null)) as { wrapped?: BacklogWrapped | null } | null;
-          setWrapped(backlog?.wrapped ?? null);
+        /* Server session check first: shows the signed-in account as soon as
+           the callback cookie exists, without waiting on secondary queries. */
+        const me = await withTimeout(
+          fetch("/api/me", { cache: "no-store" }).then((r) => r.json()) as Promise<MeResponse>,
+          10000
+        );
+        if (cancelled) return;
+        if (!me) {
+          const auth = await withTimeout(supabase.auth.getUser(), 8000);
+          if (!cancelled && auth?.data?.user) {
+            setEmail(auth.data.user.email ?? null);
+          }
+          if (!cancelled) setLoading(false);
+          return;
         }
+        if (!me.signedIn) {
+          setLoading(false);
+          return;
+        }
+        setEmail(me.email ?? null);
+        setPremium(Boolean(me.premium));
+        setAdmin(Boolean(me.admin));
+        setUntil(me.until ?? null);
+        setLoading(false);
+
+        /* Secondary panels load independently with timeouts so a slow table
+           or recap request can never leave the whole account page hanging. */
+        if (me.userId) {
+          void withTimeout(
+            Promise.resolve(
+              supabase.from("attempts").select("correct").eq("user_id", me.userId)
+            ).then(({ data: attempts }) => attempts ?? []),
+            15000
+          ).then((attempts) => {
+            if (cancelled || !attempts) return;
+            setStats({
+              total: attempts.length,
+              correct: attempts.filter((a) => a.correct).length,
+            });
+          });
+        }
+
+        void withTimeout(
+          fetch("/api/backlog").then((r) => r.json()) as Promise<{ wrapped?: BacklogWrapped | null }>,
+          15000
+        ).then((backlog) => {
+          if (cancelled || !backlog) return;
+          setWrapped(backlog.wrapped ?? null);
+        });
       } catch {
         /* keep the page usable; the panels below render their empty states */
-      } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [supabase]);
 
   async function signOut() {
