@@ -101,7 +101,19 @@ export default function AccountView() {
   }, [supabase]);
 
   async function signOut() {
-    await supabase.auth.signOut();
+    try {
+      const finished = await Promise.race([
+        supabase.auth.signOut().then(() => true),
+        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 4000)),
+      ]);
+      if (!finished) {
+        /* Network too slow to revoke globally: still clear the local cookie
+           session so the browser is signed out immediately. */
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      }
+    } catch {
+      await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+    }
     window.location.href = "/";
   }
 

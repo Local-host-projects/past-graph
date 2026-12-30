@@ -21,7 +21,16 @@ export async function updateSession(request: NextRequest) {
     const target = request.nextUrl.clone();
     target.pathname = "/auth/callback";
     if (!target.searchParams.has("next")) target.searchParams.set("next", "/account");
-    return NextResponse.redirect(target);
+    const redirect = NextResponse.redirect(target);
+    redirect.headers.set("Cache-Control", "no-store");
+    return redirect;
+  }
+
+  /* The callback route performs its own code/token exchange and sets the
+     session directly on its redirect response; don't let a middleware token
+     refresh race with it. The signup bridge is public and needs no session. */
+  if (pathname === "/auth/callback" || pathname === "/api/auth/signup") {
+    return NextResponse.next();
   }
 
   let supabaseResponse = NextResponse.next({

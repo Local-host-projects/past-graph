@@ -2,6 +2,31 @@ import { NextResponse } from "next/server";
 import { tryCreateAdminClient } from "@/utils/supabase/admin";
 import { rateLimit, clientIp } from "@/lib/ai";
 
+const CREATE_TIMEOUT_MS = 15_000;
+const PROFILE_TIMEOUT_MS = 2000;
+
+function wait(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+
+type AdminClient = NonNullable<ReturnType<typeof tryCreateAdminClient>>;
+
+/** Profile rows are best-effort here; never delay the signup response on REST. */
+async function ensureProfile(admin: AdminClient, id: string, email: string) {
+  try {
+    await Promise.race([
+      Promise.resolve(
+        admin
+          .from("profiles")
+          .upsert({ id, email }, { onConflict: "id", ignoreDuplicates: true })
+      ),
+      wait(PROFILE_TIMEOUT_MS),
+    ]);
+  } catch {
+    /* best-effort; LoginForm and /auth/callback also upsert */
+  }
+}
+
 /**
  * Direct email/password sign-up — no email confirmation code step.
  *
@@ -38,28 +63,42 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "admin_unavailable" }, { status: 503 });
   }
 
-  const { data, error } = await admin.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: { signup: "past-graph" },
-  });
+  let created: Awaited<ReturnType<AdminClient["auth"]["admin"]["createUser"]>> | null = null;
+  try {
+    created = await Promise.race([
+      admin.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: { signup: "past-graph" },
+      }),
+      wait(CREATE_TIMEOUT_MS).then(() => null),
+    ]);
+  } catch {
+    return NextResponse.json({ error: "signup_failed" }, { status: 502 });
+  }
 
+  if (!created) {
+    return NextResponse.json({ error: "signup_timeout" }, { status: 504 });
+  }
+
+  const { data, error } = created;
   if (!error) {
-    if (data.user?.id) {
-      try {
-        await admin
-          .from("profiles")
-          .upsert({ id: data.user.id, email }, { onConflict: "id", ignoreDuplicates: true });
-      } catch {
-        /* profile row is best-effort here; callers also upsert it */
-      }
-    }
+    if (data.user?.id) await ensureProfile(admin, data.user.id, email);
     return NextResponse.json({ ok: true, id: data.user?.id ?? null });
   }
 
+  const code = (error.code ?? "").toLowerCase();
   const message = error.message.toLowerCase();
-  if (message.includes("already") || message.includes("exists") || message.includes("registered")) {
+  const isDuplicate =
+    code === "email_exists" ||
+    code === "user_already_exists" ||
+    code === "email_address_already_registered" ||
+    message.includes("already") ||
+    message.includes("exists") ||
+    message.includes("registered");
+
+  if (isDuplicate) {
     /* An older unconfirmed account blocks re-signup. Confirm it so the user
        can sign in immediately with the password they just chose — the
        sign-in step still verifies that password. */
@@ -79,13 +118,7 @@ export async function POST(req: Request) {
               { email_confirm: true }
             );
             if (!confirmError) {
-              try {
-                await admin
-                  .from("profiles")
-                  .upsert({ id: existing.id, email }, { onConflict: "id", ignoreDuplicates: true });
-              } catch {
-                /* best-effort; /auth/callback and the login page also upsert */
-              }
+              await ensureProfile(admin, existing.id, email);
               return NextResponse.json({ ok: true, id: existing.id, confirmed_existing: true });
             }
           }
@@ -97,6 +130,21 @@ export async function POST(req: Request) {
       /* fall through to the normal exists response */
     }
     return NextResponse.json({ error: "exists" }, { status: 409 });
+  }
+
+  if (
+    code === "weak_password" ||
+    message.includes("password should") ||
+    message.includes("password is too weak")
+  ) {
+    return NextResponse.json(
+      { error: "weak_password", message: error.message },
+      { status: 400 }
+    );
+  }
+
+  if (error.status === 429 || code === "over_request_rate_limit") {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
   console.error("[signup] createUser failed", error.message);

@@ -11,6 +11,20 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState>({ signedIn: null, email: null });
 
+async function serverSession(): Promise<AuthState | null> {
+  try {
+    const res = await fetch("/api/me", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { signedIn?: boolean; email?: string | null };
+    return { signedIn: Boolean(body.signedIn), email: body.email ?? null };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Keeps the shared chrome honest about the current session.
  *
@@ -25,10 +39,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const supabase = createClient();
     let active = true;
 
-    supabase.auth.getUser().then(({ data }) => {
-      if (!active) return;
-      setState({ signedIn: Boolean(data.user), email: data.user?.email ?? null });
-    });
+    (async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (!active) return;
+        if (data.user) {
+          setState({ signedIn: true, email: data.user.email ?? null });
+          return;
+        }
+        /* No user from the local session: if that was a network failure rather
+           than an empty session, ask the server session route instead of
+           flashing the signed-out CTAs at a signed-in reader. */
+        const isMissing =
+          error?.name === "AuthSessionMissingError" ||
+          /session missing/i.test(error?.message ?? "");
+        if (error && !isMissing) {
+          const fromServer = await serverSession();
+          if (!active) return;
+          if (fromServer) {
+            setState(fromServer);
+            return;
+          }
+        }
+        setState({ signedIn: false, email: null });
+      } catch {
+        const fromServer = await serverSession();
+        if (!active) return;
+        setState(fromServer ?? { signedIn: false, email: null });
+      }
+    })();
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!active) return;

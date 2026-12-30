@@ -1155,3 +1155,30 @@ linear sequencer works on at least one mathematics or essay construction.
   implementation brief and a video/motion brief (60s master, 30s, 15s, 6s
   bumper, shot list, production/deliverables checklist). Proposed extensions
   and video direction are clearly separated from observed implementation.
+
+### 2026-12-30 - Auth hardening verification
+
+- Hardened auth after code review: origin-parsed `safeNext` (rejects
+  backslash/protocol-relative/absolute redirect targets), `Cache-Control:
+  no-store` on callback and `/api/me`, middleware bypass for `/auth/callback`
+  and `/api/auth/signup`, timed profile upserts, `/api/me` 4s profile timeout,
+  `CF-Connecting-IP` rate-limit key, explicit signup error codes/timeouts,
+  `AuthProvider` server-session fallback, local-scope sign-out fallback.
+- Verified locally against production build14 (`next start -p 3000`):
+  `npx tsc --noEmit` + `npm run build` passed;
+  `.temp/verify-auth-fix.mjs` **6 pass / 0 fail** (one earlier attempt failed
+  on a transient Supabase network error, then passed cleanly);
+  `.temp/verify-auth-hardening.mjs` **10 pass / 0 fail** (unsafe redirect
+  rejection, safe relative `next`, invalid PKCE `?code=` clean failure with no
+  session cookie + no-store, token_hash callback session + `/account` email +
+  signed-in header, sign-out clears server session, signed-out `/api/me`,
+  confirmed signup + duplicate 409, legacy unconfirmed confirm, input
+  validation, CF-Connecting-IP rate-limit isolation).
+- Automated coverage remains partial for the real Google consent + successful
+  PKCE `?code=` exchange (requires a human Google account); OAuth start +
+  verifier cookie and invalid-code callback are verified, token_hash callback
+  succeeds end-to-end.
+- Live setting checked: Supabase `/auth/v1/settings` returns
+  `mailer_autoconfirm=false`, so Confirm email is still ON. Production direct
+  signup remains blocked until Worker secret `SUPABASE_SERVICE_ROLE_KEY` is
+  added and redeployed (or Confirm email is turned OFF in Supabase).

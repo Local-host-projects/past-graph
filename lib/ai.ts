@@ -94,6 +94,13 @@ export function rateLimit(id: string, max: number, windowMs: number): boolean {
 }
 
 export function clientIp(req: Request): string {
+  /* Cloudflare Workers expose the real client address via CF-Connecting-IP;
+     X-Forwarded-For can be absent (which would share one rate-limit bucket
+     across every visitor). */
+  const cf = req.headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
+  const real = req.headers.get("x-real-ip");
+  if (real) return real.trim();
   const fwd = req.headers.get("x-forwarded-for");
-  return fwd ? fwd.split(",")[0].trim() : "local";
+  return fwd ? fwd.split(",")[0].trim() : "unknown";
 }

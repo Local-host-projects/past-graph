@@ -10,6 +10,42 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-30 — Auth hardening (redirect, cache, timeouts, rate limiting)
+
+- [x] **Callback open-redirect + cache hardening.** `safeNext` parses `next`
+      against the request origin and rejects backslash, protocol-relative and
+      absolute targets (falling back to `/account`); callback responses are
+      `Cache-Control: no-store`.
+- [x] **Session/account reliability.** Middleware skips `/auth/callback` and
+      `/api/auth/signup` so it cannot race the callback cookie or block the
+      public bridge. `/api/me` is `no-store`, caps the profile lookup at 4s and
+      returns the signed-in identity even if the profile query stalls.
+      `AuthProvider` falls back to `/api/me` on non-missing auth errors;
+      `AccountView` sign-out falls back to local sign-out after 4s.
+- [x] **Signup bridge hardening.** `createUser`/profile upserts have timeouts,
+      errors map to explicit codes (`signup_failed`, `signup_timeout`,
+      `weak_password`, `rate_limited`), `LoginForm` handles each outcome
+      without sticking; rate limiting uses `CF-Connecting-IP` (then
+      `x-real-ip`/`x-forwarded-for`). `AUTH_AUTO_CONFIRM` removed from
+      `.env.example` and code.
+- [x] **Verification (local production build14, `next start -p 3000`).**
+      `.temp/verify-auth-fix.mjs` **6 pass / 0 fail**;
+      `.temp/verify-auth-hardening.mjs` **10 pass / 0 fail** (unsafe `next`
+      targets rejected, safe `next` preserved, invalid PKCE `?code=` fails
+      cleanly with no session cookie and `no-store`, token_hash callback →
+      `/account` shows email and header hides Join free, sign-out clears
+      session, signed-out `/api/me`, confirmed direct signup + duplicate 409,
+      legacy unconfirmed confirm, email/password validation, CF-Connecting-IP
+      rate-limit isolation). Real Google consent and a successful PKCE `?code=`
+      exchange still need a human Google account; OAuth start + PKCE verifier
+      and callback mechanics are covered.
+- [ ] **Owner step for direct signup on live.** Supabase `/auth/v1/settings`
+      reports `mailer_autoconfirm=false` (Confirm email still ON). Production
+      direct email signup needs Worker secret `SUPABASE_SERVICE_ROLE_KEY` added
+      and redeployed, or Confirm email turned OFF in Supabase Dashboard →
+      Authentication → Providers → Email. Until then `/api/auth/signup` returns
+      503 `admin_unavailable` on the Worker.
+
 ## 2026-12-30 — Theme, design & visual system guide
 
 - [x] **Design/theme documentation.** Wrote `docs/theme-design-guide.md`

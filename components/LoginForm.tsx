@@ -65,18 +65,24 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
     setError(null);
     setBusy("google");
     sfx("tick");
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=/account` },
-    });
-    setBusy("");
-    if (error) {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=/account` },
+      });
+      if (error) {
+        sfx("wrong");
+        setError(
+          error.message.toLowerCase().includes("provider") || error.message.toLowerCase().includes("unsupported")
+            ? "Google sign-in isn't switched on yet. Add the Google provider in your Supabase Auth settings, then this button works."
+            : error.message
+        );
+      }
+    } catch {
       sfx("wrong");
-      setError(
-        error.message.toLowerCase().includes("provider") || error.message.toLowerCase().includes("unsupported")
-          ? "Google sign-in isn't switched on yet. Add the Google provider in your Supabase Auth settings, then this button works."
-          : error.message
-      );
+      setError("Could not reach Google sign-in. Check your connection and try again.");
+    } finally {
+      setBusy("");
     }
   }
 
@@ -85,9 +91,35 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
     | { outcome: "exists" }
     | { outcome: "rate" }
     | { outcome: "bad_email" }
-    | { outcome: "bad_password" }
+    | { outcome: "bad_password"; message: string }
     | { outcome: "signin_failed"; message: string }
     | { outcome: "unavailable" };
+
+  /** POST to the confirmed-signup bridge with a timeout so the button never sticks. */
+  async function postSignupBridge(): Promise<{
+    res: Response | null;
+    payload: { error?: string; message?: string };
+  }> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+        signal: controller.signal,
+      });
+      const payload = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        message?: string;
+      };
+      return { res, payload };
+    } catch {
+      return { res: null, payload: {} };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   /**
    * Creates a confirmed email/password account on the server and signs in
@@ -95,40 +127,51 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
    * supabase.signUp only when the server bridge has no service-role key.
    */
   async function signUpDirectly(): Promise<DirectSignup> {
-    try {
-      const res = await fetch("/api/auth/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      const payload = (await res.json().catch(() => ({}))) as { error?: string };
-      if (res.ok) {
+    const { res, payload } = await postSignupBridge();
+    if (!res) return { outcome: "unavailable" };
+    if (res.ok) {
+      try {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-        if (signInError) return { outcome: "signin_failed", message: signInError.message };
+        if (signInError) {
+          return {
+            outcome: "signin_failed",
+            message: `Your account was created, but automatic sign-in didn't complete (${signInError.message}). Try signing in with your password.`,
+          };
+        }
         return { outcome: "in" };
+      } catch (err) {
+        return {
+          outcome: "signin_failed",
+          message: `Your account was created, but automatic sign-in didn't complete (${err instanceof Error ? err.message : "network error"}). Try signing in with your password.`,
+        };
       }
-      if (res.status === 409 || payload.error === "exists") return { outcome: "exists" };
-      if (res.status === 429) return { outcome: "rate" };
-      if (res.status === 400) {
-        return { outcome: payload.error === "bad_password" ? "bad_password" : "bad_email" };
-      }
-      return { outcome: "unavailable" };
-    } catch {
-      return { outcome: "unavailable" };
     }
+    if (res.status === 409 || payload.error === "exists") return { outcome: "exists" };
+    if (res.status === 429 || payload.error === "rate_limited") return { outcome: "rate" };
+    if (res.status === 400) {
+      if (payload.error === "bad_password" || payload.error === "weak_password") {
+        return {
+          outcome: "bad_password",
+          message: payload.message || "Use a password of at least 6 characters.",
+        };
+      }
+      return { outcome: "bad_email" };
+    }
+    return { outcome: "unavailable" };
   }
 
   /** Existing unconfirmed account: ask the bridge to confirm it, then retry sign-in. */
   async function confirmExistingAccount(): Promise<boolean> {
+    const { res } = await postSignupBridge();
+    return Boolean(res?.ok);
+  }
+
+  async function tryPasswordSignIn(): Promise<string | null> {
     try {
-      const res = await fetch("/api/auth/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-      return res.ok;
-    } catch {
-      return false;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      return error?.message ?? null;
+    } catch (err) {
+      return err instanceof Error ? err.message : "Could not reach the sign-in service.";
     }
   }
 
@@ -137,87 +180,106 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
     setError(null);
     setBusy("password");
 
-    if (mode === "in") {
-      let { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-      if (signInError && /confirm/i.test(signInError.message)) {
-        /* Direct sign-in policy: confirm the account if it was left unconfirmed,
-           then retry with the password just entered. */
-        if (await confirmExistingAccount()) {
-          ({ error: signInError } = await supabase.auth.signInWithPassword({ email, password }));
+    try {
+      if (mode === "in") {
+        let signInError = await tryPasswordSignIn();
+        if (signInError && /confirm/i.test(signInError)) {
+          /* Direct sign-in policy: confirm the account if it was left
+             unconfirmed, then retry with the password just entered. */
+          if (await confirmExistingAccount()) {
+            signInError = await tryPasswordSignIn();
+          }
         }
-      }
-      setBusy("");
-      if (signInError) {
-        sfx("wrong");
-        setError(
-          /confirm/i.test(signInError.message)
-            ? "This account still needs email confirmation on the server. Ask the site owner to switch off “Confirm email” in Supabase, then sign in."
-            : signInError.message
-        );
+        if (signInError) {
+          sfx("wrong");
+          setError(
+            /confirm/i.test(signInError)
+              ? "This account still needs email confirmation on the server. Ask the site owner to switch off “Confirm email” in Supabase, then sign in."
+              : /invalid login credentials/i.test(signInError)
+                ? "That email and password don't match an account. Check them or create an account."
+                : signInError
+          );
+          return;
+        }
+        void ensureProfile();
+        done();
         return;
       }
-      void ensureProfile();
-      done();
-      return;
-    }
 
-    const direct = await signUpDirectly();
-    if (direct.outcome === "in") {
-      setBusy("");
-      void ensureProfile();
-      done();
-      return;
-    }
-    if (direct.outcome === "signin_failed") {
-      setBusy("");
-      sfx("wrong");
-      setError(direct.message);
-      return;
-    }
-    if (direct.outcome === "exists") {
-      setBusy("");
-      sfx("wrong");
-      setError("An account with this email already exists. Sign in instead.");
-      return;
-    }
-    if (direct.outcome === "rate") {
-      setBusy("");
-      sfx("wrong");
-      setError("Too many sign-up attempts from this connection. Wait a few minutes, then try again.");
-      return;
-    }
-    if (direct.outcome === "bad_password") {
-      setBusy("");
-      sfx("wrong");
-      setError("Use a password of at least 6 characters.");
-      return;
-    }
-    if (direct.outcome === "bad_email") {
-      setBusy("");
-      sfx("wrong");
-      setError("Check the email address and try again.");
-      return;
-    }
+      const direct = await signUpDirectly();
+      if (direct.outcome === "in") {
+        void ensureProfile();
+        done();
+        return;
+      }
+      if (direct.outcome === "signin_failed") {
+        sfx("wrong");
+        setError(direct.message);
+        return;
+      }
+      if (direct.outcome === "exists") {
+        /* Maybe they already have an account with this password: try sign-in
+           once, otherwise switch to the sign-in tab with a clear message. */
+        const signInError = await tryPasswordSignIn();
+        if (!signInError) {
+          void ensureProfile();
+          done();
+          return;
+        }
+        sfx("wrong");
+        setMode("in");
+        setError("An account with this email already exists. Sign in with your password instead.");
+        return;
+      }
+      if (direct.outcome === "rate") {
+        sfx("wrong");
+        setError("Too many sign-up attempts from this connection. Wait a few minutes, then try again.");
+        return;
+      }
+      if (direct.outcome === "bad_password") {
+        sfx("wrong");
+        setError(direct.message);
+        return;
+      }
+      if (direct.outcome === "bad_email") {
+        sfx("wrong");
+        setError("Check the email address and try again.");
+        return;
+      }
 
-    /* Fallback when the server bridge is unavailable: works if Supabase's
-       "Confirm email" setting is off, because signUp returns a session. */
-    const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
-    setBusy("");
-    if (signUpError) {
-      sfx("wrong");
-      setError(
-        signUpError.message.toLowerCase().includes("already")
-          ? "An account with this email already exists. Sign in instead."
-          : signUpError.message
-      );
-    } else if (!data.session) {
-      sfx("wrong");
-      setError(
-        "Your account was created, but this server still requires email confirmation before sign-in. Turn off “Confirm email” in Supabase (Authentication → Providers → Email) or add the server service-role key, then sign in."
-      );
-    } else {
-      void ensureProfile();
-      done();
+      /* Fallback when the server bridge is unavailable: works if Supabase's
+         "Confirm email" setting is off, because signUp returns a session. */
+      try {
+        const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
+        if (signUpError) {
+          sfx("wrong");
+          setError(
+            signUpError.message.toLowerCase().includes("already")
+              ? "An account with this email already exists. Sign in instead."
+              : signUpError.message
+          );
+        } else if (!data.session) {
+          sfx("wrong");
+          if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            setMode("in");
+            setError("An account with this email already exists. Sign in instead.");
+          } else {
+            setError(
+              "Your account was created, but this server still requires email confirmation before sign-in. Ask the site owner to add SUPABASE_SERVICE_ROLE_KEY (or turn off “Confirm email” in Supabase), then sign in."
+            );
+          }
+        } else {
+          void ensureProfile();
+          done();
+        }
+      } catch (err) {
+        sfx("wrong");
+        setError(
+          `Could not create the account${err instanceof Error && err.message ? ` (${err.message})` : ""}. Check your connection and try again.`
+        );
+      }
+    } finally {
+      setBusy("");
     }
   }
 
