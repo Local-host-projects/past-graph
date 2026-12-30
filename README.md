@@ -51,37 +51,43 @@ publishable key, payment provider) because they ship to browsers anyway.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | everything | publishable (anon) key |
 | `SUPABASE_SERVICE_ROLE_KEY` | payments, claims | **server-only**, never `NEXT_PUBLIC_*` |
 | `GEMINI_API_KEY` *or* `AI_API_KEY` | Pathfinder AI chat, question hints | server-only |
-| `GEMINI_MODEL` | optional | default `gemini-2.5-flash` |
-| `FLW_SECRET_KEY` | Flutterwave checkout, verify, webhook | `FLWSECK_TEST-…` first, then live |
+| `GEMINI_MODEL` | optional | default `gemini-3.5-flash` |
+| `FLW_SECRET_KEY` | Flutterwave virtual accounts, verify, webhook | `FLWSECK_TEST-…` first, then live |
 | `FLW_SECRET_HASH` | Flutterwave webhook authenticity | must match the dashboard webhook secret hash |
-| `NEXT_PUBLIC_PAYMENT_PROVIDER` | provider switch | `flutterwave` |
-| `PAYSTACK_SECRET_KEY` | legacy Paystack fallback | `sk_test_…` first |
+| `NEXT_PUBLIC_PAYMENT_PROVIDER` | legacy provider label | `flutterwave` |
+| `PAYSTACK_SECRET_KEY` | legacy Paystack endpoints | `sk_test_…` first |
 | `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | legacy Paystack popup | `pk_test_…` |
-| `NEXT_PUBLIC_APP_URL` | checkout callback URL, sitemap | e.g. `https://past-graph.<account>.workers.dev` |
-| `NEXT_PUBLIC_BANK_ACCOUNT_NUMBER` | manual transfer card on /pricing | shown publicly |
-| `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_ACCOUNT_NAME` | manual transfer card | shown publicly |
+| `NEXT_PUBLIC_APP_URL` | public origin (sitemap, API bases) | e.g. `https://past-graph.<account>.workers.dev` |
+| `NEXT_PUBLIC_BANK_ACCOUNT_NUMBER` | legacy manual-claim env | no longer shown on `/pricing` |
+| `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_ACCOUNT_NAME` | legacy manual-claim env | no longer shown on `/pricing` |
 
 ## Payments
 
-- **Flutterwave (current):** `/pricing` calls `/api/checkout/flutterwave`, which
-  mints a hosted checkout link server-side for the chosen plan (₦1,500 / 3
-  months or ₦3,000 / 6 months — Flutterwave takes the major unit, unlike
-  Paystack) with `banktransfer` (or `card,banktransfer`) enabled. Card payments
-  verify on the redirect to `/pricing/success`; transfers flip premium via the
-  `charge.completed` webhook (the success page also re-checks for two minutes).
-  Both paths settle the same payment exactly once, so premium is never granted
-  twice. Dashboard steps for Supabase + Flutterwave are in
+- **Flutterwave dynamic virtual accounts (current):** `/pricing` calls
+  `/api/checkout/flutterwave`, which seeds a pending `payments` row with
+  `tx_ref = pgva-<uuid>` and asks Flutterwave for a one-time NGN virtual account
+  for the exact plan amount (₦1,500 / 3 months or ₦3,000 / 6 months) via
+  `POST /v3/virtual-account-numbers` (`is_permanent: false`, `expires: "3600"`),
+  falling back to `POST /v3/charges?type=bank_transfer`. The account number,
+  bank and expiry render on `/pricing` itself; there is no hosted checkout page
+  and no card/PayPal option. The page polls `/api/checkout/flutterwave/verify`
+  while the shopper transfers, and the `charge.completed` webhook settles in
+  parallel — both verify with Flutterwave and settle the same payment exactly
+  once, so premium is never granted twice. Dashboard steps for Supabase +
+  Flutterwave are in
   [`docs/payments-auth-dashboard-setup.md`](docs/payments-auth-dashboard-setup.md).
 - **Webhook:** `/api/webhooks/flutterwave` checks the `verif-hash` header against
-  `FLW_SECRET_HASH`. Register the deployed URL in Flutterwave Dashboard →
-  Settings → Webhooks and use the same secret hash. The full test-mode
-  walkthrough (keys, cards, test accounts, tunnel) is in
+  `FLW_SECRET_HASH`, then re-verifies the transaction with Flutterwave's API
+  against the `payments` row (status, NGN, exact amount) before settling.
+  Register `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave`
+  in Flutterwave Dashboard → Settings → Webhooks with the same secret hash and
+  tick `charge.completed`. The full walkthrough is in
   [`docs/flutterwave-setup.md`](docs/flutterwave-setup.md).
-- **Paystack (fallback):** unset `NEXT_PUBLIC_PAYMENT_PROVIDER` to use the
-  Paystack inline popup and `/api/webhooks/paystack` (HMAC-SHA512 verified).
-- **Manual route:** if dynamic accounts aren't enabled yet, `/pricing` shows the fallback card —
-  users pay into the stated account, submit the receipt reference via `/api/claims`, and an
-  operator approves in Supabase Studio (`transfer_claims.status = 'approved'`) then runs:
+- **Legacy Paystack/claims:** `/api/checkout` (Paystack) and `/api/claims`
+  (manual transfer claims) still exist server-side for old references, but the
+  `/pricing` UI uses the Flutterwave virtual-account flow only. An operator
+  approving an old manual claim in Supabase Studio (`transfer_claims.status =
+  'approved'`) can run:
   ```sql
   -- In Supabase Studio: flip the claim, then grant premium server-style
   -- (stacks onto any existing premium_until rather than overwriting it;

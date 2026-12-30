@@ -70,22 +70,24 @@ The only build variable you must add in Cloudflare is `NEXT_PUBLIC_APP_URL`.
 |---|---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | ✅ | — | committed in `.env.production` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | ✅ | — | committed in `.env.production` |
-| `NEXT_PUBLIC_PAYMENT_PROVIDER` | ✅ | — | committed in `.env.production` (`flutterwave`) |
+| `NEXT_PUBLIC_PAYMENT_PROVIDER` | ✅ | — | committed in `.env.production` (`flutterwave`; legacy label) |
 | `NEXT_PUBLIC_APP_URL` | ✅ | — | set in Workers Builds: `https://past-graph.<account>.workers.dev` or custom domain |
-| `NEXT_PUBLIC_BANK_NAME` / `_ACCOUNT_NAME` / `_ACCOUNT_NUMBER` | ✅ | — | optional manual-transfer card |
+| `NEXT_PUBLIC_BANK_NAME` / `_ACCOUNT_NAME` / `_ACCOUNT_NUMBER` | ✅ | — | legacy manual-claim env (no longer shown on `/pricing`) |
 | `SUPABASE_SERVICE_ROLE_KEY` | — | ✅ | secret; premium flips/webhooks fail without it |
 | `FLW_SECRET_KEY` | — | ✅ | secret; `FLWSECK_TEST-…` first, then live `FLWSECK-…` |
 | `FLW_SECRET_HASH` | — | ✅ | secret; must match the Flutterwave webhook setting |
-| `AI_API_KEY` (or `GEMINI_API_KEY`) | — | ✅ | secret; Pathfinder/hints |
-| `GEMINI_MODEL` | — | ✅ | optional, default `gemini-2.5-flash` |
+| `GEMINI_API_KEY` (or legacy `AI_API_KEY`) | — | ✅ | secret; Pathfinder/hints |
+| `GEMINI_MODEL` | — | ✅ | optional, default `gemini-3.5-flash` |
 
 Add `NEXT_PUBLIC_APP_URL` under Workers Builds → **Build variables and secrets**.
 Add the server-side rows under the Worker → **Settings → Variables and Secrets**
 as encrypted secrets (they are runtime-only, never needed by `next build`).
 
-> Flutterwave's **encryption key is not used**. The app uses the hosted
-> `/v3/payments` checkout created server-side; only the secret key and webhook
-> secret hash are needed.
+> Flutterwave's **encryption key is not used**. Checkout creates a one-time NGN
+> virtual account server-side (`POST /v3/virtual-account-numbers`, with a PWBT
+> fallback) and renders it on `/pricing`; only the secret key and webhook secret
+> hash are needed. The webhook URL to register in Flutterwave is
+> `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave`.
 
 ## 4. First deploy — Workers Builds (recommended)
 
@@ -126,7 +128,7 @@ npx wrangler login
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 npx wrangler secret put FLW_SECRET_KEY
 npx wrangler secret put FLW_SECRET_HASH
-npx wrangler secret put AI_API_KEY
+npx wrangler secret put GEMINI_API_KEY
 npm run deploy
 ```
 
@@ -153,24 +155,26 @@ Once the Worker responds:
 3. **Custom domain (optional):** Worker → Settings → Domains & Routes → Add
    custom domain, then update `NEXT_PUBLIC_APP_URL`, redeploy, and update the
    Supabase and Flutterwave URLs.
-4. **Checkout sanity:** `/pricing` → hosted Flutterwave page → return to
-   `/pricing/success`. Card payments verify on the redirect; for bank
-   transfers the webhook is the primary confirmation (the success page also
-   re-checks for two minutes).
+4. **Checkout sanity:** `/pricing` shows a one-time bank account number, bank,
+   exact amount and expiry right on the page (no hosted redirect). The signed
+   `charge.completed` webhook is the primary confirmation; `/pricing` also
+   polls `/api/checkout/flutterwave/verify` while the account is active, and
+   `/pricing/success?tx_ref=...` remains for old references/re-checks.
 
 ## 6. Payments: test mode first
 
 The code reads whichever key is in `FLW_SECRET_KEY`.
 
-- Test: use a `FLWSECK_TEST-…` key from the dashboard's test-mode toggle. Card
-  and transfer test flows both work on the deployed Worker because the webhook
-  is publicly reachable.
-- Live: swap to `FLWSECK-…` and repeat one low-value live transaction.
+- Test: use a `FLWSECK_TEST-…` key from the dashboard's test-mode toggle. The
+  webhook is publicly reachable on the Worker. In Test Mode, Pay-with-Bank-
+  Transfer charges settle after a few seconds; `/v3/mock/pwbt` is documented
+  for static virtual accounts only, not dynamic ones.
+- Live: swap to `FLWSECK-…` and repeat one low-value live transfer.
 - Never commit `.env.local`, `.dev.vars`, or keys. Rotate immediately if a key
   leaks into git history.
 
-The step-by-step test-mode walkthrough — card numbers, test bank accounts,
-tunnel setup, expected database rows, and the live switch — lives in
+The step-by-step walkthrough — webhook registration URL, secret hash, expected
+database rows, and the test-to-live switch — lives in
 [`docs/flutterwave-setup.md`](flutterwave-setup.md).
 
 ## 7. Limits, cost, and caching
@@ -213,7 +217,7 @@ tunnel setup, expected database rows, and the live switch — lives in
 - [ ] All runtime secrets set on the Worker
 - [ ] Supabase Site URL + redirect URLs updated
 - [ ] Flutterwave webhook URL + secret hash set
-- [ ] `/pricing` test transaction returns to `/pricing/success` with premium on
+- [ ] `/pricing` test payment shows a one-time account number and flips premium on
 - [ ] Transfer webhook flips premium (check Worker logs → Observability)
 - [ ] `/practice`, `/videos`, `/sims`, `/beat` render in production
 - [ ] `supabase/connections.sql` has been run (article/quote anchors + custom edges; safe/additive)

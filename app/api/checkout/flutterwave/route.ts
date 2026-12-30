@@ -2,91 +2,120 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
-import { flutterwave } from "@/lib/flutterwave";
+import { createBankTransferAccount } from "@/lib/flutterwave";
 import { planById } from "@/lib/plans";
 
 /**
- * Creates a Flutterwave hosted checkout for the selected plan.
- * transfer → payment_options "banktransfer": Flutterwave shows the customer
- * a dedicated account number on the hosted page. card → card,banktransfer.
- * Returns the hosted link; premium flips only via verify / webhook, never here.
+ * Creates a dedicated one-time bank-transfer account for the selected plan.
  *
- * The plan is validated against `lib/plans.ts`; the naira amount is stored on
- * the server-seeded payment row, and that row decides the months on settlement.
+ * 1. Mint a unique `pgva-<uuid>` reference and seed the `payments` ledger row
+ *    (owner + naira amount are server-side; the row decides the months).
+ * 2. Ask Flutterwave for a dynamic virtual account for that exact amount in
+ *    NGN (falling back to the Pay-with-Bank-Transfer charge endpoint if Virtual
+ *    Accounts is not enabled on the merchant).
+ * 3. Return the account number/bank/expiry to display. Premium flips only when
+ *    the signed webhook arrives and server-side verification confirms payment,
+ *    or when the browser polling route verifies with Flutterwave.
+ *
+ * Never hand out payable details unless the ledger row was written first.
  */
+
+const ACCOUNT_TTL_SECONDS = 60 * 60; // dynamic virtual accounts default to 1 hour
+
+const noStore = (body: unknown, status = 200) =>
+  NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+function splitName(user: { email?: string | null; user_metadata?: Record<string, unknown> }): {
+  firstname?: string;
+  lastname?: string;
+} {
+  const meta = user.user_metadata ?? {};
+  const full = [meta.full_name, meta.name].find((v): v is string => typeof v === "string" && v.trim().length > 0);
+  if (full) {
+    const parts = full.trim().split(/\s+/);
+    return { firstname: parts[0], lastname: parts.slice(1).join(" ") || undefined };
+  }
+  const local = (user.email ?? "").split("@")[0]?.replace(/[._-]+/g, " ").trim();
+  if (local) {
+    const parts = local.split(/\s+/);
+    return { firstname: parts[0], lastname: parts.slice(1).join(" ") || undefined };
+  }
+  return {};
+}
+
 export async function POST(req: Request) {
   if (!process.env.FLW_SECRET_KEY) {
-    return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    return noStore({ error: "not_configured" }, 503);
   }
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth?.user?.email) {
-    return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+    return noStore({ error: "unauthenticated" }, 401);
+  }
+
+  let body: { plan?: string; method?: string };
+  try {
+    body = (await req.json()) as { plan?: string; method?: string };
+  } catch {
+    body = {};
   }
 
   try {
-    const body = (await req.json()) as { method?: "card" | "transfer"; plan?: string };
-    const wantsTransfer = body.method === "transfer";
     const plan = planById(body.plan);
-    const txRef = `pgflw-${randomUUID()}`;
+    const txRef = `pgva-${randomUUID()}`;
 
-    /* Seed the ledger before the hosted link exists. If this write fails we
-       must not hand out a payable link the webhook cannot settle. */
+    /* Seed the ledger before the account exists. If this write fails we must
+       not hand out an account the webhook cannot settle. */
     const admin = createAdminClient();
     const { error: ledgerError } = await admin.from("payments").insert({
       user_id: auth.user.id,
       reference: txRef,
-      method: wantsTransfer ? "transfer" : "card_or_transfer",
+      method: "transfer",
       amount: plan.amount,
       status: "pending",
     });
     if (ledgerError) {
-      return NextResponse.json({ error: "ledger_error" }, { status: 500 });
+      return noStore({ error: "ledger_error" }, 500);
     }
 
-    const redirectBase = (
-      process.env.NEXT_PUBLIC_APP_URL || new URL(req.url).origin
-    ).replace(/\/+$/, "");
-
-    const { ok, data } = await flutterwave<{ data?: { link?: string } }>("/payments", {
-      method: "POST",
-      body: {
-        tx_ref: txRef,
-        amount: plan.amount, // naira — Flutterwave takes the major unit (Paystack wanted kobo)
-        currency: "NGN",
-        /* Flutterwave v3 hosted checkout spells the bank-transfer channel
-           "banktransfer" (no underscore). Passing "bank_transfer" silently
-           leaves the transfer option off the hosted page. */
-        payment_options: wantsTransfer ? "banktransfer" : "card,banktransfer",
-        redirect_url: `${redirectBase}/pricing/success`,
-        customer: {
-          email: auth.user.email,
-          name: (auth.user.user_metadata?.full_name as string | undefined) || "Past Graph student",
-        },
-        customizations: {
-          title: "Past Graph Premium",
-          description: `${plan.name} — ${plan.short} of the full archive: every question, video, article and sim.`,
-        },
-        meta: { user_id: auth.user.id, plan: plan.id, product: `past-graph-premium-${plan.months}mo` },
-      },
+    const names = splitName(auth.user);
+    const phone =
+      typeof auth.user.user_metadata?.phone === "string" ? auth.user.user_metadata.phone : undefined;
+    const created = await createBankTransferAccount({
+      txRef,
+      amount: plan.amount,
+      email: auth.user.email,
+      firstname: names.firstname,
+      lastname: names.lastname,
+      phone,
+      narration: `Past Graph ${plan.name}`,
+      expiresSeconds: ACCOUNT_TTL_SECONDS,
     });
 
-    if (!ok || data.status !== "success" || !data.data?.link) {
-      /* no hosted page left this server: park the ledger row instead of
-         leaving an unexplained pending payment */
+    if (!created.ok) {
+      /* No account details were returned; park the ledger row so it does not
+         look like a live pending payment. */
       await admin.from("payments").update({ status: "failed" }).eq("reference", txRef);
-      return NextResponse.json({ error: "flutterwave_error", detail: data.message ?? null }, { status: 502 });
+      return noStore({ error: "flutterwave_error", detail: created.message }, 502);
     }
 
-    return NextResponse.json({
+    const expiresAt = new Date(Date.now() + ACCOUNT_TTL_SECONDS * 1000).toISOString();
+    return noStore({
       reference: txRef,
-      link: data.data.link,
-      plan: plan.id,
-      months: plan.months,
+      account_number: created.account.account_number,
+      bank_name: created.account.bank_name,
+      note: created.account.note,
       amount: plan.amount,
+      currency: "NGN",
+      expires_at: expiresAt,
+      expires_in: ACCOUNT_TTL_SECONDS,
+      plan: plan.id,
+      plan_name: plan.name,
+      months: plan.months,
+      mode: created.account.mode,
     });
   } catch {
-    return NextResponse.json({ error: "network_error" }, { status: 502 });
+    return noStore({ error: "network_error" }, 502);
   }
 }

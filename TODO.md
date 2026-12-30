@@ -10,6 +10,58 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-30 — Dynamic account-number checkout + auth callback diagnostics
+
+- [x] **One-time bank-transfer checkout.** `/pricing` (`CheckoutSection.tsx`)
+      shows Term (₦1,500 / 3 months) and Season (₦3,000 / 6 months). Paying
+      calls `POST /api/checkout/flutterwave`, which mints `pgva-<uuid>`, seeds
+      the pending `payments` row (`method: "transfer"`), then requests a
+      dynamic NGN virtual account (`POST /v3/virtual-account-numbers`,
+      `is_permanent: false`, exact plan amount, `expires: "3600"`), falling
+      back to `POST /v3/charges?type=bank_transfer` (PWBT). The account number,
+      bank, exact amount, reference and 60-minute expiry render on `/pricing`;
+      no hosted/PayPal/card checkout. `POST /api/checkout/flutterwave/verify`
+      polls with Flutterwave while the shopper transfers.
+- [x] **Signed webhook + exactly-once premium.** `POST /api/webhooks/flutterwave`
+      checks `verif-hash` constant-time against `FLW_SECRET_HASH`, looks up our
+      ledger row by `tx_ref`, re-verifies with Flutterwave (never trusts the
+      body), requires `successful`, NGN and the exact plan amount, then
+      `settlePayment` flips `pending → success` atomically and `grantPremium`
+      extends from `max(now, premium_until)`. Webhook and polling share the
+      same settlement; transient provider/ledger errors return retryable 5xx
+      (`ledger_unavailable`, `settle_failed`, `verify_failed`, `verify_pending`)
+      and checkout/verify responses are `no-store`. Optional server-only
+      `FLUTTERWAVE_API_BASE` is only for local mock tests.
+- [x] **Operator docs.** Exact webhook URL
+      `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave`
+      plus dashboard steps (Settings → Webhooks, matching secret hash, tick
+      `charge.completed`, retries) are in `docs/flutterwave-setup.md` and
+      `docs/payments-auth-dashboard-setup.md`; README, `.env.example` and
+      `docs/cloudflare-setup.md` updated. `.env.local` holds a live-mode
+      `FLWSECK-…` key, so real transfers are real charges.
+- [x] **Auth callback diagnostics + fragment fallback.** `/auth/callback` now
+      reports `reason` (`access_denied`, `provider_error`, `missing_code`,
+      `verifier_missing`, `expired`, `unavailable`, `code_exchange_failed`) and
+      sanitized `detail` on `/login?error=auth`, falls back to per-flow
+      `flowId` PKCE verifier slots when the legacy cookie is absent, and
+      `AuthFragmentHandler` completes implicit `#access_token` /
+      `#error` returns on `/login`. `LoginForm` shows reason-specific messages.
+- [x] **Verification.** Latest production build exit 0. Local suites on port
+      3100 with mock Flutterwave (never the live key):
+      `.temp/verify-payments.mjs` **23 pass / 0 fail**;
+      `.temp/verify-auth-diagnostics.mjs` **7 pass / 0 fail**;
+      `.temp/verify-auth-hardening.mjs` **10 pass / 0 fail**;
+      `.temp/verify-auth-fix.mjs` **6 pass / 0 fail**. Real Google consent and
+      a live transfer still need a human; production live probes recorded
+      after deploy.
+- [ ] **Owner actions on live.** Paste the webhook URL + matching
+      `FLW_SECRET_HASH` in Flutterwave → Settings → Webhooks, tick
+      `charge.completed`, save; add/redeploy Worker secret
+      `SUPABASE_SERVICE_ROLE_KEY` (or turn Supabase Confirm email OFF) so direct
+      signup stops returning `503 admin_unavailable`; test one real transfer
+      and click through Google consent once to confirm the final production
+      path.
+
 ## 2026-12-30 — Auth hardening (redirect, cache, timeouts, rate limiting)
 
 - [x] **Callback open-redirect + cache hardening.** `safeNext` parses `next`

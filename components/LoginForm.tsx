@@ -17,6 +17,31 @@ function GoogleGlyph() {
 
 type Mode = "in" | "up";
 
+function authErrorMessage(params: URLSearchParams): string {
+  const reason = params.get("reason") || "";
+  const rawDetail = params.get("detail") || "";
+  const detail = /^[a-z0-9_]{1,40}$/.test(rawDetail) ? rawDetail : "";
+  const suffix = detail ? ` (${detail})` : "";
+  switch (reason) {
+    case "access_denied":
+      return "Google sign-in was cancelled before it finished. Try again.";
+    case "expired":
+      return "That sign-in link expired or was already used. Start again from this page.";
+    case "verifier_missing":
+      return "Your browser didn't send the sign-in cookie back. Keep cookies enabled for this site, use the same browser window, and try again.";
+    case "missing_code":
+      return "That link didn't include a sign-in code. Start again from this page.";
+    case "unavailable":
+      return "Could not reach the sign-in service. Check your connection and try again.";
+    case "provider_error":
+      return `The sign-in provider didn't complete the sign-in${suffix}. Try again — if it keeps happening, the site owner needs to check the Google provider settings in Supabase.`;
+    case "code_exchange_failed":
+      return `The sign-in code couldn't be verified${suffix}. It may have expired or already been used — try signing in again.`;
+    default:
+      return "That sign-in link expired or was opened in a different browser. Try again.";
+  }
+}
+
 export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" | "up" }) {
   const supabase = useMemo(() => createClient(), []);
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -28,7 +53,7 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("error") === "auth") {
-      setError("That sign-in link expired or was opened in a different browser. Try again.");
+      setError(authErrorMessage(params));
     }
   }, []);
 

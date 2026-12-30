@@ -1182,3 +1182,50 @@ linear sequencer works on at least one mathematics or essay construction.
   `mailer_autoconfirm=false`, so Confirm email is still ON. Production direct
   signup remains blocked until Worker secret `SUPABASE_SERVICE_ROLE_KEY` is
   added and redeployed (or Confirm email is turned OFF in Supabase).
+
+### 2026-12-30 - Dynamic bank-transfer checkout + auth callback diagnostics
+
+- Replaced the hosted Flutterwave checkout with a one-time NGN virtual-account
+  flow. `POST /api/checkout/flutterwave` validates the lesson plan/session,
+  mints `pgva-<uuid>`, seeds the pending `payments` row (`method: "transfer"`),
+  then requests `POST /v3/virtual-account-numbers` (`is_permanent: false`,
+  exact plan amount, `expires: "3600"`) with automatic PWBT fallback
+  `POST /v3/charges?type=bank_transfer`. `/pricing` renders the account number,
+  bank, exact amount, reference, 60-minute countdown, copy button and polling
+  state; no hosted page, card or PayPal UI. A provider rejection parks the row
+  `failed`.
+- Checkout/verify responses are `Cache-Control: no-store` on every path.
+  `POST /api/checkout/flutterwave/verify` checks ownership from our ledger,
+  verifies with Flutterwave (`verify_by_reference`), and returns retryable 503
+  for transient ledger/settlement failures.
+- Webhook `POST /api/webhooks/flutterwave` checks `verif-hash` constant-time,
+  loads the ledger row by `tx_ref`, and re-verifies with Flutterwave before
+  settling; it requires `successful`, NGN and the exact plan amount. Webhook and
+  polling share `settlePayment` (atomic `pending → success`, single
+  `grantPremium` stacked from `max(now, premium_until)`, update must affect a
+  row). Legacy `pgflw-` refs still validate. Optional server-only
+  `FLUTTERWAVE_API_BASE` is documented for local mock tests only.
+- `/auth/callback` now reports sanitized `reason`/`detail`
+  (`access_denied`, `provider_error`, `missing_code`, `verifier_missing`,
+  `expired`, `unavailable`, `code_exchange_failed`), falls back to per-flow PKCE
+  verifier slots via the flow index, and `AuthFragmentHandler` on `/login`
+  completes fragment `#access_token` / `#error` returns. `LoginForm` shows
+  reason-specific messages.
+- Operator docs updated (`docs/flutterwave-setup.md`,
+  `docs/payments-auth-dashboard-setup.md`, `docs/cloudflare-setup.md`,
+  `README.md`, `.env.example`) with the exact webhook URL
+  `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave`,
+  dashboard steps and the live-key warning.
+- Verified locally with the production build on port 3100 plus the mock
+  Flutterwave server using fake test env vars (never the live key):
+  `.temp/verify-payments.mjs` **23 pass / 0 fail**;
+  `.temp/verify-auth-diagnostics.mjs` **7 pass / 0 fail**;
+  `.temp/verify-auth-fix.mjs` **6 pass / 0 fail**;
+  `.temp/verify-auth-hardening.mjs` **10 pass / 0 fail** on the prior auth
+  build (auth code unchanged; final-build reruns were interrupted by transient
+  Supabase network `fetch failed` errors on this machine).
+- Remaining owner steps: paste the webhook URL + matching `FLW_SECRET_HASH`
+  in Flutterwave → Settings → Webhooks, tick `charge.completed`, enable
+  retries; add/redeploy Worker secret `SUPABASE_SERVICE_ROLE_KEY` (or turn
+  Confirm email OFF) so direct signup stops returning `503 admin_unavailable`;
+  run one real transfer and one real Google consent flow.

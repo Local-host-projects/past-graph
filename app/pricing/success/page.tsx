@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Checkout callback target for both providers:
- *  - Paystack: /pricing/success?reference=...
- *  - Flutterwave: /pricing/success?tx_ref=pgflw-…  (hosted-page redirect)
- * The server verifies against the provider before premium flips.
- *
- * Bank transfers often confirm after the browser returns, so a pending
- * Flutterwave transfer is re-checked quietly for a couple of minutes while the
- * webhook settles the payment in parallel.
+ * Payment verification/return page:
+ *  - Paystack (legacy): /pricing/success?reference=...
+ *  - Flutterwave: /pricing/success?tx_ref=pgva-… (bank transfer) or legacy
+ *    pgflw-… hosted-checkout redirects.
+ * The server verifies with the provider before premium flips. The current
+ * virtual-account checkout polls /api/checkout/flutterwave/verify directly
+ * on /pricing, but this page stays useful for old references/receipts and
+ * re-checking while the webhook settles the payment in parallel.
  */
 export default function PricingSuccess() {
   const [state, setState] = useState<"working" | "paid" | "pending" | "error">("working");
@@ -33,7 +33,7 @@ export default function PricingSuccess() {
       );
       return;
     }
-    const isFlw = reference.startsWith("pgflw-");
+    const isFlw = reference.startsWith("pgva-") || reference.startsWith("pgflw-");
     const provider = isFlw ? "Flutterwave" : "Paystack";
 
     async function check() {

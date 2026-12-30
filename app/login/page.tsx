@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LoginForm from "@/components/LoginForm";
+import AuthFragmentHandler from "@/components/AuthFragmentHandler";
 
 export const metadata: Metadata = { title: "Sign in or create account — Past Graph" };
 
@@ -12,5 +13,10 @@ export default async function Page({
   searchParams: Promise<{ mode?: string }>;
 }) {
   const { mode } = await searchParams;
-  return <LoginForm initialMode={mode === "up" ? "up" : "in"} />;
+  return (
+    <>
+      <AuthFragmentHandler />
+      <LoginForm initialMode={mode === "up" ? "up" : "in"} />
+    </>
+  );
 }

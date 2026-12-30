@@ -21,12 +21,13 @@ export async function grantPremium(userId: string, months = 3): Promise<string |
   base.setMonth(base.getMonth() + months);
   const until = base.toISOString();
 
-  const { error } = await admin
+  const { data: updated, error } = await admin
     .from("profiles")
     .update({ is_premium: true, premium_until: until })
-    .eq("id", userId);
+    .eq("id", userId)
+    .select("id");
 
-  if (error) return null;
+  if (error || !updated?.length) return null;
   return until;
 }
 
@@ -64,11 +65,14 @@ export type Settlement =
  */
 export async function settlePayment(reference: string, months?: number): Promise<Settlement> {
   const admin = createAdminClient();
-  const { data: row } = await admin
+  const { data: row, error: selectError } = await admin
     .from("payments")
     .select("user_id,amount")
     .eq("reference", reference)
     .maybeSingle();
+  /* A transient read failure is not "missing"; throw so callers answer 5xx
+     and the webhook/poll retries instead of reporting a bad reference. */
+  if (selectError) throw new Error(selectError.message);
   if (!row) return { state: "missing" };
 
   const userId = row.user_id as string;
