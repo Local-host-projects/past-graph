@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TRAIL_ITEMS } from "@/lib/step-feed-data";
 import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
@@ -199,12 +201,12 @@ function WrapSlide({
           <button type="button" className="btn btn-leaf" onClick={onRestart}>
             ↺ Restart the feed
           </button>
-          <a className="btn btn-secondary" href="/practice">
+          <Link className="btn btn-secondary" href="/practice">
             Practise past questions →
-          </a>
-          <a className="btn btn-secondary" href="/feed">
+          </Link>
+          <Link className="btn btn-secondary" href="/feed">
             Open the graph feed →
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -305,9 +307,9 @@ export default function StepsFeedApp() {
       <div className="steps-shell">
         <header className="steps-top">
           <div className="steps-top-lead">
-            <a href="/feed" className="steps-back" aria-label="Back to the graph feed">
+            <Link href="/feed" className="steps-back" aria-label="Back to the graph feed">
               ← Feed
-            </a>
+            </Link>
             <div className="steps-top-titles">
               <p className="steps-top-kicker mono">PAST GRAPH · STEP FEED</p>
               <h1 className="steps-top-title">One legal move at a time</h1>

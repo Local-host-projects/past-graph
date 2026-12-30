@@ -228,16 +228,16 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
     ? "Tap the next step."
     : "Tap the next step. The world rebuilds as you go.";
   const [built, setBuilt] = useState(0);
-  const [tried, setTried] = useState<Record<string, boolean>>({});
+  const [wrongKey, setWrongKey] = useState<string | null>(null);
   const [slips, setSlips] = useState(0);
   const [coach, setCoach] = useState<Coach>({ kind: "idle", msg: idleCoach });
   const [ringMiss, setRingMiss] = useState(false);
   const [pulse, setPulse] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const firedRef = useRef(false);
+  const shakeTimer = useRef<number | null>(null);
 
   const complete = built >= steps.length;
-  const slipped = Object.keys(tried).length > 0;
   const currentStep = steps[Math.min(built, steps.length - 1)];
   const choices = useMemo(
     () => (complete ? [] : buildChoices(steps, Math.min(built, steps.length - 1), stem, { subject: subjectSlug, topic: topicSlug })),
@@ -270,8 +270,12 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
       outcome: c.correct ? "correct" : "wrong",
       detail: currentStep.title,
     });
+    if (shakeTimer.current) {
+      window.clearTimeout(shakeTimer.current);
+      shakeTimer.current = null;
+    }
     if (c.correct) {
-      setTried({});
+      setWrongKey(null);
       setRingMiss(false);
       setCoach({ kind: "ok", msg: c.why });
       const next = built + 1;
@@ -284,20 +288,32 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
         onConstructed?.();
       }
     } else {
+      if (wrongKey === c.key) return;
       sfx("wrong");
-      setTried((t) => ({ ...t, [c.key]: true }));
+      setWrongKey(c.key);
       setSlips((s) => s + 1);
       setCoach({ kind: "bad", msg: c.why });
       setRingMiss(true);
       setPulse((p) => p + 1);
       onSlip?.();
+      /* Wrong moves shake, explain, then return to normal so the learner can
+         retry the same step without a permanent red scar. */
+      shakeTimer.current = window.setTimeout(() => {
+        setWrongKey(null);
+        setRingMiss(false);
+        shakeTimer.current = null;
+      }, 520);
     }
   }
 
   function replay() {
+    if (shakeTimer.current) {
+      window.clearTimeout(shakeTimer.current);
+      shakeTimer.current = null;
+    }
     firedRef.current = false;
     setBuilt(0);
-    setTried({});
+    setWrongKey(null);
     setSlips(0);
     setCoach({ kind: "idle", msg: idleCoach });
     setRingMiss(false);
@@ -328,7 +344,7 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
         </div>
         <div className="cells">
           {steps.map((s, i) => {
-            const bad = !complete && ringMiss && i === built && slipped;
+            const bad = !complete && ringMiss && i === built;
             return (
               <div key={i} className={`cell${built > i ? " cell-ok" : bad ? " cell-bad" : ""}`}>
                 <div className="l">{short(s.title, 12)}</div>
@@ -338,6 +354,36 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
           })}
         </div>
       </div>
+
+      {!complete && (
+        <div className="step-terminal" aria-label="Worked steps so far" aria-live="polite">
+          <div className="step-terminal-head">
+            <span className="dot" aria-hidden />
+            <span>Worked steps</span>
+            <span className="step-terminal-count">{built}/{steps.length}</span>
+          </div>
+          <div className="step-terminal-log">
+            {steps.slice(0, built).map((s, i) => (
+              <div key={i} className="step-terminal-row">
+                <span className="step-terminal-prompt">$ step {i + 1}</span>
+                <span className="step-terminal-title">{s.title}</span>
+                <span className="step-terminal-out">= <MathText text={s.content} /></span>
+              </div>
+            ))}
+            {built === 0 ? (
+              <div className="step-terminal-row step-terminal-idle">
+                <span className="step-terminal-prompt">$</span>
+                <span>pick the move that works on {currentStep.title.toLowerCase()}…</span>
+              </div>
+            ) : (
+              <div className="step-terminal-row step-terminal-idle">
+                <span className="step-terminal-prompt">$</span>
+                <span className="step-terminal-caret" aria-hidden>▍</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className={`stepcoach${coach.kind === "ok" ? " s-ok" : coach.kind === "bad" ? " s-bad" : ""}`} role="status" aria-live="polite">
         <span className="dot" aria-hidden />
@@ -401,18 +447,12 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
             {choices.map((c) => (
               <button
                 key={c.key}
-                className={`s-opt${tried[c.key] ? " s-tried" : ""}`}
-                disabled={!!tried[c.key]}
+                type="button"
+                className={`s-opt${wrongKey === c.key ? " s-shake" : ""}`}
                 onClick={() => land(c)}
               >
-                <span className="t">
-                  {c.title}
-                  {tried[c.key] && <span className="tag">Not quite</span>}
-                </span>
+                <span className="t">{c.title}</span>
                 <span className="m">{c.correct ? <MathText text={c.content} /> : c.content}</span>
-                {tried[c.key] && !c.correct && (
-                  <span className="why">{c.why}</span>
-                )}
               </button>
             ))}
           </div>

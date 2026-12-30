@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -518,8 +520,8 @@ export default function ShareSetComposer() {
             stays account-free.
           </p>
           <div className="share2-actions">
-            <a href="/login?next=/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</a>
-            <a href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create an account</a>
+            <Link href="/login?next=/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
+            <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create an account</Link>
           </div>
         </section>
       </div>

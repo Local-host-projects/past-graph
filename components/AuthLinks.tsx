@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useAuthState } from "@/components/AuthProvider";
 
 /**
@@ -10,9 +11,9 @@ export function HeaderJoinFree() {
   const { signedIn } = useAuthState();
   if (signedIn !== false) return null;
   return (
-    <a href="/signup" className="pill-link hidden sm:inline-flex shrink-0">
+    <Link href="/signup" className="pill-link hidden sm:inline-flex shrink-0">
       Join free
-    </a>
+    </Link>
   );
 }
 
@@ -20,8 +21,8 @@ export function FooterCreateAccount() {
   const { signedIn } = useAuthState();
   if (signedIn !== false) return null;
   return (
-    <a href="/signup" className="link-muted">
+    <Link href="/signup" className="link-muted">
       Create account
-    </a>
+    </Link>
   );
 }

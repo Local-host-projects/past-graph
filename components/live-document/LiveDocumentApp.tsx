@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ArtScene, LDParams, LiveDocConfig, ParamDef, PlanResult, PlannedSentence, PredictOption, ScenarioDef } from "@/lib/livedoc/types";
 import { docBySlug, subjectLabelOf, topicLabel } from "@/lib/livedoc/docs";
@@ -1687,9 +1689,9 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
         <div className="ld-missing">
           <h1>Live Document not found</h1>
           <p>That document is not in the library.</p>
-          <a className="ld-btn" href="/live-document">
+          <Link className="ld-btn" href="/live-document">
             Browse Live Documents
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -1738,9 +1740,9 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
         {/* Header */}
         <header className="ld-header">
           <div className="ld-crumbs">
-            <a href="/live-document" className="ld-crumb-link">
+            <Link href="/live-document" className="ld-crumb-link">
               Live Documents
-            </a>
+            </Link>
             <span aria-hidden="true">/</span>
             <span>{subjectLabel}</span>
             <span aria-hidden="true">/</span>
@@ -1987,7 +1989,7 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
             illustrative teaching models; where a constant is assumed it is named in the text above.
           </p>
           <p className="ld-fine">
-            <a href="/live-document">All Live Documents</a> · <a href="/mirror">/mirror</a> opens this library.
+            <Link href="/live-document">All Live Documents</Link> · <Link href="/mirror">/mirror</Link> opens this library.
           </p>
         </footer>
       </div>
@@ -2239,9 +2241,9 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
               in-session practice, not a proven learning gain. AI context/reliance displays are not raw attention
               weights.
             </p>
-            <a className="ld-btn" href="/live-document">
+            <Link className="ld-btn" href="/live-document">
               Browse the library
-            </a>
+            </Link>
           </div>
         ) : null}
       </Sheet>

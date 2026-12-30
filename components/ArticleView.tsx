@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -109,7 +111,7 @@ export default function ArticleView() {
     return (
       <div className="max-w-3xl mx-auto px-6 py-16">
         <p className="text-[20px] font-semibold">Article not found</p>
-        <a href="/articles" className="text-[var(--accent)] text-[14px]">← Back to articles</a>
+        <Link href="/articles" className="text-[var(--accent)] text-[14px]">← Back to articles</Link>
       </div>
     );
   }
@@ -137,7 +139,7 @@ export default function ArticleView() {
 
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8">
-      <a href="/articles" className="text-[13px] muted hover:text-[var(--ink)]">← Articles</a>
+      <Link href="/articles" className="text-[13px] muted hover:text-[var(--ink)]">← Articles</Link>
       <div className="mt-3 grid lg:grid-cols-[1fr_320px] gap-10 items-start">
         <article ref={bodyRef}>
           <ActivityBeacon
@@ -187,8 +189,8 @@ export default function ArticleView() {
                 ₦1,500 covers a three-month term; ₦3,000 covers the full six-month season.
               </p>
               <div className="flex items-center gap-3 mt-4 flex-wrap">
-                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-                <a href="/articles" className="text-[13.5px] muted underline">Free shelf</a>
+                <Link href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+                <Link href="/articles" className="text-[13.5px] muted underline">Free shelf</Link>
               </div>
             </div>
           ) : (

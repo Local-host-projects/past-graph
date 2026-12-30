@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useFeatureFlags } from "@/lib/use-features";
 import {
@@ -176,14 +177,14 @@ export default function StudyAmbience() {
             )}
           </span>
         </div>
-        <a
+        <Link
           href="/music"
           className="amb-mix amb-music-link"
           aria-label="Open the Music Room"
           title="Open the Music Room"
         >
           ♪
-        </a>
+        </Link>
         <button
           type="button"
           className="amb-mix"
@@ -258,7 +259,7 @@ export default function StudyAmbience() {
           </div>
           <p className="amb-library-foot">
             Playback stays opt-in. {playing ? "This track replaces the current room when chosen." : "Choose a track, then press play."}{" "}
-            <a href="/music" className="underline">Open the full Music Room →</a>
+            <Link href="/music" className="underline">Open the full Music Room →</Link>
           </p>
         </section>
       )}

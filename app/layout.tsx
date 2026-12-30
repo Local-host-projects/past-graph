@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Link from "next/link";
 import Logo from "@/components/Logo";
 import SoundToggle from "@/components/SoundToggle";
 import StudyAmbience from "@/components/StudyAmbience";
@@ -68,24 +69,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ boxShadow: "3px 4px 0 rgba(32,26,17,0.25)" }}
             aria-label="Main"
           >
-            <a href="/" aria-label="Past Graph home" className="flex items-center gap-2 pr-3 shrink-0">
+            <Link href="/" aria-label="Past Graph home" className="flex items-center gap-2 pr-3 shrink-0">
               <Logo className="h-6 w-6" />
               <span className="text-[15px] font-semibold tracking-tight whitespace-nowrap" style={{ fontFamily: "var(--font-display)" }}>
                 Past Graph
               </span>
-            </a>
+            </Link>
             <FlaggedNavLinks />
             <span aria-hidden="true" className="hidden sm:block w-px h-5 mx-1 shrink-0" style={{ background: "rgba(245,240,228,0.25)" }} />
-            <a href="/search" className="pill-link hidden sm:inline-flex shrink-0">Search</a>
+            <Link href="/search" className="pill-link hidden sm:inline-flex shrink-0">Search</Link>
             <span className="hidden sm:inline-flex shrink-0"><SoundToggle /></span>
             <HeaderJoinFree />
-            <a
+            <Link
               href="/account"
               className="shrink-0 ml-1 rounded-full px-4 py-1.5 text-[13.5px] font-semibold"
               style={{ background: "var(--leaf)", color: "var(--ink)", border: "1.5px solid var(--line)" }}
             >
               Account
-            </a>
+            </Link>
           </nav>
         </div>
 
@@ -100,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <FlaggedFooterLinks />
               <FooterCreateAccount />
-              <a href="/account" className="link-muted">Account</a>
+              <Link href="/account" className="link-muted">Account</Link>
             </div>
           </div>
         </footer>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parseArticleBlocks, type ArticleBlock } from "@/lib/connections";
 import {
@@ -254,7 +256,7 @@ export default function ShareSetView({ token }: { token: string }) {
           <p className="share2-kicker">PAST GRAPH · STUDY SET</p>
           <h1 className="display">This link is not open.</h1>
           <p className="share2-sub">{error || "The study set may have been removed, or the link is incomplete."}</p>
-          <a href="/" className="btn btn-secondary !py-2.5 !px-4 !text-[14px] mt-5">Past Graph home →</a>
+          <Link href="/" className="btn btn-secondary !py-2.5 !px-4 !text-[14px] mt-5">Past Graph home →</Link>
         </header>
       </div>
     );
@@ -382,8 +384,8 @@ export default function ShareSetView({ token }: { token: string }) {
             three-month term, or ask the sender for a free-shelf source.
           </p>
           <div className="share2-actions">
-            <a href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-            <a href="/" className="text-[13px] muted underline">Keep browsing the free shelf</a>
+            <Link href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+            <Link href="/" className="text-[13px] muted underline">Keep browsing the free shelf</Link>
           </div>
         </section>
       ) : (

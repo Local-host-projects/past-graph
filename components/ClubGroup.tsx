@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type {
   ClubAttachment,
@@ -473,7 +475,7 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
       if (loadError) {
         return (
           <div className="cg-page">
-            <a href="/clubs" className="cg-back">← All topic groups</a>
+            <Link href="/clubs" className="cg-back">← All topic groups</Link>
             <div className="cg-empty" role="alert">
               <h1 className="cg-title">Could not open this group</h1>
               <p>{loadError}</p>
@@ -486,7 +488,7 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
       }
       return (
         <div className="cg-page">
-          <a href="/clubs" className="cg-back">← All topic groups</a>
+          <Link href="/clubs" className="cg-back">← All topic groups</Link>
           <p className="cg-loading" role="status">
             Opening the {group.topicName} group…
           </p>
@@ -840,17 +842,17 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
           the feed, race to solve them and draw on the shared whiteboard.
         </p>
       </div>
-      <a href="/login" className="cg-btn cg-btn-ink">
+      <Link href="/login" className="cg-btn cg-btn-ink">
         Sign in →
-      </a>
+      </Link>
     </div>
   );
 
   return (
     <div className="cg-page cg-roompage">
-      <a href="/clubs" className="cg-back">
+      <Link href="/clubs" className="cg-back">
         ← All topic groups
-      </a>
+      </Link>
 
       <header className="cg-grouphead">
         <div className="cg-grouphead-main">
@@ -868,7 +870,7 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
               <>Signed in as {room.me || "you"}.</>
             ) : (
               <>
-                Viewing signed out. <a href="/login">Sign in</a> to join the thread and race.
+                Viewing signed out. <Link href="/login">Sign in</Link> to join the thread and race.
               </>
             )}
           </p>
@@ -1019,9 +1021,9 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
                       Sign in to tag questions, submit answers and appear on the race board.
                     </p>
                   </div>
-                  <a href="/login" className="cg-btn cg-btn-ink cg-btn-sm">
+                  <Link href="/login" className="cg-btn cg-btn-ink cg-btn-sm">
                     Sign in →
-                  </a>
+                  </Link>
                 </div>
               ) : null}
 

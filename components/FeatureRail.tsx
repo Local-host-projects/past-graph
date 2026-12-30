@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import { FEATURE_DEFS, type FeatureVideo } from "@/lib/features";
 import { useFeatureVideos } from "@/lib/use-features";
@@ -165,12 +167,12 @@ export default function FeatureRail() {
                 fake a thumbnail.
               </p>
               <div className="flex flex-wrap gap-2 mt-4">
-                <a href="/practice" className="btn btn-primary !py-2 !px-4 !text-[13.5px]">
+                <Link href="/practice" className="btn btn-primary !py-2 !px-4 !text-[13.5px]">
                   Walk the product →
-                </a>
-                <a href="/videos" className="btn btn-secondary !py-2 !px-4 !text-[13.5px]">
+                </Link>
+                <Link href="/videos" className="btn btn-secondary !py-2 !px-4 !text-[13.5px]">
                   Watch the explainers
-                </a>
+                </Link>
               </div>
               <div className="feature-empty-slots" aria-hidden="true">
                 <span>02 · next feature</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useState } from "react";
 import type { CollabShareView } from "@/lib/collab";
 import { embedHref, fmtTime, parseArticleBlocks } from "@/lib/connections";
@@ -78,7 +80,7 @@ export default function CollabAsk({ token }: { token: string }) {
         <p className="mono text-[10.5px] tracking-[0.14em]" style={{ color: "var(--zest-deep)" }}>PAST GRAPH · SHARED QUESTIONS</p>
         <h1 className="display text-[28px] mt-2">This link is not open</h1>
         <p className="text-[14px] muted mt-2 leading-relaxed">{error || "The share may have been removed, or the link is incomplete."}</p>
-        <a href="/" className="btn btn-secondary !py-2.5 !px-4 !text-[14px] mt-5">Past Graph home →</a>
+        <Link href="/" className="btn btn-secondary !py-2.5 !px-4 !text-[14px] mt-5">Past Graph home →</Link>
       </div>
     );
   }
@@ -183,8 +185,8 @@ export default function CollabAsk({ token }: { token: string }) {
             ₦1,500 covers a three-month term, or ask the sender for a free-shelf moment.
           </p>
           <div className="flex items-center gap-3 mt-4 flex-wrap">
-            <a href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-            <a href="/" className="text-[13px] muted underline">Keep browsing the free shelf</a>
+            <Link href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+            <Link href="/" className="text-[13px] muted underline">Keep browsing the free shelf</Link>
           </div>
         </section>
       ) : (

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -138,6 +140,12 @@ export default function PracticeApp() {
   const unmarkConstructed = useCallback((id: string) => {
     delete constructedRef.current[id];
     setConstructed((m) => {
+      if (!m[id]) return m;
+      const next = { ...m };
+      delete next[id];
+      return next;
+    });
+    setPicks((m) => {
       if (!m[id]) return m;
       const next = { ...m };
       delete next[id];
@@ -704,7 +712,7 @@ export default function PracticeApp() {
         or ₦3,000 for the whole six-month UTME season. The five newest years stay free forever.
       </p>
       <div className="mt-5 flex gap-2 flex-wrap">
-        <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock from ₦1,500</a>
+        <Link href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock from ₦1,500</Link>
       </div>
     </div>
   );
@@ -1163,7 +1171,7 @@ export default function PracticeApp() {
                       a three-month term, Pathfinder included.
                     </p>
                     <div className="mt-5 flex gap-2 justify-center flex-wrap">
-                      <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>See Premium</a>
+                      <Link href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>See Premium</Link>
                       <button
                         className="btn btn-secondary"
                         onClick={() => { const n = Math.min(i + 1, session.length - 1); setIdx(n); scrollTo(n); }}

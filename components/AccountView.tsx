@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { BacklogWrapped } from "@/lib/backlog";
@@ -125,8 +127,8 @@ export default function AccountView() {
         <h1 className="display text-[36px]">Account</h1>
         <p className="muted text-[15px] mt-2">Sign in to keep your attempts and unlock the archive.</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <a href="/login" className="btn btn-primary">Sign in</a>
-          <a href="/signup" className="btn btn-secondary">Create account</a>
+          <Link href="/login" className="btn btn-primary">Sign in</Link>
+          <Link href="/signup" className="btn btn-secondary">Create account</Link>
         </div>
       </div>
     );
@@ -147,7 +149,7 @@ export default function AccountView() {
             {premium && until && <p className="text-[12.5px] muted mt-0.5">Active until {new Date(until).toLocaleDateString()}</p>}
             {admin && <p className="text-[12.5px] muted mt-0.5">Full archive access through the admin allowlist.</p>}
           </div>
-          {!premium && <a href="/pricing" className="btn btn-primary">Get Premium · from ₦1,500</a>}
+          {!premium && <Link href="/pricing" className="btn btn-primary">Get Premium · from ₦1,500</Link>}
         </div>
       </div>
 
@@ -180,12 +182,12 @@ export default function AccountView() {
                 : "Answer a question or spend a few minutes in a sim and the month will have something honest to wrap."}
             </p>
           </div>
-          <a
-            href={wrapped?.href ?? "/recap"}
+          <Link
+            href="/recap"
             className={premium ? "btn btn-primary !py-2 !px-4 !text-[13.5px]" : "btn btn-secondary !py-2 !px-4 !text-[13.5px]"}
           >
-            {premium ? "Open the full Wrapped →" : "See what’s inside →"}
-          </a>
+            {premium ? "Open this month’s recap →" : "See what’s inside →"}
+          </Link>
         </div>
 
         {wrapped ? (
@@ -209,7 +211,7 @@ export default function AccountView() {
         ) : (
           <div className="wrapped-empty">
             <span>The recap never invents an achievement. One real session is enough to start the ledger.</span>
-            <a href="/practice" className="btn btn-secondary !py-2 !px-4 !text-[13px]">Practise a question →</a>
+            <Link href="/practice" className="btn btn-secondary !py-2 !px-4 !text-[13px]">Practise a question →</Link>
           </div>
         )}
       </div>
@@ -221,7 +223,7 @@ export default function AccountView() {
           <p className="text-[12.5px] muted mt-1">
             Article and book circles with section prompts, checkpoints and margin notes.
           </p>
-          <a href="/clubs" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">Browse clubs →</a>
+          <Link href="/clubs" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">Browse clubs →</Link>
         </div>
         <div className="card p-6">
           <p className="text-[13px] muted">Six-month progress</p>
@@ -229,9 +231,9 @@ export default function AccountView() {
           <p className="text-[12.5px] muted mt-1">
             Overall accuracy and subject-level movement, with the JAMB window marked.
           </p>
-          <a href="/progress" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">
+          <Link href="/progress" className="btn btn-secondary !py-2 !px-4 !text-[13.5px] mt-3">
             Open progress →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -243,14 +245,14 @@ export default function AccountView() {
               <p className="text-[15.5px] font-semibold mt-0.5">Content and entitlements</p>
               <p className="text-[12.5px] muted mt-1">Grant premium, review the activity ledger and audit actions.</p>
             </div>
-            <a href="/admin" className="btn btn-primary !py-2 !px-4 !text-[13.5px]">Open admin →</a>
+            <Link href="/admin" className="btn btn-primary !py-2 !px-4 !text-[13.5px]">Open admin →</Link>
           </div>
         </div>
       )}
 
       <div className="mt-6 flex gap-3">
         <button className="btn btn-secondary" onClick={signOut}>Sign out</button>
-        <a href="/practice" className="btn btn-link">Back to practice</a>
+        <Link href="/practice" className="btn btn-link">Back to practice</Link>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LITERATURE_TEXTS } from "@/lib/literature";
 import "./literature.css";
@@ -46,7 +47,7 @@ export default function LiteratureShelfPage() {
         <div className="lit-home-top-inner">
           <span className="lit-brand">PAST GRAPH · LITERATURE</span>
           <nav aria-label="Elsewhere">
-            <a href="/clubs">← Clubs</a> <a href="/feed">Main feed</a> <a href="/practice">Practice</a>
+            <Link href="/clubs">← Clubs</Link> <Link href="/feed">Main feed</Link> <Link href="/practice">Practice</Link>
           </nav>
         </div>
       </header>

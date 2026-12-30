@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -20,7 +21,7 @@ export default async function AdminPage() {
   if (!isAdminIdentity(user)) {
     return (
       <div className="admin-page">
-        <a href="/account" className="link-muted text-[13px]">← Account</a>
+        <Link href="/account" className="link-muted text-[13px]">← Account</Link>
         <div className="admin-card mt-5">
           <p className="admin-kicker">ADMIN ACCESS</p>
           <h1 className="display text-[32px] mt-1">This account is not on the allowlist</h1>
@@ -39,8 +40,8 @@ export default async function AdminPage() {
             access without a premium payment or a database migration.
           </p>
           <div className="flex gap-2 mt-5 flex-wrap">
-            <a href="/account" className="btn btn-secondary !py-2.5 !px-5 !text-[13.5px]">Back to account</a>
-            <a href="/" className="btn btn-link">Home</a>
+            <Link href="/account" className="btn btn-secondary !py-2.5 !px-5 !text-[13.5px]">Back to account</Link>
+            <Link href="/" className="btn btn-link">Home</Link>
           </div>
         </div>
       </div>

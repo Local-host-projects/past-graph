@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useFeatureFlags } from "@/lib/use-features";
 import {
   ambienceCategories,
@@ -117,7 +118,7 @@ export default function MusicRoom() {
               The rest of the graph is still open. A quiet room is a setting, not a subject.
             </p>
           </div>
-          <a href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Back to practice →</a>
+          <Link href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Back to practice →</Link>
         </section>
       </div>
     );

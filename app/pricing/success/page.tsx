@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -116,8 +118,8 @@ export default function PricingSuccess() {
       </h1>
       <p className="muted text-[15px] mt-3 leading-relaxed">{detail}</p>
       <div className="mt-8 flex gap-2 justify-center">
-        <a className="btn btn-primary" href="/practice">Enter the archive</a>
-        <a className="btn btn-secondary" href="/pricing">Back to pricing</a>
+        <Link className="btn btn-primary" href="/practice">Enter the archive</Link>
+        <Link className="btn btn-secondary" href="/pricing">Back to pricing</Link>
       </div>
       {(state === "pending" || state === "error") && (
         <button className="link-muted text-[13px] mt-6" onClick={() => setTick((n) => n + 1)}>

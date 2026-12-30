@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "@/components/Logo";
 import MathText from "@/components/MathText";
 import FeatureRail from "@/components/FeatureRail";
@@ -27,8 +28,8 @@ export default function Home() {
               to the exact topic you&apos;re touching. Like the exam itself — full screen, one thing at a time.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="/practice" className="btn btn-primary text-[16px] px-7 py-3.5">Start practising free</a>
-              <a href="/videos" className="btn btn-secondary text-[16px] px-6 py-3.5">Watch a timestamped explainer</a>
+              <Link href="/practice" className="btn btn-primary text-[16px] px-7 py-3.5">Start practising free</Link>
+              <Link href="/videos" className="btn btn-secondary text-[16px] px-6 py-3.5">Watch a timestamped explainer</Link>
             </div>
           </div>
 
@@ -104,7 +105,7 @@ export default function Home() {
       {/* Two doors in */}
       <section style={{ background: "var(--paper-2)", borderTop: "1.5px solid var(--line)", borderBottom: "1.5px solid var(--line)" }}>
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-2 gap-5">
-          <a href="/practice" className="card p-7 hover:-translate-y-0.5 transition-transform">
+          <Link href="/practice" className="card p-7 hover:-translate-y-0.5 transition-transform">
             <span className="chip chip-soft">Start with a question</span>
             <h2 className="display text-[27px] mt-4">Practise, then wander.</h2>
             <p className="muted text-[15px] mt-2.5 leading-relaxed">
@@ -112,8 +113,8 @@ export default function Home() {
               One button returns you to the exact question you left.
             </p>
             <p className="mt-5 font-semibold text-[15px]">Open the stream</p>
-          </a>
-          <a href="/videos" className="card p-7 hover:-translate-y-0.5 transition-transform">
+          </Link>
+          <Link href="/videos" className="card p-7 hover:-translate-y-0.5 transition-transform">
             <span className="chip chip-soft">Start with a video</span>
             <h2 className="display text-[27px] mt-4">Surf, don&apos;t scroll.</h2>
             <p className="muted text-[15px] mt-2.5 leading-relaxed">
@@ -121,7 +122,7 @@ export default function Home() {
               beside the running video — 60/40 on a wide screen, stacked upright on a phone.
             </p>
             <p className="mt-5 font-semibold text-[15px]">Browse the index</p>
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -135,8 +136,8 @@ export default function Home() {
               the world reacting to your last move. You tap the next meaningful step with your own
               intuition ahead of it.
             </p>
-            <a href="/practice?mode=wander&constructive=1" className="btn btn-secondary mt-6">Try a constructive question</a>
-            <a href="/feed" className="btn btn-link mt-6">Walk the graph feed →</a>
+            <Link href="/practice?mode=wander&constructive=1" className="btn btn-secondary mt-6">Try a constructive question</Link>
+            <Link href="/feed" className="btn btn-link mt-6">Walk the graph feed →</Link>
           </div>
           <div className="slip p-5 sm:p-6 pl-8">
             <div className="flex items-center gap-2 mono text-[11px]" style={{ color: "var(--muted)" }}>
@@ -156,22 +157,22 @@ export default function Home() {
       {/* Pathfinder + Sims */}
       <section style={{ background: "var(--paper-2)", borderTop: "1.5px solid var(--line)" }}>
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-2 gap-5">
-          <a href="/pathfinder" className="card p-7 hover:-translate-y-0.5 transition-transform">
+          <Link href="/pathfinder" className="card p-7 hover:-translate-y-0.5 transition-transform">
             <span className="chip chip-leaf">Pathfinder</span>
             <h2 className="display text-[27px] mt-4">Know your combination before it costs you a year.</h2>
             <p className="muted text-[15px] mt-2.5 leading-relaxed">
               Search a career or course and Pathfinder returns the UTME subject trio, the O&apos;level
               caveat and the traps — grounded in the brochure, not vibes.
             </p>
-          </a>
-          <a href="/sims" className="card p-7 hover:-translate-y-0.5 transition-transform">
+          </Link>
+          <Link href="/sims" className="card p-7 hover:-translate-y-0.5 transition-transform">
             <span className="chip chip-leaf">Sims lab</span>
             <h2 className="display text-[27px] mt-4">Play the physics instead of watching it.</h2>
             <p className="muted text-[15px] mt-2.5 leading-relaxed">
               Projectile motion, waves, Ohm&apos;s law — live canvases that re-plot the instant a slider
               moves. They open beside questions and videos.
             </p>
-          </a>
+          </Link>
         </div>
       </section>
     </div>

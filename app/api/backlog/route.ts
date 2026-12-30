@@ -448,7 +448,9 @@ export async function GET(req: NextRequest) {
           priorCompletedAccuracy != null && completed.questions >= 3
             ? completedAccuracy - priorCompletedAccuracy
             : null,
-        href: `/recap?month=${completed.month}`,
+        /* The account CTA opens the current month's recap; the card itself
+           still reports the completed ledger it describes. */
+        href: "/recap",
       }
     : null;
 

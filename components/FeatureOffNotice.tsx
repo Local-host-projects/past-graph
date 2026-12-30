@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { usePathname } from "next/navigation";
 import { routeEnabled } from "@/lib/features";
 import { useFeatureFlags } from "@/lib/use-features";
@@ -18,7 +20,7 @@ export default function FeatureOffNotice() {
       <span>
         This area is switched off by the owner. Your notes, answers and links are still saved.
       </span>
-      <a href="/practice">Back to practice →</a>
+      <Link href="/practice">Back to practice →</Link>
     </div>
   );
 }

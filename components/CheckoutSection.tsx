@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /**
  * Premium checkout — dedicated bank-transfer account per payment.
  *
@@ -409,8 +411,8 @@ export default function CheckoutSection() {
             article, sim and club is unlocked.
           </p>
           <div className="flex flex-wrap gap-2 mt-3">
-            <a className="btn btn-primary" href="/practice">Start practising</a>
-            <a className="btn btn-secondary" href="/account">Go to account</a>
+            <Link className="btn btn-primary" href="/practice">Start practising</Link>
+            <Link className="btn btn-secondary" href="/account">Go to account</Link>
           </div>
         </div>
       )}
@@ -446,7 +448,7 @@ export default function CheckoutSection() {
 
       {!signedIn && signedIn !== null && phase !== "paid" && (
         <p className="text-[12px] muted mt-2">
-          You&apos;ll be asked to <a className="link-muted" href="/login">sign in</a> — premium attaches to your account, not your device.
+          You&apos;ll be asked to <Link className="link-muted" href="/login">sign in</Link> — premium attaches to your account, not your device.
         </p>
       )}
 

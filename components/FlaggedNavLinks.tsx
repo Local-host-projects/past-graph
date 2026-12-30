@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useFeatureFlags } from "@/lib/use-features";
 
 const NAV_LINKS = [
@@ -25,19 +26,19 @@ export default function FlaggedNavLinks() {
   return (
     <>
       {music && (
-        <a
+        <Link
           href={music.href}
           className="pill-link sm:hidden shrink-0"
           aria-label="Open the Music Room"
           title="Music Room"
         >
           ♪
-        </a>
+        </Link>
       )}
       {visible.map((link) => (
-        <a key={link.href} href={link.href} className="pill-link hidden sm:inline-flex">
+        <Link key={link.href} href={link.href} className="pill-link hidden sm:inline-flex">
           {link.label}
-        </a>
+        </Link>
       ))}
     </>
   );

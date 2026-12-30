@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   useEffect,
   useMemo,
@@ -899,7 +901,7 @@ export default function ClubChat({
           {room.loaded && !room.error && !room.socialUnavailable && !room.signedIn ? (
             <div className="cw-notice cw-notice-soft" role="status">
               <span>
-                Viewing as a guest — <a href="/login">sign in</a> to send messages, voice notes and tag questions.
+                Viewing as a guest — <Link href="/login">sign in</Link> to send messages, voice notes and tag questions.
               </span>
             </div>
           ) : null}

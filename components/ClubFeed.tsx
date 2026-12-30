@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { sfx, sfxInit } from "@/lib/sfx";
 import type { Question } from "@/lib/types";
@@ -422,9 +424,9 @@ export default function ClubFeed({
             <button type="button" className="btn btn-secondary" onClick={onOpenChat}>
               Open club chat →
             </button>
-            <a className="btn btn-secondary" href="/clubs">
+            <Link className="btn btn-secondary" href="/clubs">
               ← All clubs
-            </a>
+            </Link>
           </div>
         </div>
       </div>

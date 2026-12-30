@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /**
  * The sims lab frame. Each kind is a directly-interactive Three.js board:
  * you grab the model, not a play button. Three is dynamic-imported inside
@@ -57,9 +59,9 @@ export default function SimView({ sim, locked, topicSlug }: { sim: Pick<Sim, "sl
           <p className="muted text-[13px] mt-1.5 max-w-[42ch] mx-auto">
             This model lives on the premium shelf — ₦1,500 covers a three-month term, ₦3,000 the full season.
           </p>
-          <a href="/pricing" className="btn btn-primary !py-1.5 !px-4 !text-[13px] mt-3 inline-block">
+          <Link href="/pricing" className="btn btn-primary !py-1.5 !px-4 !text-[13px] mt-3 inline-block">
             See Premium
-          </a>
+          </Link>
         </div>
       ) : (
         <>

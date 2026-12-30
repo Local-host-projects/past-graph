@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuthState } from "@/components/AuthProvider";
 import { useFeatureFlags } from "@/lib/use-features";
@@ -64,10 +65,10 @@ export default function MobileNav() {
     <>
       <nav className="mobile-tabs sm:hidden" aria-label="Primary">
         {visibleTabs.map((t) => (
-          <a key={t.href} href={t.href} className="mobile-tab" data-on={active(t.href) ? "1" : "0"} aria-current={active(t.href) ? "page" : undefined}>
+          <Link key={t.href} href={t.href} className="mobile-tab" data-on={active(t.href) ? "1" : "0"} aria-current={active(t.href) ? "page" : undefined} onClick={() => setMore(false)}>
             <span className="mobile-tab-icon" aria-hidden="true">{t.icon}</span>
             <span>{t.label}</span>
-          </a>
+          </Link>
         ))}
         <button type="button" className="mobile-tab" data-on={more ? "1" : "0"} aria-expanded={more} onClick={() => setMore((v) => !v)}>
           <span className="mobile-tab-icon" aria-hidden="true">⋯</span>
@@ -85,10 +86,10 @@ export default function MobileNav() {
             </div>
             <div className="mobile-more-list">
               {visibleMoreLinks.map((l) => (
-                <a key={l.href} href={l.href} className="mobile-more-link">
+                <Link key={l.href} href={l.href} className="mobile-more-link" onClick={() => setMore(false)}>
                   <span className="font-semibold text-[15px]">{l.label}</span>
                   <span className="block text-[12px] muted mt-0.5">{l.note}</span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

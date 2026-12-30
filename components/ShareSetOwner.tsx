@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useState } from "react";
 import { fmtShareTime, type CollabV2ShareView } from "@/lib/collab-v2";
 import MathText from "./MathText";
@@ -126,8 +128,8 @@ export default function ShareSetOwner({ token }: { token: string }) {
           <h1 className="display">This answer sheet is not open.</h1>
           <p className="share2-sub">{error}</p>
           <div className="share2-actions mt-5">
-            <a href="/shares" className="btn btn-secondary !py-2.5 !px-4 !text-[14px]">Back to your study sets</a>
-            <a href="/login?next=/shares" className="text-[13px] muted underline">Sign in with the owner account</a>
+            <Link href="/shares" className="btn btn-secondary !py-2.5 !px-4 !text-[14px]">Back to your study sets</Link>
+            <Link href="/login?next=/shares" className="text-[13px] muted underline">Sign in with the owner account</Link>
           </div>
         </header>
       </div>
@@ -182,7 +184,7 @@ export default function ShareSetOwner({ token }: { token: string }) {
         >
           {busy ? "Updating…" : share.status === "closed" ? "Reopen answers" : "Close answers"}
         </button>
-        <a href="/shares" className="watch-tool">All study sets</a>
+        <Link href="/shares" className="watch-tool">All study sets</Link>
       </div>
 
       {error && <p className="share2-error" role="alert">{error}</p>}
@@ -308,7 +310,7 @@ export default function ShareSetOwner({ token }: { token: string }) {
           Answers are stored against this link. Closing it stops new submissions but keeps every answer already
           on record.
         </p>
-        <a href="/shares/new" className="watch-tool">＋ Build another study set</a>
+        <Link href="/shares/new" className="watch-tool">＋ Build another study set</Link>
       </footer>
     </div>
   );

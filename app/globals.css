@@ -9054,3 +9054,77 @@ button.chip, a.chip { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .reaction-frame .stage3d-canvas { transition: none; }
 }
+
+/* ---------- Annotation blanks: pointer drag + figure diagrams -------- */
+.blank-token { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.blank-token:active { cursor: grabbing; }
+.blank-token.is-dragging { opacity: 0.4; }
+.blank-slot.drag-over, .blank-hotspot .blank-slot.drag-over {
+  border-color: var(--zest);
+  background: #fff3e6;
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.22);
+  transform: scale(1.04);
+}
+.blank-ghost {
+  position: fixed;
+  z-index: 200;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  pointer-events: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--zest);
+  background: #fff8ec;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 3px 5px 0 rgba(32, 26, 17, 0.22);
+  white-space: nowrap;
+}
+.blank-figure {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: #f7efdf;
+  overflow: hidden;
+}
+.blank-figure-svg { display: block; width: 100%; height: auto; }
+.blank-figure-hotspots { position: absolute; inset: 0; }
+.blank-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.blank-hotspot .blank-slot {
+  min-width: 64px;
+  min-height: 34px;
+  padding: 4px 9px;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 1px 2px 0 rgba(32, 26, 17, 0.16);
+  white-space: nowrap;
+}
+.blank-hotspot .blank-slot.filled { background: #fff; }
+.blank-hotspot .blank-slot-static { min-width: 54px; }
+.blank-figure-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.blank-figure-key-item {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-2);
+}
+.blank-figure-key-item[data-ok="1"] { border-color: #1b7f3b; background: #e9f7ee; color: #14602c; }
+.blank-figure-key-item[data-ok="0"] { border-color: #c62828; background: #fdecea; color: #9c1c1c; }
+@media (max-width: 639px) {
+  .blank-hotspot .blank-slot { min-width: 54px; min-height: 32px; font-size: 11.5px; padding: 3px 7px; }
+}

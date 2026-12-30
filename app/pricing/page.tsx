@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import CheckoutSection from "@/components/CheckoutSection";
 import { PLANS, money } from "@/lib/plans";
@@ -42,7 +43,7 @@ export default function Pricing() {
               <li>Starter articles, every open sim, and Pathfinder combinations</li>
               <li>The Projectile Reading Room, plus highlights and margin notes on every reading surface</li>
             </ul>
-            <a href="/practice" className="btn btn-secondary w-full mt-6">Start free</a>
+            <Link href="/practice" className="btn btn-secondary w-full mt-6">Start free</Link>
           </div>
 
           <div className="card-flat p-5 text-[13.5px] muted leading-relaxed">

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { CollabQuestion, CollabTarget } from "@/lib/collab";
@@ -296,7 +298,7 @@ export default function CollabComposer({
                 <p className="collab-error" role="alert">
                   {error}
                   {/sign in/i.test(error) && (
-                    <> <a href="/login" className="underline font-semibold">Sign in →</a></>
+                    <> <Link href="/login" className="underline font-semibold">Sign in →</Link></>
                   )}
                 </p>
               )}

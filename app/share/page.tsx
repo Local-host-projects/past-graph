@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import ExternalShareComposer from "@/components/ExternalShareComposer";
 
@@ -17,9 +18,9 @@ export default function SharePage() {
             A study set carries up to twelve article passages or video timestamps, each with its own questions.
           </p>
         </div>
-        <a href="/shares/new" className="btn btn-secondary !py-2 !px-4 !text-[13px]">
+        <Link href="/shares/new" className="btn btn-secondary !py-2 !px-4 !text-[13px]">
           Build a study set →
-        </a>
+        </Link>
       </div>
       <ExternalShareComposer />
     </>

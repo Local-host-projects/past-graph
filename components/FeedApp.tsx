@@ -6,6 +6,7 @@ import type { Question, Step } from "@/lib/types";
 import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
 import type { PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
+import Link from "next/link";
 import ContentPreview from "./ContentPreview";
 import FeedTagClub from "./FeedTagClub";
 import VideoDeck, { type DeckClip, type DeckVideo } from "./VideoDeck";
@@ -219,15 +220,25 @@ export default function FeedApp() {
     constructedRef.current[id] = true;
     setConstructed((m) => ({ ...m, [id]: true }));
   }, []);
-  const onExtraComplete = useCallback((score: number, log: string) => {
-    const line = log.split(/\r?\n/)[0] ?? `score ${score}/100`;
-    setToast(`Logged · ${line} (${score}/100)`);
-    window.setTimeout(() => setToast(null), 3200);
+  /* Interactive extras log silently in the background. No "Logged" toast:
+     the outcome already lives on the card; a short graffiti splash marks it. */
+  const [graffiti, setGraffiti] = useState<string | null>(null);
+  const onExtraComplete = useCallback((score: number, _log: string) => {
+    void score;
+    setGraffiti(score >= 80 ? "NAILED IT" : score >= 50 ? "LOGGED" : "KEEP GOING");
+    window.setTimeout(() => setGraffiti(null), 1800);
   }, []);
-  /* replay re-hides the answer options until the picture is rebuilt */
+  /* replay re-hides the answer options and clears the earned pick so the
+     learner can loop unsolved -> solved again without reloading */
   const unmarkConstructed = useCallback((id: string) => {
     delete constructedRef.current[id];
     setConstructed((m) => {
+      if (!m[id]) return m;
+      const next = { ...m };
+      delete next[id];
+      return next;
+    });
+    setAnswers((m) => {
       if (!m[id]) return m;
       const next = { ...m };
       delete next[id];
@@ -448,12 +459,12 @@ export default function FeedApp() {
               </p>
               {!signedIn && (
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                  <a href="/signup" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
+                  <Link href="/signup" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
                     Create a free account
-                  </a>
-                  <a href="/login" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
+                  </Link>
+                  <Link href="/login" className="feed-pill feed-pill-soft" style={{ display: "inline-flex" }}>
                     Sign in
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>
@@ -508,7 +519,7 @@ export default function FeedApp() {
                     The 2000–2020 archive sleeps here. Six months of the whole graph is one payment.
                   </p>
                   <div className="mt-4 flex gap-2 flex-wrap">
-                    <a href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦1,500 / 3 mo</a>
+                    <Link href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock — ₦1,500 / 3 mo</Link>
                   </div>
                 </div>
               </div>
@@ -670,9 +681,9 @@ export default function FeedApp() {
 
   const chrome = (
     <div className="reel-chip-top">
-      <a href="/" className="btn glass-ink !py-2 !px-4 !text-[13px]" style={{ border: "1.5px solid var(--card-bg)" }}>
+      <Link href="/" className="btn glass-ink !py-2 !px-4 !text-[13px]" style={{ border: "1.5px solid var(--card-bg)" }}>
         ✕ Exit
-      </a>
+      </Link>
       <span className="mono chip chip-soft" style={{ cursor: "default" }}>
         GRAPH FEED · {sections.length ? `${Math.min(idx + 1, sections.length)} / ${sections.length}` : "–"}
       </span>
@@ -720,7 +731,7 @@ export default function FeedApp() {
             <div className="text-center">
               <p className="display text-[24px]">Nothing to walk right now</p>
               <p className="mt-2 text-[14px]" style={{ color: "rgba(245,240,228,0.7)" }}>
-                The seed data may still be asleep — <a href="/practice" className="underline">practice</a> still works.
+                The seed data may still be asleep — <Link href="/practice" className="underline">practice</Link> still works.
               </p>
             </div>
           </div>
@@ -728,6 +739,11 @@ export default function FeedApp() {
       </div>
 
       {toast && toastChip()}
+      {graffiti && (
+        <div className="feed-graffiti" aria-hidden="true">
+          <span>{graffiti}</span>
+        </div>
+      )}
       <ContentPreview
         target={preview}
         onClose={() => setPreview(null)}

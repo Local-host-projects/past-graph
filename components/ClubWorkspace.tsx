@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ClubChat, { type PendingAttachment } from "./ClubChat";
 import ClubFeed, { type ClubFeedFocus } from "./ClubFeed";
@@ -315,9 +317,9 @@ export default function ClubWorkspace({
       data-qcount={questions.length}
     >
       <header className="cw-top">
-        <a href="/clubs" className="cw-back" aria-label="Back to all clubs">
+        <Link href="/clubs" className="cw-back" aria-label="Back to all clubs">
           ← <span>Clubs</span>
-        </a>
+        </Link>
         <div className="cw-id">
           <span className="cw-avatar" aria-hidden="true">
             {initialsOf(goal.title)}

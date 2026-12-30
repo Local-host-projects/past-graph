@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useAuthState } from "@/components/AuthProvider";
@@ -218,9 +220,9 @@ export default function ExternalShareComposer() {
             <a className="watch-tool" href={created.url} target="_blank" rel="noreferrer">
               <span aria-hidden>◉</span> Open as recipient
             </a>
-            <a className="watch-tool" href="/account">
+            <Link className="watch-tool" href="/account">
               <span aria-hidden>▤</span> Your shares
-            </a>
+            </Link>
           </div>
 
           <p className="share-foot">
@@ -273,12 +275,12 @@ export default function ExternalShareComposer() {
             stays account-free.
           </p>
           <div className="share-signin-actions">
-            <a href="/login?next=/share" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">
+            <Link href="/login?next=/share" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">
               Sign in
-            </a>
-            <a href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">
+            </Link>
+            <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">
               Create an account
-            </a>
+            </Link>
           </div>
           {email && <p className="share-foot">Signed in as {email}.</p>}
         </section>

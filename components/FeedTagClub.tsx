@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SUBJECT_NAMES, type ClubGroup } from "@/lib/clubs";
@@ -289,7 +291,7 @@ export default function FeedTagClub({
                   {error ? (
                     <p className={styles.err} role="alert">
                       {error}{" "}
-                      {needAuth ? <a href="/login">Sign in →</a> : null}
+                      {needAuth ? <Link href="/login">Sign in →</Link> : null}
                     </p>
                   ) : null}
                 </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /**
  * Beat my path — a challenge encoded entirely in the URL, zero DB.
  * /beat?q=<questionId>&w=<sender's wrong picks> — the friend plays the same
@@ -115,7 +117,7 @@ export default function BeatApp() {
           <p className="muted text-[14px] mt-1.5 leading-relaxed">
             Ask your friend to send it again — the question and their score ride inside the WhatsApp link itself.
           </p>
-          <a className="btn btn-secondary mt-5" href="/practice">Go practise instead</a>
+          <Link className="btn btn-secondary mt-5" href="/practice">Go practise instead</Link>
         </div>
       )}
 
@@ -127,7 +129,7 @@ export default function BeatApp() {
             Your friend trained on a premium question (2000–2020). ₦1,500 opens a three-month
             term, or ₦3,000 the full six-month season — then you can answer the challenge.
           </p>
-          <a className="btn btn-zest mt-5" href="/pricing">Unlock from ₦1,500</a>
+          <Link className="btn btn-zest mt-5" href="/pricing">Unlock from ₦1,500</Link>
         </div>
       )}
 

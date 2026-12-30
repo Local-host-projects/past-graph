@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClubBoardStroke } from "@/lib/clubs";
 
@@ -310,9 +312,9 @@ export default function ClubWhiteboard({
               <strong>The board is read-only while signed out.</strong> Sign in to add a sketch to{" "}
               {strokes.length ? "the board." : "the empty board."}
             </p>
-            <a href="/login" className="cg-btn cg-btn-ink">
+            <Link href="/login" className="cg-btn cg-btn-ink">
               Sign in to draw →
-            </a>
+            </Link>
           </div>
         ) : null}
       </div>

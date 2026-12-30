@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import { useAuthState } from "@/components/AuthProvider";
 import { type CollabV2Share } from "@/lib/collab-v2";
@@ -75,8 +77,8 @@ export default function ShareSetInbox() {
           <p className="share2-kicker">ONE STEP BEFORE THE INBOX</p>
           <h2 className="display text-[24px] mt-1">Sign in to see your answers.</h2>
           <div className="share2-actions mt-4">
-            <a href="/login?next=/shares" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</a>
-            <a href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create an account</a>
+            <Link href="/login?next=/shares" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
+            <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create an account</Link>
           </div>
         </section>
       </div>
@@ -93,7 +95,7 @@ export default function ShareSetInbox() {
           again. Single-moment shares stay in the older inbox on the piece itself.
         </p>
         <div className="share2-actions mt-4">
-          <a href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build a study set →</a>
+          <Link href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build a study set →</Link>
           <button type="button" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]" onClick={() => setReload((n) => n + 1)}>
             Refresh
           </button>
@@ -113,9 +115,9 @@ export default function ShareSetInbox() {
             come back here.
           </p>
           <div className="share2-actions mt-4">
-            <a href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build the first set</a>
-            <a href="/articles" className="text-[13px] muted underline">Browse articles</a>
-            <a href="/videos" className="text-[13px] muted underline">Browse videos</a>
+            <Link href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build the first set</Link>
+            <Link href="/articles" className="text-[13px] muted underline">Browse articles</Link>
+            <Link href="/videos" className="text-[13px] muted underline">Browse videos</Link>
           </div>
         </section>
       ) : (

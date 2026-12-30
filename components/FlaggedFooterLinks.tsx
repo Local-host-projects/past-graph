@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useFeatureFlags } from "@/lib/use-features";
 
 const LINKS = [
@@ -17,9 +18,9 @@ export default function FlaggedFooterLinks() {
   return (
     <>
       {LINKS.filter((link) => !flags || flags[link.flag] !== false).map((link) => (
-        <a key={link.href} href={link.href} className="link-muted">
+        <Link key={link.href} href={link.href} className="link-muted">
           {link.label}
-        </a>
+        </Link>
       ))}
     </>
   );

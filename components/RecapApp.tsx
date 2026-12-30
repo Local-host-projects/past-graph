@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { monthLabel, pct, type BacklogRecap } from "@/lib/backlog";
 
@@ -153,11 +155,9 @@ export default function RecapApp() {
 
   useEffect(() => {
     const asked = new URLSearchParams(window.location.search).get("month");
-    const first = isMonth(asked)
-      ? asked
-      : new Date().getUTCDate() <= 7
-        ? shiftMonth(-1)
-        : shiftMonth(0);
+    /* Default to the current month — even in the first days of a month.
+       The completed month is one explicit "Last month" click away. */
+    const first = isMonth(asked) ? asked : shiftMonth(0);
     setViewMonth(first);
     void load(first);
   }, [load]);
@@ -207,8 +207,8 @@ export default function RecapApp() {
           The recap is built from real attempts, steps, sims, videos and reading time. Sign in to see yours.
         </p>
         <div className="flex gap-2 mt-5 flex-wrap">
-          <a href="/login" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</a>
-          <a href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create account</a>
+          <Link href="/login" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
+          <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create account</Link>
         </div>
       </div>
     );
@@ -234,8 +234,8 @@ export default function RecapApp() {
           <span>Completed-month Wrapped + AI review</span>
         </div>
         <div className="flex gap-2 mt-6 flex-wrap">
-          <a href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-          <a href="/account" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Back to account</a>
+          <Link href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+          <Link href="/account" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Back to account</Link>
         </div>
       </div>
     );
@@ -303,8 +303,8 @@ export default function RecapApp() {
             spend a few minutes in a sim, and this page will have something honest to show.
           </p>
           <div className="flex gap-2 mt-4 flex-wrap">
-            <a href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Practice a question</a>
-            <a href="/sims" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open a sim</a>
+            <Link href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Practice a question</Link>
+            <Link href="/sims" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open a sim</Link>
           </div>
         </section>
       ) : (

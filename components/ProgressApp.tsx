@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /**
  * Post-JAMB / six-month performance graph (REQ-022).
  *
@@ -140,7 +142,7 @@ export default function ProgressApp() {
         <p className="mono text-[10.5px] tracking-[0.15em]" style={{ color: "var(--zest-deep)" }}>PAST GRAPH · PROGRESS</p>
         <h1 className="display text-[32px] mt-2">The graph could not open</h1>
         <p className="text-[14.5px] muted mt-2">{error}</p>
-        <a href="/account" className="btn btn-secondary mt-5">Back to account</a>
+        <Link href="/account" className="btn btn-secondary mt-5">Back to account</Link>
       </div>
     );
   }
@@ -155,8 +157,8 @@ export default function ProgressApp() {
           trajectory after the exam season.
         </p>
         <div className="flex gap-2 mt-5 flex-wrap">
-          <a href="/login" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</a>
-          <a href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create account</a>
+          <Link href="/login" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
+          <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create account</Link>
         </div>
       </div>
     );
@@ -178,8 +180,8 @@ export default function ProgressApp() {
           <span>Gaps left as gaps when a month has no graded work</span>
         </div>
         <div className="flex gap-2 mt-6 flex-wrap">
-          <a href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-          <a href="/recap" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open the monthly recap</a>
+          <Link href="/pricing" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+          <Link href="/recap" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open the monthly recap</Link>
         </div>
       </div>
     );
@@ -243,8 +245,8 @@ export default function ProgressApp() {
             on your behalf, and a quiet month stays quiet.
           </p>
           <div className="flex gap-2 mt-4 flex-wrap">
-            <a href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Practice a question</a>
-            <a href="/recap" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open the monthly recap</a>
+            <Link href="/practice" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Practice a question</Link>
+            <Link href="/recap" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Open the monthly recap</Link>
           </div>
         </section>
       ) : (

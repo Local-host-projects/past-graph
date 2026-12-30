@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -550,7 +552,7 @@ export default function VideoStage() {
       <div className="max-w-3xl mx-auto py-24 px-6">
         <p className="display text-[24px]">Video not found</p>
         <p className="muted text-[14px] mt-1">
-          Seed the database first, then refresh. <a className="link-muted underline" href="/videos">Back to videos</a>
+          Seed the database first, then refresh. <Link className="link-muted underline" href="/videos">Back to videos</Link>
         </p>
       </div>
     );
@@ -569,7 +571,7 @@ export default function VideoStage() {
       data-wide={wide ? "1" : "0"}
     >
       <header className="watch-page-head">
-        <a href="/videos" className="text-[13px] muted hover:underline">← All videos</a>
+        <Link href="/videos" className="text-[13px] muted hover:underline">← All videos</Link>
         <h1 className="display text-[30px] sm:text-[42px] mt-2">{video.title}</h1>
         <p className="muted text-[14px] mt-1">{video.channel} — timestamped for Past Graph</p>
       </header>
@@ -627,8 +629,8 @@ export default function VideoStage() {
                 ₦3,000 covers the full six-month season.
               </p>
               <div className="flex items-center gap-3 mt-4 flex-wrap">
-                <a href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</a>
-                <a href="/videos" className="text-[13.5px] muted underline">Browse the free shelf instead</a>
+                <Link href="/pricing" className="btn btn-primary !py-2 !px-5 !text-[14px]">Get Premium · from ₦1,500</Link>
+                <Link href="/videos" className="text-[13.5px] muted underline">Browse the free shelf instead</Link>
               </div>
             </div>
           ) : (
@@ -973,9 +975,9 @@ export default function VideoStage() {
                     <span>{firstSim.title}</span>
                     <span aria-hidden>→</span>
                   </button>
-                  <a href="/sims" className="companion-links">
+                  <Link href="/sims" className="companion-links">
                     <span>Open the whole sims lab →</span>
-                  </a>
+                  </Link>
                 </div>
               )}
 

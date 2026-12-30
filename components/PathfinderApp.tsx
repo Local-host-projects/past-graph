@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { ComboRow } from "@/lib/types";
@@ -115,7 +117,7 @@ export default function PathfinderApp() {
                   >
                     {savedCombo === r.id ? "Mock combo set ✓" : "Use this combo in Mock"}
                   </button>
-                  <a href="/practice?mode=mock" className="text-[12.5px] muted hover:underline">open Year mock →</a>
+                  <Link href="/practice?mode=mock" className="text-[12.5px] muted hover:underline">open Year mock →</Link>
                 </div>
                 <p className="text-[12.5px] muted mt-1.5">
                   Mock opens with <strong className="text-[var(--ink)]">{mockNames.join(" + ") || "no mapped subject"}</strong>

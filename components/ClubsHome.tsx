@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import TopicRooms from "./TopicRooms";
@@ -123,10 +125,10 @@ export default function ClubsHome({
         <div className="clubs-hero-top">
           <span className="clubs-hero-brand">PAST GRAPH · CLUBS</span>
           <nav className="clubs-hero-links" aria-label="Elsewhere">
-            <a href="/feed">Main feed</a>
-            <a href="/practice">Practice</a>
-            <a href="/literature">Literature notes</a>
-            <a href="/">Home</a>
+            <Link href="/feed">Main feed</Link>
+            <Link href="/practice">Practice</Link>
+            <Link href="/literature">Literature notes</Link>
+            <Link href="/">Home</Link>
           </nav>
         </div>
 
@@ -230,9 +232,9 @@ export default function ClubsHome({
             <section className="clubs-side-card" aria-label="Literature notes">
               <div className="clubs-side-head">
                 <p className="clubs-side-kicker">LITERATURE · THE BOOK OF THE YEAR</p>
-                <a className="clubs-side-link" href="/literature">
+                <Link className="clubs-side-link" href="/literature">
                   All notes →
-                </a>
+                </Link>
               </div>
               {shelf.map((s) => {
                 const t = LITERATURE_TEXTS[s.slug];

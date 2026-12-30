@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 /**
  * Bill to law — a role-play through the Nigerian National Assembly.
  * You are the sponsor. At each stage one move is constitutionally sound;
@@ -166,7 +168,7 @@ export default function BillToLawSim() {
             </div>
             <div className="mt-4 flex items-center gap-3 flex-wrap">
               <button type="button" className="btn btn-secondary !py-2 !px-4 !text-[13px]" onClick={reset}>Run it again</button>
-              <a href="/articles/bill-to-law-nigeria" className="text-[13px] underline underline-offset-2">Read the full process →</a>
+              <Link href="/articles/bill-to-law-nigeria" className="text-[13px] underline underline-offset-2">Read the full process →</Link>
               <span className="text-[12.5px] muted">{slips === 0 ? "Clean run — no slips." : `${slips} slip${slips === 1 ? "" : "s"} along the way.`}</span>
             </div>
           </div>

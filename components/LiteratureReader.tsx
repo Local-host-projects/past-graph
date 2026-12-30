@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useMemo, useState } from "react";
 import type { LiteratureText } from "@/lib/literature";
 import type { LitCheckpoint } from "@/lib/literature-circles";
@@ -124,7 +126,7 @@ export default function LiteratureReader({
             {checkpoints.length === 0 ? (
               <p className="lit-empty">
                 Checkpoints for this text are read from the English novel bank inside the app. Open the{" "}
-                <a href="/practice?mode=wander&subject=english&topic=novel">novel practice set</a>.
+                <Link href="/practice?mode=wander&subject=english&topic=novel">novel practice set</Link>.
               </p>
             ) : (
               <ol className="lit-cp-list">
@@ -179,12 +181,12 @@ export default function LiteratureReader({
           </section>
 
           <footer className="lit-foot">
-            <a className="lit-foot-link" href="/clubs">
+            <Link className="lit-foot-link" href="/clubs">
               ← Prompt-built clubs
-            </a>
-            <a className="lit-foot-link" href="/feed">
+            </Link>
+            <Link className="lit-foot-link" href="/feed">
               Practice the bank →
-            </a>
+            </Link>
           </footer>
         </article>
       </main>

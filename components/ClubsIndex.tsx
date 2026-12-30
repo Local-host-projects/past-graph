@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ClubGroup } from "@/lib/clubs";
 
@@ -150,9 +152,9 @@ export default function ClubsIndex({
                 >
                   Show all clubs →
                 </button>
-                <a className="cg-slide-ghost" href="/clubs">
+                <Link className="cg-slide-ghost" href="/clubs">
                   Reset the feed
-                </a>
+                </Link>
               </div>
             </div>
           </section>

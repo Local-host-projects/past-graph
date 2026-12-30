@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Logo from "@/components/Logo";
 
@@ -13,7 +14,7 @@ export default function Offline() {
           The questions live in the registry, and the registry needs a connection right now. Pages you
           already opened keep working; the rest return the moment you&apos;re back online.
         </p>
-        <a href="/" className="btn btn-primary mt-6">Try again</a>
+        <Link href="/" className="btn btn-primary mt-6">Try again</Link>
       </div>
     </div>
   );
