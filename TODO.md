@@ -10,6 +10,19 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2026-12-30 — Theme, design & visual system guide
+
+- [x] **Design/theme documentation.** Wrote `docs/theme-design-guide.md`
+      (14 sections, ~1,240 lines) covering the paper/ink theme, tokens,
+      typography, layout and chrome, core components, every current surface
+      (home, auth, practice/construct, feed, videos/cinema, music, Mirror,
+      study sets/share, LiveDoc, Clubs/Literature, progress/recap/admin,
+      pricing, search/pathfinder/sims/beat), motion/sound, responsive and
+      accessibility rules, copy voice, known inconsistencies, an
+      implementation brief and a 60s/30s/15s/6s video brief. Values were read
+      from `globals.css`, scoped stylesheets and components; proposed items are
+      labelled separately.
+
 ## 2026-12-29 — Auth callback session fix + direct email/password sign-in
 
 - [x] **Auth callback session.** `/auth/callback` now collects Supabase's

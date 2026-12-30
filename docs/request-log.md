@@ -1141,3 +1141,17 @@ linear sequencer works on at least one mathematics or essay construction.
 - Owner step for live: Worker lacks `SUPABASE_SERVICE_ROLE_KEY`; turn Confirm
   email OFF in Supabase -> Authentication -> Providers -> Email (or add the
   Worker secret) so fallback direct signup works.
+
+### 2026-12-30 - Theme, design & visual system guide
+
+- Request (pauses auth hardening): produce a comprehensive theme/design
+  document (Markdown, skill or PDF) describing the site's theme, design,
+  layout, colours and every visual detail, usable by another agent to start
+  building/designing or making a video.
+- Delivered `docs/theme-design-guide.md` (14 sections): brand/theme, design
+  tokens, typography, layout/chrome/motion primitives, core components,
+  surface-by-surface specs for all current routes, motion/sound, responsive and
+  touch behaviour, accessibility, voice/copy, known inconsistencies, an
+  implementation brief and a video/motion brief (60s master, 30s, 15s, 6s
+  bumper, shot list, production/deliverables checklist). Proposed extensions
+  and video direction are clearly separated from observed implementation.
