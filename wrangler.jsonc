@@ -22,5 +22,26 @@
   ],
   "observability": {
     "enabled": true
+  },
+  // Non-secret runtime configuration shared by the Worker and the browser
+  // build. These values are already inlined into the public bundle via
+  // .env.production, so committing them here is safe. Secrets stay in
+  // Cloudflare Worker secrets / Workers Builds variables, never in this file.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://odzeuyonqwjwvjnglghz.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_2K9tU71FGGrWQG8QzmSSww_Eatst_OX",
+    "NEXT_PUBLIC_PAYMENT_PROVIDER": "flutterwave",
+    "NEXT_PUBLIC_APP_URL": "https://past-graph.salaudeenramadan8.workers.dev",
+    "GEMINI_MODEL": "gemini-3.5-flash"
+  },
+  // Names only. Values must be added with `wrangler secret put <NAME>` or in
+  // Workers & Pages -> Settings -> Variables and Secrets (encrypted secrets).
+  "secrets": {
+    "required": [
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "FLW_SECRET_KEY",
+      "FLW_SECRET_HASH",
+      "GEMINI_API_KEY"
+    ]
   }
 }

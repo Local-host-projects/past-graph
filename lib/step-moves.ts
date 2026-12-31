@@ -4256,11 +4256,20 @@ export function buildChoices(steps: Step[], index: number, stem = "", ctx: StepC
   const picked: StepMove[] = [];
   if (candidates.length) picked.push(candidates[0].move);
 
-  /* Prefer a second move from a different family: one numeric transition and
-     one conceptual one beats two variations of the same operation. */
-  const different = candidates.find((c) => c.move !== picked[0] && c.family !== candidates[0].family);
-  const anyOther = candidates.find((c) => c.move !== picked[0]);
-  const second = different ?? anyOther;
+  /* Authored wrong moves were written for this exact step, so when a step
+     carries two of them show both instead of replacing the second with a
+     generated distractor. Otherwise prefer a second move from a different
+     family: one numeric transition and one conceptual one beats two
+     variations of the same operation. */
+  let second: Candidate | undefined;
+  if (candidates[0]?.family === "authored") {
+    second = candidates.find((c) => c.move !== picked[0] && c.family === "authored");
+  }
+  if (!second) {
+    const different = candidates.find((c) => c.move !== picked[0] && c.family !== candidates[0].family);
+    const anyOther = candidates.find((c) => c.move !== picked[0]);
+    second = different ?? anyOther;
+  }
   if (second) picked.push(second.move);
 
   if (picked.length < 2) {

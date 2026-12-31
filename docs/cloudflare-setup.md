@@ -15,7 +15,7 @@ Next.js App Router server (Route Handlers, middleware, Supabase SSR cookies,
 
 | File | Purpose |
 |---|---|
-| `wrangler.jsonc` | Worker name, `nodejs_compat`, static assets, self-reference |
+| `wrangler.jsonc` | Worker name, `nodejs_compat`, static assets, self-reference, shared `vars` + `secrets.required` names |
 | `open-next.config.ts` | OpenNext adapter config (default cache; no R2 yet) |
 | `next.config.ts` | Tracing root, cache headers, `images.unoptimized` |
 | `.dev.vars` | `NEXTJS_ENV=development` for local Wrangler runs (gitignored) |
@@ -64,24 +64,42 @@ runtime from the Worker environment.
 The repo commits `.env.production` with the **public** Supabase URL, publishable
 key, and payment provider. Those values ship to browsers anyway, so this keeps
 every build (local or Workers Builds) from depending on dashboard-only config.
-The only build variable you must add in Cloudflare is `NEXT_PUBLIC_APP_URL`.
 
-| Name | Build | Runtime | Notes |
+`wrangler.jsonc` now carries the non-secret runtime config directly in `vars`
+(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+`NEXT_PUBLIC_PAYMENT_PROVIDER`, `NEXT_PUBLIC_APP_URL`, `GEMINI_MODEL`), so
+deploys no longer depend on dashboard variables being re-entered. `secrets.required`
+lists the four secret **names** so Wrangler warns/fails early when one is missing;
+it never contains values. Secret values are still provisioned by the owner with
+`wrangler secret put <NAME>` or the dashboard. Keep the project vars in
+`wrangler.jsonc` in sync with the Workers Builds build variable
+`NEXT_PUBLIC_APP_URL` when the Worker domain changes.
+
+| Name | Build | Runtime | Where it lives |
 |---|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | ✅ | — | committed in `.env.production` |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | ✅ | — | committed in `.env.production` |
-| `NEXT_PUBLIC_PAYMENT_PROVIDER` | ✅ | — | committed in `.env.production` (`flutterwave`; legacy label) |
-| `NEXT_PUBLIC_APP_URL` | ✅ | — | set in Workers Builds: `https://past-graph.<account>.workers.dev` or custom domain |
+| `NEXT_PUBLIC_SUPABASE_URL` | ✅ | ✅ | `.env.production` + `wrangler.jsonc` `vars` (public) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | ✅ | ✅ | `.env.production` + `wrangler.jsonc` `vars` (publishable) |
+| `NEXT_PUBLIC_PAYMENT_PROVIDER` | ✅ | ✅ | `.env.production` + `wrangler.jsonc` `vars` (`flutterwave`) |
+| `NEXT_PUBLIC_APP_URL` | ✅ | ✅ | `wrangler.jsonc` `vars`; add the same value as a Workers Builds build variable (`https://past-graph.salaudeenramadan8.workers.dev` or custom domain) |
+| `GEMINI_MODEL` | — | ✅ | `wrangler.jsonc` `vars` (default `gemini-3.5-flash`; not a secret) |
 | `NEXT_PUBLIC_BANK_NAME` / `_ACCOUNT_NAME` / `_ACCOUNT_NUMBER` | ✅ | — | legacy manual-claim env (no longer shown on `/pricing`) |
-| `SUPABASE_SERVICE_ROLE_KEY` | — | ✅ | secret; premium flips/webhooks fail without it |
-| `FLW_SECRET_KEY` | — | ✅ | secret; `FLWSECK_TEST-…` first, then live `FLWSECK-…` |
-| `FLW_SECRET_HASH` | — | ✅ | secret; must match the Flutterwave webhook setting |
-| `GEMINI_API_KEY` (or legacy `AI_API_KEY`) | — | ✅ | secret; Pathfinder/hints |
-| `GEMINI_MODEL` | — | ✅ | optional, default `gemini-3.5-flash` |
+| `SUPABASE_SERVICE_ROLE_KEY` | — | ✅ | **secret** (listed in `secrets.required`) — premium flips/webhooks fail without it |
+| `FLW_SECRET_KEY` | — | ✅ | **secret** (`secrets.required`) — `FLWSECK_TEST-…` first, then live `FLWSECK-…` |
+| `FLW_SECRET_HASH` | — | ✅ | **secret** (`secrets.required`) — must match the Flutterwave webhook setting |
+| `GEMINI_API_KEY` (or legacy `AI_API_KEY`) | — | ✅ | **secret** (`secrets.required`) — Pathfinder/hints |
 
-Add `NEXT_PUBLIC_APP_URL` under Workers Builds → **Build variables and secrets**.
-Add the server-side rows under the Worker → **Settings → Variables and Secrets**
-as encrypted secrets (they are runtime-only, never needed by `next build`).
+Add `NEXT_PUBLIC_APP_URL` under Workers Builds → **Build variables and secrets**
+(it is baked into the client bundle at build time). Provision the four secret
+values under Worker → **Settings → Variables and Secrets** as encrypted secrets
+(or `wrangler secret put`); they are runtime-only, never needed by `next build`
+and never committed.
+
+> **Rotating the webhook secret hash:** update the same value in three places —
+> Flutterwave → Settings → Webhooks → Secret hash, the Worker secret
+> `FLW_SECRET_HASH`, and (for local testing) `.env.local` / `.dev.vars`. Deploys
+> from `wrangler.jsonc` only manage `vars`; secret values persist on the Worker.
+> Sending a test webhook after the change should no longer return
+> `401 bad_signature`.
 
 > Flutterwave's **encryption key is not used**. Checkout creates a one-time NGN
 > virtual account server-side (`POST /v3/virtual-account-numbers`, with a PWBT
