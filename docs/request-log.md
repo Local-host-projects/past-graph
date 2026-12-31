@@ -1229,3 +1229,18 @@ linear sequencer works on at least one mathematics or essay construction.
   retries; add/redeploy Worker secret `SUPABASE_SERVICE_ROLE_KEY` (or turn
   Confirm email OFF) so direct signup stops returning `503 admin_unavailable`;
   run one real transfer and one real Google consent flow.
+
+### 2026-12-31 - Feed step fixes, recap month, music persistence, drag annotations
+
+- Committed `8bf8376` (pushed to `main`, deployed on production):
+  - `StepScene`: wrong options shake for 520ms then reset for retry; worked steps append inside `.step-terminal`; solved state keeps 3D view visible with options + retry/replay button.
+  - `FeedApp`: removed the "Logged · …" toast; solves log silently with an optional graffiti splash; replay clears answers. `FeedStepCard` no longer rescales to fit.
+  - `RecapApp`, `/api/backlog`, `AccountView`: default month is always the current month (Dec 2026 open Wrapped; "Last month" switches to closed November).
+  - Internal navigation converted to `next/link` across 39 app/components files so the root-layout `StudyAmbience` and module-singleton audio survive soft navigation.
+  - `BlankView`: pointer-event drag-and-drop (mouse/pen/touch) with tap fallback + drag ghost + drop highlight, plus `[[figure:digestive]]` inline SVG diagram with four hotspots. Seeded the figure blank via `supabase/blanks-figures-2026-12-31.sql` (row `91f0bef1-be34-4aa9-8ac4-0c36a0a7f4b7`).
+  - Verified on the rebuilt local production server: `.temp/verify-round2.mjs` **28/28**.
+- Role-play interaction pass (no voice narration, per request):
+  - `RoleplayStage3D`: chosen moves make the protagonist and reacting party act out the result (step/wave/recoil/stagger + halo), the environment reacts (sky, fog, key/rim lights, floor tint, camera push), and the stage supports pointer drag-to-look.
+  - `RoleplaySlide`: live subtitle/status overlay on the stage shows the reacting party's line or world consequence, is driven by the choice result, and resets on replay; options enlarged for touch (min-height 52-54px, 14px labels).
+  - Verified `.temp/verify-roleplay.mjs` **12/12** (desktop + mobile): WebGL canvas mounts, subtitle switches to reaction with matching quality tone, next choice updates it, no `speechSynthesis` call, no page errors, no mobile overflow.
+- Production payment/auth probes (no mutations): Flutterwave webhook returns `401 bad_signature` for an unsigned POST, so `FLW_SECRET_KEY` + `FLW_SECRET_HASH` are present on the Worker; existing-email signup probe returns `409 exists` instead of `503 admin_unavailable`, so `SUPABASE_SERVICE_ROLE_KEY` is present. Supabase `payments` still has only 5 legacy pending `pgflw-...` rows (no `pgva-...` dynamic-account attempts yet) and 0 premium profiles. The new VA checkout has not yet been exercised with a real transfer; Flutterwave dashboard webhook URL + matching hash and one real end-to-end payment remain owner/live checks.

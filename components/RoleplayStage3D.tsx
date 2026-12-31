@@ -31,6 +31,11 @@ type Props = {
   /** bump to send a consequence wave from the protagonist's ring */
   pulseKey?: number;
   pulseTone?: RoleQuality;
+  /** bump to make the protagonist and reacting party act out the move */
+  actionKey?: number;
+  actionTone?: RoleQuality;
+  /** party that should step forward / wave / recoil; null = whole cast */
+  actionActorId?: string | null;
 };
 
 const MOOD_EMOJI: Record<RoleMood, string> = {
@@ -480,11 +485,35 @@ function disposeScene(scene: THREE.Scene) {
   });
 }
 
-export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0, pulseTone = "sound" }: Props) {
+export default function RoleplayStage3D({
+  setting,
+  parties,
+  label,
+  pulseKey = 0,
+  pulseTone = "sound",
+  actionKey = 0,
+  actionTone = "sound",
+  actionActorId = null,
+}: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const partiesRef = useRef<StageParty[]>(parties);
   const pulseRef = useRef<{ at: number; tone: RoleQuality }>({ at: 0, tone: "sound" });
   const pulseKeyRef = useRef(pulseKey);
+  const actionRef = useRef<{ at: number; tone: RoleQuality; actorId: string | null }>({
+    at: 0,
+    tone: "sound",
+    actorId: null,
+  });
+  const actionKeyRef = useRef(actionKey);
+  const lookRef = useRef({
+    yaw: 0,
+    pitch: 0,
+    targetYaw: 0,
+    targetPitch: 0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+  });
   const [failed, setFailed] = useState(false);
 
   /* live refs: mood / name updates never rebuild the scene */
@@ -497,6 +526,16 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
     pulseKeyRef.current = pulseKey;
     pulseRef.current = { at: performance.now(), tone: pulseTone };
   }, [pulseKey, pulseTone]);
+
+  useEffect(() => {
+    if (actionKey === actionKeyRef.current) return;
+    actionKeyRef.current = actionKey;
+    if (actionKey === 0) {
+      actionRef.current = { at: 0, tone: actionTone, actorId: null };
+      return;
+    }
+    actionRef.current = { at: performance.now(), tone: actionTone, actorId: actionActorId };
+  }, [actionKey, actionTone, actionActorId]);
 
   const castKey = parties.map((p) => `${p.id}:${p.color}`).join("|");
 
@@ -562,6 +601,15 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
     floor.position.y = -0.26;
     floor.receiveShadow = true;
     world.add(floor);
+
+    /* base palette for the reacting environment (restored every frame) */
+    const baseBg = new THREE.Color("#17130d");
+    const baseFloor = new THREE.Color("#241d13");
+    const baseKeyCol = new THREE.Color("#fff3d6");
+    const baseHemiCol = new THREE.Color("#f5f0e4");
+    const baseRimCol = new THREE.Color("#c8f55b");
+    const toneCol = new THREE.Color();
+    const floorMat = floor.material as THREE.MeshStandardMaterial;
 
     world.add(buildEnvironment(setting));
 
@@ -689,14 +737,67 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
     const ro = new ResizeObserver(resize);
     ro.observe(hostEl);
 
+    /* drag-to-look: horizontal/vertical pointer drag nudges the camera */
+    const look = lookRef.current;
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      look.dragging = true;
+      look.lastX = e.clientX;
+      look.lastY = e.clientY;
+      hostEl.style.cursor = "grabbing";
+      try {
+        hostEl.setPointerCapture(e.pointerId);
+      } catch {
+        /* pointer capture is best-effort */
+      }
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!look.dragging) return;
+      const dx = e.clientX - look.lastX;
+      const dy = e.clientY - look.lastY;
+      look.lastX = e.clientX;
+      look.lastY = e.clientY;
+      look.targetYaw = Math.max(-0.5, Math.min(0.5, look.targetYaw + dx * 0.0045));
+      look.targetPitch = Math.max(-0.1, Math.min(0.16, look.targetPitch + dy * 0.0022));
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (!look.dragging) return;
+      look.dragging = false;
+      hostEl.style.cursor = "grab";
+      try {
+        hostEl.releasePointerCapture(e.pointerId);
+      } catch {
+        /* already released */
+      }
+    };
+    hostEl.addEventListener("pointerdown", onPointerDown);
+    hostEl.addEventListener("pointermove", onPointerMove);
+    hostEl.addEventListener("pointerup", onPointerUp);
+    hostEl.addEventListener("pointercancel", onPointerUp);
+
     function frame() {
       raf = 0;
       if (!inView) return;
       const now = performance.now();
       const t = reduce ? 0 : clock.getElapsedTime();
 
+      /* reset the reacted environment to its base palette each frame */
+      (scene.background as THREE.Color).copy(baseBg);
+      (scene.fog as THREE.Fog).color.copy(baseBg);
+      hemi.color.copy(baseHemiCol);
+      hemi.intensity = 1.05;
+      key.color.copy(baseKeyCol);
+      key.intensity = 2.3;
+      rim.color.copy(baseRimCol);
+      floorMat.color.copy(baseFloor);
+      let cameraPush = 0;
+
       /* protagonist idle */
+      lead.group.position.x = 0;
+      lead.group.position.z = 0.62;
       lead.group.position.y = Math.sin(t * 1.7) * 0.025;
+      lead.group.rotation.x = 0;
+      lead.head.rotation.y = 0;
       lead.head.rotation.z = Math.sin(t * 0.9) * 0.045;
       lead.armL.rotation.x = Math.sin(t * 1.3) * 0.16;
       lead.armR.rotation.x = -Math.sin(t * 1.3) * 0.16;
@@ -719,6 +820,9 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
         let dy = 0;
         let dx = 0;
         let tilt = 0;
+        rig.fig.armL.rotation.x = 0;
+        rig.fig.armR.rotation.x = 0;
+        rig.halo.scale.setScalar(1);
         if (mood === "pleased") {
           dy = Math.abs(Math.sin(t * 2.3 + phase)) * 0.075;
           tilt = Math.sin(t * 2.3 + phase) * 0.035;
@@ -744,6 +848,80 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
         haloMat.opacity = mood === "angry" ? 0.5 + Math.sin(t * 7 + phase) * 0.2 : 0.42 + Math.sin(t * 2.4 + phase) * 0.1;
       });
 
+      /* acted-out choice: protagonist and reacting party gesture, world lights up */
+      const act = actionRef.current;
+      if (act.at > 0) {
+        const k = (now - act.at) / 1500;
+        if (k >= 1 || reduce) {
+          actionRef.current = { at: 0, tone: act.tone, actorId: null };
+        } else {
+          const kk = Math.max(0, Math.min(0.999, k));
+          const env = Math.sin(kk * Math.PI);
+          const hit = Math.sin(Math.min(1, kk * 1.25) * Math.PI);
+          toneCol.set(TONE_HEX[act.tone]);
+
+          /* protagonist acts out the move */
+          if (act.tone === "sound") {
+            lead.group.position.z = 0.62 - 0.34 * hit;
+            lead.group.position.y += Math.abs(Math.sin(kk * Math.PI * 3)) * 0.12 * (1 - kk);
+            lead.armR.rotation.x += -1.55 * hit;
+            lead.armL.rotation.x += -0.5 * hit;
+            lead.group.rotation.x = -0.14 * hit;
+          } else if (act.tone === "costly") {
+            lead.group.position.z = 0.62 + 0.2 * hit;
+            lead.group.rotation.x = 0.16 * hit;
+            lead.head.rotation.y = Math.sin(kk * Math.PI * 4) * 0.32 * env;
+            lead.armL.rotation.x += -0.55 * hit;
+            lead.armR.rotation.x += 0.55 * hit;
+          } else {
+            lead.group.position.z = 0.62 + 0.38 * hit;
+            lead.group.position.x = Math.sin(kk * Math.PI * 9) * 0.09 * (1 - kk);
+            lead.group.rotation.x = 0.24 * hit;
+            lead.armL.rotation.x += -1.1 * hit;
+            lead.armR.rotation.x += -1.1 * hit;
+          }
+
+          /* reacting party steps forward, waves or recoils */
+          rigs.forEach((rig) => {
+            if (act.actorId && rig.id !== act.actorId) return;
+            const liveMood: RoleMood = latest.find((p) => p.id === rig.id)?.mood ?? "uneasy";
+            const delay = act.actorId ? 0 : rig.index * 0.08;
+            const local = Math.max(0, Math.min(1, (kk - delay) / 0.9));
+            const amp = Math.sin(local * Math.PI);
+            if (amp <= 0) return;
+            const strength = act.actorId ? 1 : 0.42;
+            if (liveMood === "pleased") {
+              rig.fig.group.position.y += Math.abs(Math.sin(local * Math.PI * 2)) * 0.26 * amp * strength;
+              rig.fig.group.rotation.y += Math.sin(local * Math.PI * 2) * 0.3 * amp * strength;
+              rig.fig.armL.rotation.z = 0.24 + 1.2 * amp * strength;
+              rig.fig.armR.rotation.z = -0.24 - 1.2 * amp * strength;
+            } else if (liveMood === "angry") {
+              rig.fig.group.position.x += Math.sin(local * Math.PI * 10) * 0.07 * amp * strength;
+              rig.fig.group.position.z = rig.baseZ - 0.26 * amp * strength;
+              rig.fig.armL.rotation.x += -1.0 * amp * strength;
+              rig.fig.armR.rotation.x += -1.0 * amp * strength;
+              rig.halo.scale.setScalar(1 + 0.45 * amp * strength);
+            } else {
+              rig.fig.group.position.x += Math.sin(local * Math.PI * 4) * 0.14 * amp * strength;
+              rig.fig.group.rotation.z += Math.sin(local * Math.PI * 4) * 0.12 * amp * strength;
+              rig.fig.armL.rotation.z = 0.24 + 0.4 * amp * strength;
+              rig.fig.armR.rotation.z = -0.24 - 0.4 * amp * strength;
+            }
+          });
+
+          /* environment reacts: sky, key light, floor and rim wash in the tone */
+          const envAmt = env * 0.85;
+          (scene.background as THREE.Color).lerpColors(baseBg, toneCol, envAmt * 0.36);
+          (scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);
+          key.color.lerpColors(baseKeyCol, toneCol, envAmt * 0.8);
+          rim.color.lerpColors(baseRimCol, toneCol, envAmt);
+          hemi.intensity = 1.05 + envAmt * 0.45;
+          key.intensity = 2.3 + envAmt * 0.9;
+          floorMat.color.lerpColors(baseFloor, toneCol, envAmt * 0.42);
+          cameraPush = env * 0.38;
+        }
+      }
+
       /* consequence wave */
       const pulse = pulseRef.current;
       if (pulse.at > 0) {
@@ -760,10 +938,14 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
         }
       }
 
-      camera.position.x = reduce ? 0 : Math.sin(t * 0.22) * 0.28;
-      camera.position.y = 1.95 + (reduce ? 0 : Math.sin(t * 0.4) * 0.03);
-      camera.lookAt(0, 0.88, -0.3);
-      world.rotation.y = reduce ? 0 : Math.sin(t * 0.18) * 0.035;
+      /* interactive look-around drag */
+      look.yaw += (look.targetYaw - look.yaw) * 0.09;
+      look.pitch += (look.targetPitch - look.pitch) * 0.09;
+      camera.position.x = (reduce ? 0 : Math.sin(t * 0.22) * 0.28) + look.yaw * 3.4;
+      camera.position.y = 1.95 + (reduce ? 0 : Math.sin(t * 0.4) * 0.03) + look.pitch * 2.6;
+      camera.position.z = 6.7 - cameraPush;
+      camera.lookAt(0, 0.88 + look.pitch * 0.35, -0.3);
+      world.rotation.y = (reduce ? 0 : Math.sin(t * 0.18) * 0.035) + look.yaw * 0.85;
 
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
@@ -791,6 +973,10 @@ export default function RoleplayStage3D({ setting, parties, label, pulseKey = 0,
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      hostEl.removeEventListener("pointerdown", onPointerDown);
+      hostEl.removeEventListener("pointermove", onPointerMove);
+      hostEl.removeEventListener("pointerup", onPointerUp);
+      hostEl.removeEventListener("pointercancel", onPointerUp);
       disposeScene(scene);
       moodTextures.pleased.dispose();
       moodTextures.uneasy.dispose();

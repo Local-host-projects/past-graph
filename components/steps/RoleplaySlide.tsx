@@ -166,9 +166,20 @@ function OutcomeView({
   );
 }
 
+type StageAction = {
+  key: number;
+  tone: RoleQuality;
+  actorId: string | null;
+  who: string;
+  line: string;
+  world: string;
+};
+
 export default function RoleplaySlide({ scenario, onComplete }: Props) {
   const [state, setState] = useState<RoleState>(() => createRoleState(scenario));
   const [pulse, setPulse] = useState<{ key: number; tone: RoleQuality }>({ key: 0, tone: "sound" });
+  const [action, setAction] = useState<StageAction | null>(null);
+  const actionSeq = useRef(0);
   const reported = useRef(false);
 
   const moods = partyMoods(scenario, state);
@@ -194,8 +205,20 @@ export default function RoleplaySlide({ scenario, onComplete }: Props) {
   function choose(choice: RoleChoice) {
     const advance = takeRoleChoice(scenario, state, choice.id);
     if (advance.error || !advance.entry) return;
+    const entry = advance.entry;
+    const firstReaction = entry.reactions[0];
+    const actor = firstReaction ? scenario.parties.find((p) => p.id === firstReaction.partyId) : null;
+    actionSeq.current += 1;
+    setAction({
+      key: actionSeq.current,
+      tone: entry.quality,
+      actorId: actor?.id ?? null,
+      who: actor?.name ?? "",
+      line: firstReaction?.line ?? "",
+      world: entry.world,
+    });
     setState(advance.state);
-    setPulse((prev) => ({ key: prev.key + 1, tone: advance.entry!.quality }));
+    setPulse((prev) => ({ key: prev.key + 1, tone: entry.quality }));
     if (advance.state.status !== "open" && !reported.current) {
       reported.current = true;
       onComplete(roleScore(advance.state), roleLogLine(scenario, advance.state));
@@ -204,9 +227,28 @@ export default function RoleplaySlide({ scenario, onComplete }: Props) {
 
   function replay() {
     reported.current = false;
+    setAction(null);
     setState(createRoleState(scenario));
     setPulse({ key: 0, tone: "sound" });
   }
+
+  const stageSubtitle =
+    action !== null
+      ? {
+          tone: action.tone,
+          tag: QUALITY_META[action.tone].long,
+          text: action.line
+            ? { who: action.who, line: action.line }
+            : { who: "", line: action.world },
+        }
+      : {
+          tone: "idle" as const,
+          tag: "YOUR MOVE",
+          text: {
+            who: `You · ${scenario.protagonist.role}`,
+            line: open ? `${node.title} — choose what you do next.` : "Scene complete.",
+          },
+        };
 
   return (
     <section
@@ -234,13 +276,28 @@ export default function RoleplaySlide({ scenario, onComplete }: Props) {
           </div>
         </header>
 
-        <RoleplayStage3D
-          setting={scenario.setting}
-          parties={stageParties}
-          label={stageLabel}
-          pulseKey={pulse.key}
-          pulseTone={pulse.tone}
-        />
+        <div className="rps-stage-wrap" data-tone={stageSubtitle.tone}>
+          <RoleplayStage3D
+            setting={scenario.setting}
+            parties={stageParties}
+            label={stageLabel}
+            pulseKey={pulse.key}
+            pulseTone={pulse.tone}
+            actionKey={action?.key ?? 0}
+            actionTone={action?.tone ?? "sound"}
+            actionActorId={action?.actorId ?? null}
+          />
+          <span className="rps-stage-hint mono" aria-hidden="true">
+            drag to look
+          </span>
+          <div className="rps-subtitle" role="status" aria-live="polite" data-tone={stageSubtitle.tone}>
+            <span className="rps-subtitle-tag mono">{stageSubtitle.tag}</span>
+            <span className="rps-subtitle-text">
+              {stageSubtitle.text.who && <strong>{stageSubtitle.text.who}: </strong>}
+              {stageSubtitle.text.line}
+            </span>
+          </div>
+        </div>
 
         <div className="rps-role-line">
           <span className="rps-you-dot" aria-hidden="true" />

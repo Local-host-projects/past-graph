@@ -897,3 +897,27 @@
 .qview-compact .q-options .opt { font-size: 14px !important; }
 .qview-compact .q-text, .qview-compact > p.qtext { font-size: 16px; line-height: 1.5; }
 .qview-compact .step-terminal-log { font-size: 12px; }
+
+/* ---------- Role-play interaction pass (2026-12-31) ---------- */
+.rps-stage-wrap { margin-top: 6px; }
+.rps-stage-wrap .rps-subtitle { padding: 18px 8px 7px; }
+.feed-step-card .rps-choice,
+.feed-step-card .rps-slide .rps-choice {
+  min-height: 54px;
+  padding: 10px 12px;
+  gap: 8px;
+  border-radius: 13px;
+}
+.feed-step-card .rps-choice-label,
+.feed-step-card .rps-slide .rps-choice-label { font-size: 14px; line-height: 1.36; }
+.feed-step-card .rps-choice-hint,
+.feed-step-card .rps-slide .rps-choice-hint { font-size: 11.5px; line-height: 1.32; }
+.feed-step-card .rps-slide .rps-choices { gap: 6px; }
+.feed-step-card .rps-subtitle-text { font-size: 12px; }
+@media (max-width: 639px) {
+  .feed-step-card .rps-choice,
+  .feed-step-card .rps-slide .rps-choice { min-height: 52px; padding: 9px 11px; }
+  .feed-step-card .rps-subtitle { padding: 16px 7px 6px; }
+  .feed-step-card .rps-subtitle-text { font-size: 11.5px; -webkit-line-clamp: 2; }
+  .feed-step-card .rps-subtitle-tag { font-size: 7.5px; padding: 1.5px 5px; }
+}
