@@ -1,6 +1,6 @@
 # Past Graph — Master Backlog, Share v2 and the Music Room
 
-**Date:** 2026-12-11, updated 2026-12-21  
+**Date:** 2026-12-11, updated 2027-01-01  
 **Repo:** `C:\Users\Ramadan\Desktop\past-graph`  
 **Branch:** `main` (commit history is the source of truth)  
 **Status:** implementation and verification in progress. The 2026-12-16 round
@@ -14,8 +14,14 @@ total) plus 13 further multi-step questions (Government +4), fixed the
 year/subject "Let's start" bounce with availability-aware rails (143 real
 subject×year combinations), shipped the `/steps` Step feed with nine trails
 and three 3D branching role-play worlds, and recorded the annotation question
-type as a written deferred spec. Real-device YouTube and the external
-production blockers below remain.  
+type as a written deferred spec. The 2027-01-01 round made study-set creation
+in-place on articles (selection popup → picker → highlights/dock) and on the
+YouTube timeline (hold-to-attach popup → picker → numbered markers), redesigned
+club chat in paper/ink style with reactions/search/draft persistence, removed
+the terminal from 3D `StepScene` (terminal log now only on no-3D trails), and
+pushed the 2020–2024 import/metadata commit `e6a291b` (6,640 questions / 280
+topics). Real-device YouTube and the external production blockers below
+remain.  
 **Owner gate:** the owner asked for the backlog to be worked through; the wave
 order and the remaining external blockers are recorded below.
 
@@ -373,12 +379,22 @@ mean something.
 
 # 3. Share v2 — one link, many moments
 
-**Status:** the core article and video study sets are built and under browser
-verification: composer, `/s/[token]` recipient edition, `/shares` owner inbox
-and `/shares/[token]` answer sheet. Persistence uses the service-role-only
-`events` ledger until `supabase/collab-v2.sql` is applied. **Built; verification
-in progress.** Some optional slices (CSV export, account card, shared preview
-component) remain.
+**Status:** the core article and video study sets are built and browser-verified:
+in-place article selection composer, video timeline hold-to-attach composer,
+`/s/[token]` recipient edition, `/shares` owner inbox and `/shares/[token]`
+answer sheet. Persistence uses the service-role-only `events` ledger until
+`supabase/collab-v2.sql` is applied. **Update 2027-01-01:** creation now happens
+in place — article selections open a popup → searchable question sheet →
+highlighted block + numbered chips + dock (draft restored through sign-in);
+video moments are created by holding on the timeline rail under the player
+(460ms hold, pen/touch pressure, or right-click) → "Attach question" popup →
+picker sheet → numbered marker, editable by clicking the marker. Manual
+timestamp input and range buttons are intentionally absent from the normal
+flow (manual time input is only a player-API failure fallback); single-moment
+anchors are what the UI creates, while the v2 backend still accepts ranges.
+Browser suites: article **25/25**, video timeline **26/26** (desktop + mobile),
+club chat **26/26**; feed/step UX verified separately. Some optional slices
+(CSV export, account card, shared preview component) remain.
 **Supersedes:** the single-anchor behaviour of REQ-020 and the timestamp-less
 external share of REQ-034. The v1 links and records stay alive; v2 is an
 additive model.
@@ -904,8 +920,8 @@ ticked until the test passes against the running production build.
 
 - [ ] **S2-L1** Existing article/video share creation still works; the new
   composer does not break the old one-anchor flow.
-- [ ] **S2-L2** `npm run build` and `npx tsc --noEmit` pass with the new
-  routes and components.
+- [x] **S2-L2** `npm run build` and `npx tsc --noEmit` pass with the new
+  routes and components. (2027-01-01: both exit 0 on the final timeline build.)
 - [ ] **S2-L3** No new console errors on `/ask`, `/shares`, `/share`,
   `/articles/[slug]` or `/videos/[id]`.
 

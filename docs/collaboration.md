@@ -1,10 +1,12 @@
 # Collaboration — shared questions on a moment
 
 > **Status:** v1 single-anchor shares are still live at `/ask/<token>`. The
-> multi-anchor **v2** study set is now built at `/shares`, `/shares/new` and
+> multi-anchor **v2** study set is built at `/shares`, `/shares/new` and
 > `/s/<token>`; its full specification lives in
 > `docs/master-backlog-2026-12-11.md` §3–5. V2 is additive: v1 records and
-> links keep working.
+> links keep working. As of 2027-01-01, creation happens **in place** on the
+> article and on the video timeline (see below); legacy `/shares/new` links
+> redirect to the in-place composers.
 
 ## V2 in one paragraph
 
@@ -17,6 +19,29 @@ owner answer sheet at `/shares/<token>` groups answers by anchor and by person,
 and can close or reopen collection. The working store is the existing
 service-role `events` ledger; `supabase/collab-v2.sql` is ready for a later
 indexed migration.
+
+## In-place creation (2027-01-01)
+
+**Article.** Open `/articles/<slug>` and select prose. A small "Ask a question"
+popup appears over the selection; choosing it opens the searchable free-shelf
+question picker for that article's topic (1–5 per highlight, up to the v2
+limits). Attached questions render as a highlight on the passage with a
+numbered edit chip; the bottom `.study-dock` shows totals and Save & share.
+Repeat over several passages. Signed-out drafts are kept in
+`localStorage` under `pg_study_draft_<slug>` and restored after signing in via
+`?next=`. Saving creates the same `/s/<token>` link as before; recipients see
+the highlighted prose and answer per anchor, and the owner sees answers and
+respondents at `/shares/<token>`.
+
+**Video.** Open `/shares/new?video=<id>` (free videos). Under the player is a
+timeline rail: drag to scrub/seek; press and hold (460ms mouse/touch, pen or
+touch pressure ≥0.85, or right-click) to open the "＋ Attach question" popup
+under that spot; pick questions in the sheet to create a numbered marker at
+that timestamp. Click a marker to edit its questions. No manual timestamp box
+or range buttons are needed in the normal flow; if the YouTube player API is
+unavailable a manual time field appears as a fallback so a set can still be
+built. Sharing creates `/s/<token>`; recipients get the same video player with
+the moments and questions alongside.
 
 ## V1 — what still ships
 

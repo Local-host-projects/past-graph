@@ -9,7 +9,7 @@
  *
  * GET  reads the room (viewing works signed out; answers appear only after
  *      the signed-in reader has attempted that question).
- * POST actions: message | tag | untag | solve | board
+ * POST actions: message | react | tag | untag | solve | board
  */
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
@@ -17,6 +17,7 @@ import { createAdminClient, tryCreateAdminClient } from "@/utils/supabase/admin"
 import { safeDisplayName } from "@/lib/collab";
 import { rateLimit } from "@/lib/ai";
 import {
+  CLUB_REACTIONS,
   cleanAttachment,
   CLUB_VOICE_MAX_B64,
   parseGroupSlug,
@@ -49,7 +50,7 @@ const MAX_BODY = 600;
 const MAX_PAYLOAD = 700_000;
 const MAX_VOICE_CHARS = 400_000;
 
-function kindFor(slug: string, kind: "msg" | "tag" | "solve" | "board") {
+function kindFor(slug: string, kind: "msg" | "react" | "tag" | "solve" | "board") {
   return `club_group:${slug}:${kind}`;
 }
 
@@ -133,7 +134,7 @@ export async function GET(req: NextRequest) {
   type EventRes = { data: EventRow[] | null; error: { message?: string } | null };
   const emptyRes = Promise.resolve<EventRes>({ data: [], error: null });
   const select = "id,user_id,ref,created_at";
-  const [mRes, tRes, sRes, bRes, topicQuestions] = await Promise.all([
+  const [mRes, rRes, tRes, sRes, bRes, topicQuestions] = await Promise.all([
     admin
       ? admin
           .from("events")
@@ -141,6 +142,16 @@ export async function GET(req: NextRequest) {
           .eq("kind", kindFor(slug, "msg"))
           .order("created_at", { ascending: false })
           .limit(250)
+      : emptyRes,
+    /* Reactions are additive: a transient failure here just hides the chips
+       instead of taking the whole room offline. */
+    admin
+      ? admin
+          .from("events")
+          .select(select)
+          .eq("kind", kindFor(slug, "react"))
+          .order("created_at", { ascending: true })
+          .limit(2000)
       : emptyRes,
     admin
       ? admin
@@ -196,6 +207,36 @@ export async function GET(req: NextRequest) {
       parentId: typeof ref.parentId === "string" && ref.parentId ? ref.parentId.slice(0, 30) : undefined,
       attachments,
     });
+  }
+
+  /* ---------- reactions on those messages ---------- */
+  const reactionIndex = new Map<string, Map<string, { users: Set<string>; mine: boolean }>>();
+  for (const row of (rRes.data as EventRow[]) ?? []) {
+    if (!row.user_id) continue;
+    const ref = parseRef(row.ref);
+    if (!ref || ref.group !== slug || typeof ref.messageId !== "string" || typeof ref.emoji !== "string") continue;
+    if (!(CLUB_REACTIONS as readonly string[]).includes(ref.emoji)) continue;
+    let byEmoji = reactionIndex.get(ref.messageId);
+    if (!byEmoji) {
+      byEmoji = new Map();
+      reactionIndex.set(ref.messageId, byEmoji);
+    }
+    let cell = byEmoji.get(ref.emoji);
+    if (!cell) {
+      cell = { users: new Set(), mine: false };
+      byEmoji.set(ref.emoji, cell);
+    }
+    cell.users.add(row.user_id);
+    if (uid && row.user_id === uid) cell.mine = true;
+  }
+  for (const m of messages) {
+    const byEmoji = reactionIndex.get(m.id);
+    if (!byEmoji) continue;
+    const reactions = CLUB_REACTIONS.filter((e) => byEmoji.has(e)).map((e) => {
+      const cell = byEmoji.get(e)!;
+      return { emoji: e, count: cell.users.size, mine: cell.mine };
+    });
+    if (reactions.length) m.reactions = reactions;
   }
 
   /* ---------- tagged questions ---------- */
@@ -451,6 +492,53 @@ export async function POST(req: NextRequest) {
       attachments,
     };
     return NextResponse.json({ ok: true, message });
+  }
+
+  if (action === "react") {
+    if (!rateLimit(`club-react:${uid}`, 60, 60_000)) {
+      return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+    }
+    const messageId = text(src.messageId, 40);
+    const emoji = text(src.emoji, 8);
+    if (!/^\d{1,30}$/.test(messageId)) return NextResponse.json({ error: "bad_message" }, { status: 400 });
+    if (!(CLUB_REACTIONS as readonly string[]).includes(emoji)) {
+      return NextResponse.json({ error: "bad_emoji" }, { status: 400 });
+    }
+    const { data: msgRow, error: msgErr } = await admin
+      .from("events")
+      .select("id,ref")
+      .eq("id", messageId)
+      .eq("kind", kindFor(slug, "msg"))
+      .maybeSingle();
+    if (msgErr) return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
+    const msgRef = msgRow ? parseRef((msgRow as EventRow).ref) : null;
+    if (!msgRef || msgRef.group !== slug) return NextResponse.json({ error: "unknown_message" }, { status: 404 });
+
+    const { data: mineRows, error: mineErr } = await admin
+      .from("events")
+      .select("id,ref")
+      .eq("kind", kindFor(slug, "react"))
+      .eq("user_id", uid)
+      .limit(1000);
+    if (mineErr) return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
+    const existingIds = ((mineRows as EventRow[]) ?? [])
+      .filter((row) => {
+        const ref = parseRef(row.ref);
+        return ref && ref.group === slug && ref.messageId === messageId && ref.emoji === emoji;
+      })
+      .map((row) => row.id);
+    if (existingIds.length) {
+      const { error: delErr } = await admin.from("events").delete().in("id", existingIds);
+      if (delErr) return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
+      return NextResponse.json({ ok: true, messageId, emoji, active: false });
+    }
+    const { error: insErr } = await admin.from("events").insert({
+      user_id: uid,
+      kind: kindFor(slug, "react"),
+      ref: JSON.stringify({ group: slug, messageId, emoji, name, at: now }),
+    });
+    if (insErr) return NextResponse.json({ error: "clubs_unavailable" }, { status: 503 });
+    return NextResponse.json({ ok: true, messageId, emoji, active: true });
   }
 
   if (action === "tag") {

@@ -355,36 +355,6 @@ export default function StepScene({ steps, subjectSlug = "mathematics", topicSlu
         </div>
       </div>
 
-      {!complete && (
-        <div className="step-terminal" aria-label="Worked steps so far" aria-live="polite">
-          <div className="step-terminal-head">
-            <span className="dot" aria-hidden />
-            <span>Worked steps</span>
-            <span className="step-terminal-count">{built}/{steps.length}</span>
-          </div>
-          <div className="step-terminal-log">
-            {steps.slice(0, built).map((s, i) => (
-              <div key={i} className="step-terminal-row">
-                <span className="step-terminal-prompt">$ step {i + 1}</span>
-                <span className="step-terminal-title">{s.title}</span>
-                <span className="step-terminal-out">= <MathText text={s.content} /></span>
-              </div>
-            ))}
-            {built === 0 ? (
-              <div className="step-terminal-row step-terminal-idle">
-                <span className="step-terminal-prompt">$</span>
-                <span>pick the move that works on {currentStep.title.toLowerCase()}…</span>
-              </div>
-            ) : (
-              <div className="step-terminal-row step-terminal-idle">
-                <span className="step-terminal-prompt">$</span>
-                <span className="step-terminal-caret" aria-hidden>▍</span>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
       <div className={`stepcoach${coach.kind === "ok" ? " s-ok" : coach.kind === "bad" ? " s-bad" : ""}`} role="status" aria-live="polite">
         <span className="dot" aria-hidden />
         <span>{coach.msg}</span>

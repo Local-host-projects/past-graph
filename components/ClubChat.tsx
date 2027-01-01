@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
+  CLUB_REACTIONS,
   CLUB_VOICE_MAX_B64,
   CLUB_VOICE_MAX_MS,
   CLUB_VOICE_MIMES,
@@ -27,12 +28,12 @@ import {
 } from "@/lib/club-extras";
 
 /**
- * Club chat — a WhatsApp-style group room for one club.
+ * Club chat — a paper-and-ink study room for one club.
  *
- * Lives beside the club feed (never inside it). Messages, replies, voice
- * notes, shared questions/extras and tags all ride /api/clubs/group. Viewing
- * works signed out; posting explains sign-in or missing storage up front and
- * never fires a doomed request.
+ * Lives beside the club feed (never inside it). Messages, replies, quick
+ * reactions, voice notes, shared questions/extras, search/filters and tags
+ * all ride /api/clubs/group. Viewing works signed out; posting explains
+ * sign-in or missing storage up front and never fires a doomed request.
  */
 
 export type PendingAttachment = { nonce: number; attachment: ClubAttachment };
@@ -49,6 +50,7 @@ type Props = {
   onSwitchFeed: (target?: { questionId?: string; extraType?: string; extraId?: string }) => void;
   onTagQuestion: (questionId: string) => Promise<string | null>;
   onMessageSent: (m: ClubMessage) => void;
+  onMessageReacted: (messageId: string, emoji: string, active: boolean) => void;
   onAuthLost: () => void;
   pending: PendingAttachment | null;
   onPendingTaken: () => void;
@@ -150,6 +152,47 @@ function previewOfMessage(m: ClubMessage): string {
   if (body) return body.length > 86 ? `${body.slice(0, 86)}…` : body;
   if (m.attachments.length) return m.attachments.map(attachmentLabel).join(" · ");
   return "Message";
+}
+
+function attachmentSearchText(a: ClubAttachment): string {
+  switch (a.kind) {
+    case "note":
+      return `${a.title} ${a.text}`;
+    case "video":
+      return `${a.title} ${a.url}`;
+    case "question":
+      return `question ${a.stem ?? ""}`;
+    case "extra":
+      return `${EXTRA_LABEL[a.extraType]} ${a.title}`;
+    case "voice":
+      return "voice note audio";
+  }
+}
+
+type MessageFilter = "all" | "questions" | "notes" | "voice";
+
+const MESSAGE_FILTERS: { key: MessageFilter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "questions", label: "Questions" },
+  { key: "notes", label: "Notes" },
+  { key: "voice", label: "Voice" },
+];
+
+function matchesFilter(m: ClubMessage, filter: MessageFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "questions") return m.attachments.some((a) => a.kind === "question");
+  if (filter === "voice") return m.attachments.some((a) => a.kind === "voice");
+  return m.attachments.some((a) => a.kind === "note" || a.kind === "video");
+}
+
+function matchesQuery(m: ClubMessage, tokens: string[]): boolean {
+  if (!tokens.length) return true;
+  const hay = [m.body, m.name, ...m.attachments.map(attachmentSearchText)].join(" ").toLowerCase();
+  return tokens.every((t) => hay.includes(t));
+}
+
+function draftKey(slug: string): string {
+  return `pg:club-draft:${slug}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -460,6 +503,7 @@ export default function ClubChat({
   onSwitchFeed,
   onTagQuestion,
   onMessageSent,
+  onMessageReacted,
   onAuthLost,
   pending,
   onPendingTaken,
@@ -479,10 +523,22 @@ export default function ClubChat({
   const [recording, setRecording] = useState(false);
   const [recSecs, setRecSecs] = useState(0);
   const [tagBusy, setTagBusy] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<MessageFilter>("all");
+  const [reactFor, setReactFor] = useState<string | null>(null);
+  const [reactBusy, setReactBusy] = useState(false);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  const [unseenBelow, setUnseenBelow] = useState(0);
+  const [atBottom, setAtBottom] = useState(true);
 
   const logRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const pendingNonce = useRef(0);
+  const atBottomRef = useRef(true);
+  const initialScrollDone = useRef(false);
+  const prevCountRef = useRef(0);
+  const highlightTimer = useRef<number | null>(null);
 
   type RecHandle = {
     rec: MediaRecorder;
@@ -501,12 +557,175 @@ export default function ClubChat({
   const clubExtraKeys = useMemo(() => new Set(extras.map((x) => `${x.extraType}:${x.id}`)), [extras]);
   const questionById = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
 
-  /* Scroll to newest message (and on first load) */
+  /* Scroll to newest message on first load and when already reading the tail;
+     otherwise surface a "new messages" jump chip instead of yanking the view. */
   useEffect(() => {
     const el = logRef.current;
     if (!el) return;
-    el.scrollTop = el.scrollHeight;
-  }, [room.messages.length, room.loaded]);
+    if (!room.loaded) return;
+    if (!initialScrollDone.current) {
+      initialScrollDone.current = true;
+      prevCountRef.current = room.messages.length;
+      el.scrollTop = el.scrollHeight;
+      atBottomRef.current = true;
+      setAtBottom(true);
+      setUnseenBelow(0);
+      return;
+    }
+    const delta = Math.max(0, room.messages.length - prevCountRef.current);
+    prevCountRef.current = room.messages.length;
+    if (!delta) return;
+    const fresh = room.messages.slice(-delta);
+    if (atBottomRef.current || fresh.some((m) => m.mine)) {
+      el.scrollTop = el.scrollHeight;
+      setUnseenBelow(0);
+    } else {
+      setUnseenBelow((n) => n + delta);
+    }
+  }, [room.messages, room.loaded]);
+
+  /* Restore an unsent draft when returning to the room. */
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(draftKey(slug));
+      if (saved && saved.trim()) setText(saved.slice(0, 600));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        if (text.trim()) window.localStorage.setItem(draftKey(slug), text.slice(0, 600));
+        else window.localStorage.removeItem(draftKey(slug));
+      } catch {
+        /* storage unavailable */
+      }
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [slug, text]);
+
+  useEffect(
+    () => () => {
+      if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
+    },
+    []
+  );
+
+  const searchTokens = useMemo(
+    () =>
+      query
+        .toLowerCase()
+        .split(/\s+/)
+        .map((t) => t.trim())
+        .filter(Boolean),
+    [query]
+  );
+  const filtering = searchTokens.length > 0 || filter !== "all";
+  const visibleMessages = useMemo(
+    () => room.messages.filter((m) => matchesFilter(m, filter) && matchesQuery(m, searchTokens)),
+    [room.messages, filter, searchTokens]
+  );
+
+  function clearFilters() {
+    setQuery("");
+    setFilter("all");
+  }
+
+  function handleScroll() {
+    const el = logRef.current;
+    if (!el) return;
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight < 56;
+    atBottomRef.current = near;
+    setAtBottom((prev) => (prev === near ? prev : near));
+    if (near) setUnseenBelow((n) => (n ? 0 : n));
+  }
+
+  function scrollToLatest() {
+    const el = logRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    atBottomRef.current = true;
+    setAtBottom(true);
+    setUnseenBelow(0);
+  }
+
+  function jumpToMessage(id: string) {
+    const find = () => {
+      const root = logRef.current;
+      if (!root) return null;
+      const safe = id.replace(/[^0-9A-Za-z_-]/g, "");
+      return root.querySelector<HTMLElement>(`[data-msg-id="${safe}"]`);
+    };
+    const flash = (el: HTMLElement) => {
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+      setHighlightId(id);
+      if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
+      highlightTimer.current = window.setTimeout(() => setHighlightId((cur) => (cur === id ? null : cur)), 1500);
+    };
+    const target = find();
+    if (target) {
+      flash(target);
+      return;
+    }
+    if (filtering) {
+      clearFilters();
+      window.setTimeout(() => {
+        const later = find();
+        if (later) flash(later);
+      }, 90);
+    }
+  }
+
+  function toggleExpanded(id: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  async function toggleReaction(messageId: string, emoji: string) {
+    if (reactBusy) return;
+    if (!room.loaded) return;
+    if (room.socialUnavailable) {
+      setErr("Reactions need chat storage, which this deployment doesn't have connected yet.");
+      return;
+    }
+    if (!room.signedIn) {
+      setErr("Sign in to react to messages.");
+      return;
+    }
+    setReactBusy(true);
+    setErr("");
+    try {
+      const res = await fetch("/api/clubs/group", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ group: slug, action: "react", messageId, emoji }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; active?: boolean; error?: string };
+      if (res.ok && data.ok && typeof data.active === "boolean") {
+        onMessageReacted(messageId, emoji, data.active);
+        setReactFor(null);
+      } else if (res.status === 401) {
+        setErr("Session expired — sign in again to react.");
+        onAuthLost();
+      } else if (res.status === 429) {
+        setErr("Easy — give reactions a second and try again.");
+      } else if (res.status === 503) {
+        setErr("Reactions are unavailable right now. Try again shortly.");
+      } else {
+        setErr("Could not save that reaction. Try again.");
+      }
+    } catch {
+      setErr("Network error — that reaction wasn't saved.");
+    } finally {
+      setReactBusy(false);
+    }
+  }
 
   /* A question/extra shared from the feed lands in this composer tray */
   useEffect(() => {
@@ -785,9 +1004,17 @@ export default function ClubChat({
     if (a.kind === "video") {
       return (
         <a className="cw-att cw-att-video" key={key} href={a.url} target="_blank" rel="noreferrer noopener">
-          <span className="cw-att-chip mono">VIDEO</span>
-          <strong className="cw-att-title">{a.title}</strong>
-          <span className="cw-att-link">Watch link ↗</span>
+          {a.youtubeId ? (
+            <span className="cw-video-thumb" aria-hidden="true">
+              <img src={`https://i.ytimg.com/vi/${a.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
+              <span className="cw-video-play">▶</span>
+            </span>
+          ) : null}
+          <span className="cw-att-video-meta">
+            <span className="cw-att-chip mono">{a.youtubeId ? "VIDEO · YOUTUBE" : "VIDEO"}</span>
+            <strong className="cw-att-title">{a.title}</strong>
+            <span className="cw-att-link">Watch link ↗</span>
+          </span>
         </a>
       );
     }
@@ -872,7 +1099,53 @@ export default function ClubChat({
       data-signed-in={room.signedIn ? "1" : "0"}
       data-social={room.socialUnavailable ? "1" : "0"}
     >
-      <div className="cw-chat-scroll" ref={logRef} role="log" aria-live="polite" aria-label={`${title} chat messages`}>
+      <div className="cw-chat-toolbar">
+        <div className="cw-chat-col cw-toolbar-in">
+          <label className="cw-search">
+            <span className="cw-search-ico" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search messages, questions, notes…"
+              aria-label="Search messages, questions and notes in this club"
+            />
+            {query ? (
+              <button type="button" className="cw-search-clear" aria-label="Clear search" onClick={() => setQuery("")}>
+                ✕
+              </button>
+            ) : null}
+          </label>
+          <div className="cw-filters" role="group" aria-label="Filter messages">
+            {MESSAGE_FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                className="cw-filter"
+                data-active={filter === f.key ? "1" : "0"}
+                aria-pressed={filter === f.key}
+                onClick={() => setFilter(f.key)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          {filtering ? (
+            <span className="cw-toolbar-count mono" aria-live="polite">
+              {visibleMessages.length}/{room.messages.length}
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      <div
+        className="cw-chat-scroll"
+        ref={logRef}
+        role="log"
+        aria-live="polite"
+        aria-label={`${title} chat messages`}
+        onScroll={handleScroll}
+      >
         <div className="cw-chat-col">
           {!room.loaded ? (
             <p className="cw-chat-connecting" role="status">
@@ -941,7 +1214,21 @@ export default function ClubChat({
             </div>
           ) : null}
 
-          {room.messages.map((m) => {
+          {room.loaded && !room.error && room.messages.length > 0 && visibleMessages.length === 0 ? (
+            <div className="cw-empty cw-empty-filter">
+              <p className="cw-empty-title">No messages match.</p>
+              <p className="cw-empty-text">
+                {query.trim()
+                  ? `Nothing matches “${query.trim()}”${filter !== "all" ? ` in ${filter}` : ""}.`
+                  : `No ${filter} messages yet.`}
+              </p>
+              <button type="button" className="cw-empty-btn" onClick={clearFilters}>
+                Clear search &amp; filters
+              </button>
+            </div>
+          ) : null}
+
+          {visibleMessages.map((m) => {
             const day = fmtDay(m.at);
             const showDay = day && day !== lastDay;
             if (showDay) lastDay = day;
@@ -949,8 +1236,12 @@ export default function ClubChat({
             const quote = m.parentId
               ? parent
                 ? { name: parent.mine ? "You" : parent.name, text: previewOfMessage(parent) }
-                : { name: "Earlier message", text: "Reply to a message above" }
+                : { name: "Earlier message", text: "Message above" }
               : null;
+            const isLong = m.body.length > 320;
+            const isExpanded = expanded.has(m.id);
+            const bodyText = isLong && !isExpanded ? `${m.body.slice(0, 280).trimEnd()}…` : m.body;
+            const jumped = highlightId === m.id;
             return (
               <div key={m.id} className="cw-msg-wrap">
                 {showDay ? (
@@ -958,7 +1249,11 @@ export default function ClubChat({
                     <span className="mono">{day}</span>
                   </div>
                 ) : null}
-                <div className={`cw-row cw-msg${m.mine ? " is-mine" : ""}`} data-mine={m.mine ? "1" : "0"} data-msg-id={m.id}>
+                <div
+                  className={`cw-row cw-msg${m.mine ? " is-mine" : ""}${jumped ? " is-highlight" : ""}`}
+                  data-mine={m.mine ? "1" : "0"}
+                  data-msg-id={m.id}
+                >
                   {!m.mine ? (
                     <span className="cw-avatar-sm" style={{ background: colorFor(m.name) }} aria-hidden="true">
                       {initialsOf(m.name)}
@@ -966,12 +1261,19 @@ export default function ClubChat({
                   ) : null}
                   <div className="cw-bubble">
                     {quote ? (
-                      <div className="cw-quote">
+                      <button
+                        type="button"
+                        className="cw-quote"
+                        title="Jump to the original message"
+                        onClick={() => {
+                          if (m.parentId) jumpToMessage(m.parentId);
+                        }}
+                      >
                         <span className="cw-quote-name" style={{ color: colorFor(quote.name) }}>
                           {quote.name}
                         </span>
                         <span className="cw-quote-text">{quote.text}</span>
-                      </div>
+                      </button>
                     ) : null}
                     {!m.mine ? (
                       <span className="cw-author" style={{ color: colorFor(m.name) }}>
@@ -981,7 +1283,67 @@ export default function ClubChat({
                     {m.attachments.length ? (
                       <div className="cw-atts">{m.attachments.map((a, i) => renderAttachment(a, i))}</div>
                     ) : null}
-                    {m.body ? <p className="cw-text">{renderMentions(m.body)}</p> : null}
+                    {m.body ? (
+                      <>
+                        <p className="cw-text">{renderMentions(bodyText)}</p>
+                        {isLong ? (
+                          <button
+                            type="button"
+                            className="cw-more-btn"
+                            onClick={() => toggleExpanded(m.id)}
+                            aria-expanded={isExpanded}
+                          >
+                            {isExpanded ? "Show less" : "Show more"}
+                          </button>
+                        ) : null}
+                      </>
+                    ) : null}
+                    <div className="cw-react-row">
+                      {(m.reactions ?? []).map((r) => (
+                        <button
+                          key={r.emoji}
+                          type="button"
+                          className="cw-react-chip"
+                          data-mine={r.mine ? "1" : "0"}
+                          disabled={reactBusy || !room.signedIn || room.socialUnavailable}
+                          aria-pressed={r.mine}
+                          aria-label={`${r.emoji} ${r.count} ${r.count === 1 ? "reaction" : "reactions"}${r.mine ? ", including yours" : ""}`}
+                          title={room.signedIn ? (r.mine ? "Remove your reaction" : "React with " + r.emoji) : "Sign in to react"}
+                          onClick={() => void toggleReaction(m.id, r.emoji)}
+                        >
+                          <span aria-hidden="true">{r.emoji}</span>
+                          <span className="cw-react-count">{r.count}</span>
+                        </button>
+                      ))}
+                      {room.signedIn && !room.socialUnavailable ? (
+                        <button
+                          type="button"
+                          className="cw-react-add"
+                          aria-label="Add a reaction"
+                          title="React"
+                          aria-expanded={reactFor === m.id}
+                          onClick={() => setReactFor((cur) => (cur === m.id ? null : m.id))}
+                        >
+                          <span aria-hidden="true">☺</span>
+                        </button>
+                      ) : null}
+                      {reactFor === m.id ? (
+                        <div className="cw-react-pop" role="group" aria-label="Pick a reaction">
+                          {CLUB_REACTIONS.map((emoji) => (
+                            <button
+                              key={emoji}
+                              type="button"
+                              className="cw-react-opt"
+                              aria-label={`React with ${emoji}`}
+                              disabled={reactBusy}
+                              onClick={() => void toggleReaction(m.id, emoji)}
+                            >
+                              {emoji}
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
                     <span className="cw-meta mono">
                       {fmtTime(m.at)}
                       {m.mine ? " ✓✓" : ""}
@@ -1002,6 +1364,13 @@ export default function ClubChat({
           })}
         </div>
       </div>
+
+      {room.loaded && visibleMessages.length > 0 && (unseenBelow > 0 || !atBottom) ? (
+        <button type="button" className="cw-jump-latest" onClick={scrollToLatest}>
+          <span aria-hidden="true">↓</span>{" "}
+          {unseenBelow > 0 ? `${unseenBelow} new message${unseenBelow === 1 ? "" : "s"}` : "Jump to latest"}
+        </button>
+      ) : null}
 
       <div className="cw-compose">
         <div className="cw-chat-col">

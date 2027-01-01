@@ -330,22 +330,31 @@ export default function TrailSlide({ item, onComplete }: Props) {
           </div>
         </header>
 
-        <ArtifactBoard item={item} progress={progress} />
-
-        {lastApplied && (
-          <div className="ts-worked" role="status">
-            <span className="ts-worked-check" aria-hidden="true">
-              ✓
-            </span>
-            <div>
-              <p className="ts-worked-head">
-                <strong>{lastApplied.stageTitle}</strong> · {lastApplied.label}
-              </p>
-              <p className="ts-worked-why">{lastApplied.why}</p>
-              <p className="ts-worked-result mono">→ {lastApplied.result}</p>
-            </div>
+        <div className="ts-term" data-solved={done ? "1" : "0"}>
+          <div className="ts-term-chrome" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span className="ts-term-title mono">MULTI-STEP · {item.title}</span>
           </div>
-        )}
+          <div className="ts-term-screen">
+            <ArtifactBoard item={item} progress={progress} />
+            {lastApplied && (
+              <div className="ts-worked" role="status">
+                <span className="ts-worked-check" aria-hidden="true">
+                  ✓
+                </span>
+                <div>
+                  <p className="ts-worked-head">
+                    <strong>{lastApplied.stageTitle}</strong> · {lastApplied.label}
+                  </p>
+                  <p className="ts-worked-why">{lastApplied.why}</p>
+                  <p className="ts-worked-result mono">→ {lastApplied.result}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
 
         {!done && stage && (
           <div className="ts-play">
@@ -405,6 +414,9 @@ export default function TrailSlide({ item, onComplete }: Props) {
 
         {done && (
           <div className="ts-finale" role="status">
+            <span className="ts-finale-check" aria-hidden="true">
+              ✓
+            </span>
             <span className="ts-finale-badge mono">TRAIL COMPLETE · {score}/100</span>
             <h3>{item.finale.heading}</h3>
             <p>{item.finale.body}</p>

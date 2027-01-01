@@ -1244,3 +1244,60 @@ linear sequencer works on at least one mathematics or essay construction.
   - `RoleplaySlide`: live subtitle/status overlay on the stage shows the reacting party's line or world consequence, is driven by the choice result, and resets on replay; options enlarged for touch (min-height 52-54px, 14px labels).
   - Verified `.temp/verify-roleplay.mjs` **12/12** (desktop + mobile): WebGL canvas mounts, subtitle switches to reaction with matching quality tone, next choice updates it, no `speechSynthesis` call, no page errors, no mobile overflow.
 - Production payment/auth probes (no mutations): Flutterwave webhook returns `401 bad_signature` for an unsigned POST, so `FLW_SECRET_KEY` + `FLW_SECRET_HASH` are present on the Worker; existing-email signup probe returns `409 exists` instead of `503 admin_unavailable`, so `SUPABASE_SERVICE_ROLE_KEY` is present. Supabase `payments` still has only 5 legacy pending `pgflw-...` rows (no `pgva-...` dynamic-account attempts yet) and 0 premium profiles. The new VA checkout has not yet been exercised with a real transfer; Flutterwave dashboard webhook URL + matching hash and one real end-to-end payment remain owner/live checks.
+
+### 2027-01-01 - In-place study sets, timeline moments, club chat paper redesign, step UX
+
+- **Article study set now happens on the article.** `ArticleView` lets the
+  reader select prose, opens an "Ask a question" popup, then a searchable
+  free-shelf picker bound to the article topic; chosen questions become a
+  block highlight with numbered edit chips and a bottom `.study-dock` tray.
+  Multiple highlights accumulate in one draft (`localStorage`
+  `pg_study_draft_<slug>`). Signed-out Save & share shows a sign-in prompt
+  carrying a safe `?next=` back to the article with the draft intact. Saving
+  creates `/s/<token>`; recipients see the highlighted article and answer in
+  place, and the owner sees answers in `/shares/<token>`. Legacy
+  `/shares/new?article=…&quote=…` links redirect to `?study=1`. Removed the
+  old highlight bar, `CollabComposer` and `CollabResponses` flows.
+  `.temp/check-study-flow.mjs` **25 pass / 0 fail**.
+- **YouTube study set works on the player timeline.** `ShareSetComposer`
+  renders a timeline rail under the player. Drag scrubs/seeks; holding still
+  460ms (or pen/touch pressure ≥0.85 over baseline, or right-click) opens a
+  popup under the held spot with "＋ Attach question"; the picker sheet
+  attaches free-shelf questions and commits a numbered marker at the rounded
+  0.1s timestamp. Clicking a marker reopens its questions for editing. Quick
+  drags scrub without opening the popup; Escape/outside closes it. Manual
+  timestamp input and range buttons are gone from the normal flow (a manual
+  time field appears only as a fallback when the player API fails).
+  `BuilderPlayer` exposes throttle-safe seek/pause with retry confirmation and
+  a 9s API-failure fallback that recovers when YouTube's API loads late.
+  `.temp/check-video-timeline.mjs` **26 pass / 0 fail** desktop and mobile.
+- **Club chat paper/ink/zest redesign.** Search + All/Questions/Notes/Voice
+  filters with result counts, draft persistence (`pg:club-draft:<slug>`),
+  long-message expand, reaction chips/picker, quote-reply jump with highlight
+  flash, jump-to-latest chip, and YouTube thumbnails on video attachments.
+  Reactions are stored in `events` as `club_group:<slug>:react` keyed by
+  `{group, messageId, emoji}`; GET aggregates counts + `mine`, POST
+  `action:"react"` validates the message/emoji and toggles under a 60/min rate
+  limit. Live `.temp/check-club-chat-live.mjs` **26 pass / 0 fail** against
+  the local production server, including mobile 390px no-overflow.
+- **Step UX terminal rule.** `StepScene` no longer renders `.step-terminal`;
+  terminal presentation lives only on no-3D trails, restyled like Theresa's
+  `feed.html` log inside `.ts-term` while preserving `.ts-*` audit selectors.
+  `.temp/check-feed-steps.mjs` confirmed 3 trails / 3 `.ts-term` /
+  0 `.step-terminal`, all 8 3D step scenes without terminals, wrong-move red
+  styling, trail completion, mobile no overflow and 0 errors.
+- **Earlier local commit `e6a291b` pushed with this batch.** Ships
+  `scripts/apply-resource-2020-2024.mjs` (import run: 1,362 rows = 1,200
+  single + 162 multi, 834 steps across 8 subjects; idempotent re-run skips all;
+  DB now 6,640 questions / 280 topics), `wrangler.jsonc` +
+  `docs/cloudflare-setup.md` runtime/config env documentation (no secrets),
+  and authored step moves in `lib/step-moves.ts`. No source data exists for
+  2000–2019 in the newer subjects.
+- **Verification.** `npx tsc --noEmit` exit 0; production `next build` exit 0
+  with the final timeline changes; all four browser suites above passed on the
+  local production server, 0 page errors.
+- **Still open for the owner:** complete a real Google consent flow; paste the
+  Flutterwave webhook URL `https://past-graph.salaudeenramadan8.workers.dev/api/webhooks/flutterwave`
+  + matching `FLW_SECRET_HASH` in the dashboard, tick `charge.completed`, and
+  run one real transfer to confirm settlement/premium unlock. Local Wrangler
+  commands still need Node ≥22.12 (machine has v21.1.0).

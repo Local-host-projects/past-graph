@@ -85,6 +85,16 @@ export const CLUB_VOICE_MIMES = [
 export const CLUB_VOICE_MAX_MS = 60_000;
 export const CLUB_VOICE_MAX_B64 = 360_000;
 
+/** Fixed set of quick reactions the club room can store (validated server-side). */
+export const CLUB_REACTIONS = ["👍", "🎯", "🔥", "❓", "✅", "😂"] as const;
+
+export type ClubReaction = {
+  emoji: string;
+  count: number;
+  /** True when the signed-in reader has this reaction on the message. */
+  mine: boolean;
+};
+
 export type ClubMessage = {
   id: string;
   userId: string | null;
@@ -94,6 +104,7 @@ export type ClubMessage = {
   mine: boolean;
   parentId?: string;
   attachments: ClubAttachment[];
+  reactions?: ClubReaction[];
 };
 
 export type ClubTag = { questionId: string; by: string; at: string; mine: boolean };

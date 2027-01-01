@@ -10,6 +10,75 @@ blockers.
 > This file remains the short working ledger; the master document is the source
 > of truth for the long tail.
 
+## 2027-01-01 — In-place study sets, timeline moments, club chat paper redesign, step UX
+
+- [x] **Article study set works on the article itself.** Select prose in
+      `ArticleView.tsx` → floating "Ask a question" popup → searchable
+      `QuestionPickerSheet` (same-topic free-shelf questions, pick 1–5) →
+      block-level highlight + numbered `.study-chip` edit buttons + bottom
+      `.study-dock` tray. Repeat over several highlights. Signed-out Save &
+      share keeps a draft in `localStorage` (`pg_study_draft_<slug>`) and
+      returns through `/login?next=` with the draft restored. Saving creates
+      `/s/<token>`; recipients read the highlighted article and answer in
+      place; the owner sees answers at `/shares/<token>`. Legacy
+      `/shares/new?article=…&quote=…` redirects to `/articles/<slug>?study=1`.
+      Old highlight bar / `CollabComposer` / `CollabResponses` removed.
+      Browser-verified `.temp/check-study-flow.mjs` **25 pass / 0 fail**
+      (selection popup, search, multi-select, draft, sign-in return, second
+      highlight, link creation, recipient answers, owner sheet, inbox, legacy
+      redirect, 0 errors).
+- [x] **YouTube study set works on the player timeline.** `ShareSetComposer.tsx`
+      adds a `TimelineTrack` rail under the player: drag scrubs/seeks, holding
+      still for 460ms (or pen/touch pressure ≥0.85 over baseline, or right-click
+      for mouse) opens a popup under the held spot with "＋ Attach question";
+      that opens `VideoQuestionSheet` (reuses the study sheet) and commits a
+      numbered marker at the rounded 0.1s timestamp. Markers reopen the picker
+      to edit; quick drags only scrub; Escape/outside closes. No manual
+      timestamp box, "Add moment at" input or range buttons in the normal flow;
+      a manual time input is shown only as fallback when the player API fails.
+      `BuilderPlayer` exposes seek/pause with retry-confirmed seeks and a 9s
+      API fallback that recovers if YouTube's API loads late. Verified
+      `.temp/check-video-timeline.mjs` **26 pass / 0 fail** on desktop + mobile
+      (marker position, edit without duplicating, recipient page shows the
+      moment + questions, touch press-and-hold works after scrolling the rail
+      clear of the mobile tab bar, no overflow/errors).
+- [x] **Club chat paper/ink/zest redesign** (`ClubChat.tsx`,
+      `app/clubs/workspace.css`): search toolbar + All/Questions/Notes/Voice
+      filters with counts; draft persistence (`pg:club-draft:<slug>`);
+      Show more/less for long messages; reactions stored as
+      `club_group:<slug>:react` events keyed by `{group,messageId,emoji}`,
+      aggregated by GET with `mine`; POST `action:"react"` validates the message
+      and `CLUB_REACTIONS` and toggles after a 60/min rate limit; quote jump
+      with highlight flash; jump-to-latest chip; YouTube thumbnail previews on
+      video attachments. Verified live
+      `.temp/check-club-chat-live.mjs` **26 pass / 0 fail** (draft round-trip,
+      long message, reaction persistence across reload, reply/quote-jump,
+      YouTube thumbnail, search/filter counts, jump-to-latest, mobile 390px no
+      overflow, 0 errors).
+- [x] **Step UX terminal rule.** 3D `StepScene` no longer renders
+      `.step-terminal`; terminal-style work belongs only to no-3D trails, now
+      styled like Theresa's `feed.html` log inside `.ts-term` with `.ts-*`
+      selectors kept for audits. `TrailSlide.tsx` + `app/feed-fit.css` +
+      `components/StepScene.tsx`. Verified `.temp/check-feed-steps.mjs`: 3
+      trails / 3 `.ts-term` / 0 `.step-terminal`, all 8 3D step scenes have no
+      terminal, wrong-move red styling, trail completion, mobile no overflow,
+      0 errors.
+- [x] **Committed `e6a291b` — 2020–2024 coverage, Wrangler vars, authored step
+      moves.** `scripts/apply-resource-2020-2024.mjs` imported 1,362 rows
+      (1,200 single + 162 multi; 834 steps) across the 8 newer subjects;
+      database totals now 6,640 questions / 280 topics (idempotent re-run skips
+      all). `wrangler.jsonc` + `docs/cloudflare-setup.md` document runtime/config
+      vars without secrets. `lib/step-moves.ts` holds authored transition moves.
+      No source data exists for 2000–2019 in the newer subjects.
+- [x] **Verification/build.** `npx tsc --noEmit` exit 0; production build
+      (`next build`) exit 0 with the final timeline changes. Re-ran article,
+      timeline, club-chat and feed-step browser suites on the built server — all
+      passing.
+- [ ] **Owner/live actions still open.** Complete a real Google OAuth consent;
+      paste the Flutterwave webhook URL + matching `FLW_SECRET_HASH` and run one
+      real transfer to confirm settlement/premium unlock. Local Wrangler CLI
+      still needs Node ≥22.12 (machine has v21.1.0).
+
 ## 2026-12-30 — Dynamic account-number checkout + auth callback diagnostics
 
 - [x] **One-time bank-transfer checkout.** `/pricing` (`CheckoutSection.tsx`)

@@ -62,10 +62,24 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
     setError(null);
   }
 
+  /** Same-origin `next` target, defaulting to the account page. */
+  function afterAuth(): string {
+    try {
+      const raw = new URLSearchParams(window.location.search).get("next");
+      if (!raw) return "/account";
+      const target = new URL(raw, window.location.origin);
+      if (target.origin !== window.location.origin) return "/account";
+      if (!target.pathname.startsWith("/") || target.pathname.startsWith("/auth/callback")) return "/account";
+      return `${target.pathname}${target.search}${target.hash}`;
+    } catch {
+      return "/account";
+    }
+  }
+
   function done() {
     sfx("complete");
     /* full load so middleware bakes the fresh session cookie */
-    window.location.href = "/account";
+    window.location.href = afterAuth();
   }
 
   async function ensureProfile() {
@@ -93,7 +107,7 @@ export default function LoginForm({ initialMode = "in" }: { initialMode?: "in" |
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: `${window.location.origin}/auth/callback?next=/account` },
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(afterAuth())}` },
       });
       if (error) {
         sfx("wrong");

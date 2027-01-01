@@ -19,7 +19,8 @@ import { recordFeedSearch, recordFeedSignal, saveGoalClub } from "@/lib/feed-sig
 
 /**
  * Club workspace — one club, two separate surfaces:
- *   Chat : a WhatsApp-style room for talking, voice notes and sharing items
+ *   Chat : a paper-and-ink study room for talking, reacting, voice notes and
+ *          sharing items
  *   Feed : a regular-feed-style snap walk of the club's blended questions
  * A tab control on the right switches between them; chat never sits in the
  * feed scroll.
@@ -246,6 +247,39 @@ export default function ClubWorkspace({
     []
   );
 
+  const onMessageReacted = useCallback((messageId: string, emoji: string, active: boolean) => {
+    setRoomState((prev) => {
+      let changed = false;
+      const messages = prev.messages.map((m) => {
+        if (m.id !== messageId) return m;
+        changed = true;
+        const current = m.reactions ?? [];
+        const existing = current.find((r) => r.emoji === emoji);
+        let reactions = current;
+        if (active) {
+          if (existing) {
+            reactions = current.map((r) =>
+              r.emoji === emoji ? { ...r, count: r.mine ? r.count : r.count + 1, mine: true } : r
+            );
+          } else {
+            reactions = [...current, { emoji, count: 1, mine: true }];
+          }
+        } else if (existing) {
+          reactions = current
+            .map((r) =>
+              r.emoji === emoji ? { ...r, count: r.mine ? Math.max(0, r.count - 1) : r.count, mine: false } : r
+            )
+            .filter((r) => r.count > 0);
+        }
+        return { ...m, reactions };
+      });
+      if (!changed) return prev;
+      const next = { ...prev, messages };
+      roomRef.current = next;
+      return next;
+    });
+  }, []);
+
   const onAuthLost = useCallback(() => {
     void loadRoom(true);
   }, [loadRoom]);
@@ -397,6 +431,7 @@ export default function ClubWorkspace({
             onSwitchFeed={openFeed}
             onTagQuestion={tagQuestion}
             onMessageSent={onMessageSent}
+            onMessageReacted={onMessageReacted}
             onAuthLost={onAuthLost}
             pending={pending}
             onPendingTaken={onPendingTaken}

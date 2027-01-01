@@ -310,7 +310,8 @@ export default function ShareSetOwner({ token }: { token: string }) {
           Answers are stored against this link. Closing it stops new submissions but keeps every answer already
           on record.
         </p>
-        <Link href="/shares/new" className="watch-tool">＋ Build another study set</Link>
+        <Link href="/articles" className="watch-tool">＋ Build an article study set</Link>
+        <Link href="/shares/new" className="watch-tool">＋ Build a video study set</Link>
       </footer>
     </div>
   );

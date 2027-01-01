@@ -91,11 +91,13 @@ export default function ShareSetInbox() {
         <p className="share2-kicker">STUDY SETS · OWNER INBOX</p>
         <h1 className="display">Every reading, every lecture, every answer.</h1>
         <p className="share2-sub">
-          These are the multi-anchor sets you created. Open one for the answer sheet, or copy its link to send
-          again. Single-moment shares stay in the older inbox on the piece itself.
+          These are the study sets you created. Open one for the answer sheet, or copy its link to send
+          again. Article sets are built right on the article page — highlight a passage and attach a question.
+          Video sets are built in the video study-set studio.
         </p>
         <div className="share2-actions mt-4">
-          <Link href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build a study set →</Link>
+          <Link href="/articles" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Study an article →</Link>
+          <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Video study set</Link>
           <button type="button" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]" onClick={() => setReload((n) => n + 1)}>
             Refresh
           </button>
@@ -111,12 +113,13 @@ export default function ShareSetInbox() {
           <p className="share2-kicker">NO STUDY SETS YET</p>
           <h2 className="display text-[24px] mt-1">Start with one article or one lecture.</h2>
           <p className="share2-muted mt-2 max-w-[58ch]">
-            Add up to twelve passages or timestamps, attach free questions to each, and send one link. Answers
-            come back here.
+            Open an article, highlight the passages that matter, attach free questions from its topic, and save
+            one link. For a lecture, open the video studio, press and hold on the timeline to attach questions, and
+            send the link. Answers come back here.
           </p>
           <div className="share2-actions mt-4">
-            <Link href="/shares/new" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Build the first set</Link>
-            <Link href="/articles" className="text-[13px] muted underline">Browse articles</Link>
+            <Link href="/articles" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Open an article</Link>
+            <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Build a video set</Link>
             <Link href="/videos" className="text-[13px] muted underline">Browse videos</Link>
           </div>
         </section>
