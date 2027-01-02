@@ -1,0 +1,3082 @@
+[
+  {
+    "id": "gov-sovereignty",
+    "title": "Who Holds Sovereignty?",
+    "subject": "Government",
+    "topic": "Sovereignty and its location",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "SOVEREIGNTY"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Where is it?",
+        "say": "Sovereignty is the supreme power of a state to make and enforce laws without external control. In a democracy, where does sovereignty ultimately reside?",
+        "ask": "In a democracy, where does ultimate sovereignty reside?",
+        "choices": [
+          {
+            "label": "The people",
+            "goto": "e2",
+            "why": "In a democracy, citizens are the source of political authority and sovereignty.",
+            "correct": true
+          },
+          {
+            "label": "The army",
+            "goto": "e3",
+            "why": "In a democracy ultimate authority belongs to the people, not the army."
+          },
+          {
+            "label": "The judiciary",
+            "goto": "e4",
+            "why": "The judiciary interprets the law, but in a democracy sovereignty belongs to the people."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Supreme power of the state",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "Not the army",
+        "rewind": true,
+        "say": "The army does not hold sovereignty in a democracy. Ultimate authority belongs to the people, who choose their leaders.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Sovereignty belongs to the people",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Not the courts",
+        "rewind": true,
+        "say": "The judiciary interprets the law, but it does not own sovereignty. In a democracy, sovereignty belongs to the people.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "The people are sovereign",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "The people",
+        "next": "e5",
+        "say": "The people. In a democracy, citizens are the source of political authority, exercised through elections and representatives.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 0.8,
+            "text": "Sovereignty resides in the people"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Internal or external",
+        "say": "Which term describes the state's independence from control by other states?",
+        "ask": "Which term describes a state's independence from control by other states?",
+        "choices": [
+          {
+            "label": "External sovereignty",
+            "goto": "e6",
+            "why": "External sovereignty means independence from control by other states.",
+            "correct": true
+          },
+          {
+            "label": "Internal sovereignty",
+            "goto": "e7",
+            "why": "Internal sovereignty is supremacy within the state's own territory; independence from outside states is external sovereignty."
+          },
+          {
+            "label": "Political sovereignty",
+            "goto": "e8",
+            "why": "Political sovereignty refers to the will of the people; independence from other states is external sovereignty."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "WHICH SOVEREIGNTY?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Internal is inside",
+        "rewind": true,
+        "say": "Internal sovereignty is supremacy over all groups and persons within the state's territory. Independence from outside states is external sovereignty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Outside control = external",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Political will",
+        "rewind": true,
+        "say": "Political sovereignty refers to the will of the people as the source of authority. Independence from other states is external sovereignty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "External sovereignty = independence",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "External sovereignty",
+        "say": "External sovereignty. A state is sovereign externally when no other state controls it; internally, it is supreme over all groups within its territory.",
+        "end": {
+          "formula": "Sovereignty = supreme power of the state",
+          "sub": "Internal: within; external: free from outside control"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "External sovereignty = independence"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-checks-balances",
+    "title": "Veto and Override",
+    "subject": "Government",
+    "topic": "Separation of powers and checks and balances",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "bill",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "BILL"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "bill"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Veto overridden",
+        "say": "The legislature passes a bill, but the president refuses to sign it. The legislature then overrides the veto by the required majority. Which principle does this illustrate?",
+        "ask": "The legislature overrides a presidential veto by the required majority. Which principle does this illustrate?",
+        "choices": [
+          {
+            "label": "Checks and balances",
+            "goto": "e2",
+            "why": "Each arm can limit the others; overriding a veto is the legislature checking the executive.",
+            "correct": true
+          },
+          {
+            "label": "Federal character",
+            "goto": "e3",
+            "why": "Federal character is about fair representation across states, not the legislature checking the executive."
+          },
+          {
+            "label": "Judicial review",
+            "goto": "e4",
+            "why": "Judicial review is the court's power to review acts; here the legislature is checking the executive."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "President says no. Legislature overrides.",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Not federal character",
+        "rewind": true,
+        "say": "Federal character concerns equitable representation among states. Overriding a veto is the legislature checking the executive, which is checks and balances.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Checks and balances",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Not judicial review",
+        "rewind": true,
+        "say": "Judicial review belongs to the courts. When the legislature overrides a veto, it is checking the executive under checks and balances.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Checks and balances",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "Mutual limits",
+        "next": "e5",
+        "say": "Checks and balances. Each arm of government has powers that can limit the others, so no single arm becomes too strong.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "bill",
+            "params": {
+              "text": "VETO OVERRIDDEN"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Legislature checks executive"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Who interprets?",
+        "say": "Which arm of government has the primary duty of interpreting the constitution and the laws?",
+        "ask": "Which arm of government interprets the constitution and laws?",
+        "choices": [
+          {
+            "label": "The judiciary",
+            "goto": "e6",
+            "why": "Courts interpret the constitution and laws and can strike down unconstitutional acts.",
+            "correct": true
+          },
+          {
+            "label": "The executive",
+            "goto": "e7",
+            "why": "The executive implements laws; the judiciary interprets them."
+          },
+          {
+            "label": "The legislature",
+            "goto": "e8",
+            "why": "The legislature makes laws; the judiciary interprets them."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "bill",
+            "params": {
+              "text": "WHO INTERPRETS?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Executive implements",
+        "rewind": true,
+        "say": "The executive implements and enforces laws. The judiciary is the arm that interprets the constitution and laws.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Judiciary interprets laws",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Legislature makes",
+        "rewind": true,
+        "say": "The legislature makes laws. The judiciary interprets them and applies the constitution.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Judiciary interprets laws",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "The judiciary",
+        "say": "The judiciary. Courts interpret the constitution and laws, and can declare actions that violate the constitution invalid.",
+        "end": {
+          "formula": "Legislature makes • Executive implements • Judiciary interprets",
+          "sub": "Each arm checks the others"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Judiciary interprets the constitution"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-federalism",
+    "title": "Powers Divided",
+    "subject": "Government",
+    "topic": "Federalism and the legislative lists",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "LEGISLATIVE LISTS"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 4
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Exclusive list",
+        "say": "Nigeria operates a federal system with powers shared between the federal and state governments. Which item falls under the Exclusive Legislative List?",
+        "ask": "Which item is on the Exclusive Legislative List in Nigeria?",
+        "choices": [
+          {
+            "label": "Defence",
+            "goto": "e2",
+            "why": "Defence is reserved for the federal government alone on the Exclusive Legislative List.",
+            "correct": true
+          },
+          {
+            "label": "Chieftaincy",
+            "goto": "e3",
+            "why": "Chieftaincy matters are residual, left to state governments, not on the Exclusive List."
+          },
+          {
+            "label": "Local markets",
+            "goto": "e4",
+            "why": "Local markets are local matters; defence is reserved for the federal government alone."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Exclusive = federal only",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "Residual matter",
+        "rewind": true,
+        "say": "Chieftaincy is a residual matter for state governments. Defence belongs to the Exclusive Legislative List.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Residual: state matters",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Local matter",
+        "rewind": true,
+        "say": "Local markets are not on the Exclusive List. Defence, currency and foreign affairs are federal matters.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Exclusive: federal only",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "Defence",
+        "next": "e5",
+        "say": "Defence. Only the federal government legislates on items in the Exclusive Legislative List, such as defence, currency and foreign affairs.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "EXCLUSIVE: DEFENCE, CURRENCY"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Federal only"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Concurrent list",
+        "say": "Which item can be legislated on by both the federal and state governments under the Nigerian Constitution?",
+        "ask": "Which item falls under the Concurrent Legislative List in Nigeria?",
+        "choices": [
+          {
+            "label": "Education",
+            "goto": "e6",
+            "why": "Both the federal and state governments can legislate on education under the concurrent list.",
+            "correct": true
+          },
+          {
+            "label": "Currency",
+            "goto": "e7",
+            "why": "Currency is on the Exclusive Legislative List; education is concurrent."
+          },
+          {
+            "label": "Foreign affairs",
+            "goto": "e8",
+            "why": "Foreign affairs is exclusive to the federal government; education is concurrent."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "CONCURRENT: WHICH?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Currency is exclusive",
+        "rewind": true,
+        "say": "Currency is reserved for the federal government on the Exclusive List. Education is shared and falls under the concurrent list.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Currency: exclusive",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Exclusive list",
+        "rewind": true,
+        "say": "Foreign affairs belongs only to the federal government. Education is a concurrent matter shared by both levels.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Foreign affairs: exclusive",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Education shared",
+        "say": "Education. Concurrent powers are shared: both the National Assembly and state houses of assembly can legislate on them, such as education, health and agriculture.",
+        "end": {
+          "formula": "Exclusive: federal only",
+          "sub": "Concurrent: federal and state; residual: states"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Concurrent = shared"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-1963-republic",
+    "title": "Becoming a Republic",
+    "subject": "Government",
+    "topic": "Nigeria's 1963 Republican Constitution",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "1960 → 1963"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "What changed?",
+        "say": "Nigeria became independent in nineteen sixty. A new constitution in nineteen sixty three made the country a republic. What change did the nineteen sixty three constitution introduce?",
+        "ask": "What major change did Nigeria's 1963 Republican Constitution introduce?",
+        "choices": [
+          {
+            "label": "Queen replaced by a President",
+            "goto": "e2",
+            "why": "The 1963 constitution made Nigeria a republic with a Nigerian President as head of state instead of the Queen.",
+            "correct": true
+          },
+          {
+            "label": "Nigeria became independent",
+            "goto": "e3",
+            "why": "Independence came in 1960; the 1963 constitution made Nigeria a republic with a Nigerian head of state."
+          },
+          {
+            "label": "Federalism was abolished",
+            "goto": "e4",
+            "why": "Nigeria remained a federation; the 1963 constitution changed the head of state to a Nigerian President."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "1960: independence → 1963: republic",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "That was 1960",
+        "rewind": true,
+        "say": "Independence came in nineteen sixty. The nineteen sixty three constitution went further: it made Nigeria a republic with a Nigerian head of state.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "1960 independence; 1963 republic",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Still federal",
+        "rewind": true,
+        "say": "Nigeria remained a federation. The key change in nineteen sixty three was that a Nigerian President replaced the Queen as head of state.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "1963: republican constitution",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "A republic",
+        "next": "e5",
+        "say": "The Queen ceased to be head of state and a Nigerian President took her place. Nigeria became a republic within the Commonwealth.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "1963: REPUBLIC"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Nigerian President as head of state"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "First President",
+        "say": "Who became Nigeria's first President when the country became a republic in nineteen sixty three?",
+        "ask": "Who became Nigeria's first President when the country became a republic in 1963?",
+        "choices": [
+          {
+            "label": "Nnamdi Azikiwe",
+            "goto": "e6",
+            "why": "Nnamdi Azikiwe became Nigeria's first President in 1963 under the Republican Constitution.",
+            "correct": true
+          },
+          {
+            "label": "Tafawa Balewa",
+            "goto": "e7",
+            "why": "Tafawa Balewa was Prime Minister; Nnamdi Azikiwe became President when Nigeria became a republic in 1963."
+          },
+          {
+            "label": "Obafemi Awolowo",
+            "goto": "e8",
+            "why": "Obafemi Awolowo was a regional leader; Nnamdi Azikiwe became President in 1963."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "FIRST PRESIDENT?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "He was Prime Minister",
+        "rewind": true,
+        "say": "Tafawa Balewa was Prime Minister. Nnamdi Azikiwe became Nigeria's first President when the country became a republic in nineteen sixty three.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Azikiwe: first President",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "A regional leader",
+        "rewind": true,
+        "say": "Obafemi Awolowo was a regional leader. Nnamdi Azikiwe became Nigeria's first President in nineteen sixty three.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Azikiwe: first President",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Nnamdi Azikiwe",
+        "say": "Nnamdi Azikiwe. He became Nigeria's first President in nineteen sixty three, while Tafawa Balewa remained Prime Minister.",
+        "end": {
+          "formula": "1963: Nigeria becomes a republic",
+          "sub": "A Nigerian President replaced the Queen as head of state"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Nnamdi Azikiwe: first President"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-indirect-rule",
+    "title": "Rule Through Chiefs",
+    "subject": "Government",
+    "topic": "Indirect rule in colonial Nigeria",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "INDIRECT RULE"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Rule through chiefs",
+        "say": "Under colonial rule, the British governed much of Nigeria through existing traditional rulers and native authorities. What was this system called?",
+        "ask": "What was the British system of governing through traditional rulers called?",
+        "choices": [
+          {
+            "label": "Indirect rule",
+            "goto": "e2",
+            "why": "Indirect rule governed through existing traditional rulers and native authorities.",
+            "correct": true
+          },
+          {
+            "label": "Direct rule",
+            "goto": "e3",
+            "why": "Direct rule uses colonial officials to govern directly; ruling through traditional rulers is indirect rule."
+          },
+          {
+            "label": "Assimilation",
+            "goto": "e4",
+            "why": "Assimilation was the French colonial policy; the British system through traditional rulers was indirect rule."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Rule through traditional rulers",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "Not direct",
+        "rewind": true,
+        "say": "Direct rule means officials from the colonial power govern directly. Governing through traditional rulers is indirect rule.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Indirect rule",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "French policy",
+        "rewind": true,
+        "say": "Assimilation was associated with French colonial policy. The British system of ruling through traditional rulers was indirect rule.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "British policy: indirect rule",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "Indirect rule",
+        "next": "e5",
+        "say": "Indirect rule. Traditional rulers and native authorities collected taxes and kept order under the supervision of British officials.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 0.8,
+            "text": "Indirect rule"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Who promoted it?",
+        "say": "Which British colonial administrator is closely associated with indirect rule in Nigeria?",
+        "ask": "Which British colonial administrator is closely associated with indirect rule in Nigeria?",
+        "choices": [
+          {
+            "label": "Lord Lugard",
+            "goto": "e6",
+            "why": "Lord Lugard is closely associated with indirect rule in Nigeria.",
+            "correct": true
+          },
+          {
+            "label": "Herbert Macaulay",
+            "goto": "e7",
+            "why": "Herbert Macaulay was a Nigerian nationalist, not the colonial administrator associated with indirect rule."
+          },
+          {
+            "label": "Nnamdi Azikiwe",
+            "goto": "e8",
+            "why": "Nnamdi Azikiwe was a nationalist and later President; Lord Lugard is associated with indirect rule."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "WHO PROMOTED IT?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "A nationalist",
+        "rewind": true,
+        "say": "Herbert Macaulay was a Nigerian nationalist. Lord Lugard is the colonial administrator closely associated with indirect rule in Nigeria.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Lord Lugard: indirect rule",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Later President",
+        "rewind": true,
+        "say": "Nnamdi Azikiwe was a nationalist and later President. Lord Lugard is associated with indirect rule in Nigeria.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Lord Lugard: indirect rule",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Lord Lugard",
+        "say": "Lord Lugard. He promoted indirect rule in Nigeria, using traditional rulers and native authorities as agents of colonial administration.",
+        "end": {
+          "formula": "Indirect rule = governing through traditional rulers",
+          "sub": "Lord Lugard is associated with the policy in Nigeria"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Lord Lugard: indirect rule"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-military-rule",
+    "title": "Decrees, Not Laws",
+    "subject": "Government",
+    "topic": "Features of military rule",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "decree",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "DECREE"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "decree"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Military rule",
+        "say": "A military government suspends the constitution and rules by decrees. Which feature best describes military rule?",
+        "ask": "Which feature best describes military rule?",
+        "choices": [
+          {
+            "label": "Rule by decrees",
+            "goto": "e2",
+            "why": "Military rulers make laws by decree and often suspend the constitution.",
+            "correct": true
+          },
+          {
+            "label": "Supremacy of the constitution",
+            "goto": "e3",
+            "why": "Military governments suspend or override the constitution and rule by decrees."
+          },
+          {
+            "label": "Regular competitive elections",
+            "goto": "e4",
+            "why": "Military regimes usually cancel elections and take power by force, ruling by decrees."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Constitution suspended",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Constitution set aside",
+        "rewind": true,
+        "say": "Supremacy of the constitution belongs to constitutional government. Military regimes suspend the constitution and rule by decrees.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Decrees replace the constitution",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "No elections",
+        "rewind": true,
+        "say": "Regular competitive elections are a feature of democracy. Military rule is marked by decrees and suspended constitutions.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "No elections under military rule",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "Rule by decree",
+        "next": "e5",
+        "say": "Rule by decrees. Military rulers make laws by decree, often suspending the constitution and curtailing civil liberties.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "decree",
+            "params": {
+              "text": "DECREE No. 1"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Military rule = decrees"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Common feature",
+        "say": "Which of these is a common feature of military rule?",
+        "ask": "Which of these is a common feature of military rule?",
+        "choices": [
+          {
+            "label": "Civil liberties are restricted",
+            "goto": "e6",
+            "why": "Military governments often restrict freedoms, censor the press and detain opponents.",
+            "correct": true
+          },
+          {
+            "label": "Judiciary is independent",
+            "goto": "e7",
+            "why": "Military regimes often curtail judicial independence and restrict civil liberties."
+          },
+          {
+            "label": "Powers are separated strictly",
+            "goto": "e8",
+            "why": "Military rulers concentrate power in the military government and restrict civil liberties."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "decree",
+            "params": {
+              "text": "ORDER No. 1"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Courts curtailed",
+        "rewind": true,
+        "say": "Military regimes often curtail judicial independence. They concentrate power and restrict civil liberties.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Civil liberties restricted",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Power concentrated",
+        "rewind": true,
+        "say": "Strict separation of powers belongs to constitutional government. Military rule concentrates power and restricts civil liberties.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Power is concentrated",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Rights restricted",
+        "say": "Civil liberties are restricted. Military governments often detain opponents, censor the press and limit freedoms, ruling by decrees and force.",
+        "end": {
+          "formula": "Military rule: decrees, suspended constitution",
+          "sub": "Civil liberties and constitutional checks are restricted"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Civil liberties restricted"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-pressure-group",
+    "title": "Voice, Not Office",
+    "subject": "Government",
+    "topic": "Pressure groups",
+    "start": "e1",
+    "scenes": {
+      "street": {
+        "env": "street",
+        "place": [
+          {
+            "id": "union",
+            "obj": "shop",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "name": "TRADERS UNION",
+              "color": "#2f8f6b"
+            }
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              2.8,
+              0.5
+            ],
+            "params": {
+              "text": "FAIR LEVIES"
+            }
+          },
+          {
+            "id": "tree",
+            "obj": "tree",
+            "at": [
+              -3.6,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -1.5,
+              0.7
+            ],
+            "ry": 0.4
+          },
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "musa",
+            "sign"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "street",
+        "title": "Rallies, not ballots",
+        "say": "A traders' association organises rallies and writes to government to demand lower market levies, but it does not field candidates for election. What is this group?",
+        "ask": "Which best describes a group that seeks to influence government policy without contesting elections?",
+        "choices": [
+          {
+            "label": "Pressure group",
+            "goto": "e2",
+            "why": "Pressure groups seek to influence public policy without contesting elections for power.",
+            "correct": true
+          },
+          {
+            "label": "Political party",
+            "goto": "e3",
+            "why": "A political party seeks to contest elections and win political power; a pressure group only influences policy."
+          },
+          {
+            "label": "Civil service",
+            "goto": "e4",
+            "why": "The civil service implements government policy; a pressure group campaigns to influence policy from outside."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Influence policy, not power",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "street",
+        "title": "Not a party",
+        "rewind": true,
+        "say": "A political party seeks to win elections and form government. A pressure group only tries to influence policy without contesting elections.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Pressure group",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "street",
+        "title": "Not civil service",
+        "rewind": true,
+        "say": "The civil service is a permanent body that implements government decisions. A traders' association campaigning on levies is a pressure group.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Pressure group",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "street",
+        "title": "Pressure group",
+        "next": "e5",
+        "say": "A pressure group. Pressure groups do not seek to form government; they try to influence public policy on issues that concern their members.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "LOWER LEVIES"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Pressure group"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "street",
+        "title": "Nigerian example",
+        "say": "Which of the following is a pressure group in Nigeria?",
+        "ask": "Which of these is a pressure group in Nigeria?",
+        "choices": [
+          {
+            "label": "Nigerian Labour Congress",
+            "goto": "e6",
+            "why": "The Nigerian Labour Congress is a labour union that pressures government on workers' welfare.",
+            "correct": true
+          },
+          {
+            "label": "The electoral commission",
+            "goto": "e7",
+            "why": "The electoral commission conducts elections; it is not a pressure group."
+          },
+          {
+            "label": "Federal Ministry of Education",
+            "goto": "e8",
+            "why": "A ministry is part of the executive arm of government, not a pressure group."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "WORKERS' RIGHTS"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "street",
+        "title": "Elections body",
+        "rewind": true,
+        "say": "The electoral commission is a public body that conducts elections. The Nigerian Labour Congress is a pressure group.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "NLC is a pressure group",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "street",
+        "title": "Part of government",
+        "rewind": true,
+        "say": "A federal ministry is part of the executive arm. The Nigerian Labour Congress is a pressure group outside government.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "NLC is a pressure group",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "street",
+        "title": "NLC",
+        "say": "The Nigerian Labour Congress. As a labour union, it organises workers and pressures government on wages and working conditions, without contesting elections.",
+        "end": {
+          "formula": "Pressure group = influence policy, not contest elections",
+          "sub": "Examples: labour unions, professional associations, trade groups"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "NLC is a pressure group"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-inec-elections",
+    "title": "Who Runs Elections?",
+    "subject": "Government",
+    "topic": "Electoral administration in Nigeria",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "ballot",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "BALLOT PAPER"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "ballot"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Who conducts?",
+        "say": "Which body is empowered by the Nigerian Constitution to organise federal and state elections?",
+        "ask": "Which body is empowered to organise federal and state elections in Nigeria?",
+        "choices": [
+          {
+            "label": "INEC",
+            "goto": "e2",
+            "why": "INEC, the Independent National Electoral Commission, organises federal and state elections.",
+            "correct": true
+          },
+          {
+            "label": "NLC",
+            "goto": "e3",
+            "why": "The NLC is a labour union, not the electoral body; INEC organises elections."
+          },
+          {
+            "label": "EFCC",
+            "goto": "e4",
+            "why": "The EFCC investigates economic crimes; INEC conducts elections."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Who conducts elections?",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Labour union",
+        "rewind": true,
+        "say": "The Nigerian Labour Congress is a labour union. INEC is the body that organises elections.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "INEC conducts elections",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Crime commission",
+        "rewind": true,
+        "say": "The EFCC investigates economic and financial crimes. Elections are organised by INEC.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "INEC conducts elections",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "INEC",
+        "next": "e5",
+        "say": "The Independent National Electoral Commission. INEC registers voters, parties and candidates, and conducts federal and state elections.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "ballot",
+            "params": {
+              "text": "INEC"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "INEC conducts elections"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Voting age",
+        "say": "What is the minimum age for a citizen to vote in Nigerian elections?",
+        "ask": "What is the minimum age for a citizen to vote in Nigerian elections?",
+        "choices": [
+          {
+            "label": "18 years",
+            "goto": "e6",
+            "why": "A Nigerian citizen aged 18 or above and registered may vote.",
+            "correct": true
+          },
+          {
+            "label": "21 years",
+            "goto": "e7",
+            "why": "The voting age in Nigeria is 18, not 21."
+          },
+          {
+            "label": "16 years",
+            "goto": "e8",
+            "why": "Citizens must be at least 18 years old to vote in Nigeria."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "ballot",
+            "params": {
+              "text": "VOTING AGE?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Not 21",
+        "rewind": true,
+        "say": "The voting age in Nigeria is eighteen, not twenty one. A registered citizen of eighteen or above may vote.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Voting age: 18",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Not 16",
+        "rewind": true,
+        "say": "Citizens must be at least eighteen years old to vote in Nigeria. Sixteen is too young.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Voting age: 18",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Eighteen years",
+        "say": "Eighteen years. A Nigerian citizen who is at least eighteen years old and registered can vote in elections.",
+        "end": {
+          "formula": "INEC organises elections",
+          "sub": "Universal adult suffrage: citizens aged 18 and above may vote"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Voting age: 18"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-civil-service",
+    "title": "Permanent and Neutral",
+    "subject": "Government",
+    "topic": "The civil service",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "file",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "FILE"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "file"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Serve any government",
+        "say": "After a new government is elected, civil servants remain at their posts and serve the new ministers without taking sides. Which principle is this?",
+        "ask": "Which principle requires civil servants to serve any elected government without taking sides?",
+        "choices": [
+          {
+            "label": "Political neutrality",
+            "goto": "e2",
+            "why": "Political neutrality means serving every elected government loyally and impartially.",
+            "correct": true
+          },
+          {
+            "label": "Spoils system",
+            "goto": "e3",
+            "why": "The spoils system rewards supporters with jobs; political neutrality means serving any government impartially."
+          },
+          {
+            "label": "Patronage",
+            "goto": "e4",
+            "why": "Patronage is appointing supporters; the principle described is political neutrality."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Serve any government",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Not spoils",
+        "rewind": true,
+        "say": "The spoils system gives public jobs to political supporters. Serving every elected government without taking sides is political neutrality.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Political neutrality",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Not patronage",
+        "rewind": true,
+        "say": "Patronage means rewarding supporters with appointments. The civil service principle described is political neutrality.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Political neutrality",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "Neutral officials",
+        "next": "e5",
+        "say": "Political neutrality. Civil servants are permanent officials who serve the government of the day loyally and impartially, whatever party wins.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "file",
+            "params": {
+              "text": "NEUTRAL"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Political neutrality"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Key feature",
+        "say": "Which of these is a key feature of the civil service?",
+        "ask": "Which of these is a key feature of the civil service?",
+        "choices": [
+          {
+            "label": "It is a permanent body",
+            "goto": "e6",
+            "why": "Civil servants stay in office across changes of government, so the service is permanent.",
+            "correct": true
+          },
+          {
+            "label": "Officials are elected",
+            "goto": "e7",
+            "why": "Civil servants are appointed and career-based, not elected; elections are for political office holders."
+          },
+          {
+            "label": "Jobs are for party supporters",
+            "goto": "e8",
+            "why": "Civil service jobs are based on merit, not party loyalty; permanence and neutrality are key features."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "file",
+            "params": {
+              "text": "CIVIL SERVICE"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Appointed, not elected",
+        "rewind": true,
+        "say": "Civil servants are appointed on merit and hold career posts. They are not elected politicians.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Permanent, appointed body",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Merit, not party",
+        "rewind": true,
+        "say": "Civil service appointments are based on merit, not party loyalty. Permanence and neutrality are key features.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Merit, not party loyalty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Permanent body",
+        "say": "It is a permanent body. Civil servants are appointed on merit and stay in office across changes of government, which supports continuity.",
+        "end": {
+          "formula": "Civil service: permanent, neutral, anonymous",
+          "sub": "Appointments are based on merit, not party loyalty"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Permanent and neutral"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-human-rights",
+    "title": "Detained Without Trial",
+    "subject": "Government",
+    "topic": "Fundamental human rights",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "FUNDAMENTAL RIGHTS"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Detained without trial",
+        "say": "A citizen is arrested and kept in detention for months without being charged or brought before a court. Which right is most directly violated?",
+        "ask": "A citizen is detained for months without charge or trial. Which right is most directly violated?",
+        "choices": [
+          {
+            "label": "Right to personal liberty",
+            "goto": "e2",
+            "why": "Detention without lawful cause or trial violates the right to personal liberty.",
+            "correct": true
+          },
+          {
+            "label": "Freedom of movement",
+            "goto": "e3",
+            "why": "Freedom of movement is about travelling within the country; detention without trial violates personal liberty."
+          },
+          {
+            "label": "Freedom of association",
+            "goto": "e4",
+            "why": "Freedom of association is about forming or joining groups; detention without trial violates personal liberty."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Detained without trial",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "Not movement",
+        "rewind": true,
+        "say": "Freedom of movement concerns travelling and residing anywhere in Nigeria. Detention without charge or trial violates the right to personal liberty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Personal liberty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Not association",
+        "rewind": true,
+        "say": "Freedom of association protects forming or joining groups. Being held without charge or trial violates personal liberty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Personal liberty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "Personal liberty",
+        "next": "e5",
+        "say": "The right to personal liberty. A person may not be deprived of liberty without lawful cause, and a detained person must be brought before a court promptly.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Personal liberty"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Which chapter?",
+        "say": "In which chapter of Nigeria's nineteen ninety nine Constitution are fundamental human rights guaranteed?",
+        "ask": "In which chapter of Nigeria's 1999 Constitution are fundamental human rights guaranteed?",
+        "choices": [
+          {
+            "label": "Chapter Four",
+            "goto": "e6",
+            "why": "Chapter Four of the 1999 Constitution guarantees fundamental human rights.",
+            "correct": true
+          },
+          {
+            "label": "Chapter Two",
+            "goto": "e7",
+            "why": "Chapter Two contains Fundamental Objectives and Directive Principles of State Policy; fundamental rights are in Chapter Four."
+          },
+          {
+            "label": "Chapter One",
+            "goto": "e8",
+            "why": "Chapter One deals with the supremacy of the constitution and the federation; fundamental rights are in Chapter Four."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "WHICH CHAPTER?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Chapter Two",
+        "rewind": true,
+        "say": "Chapter Two contains the Fundamental Objectives and Directive Principles of State Policy. Fundamental human rights are guaranteed in Chapter Four.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Rights: Chapter Four",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Chapter One",
+        "rewind": true,
+        "say": "Chapter One deals with the supremacy of the constitution and the federation. Fundamental human rights are in Chapter Four.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Rights: Chapter Four",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Chapter Four",
+        "say": "Chapter Four. It guarantees rights such as life, dignity, personal liberty, fair hearing, expression and association, enforceable in court.",
+        "end": {
+          "formula": "Fundamental rights: Chapter Four, 1999 Constitution",
+          "sub": "Rights are enforceable in a court of law"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Chapter Four: fundamental rights"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gov-presidential",
+    "title": "One Person, Two Roles",
+    "subject": "Government",
+    "topic": "The presidential system of government",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "CONSTITUTION"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "paper"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Presidential features",
+        "say": "In a presidential system, the president is both head of state and head of government. Which other feature fits this system?",
+        "ask": "Which feature best describes a presidential system of government?",
+        "choices": [
+          {
+            "label": "President elected separately",
+            "goto": "e2",
+            "why": "In a presidential system the president is elected separately from the legislature.",
+            "correct": true
+          },
+          {
+            "label": "MPs choose the president",
+            "goto": "e3",
+            "why": "Choosing the chief executive by parliament is a feature of a parliamentary system."
+          },
+          {
+            "label": "Prime minister leads cabinet",
+            "goto": "e4",
+            "why": "A prime minister leading the cabinet belongs to a parliamentary system."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Presidential system",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Parliamentary choice",
+        "rewind": true,
+        "say": "When members of parliament choose the chief executive, that is a parliamentary system. In a presidential system, voters elect the president separately from the legislature.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Separate election",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Prime minister",
+        "rewind": true,
+        "say": "A prime minister leading the cabinet is a parliamentary feature. In a presidential system, the president leads the executive and is elected separately.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Presidential: elected separately",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "Elected separately",
+        "next": "e5",
+        "say": "The president is elected separately from the legislature. The president is both head of state and head of government and is not a member of the legislature.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "paper",
+            "params": {
+              "text": "PRESIDENT ELECTED SEPARATELY"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "President: head of state and government"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Who confirms?",
+        "say": "Which legislative body confirms key appointments made by the president, such as ministers and ambassadors?",
+        "ask": "Which body confirms key presidential appointments such as ministers and ambassadors?",
+        "choices": [
+          {
+            "label": "The Senate",
+            "goto": "e6",
+            "why": "The Senate confirms key presidential appointments such as ministers and ambassadors.",
+            "correct": true
+          },
+          {
+            "label": "The House of Representatives",
+            "goto": "e7",
+            "why": "The Senate, not the House of Representatives, confirms key presidential appointments such as ministers."
+          },
+          {
+            "label": "The Supreme Court",
+            "goto": "e8",
+            "why": "The Supreme Court interprets laws; the Senate confirms key executive appointments."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "paper",
+            "params": {
+              "text": "WHO CONFIRMS MINISTERS?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Senate confirms",
+        "rewind": true,
+        "say": "Both chambers make laws, but the Senate specifically confirms key presidential appointments such as ministers and ambassadors.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Senate confirms ministers",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Courts interpret",
+        "rewind": true,
+        "say": "The Supreme Court interprets the constitution. The Senate is the body that confirms key executive appointments.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Senate confirms ministers",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Senate confirms",
+        "say": "The Senate confirms key appointments such as ministers and ambassadors. This is another example of the legislature checking the executive.",
+        "end": {
+          "formula": "Presidential system: president elected separately",
+          "sub": "Senate confirms key executive appointments"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Senate confirms ministers"
+          }
+        ]
+      }
+    }
+  }
+]

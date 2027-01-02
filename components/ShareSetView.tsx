@@ -7,6 +7,7 @@ import { parseArticleBlocks, type ArticleBlock } from "@/lib/connections";
 import {
   fmtShareTime,
   type CollabV2AnchorView,
+  type CollabV2AnswerView,
   type CollabV2QuestionView,
   type CollabV2ShareView,
 } from "@/lib/collab-v2";
@@ -15,17 +16,15 @@ import MathText from "./MathText";
 const NAME_KEY = "pg_collab_name";
 const RESPONDENT_KEY = "pg_collab_respondent";
 
-type Verdict = {
+type Draft = {
   picked: string;
-  correct: boolean;
-  answer: string;
-  explanation: string;
-  revision: number;
+  text: string;
+  basedOn?: CollabV2AnswerView["basedOn"];
 };
 
 type SeekCommand = { seconds: number; nonce: number };
 
-const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, "").replace(/\s+/g, " ").trim();
+const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
 
 function readRespondentKey() {
   try {
@@ -39,8 +38,9 @@ function readRespondentKey() {
   }
 }
 
-function optionText(question: CollabV2QuestionView, picked: string) {
-  return question.options.find((option) => option.label === picked)?.text ?? "";
+function pickText(question: CollabV2QuestionView, label: string) {
+  if (!label) return "";
+  return question.options.find((option) => option.label === label)?.text ?? "";
 }
 
 function blockText(block: ArticleBlock) {
@@ -68,6 +68,27 @@ function itemMatches(anchor: CollabV2AnchorView, item: string) {
   return Boolean(text && quote && (text.includes(quote) || quote.includes(text)));
 }
 
+function when(iso: string) {
+  try {
+    return new Date(iso).toLocaleString(undefined, {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  } catch {
+    return "recently";
+  }
+}
+
+function draftFromMine(answer?: CollabV2AnswerView): Draft {
+  return {
+    picked: answer?.picked ?? "",
+    text: answer?.text ?? "",
+    basedOn: answer?.basedOn,
+  };
+}
+
 export default function ShareSetView({ token }: { token: string }) {
   const [view, setView] = useState<CollabV2ShareView | null>(null);
   const [loading, setLoading] = useState(true);
@@ -75,8 +96,9 @@ export default function ShareSetView({ token }: { token: string }) {
   const [name, setName] = useState("");
   const [respondentKey, setRespondentKey] = useState("");
   const [nameWarn, setNameWarn] = useState(false);
-  const [verdicts, setVerdicts] = useState<Record<string, Verdict>>({});
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
   const [activeAnchorId, setActiveAnchorId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [seek, setSeek] = useState<SeekCommand | null>(null);
@@ -100,27 +122,20 @@ export default function ShareSetView({ token }: { token: string }) {
     fetch(`/api/collab/shares/${encodeURIComponent(token)}?respondent=${encodeURIComponent(respondentKey)}`)
       .then(async (response) => {
         const data = (await response.json()) as CollabV2ShareView & { error?: string };
-        if (!response.ok) throw new Error(data.error ?? "This study set is not valid.");
+        if (!response.ok) throw new Error(data.error ?? "This share link is not valid.");
         return data;
       })
       .then((data) => {
         if (dead) return;
         setView(data);
         setActiveAnchorId((current) => current ?? data.anchors[0]?.id ?? null);
-        const seeded: Record<string, Verdict> = {};
+        const seeded: Record<string, Draft> = {};
         for (const anchor of data.anchors) {
           for (const question of anchor.questions) {
-            if (!question.mine) continue;
-            seeded[`${anchor.id}::${question.id}`] = {
-              picked: question.mine.picked,
-              correct: question.mine.correct,
-              answer: question.mine.answer,
-              explanation: question.mine.explanation,
-              revision: question.mine.revision,
-            };
+            if (question.mine) seeded[`${anchor.id}::${question.id}`] = draftFromMine(question.mine);
           }
         }
-        setVerdicts((previous) => ({ ...seeded, ...previous }));
+        setDrafts(seeded);
       })
       .catch((err: Error) => {
         if (!dead) setError(err.message);
@@ -140,9 +155,15 @@ export default function ShareSetView({ token }: { token: string }) {
     () => (view ? view.anchors.reduce((total, anchor) => total + anchor.questions.length, 0) : 0),
     [view]
   );
-  const answeredCount = useMemo(
-    () => (view ? view.anchors.reduce((total, anchor) => total + anchor.questions.filter((q) => verdicts[`${anchor.id}::${q.id}`]).length, 0) : 0),
-    [view, verdicts]
+  const mineCount = useMemo(
+    () =>
+      view
+        ? view.anchors.reduce(
+            (total, anchor) => total + anchor.questions.filter((question) => question.mine).length,
+            0
+          )
+        : 0,
+    [view]
   );
 
   const anchorIndex = useCallback(
@@ -152,10 +173,6 @@ export default function ShareSetView({ token }: { token: string }) {
     },
     [view]
   );
-
-  function answeredIn(anchor: CollabV2AnchorView) {
-    return anchor.questions.filter((q) => verdicts[`${anchor.id}::${q.id}`]).length;
-  }
 
   function openAnchor(anchor: CollabV2AnchorView, scrollToBlock = false) {
     setActiveAnchorId(anchor.id);
@@ -167,25 +184,68 @@ export default function ShareSetView({ token }: { token: string }) {
       window.setTimeout(() => {
         document.getElementById(`share2-block-${anchor.blockIndex}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 30);
-    } else if (window.innerWidth < 900) {
+    } else if (!scrollToBlock && window.innerWidth < 900) {
       window.setTimeout(() => sidebarRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
     }
   }
 
-  async function submit(anchor: CollabV2AnchorView, question: CollabV2QuestionView, picked: string) {
+  function setDraft(key: string, patch: Partial<Draft>) {
+    setDrafts((previous) => ({
+      ...previous,
+      [key]: { ...(previous[key] ?? draftFromMine(undefined)), ...patch },
+    }));
+  }
+
+  function replaceMyAnswer(anchorId: string, questionId: string, answer: CollabV2AnswerView) {
+    setView((previous) => {
+      if (!previous) return previous;
+      let respondents = 0;
+      let answers = 0;
+      const respondentKeys = new Set<string>();
+      const anchors = previous.anchors.map((anchor) => ({
+        ...anchor,
+        questions: anchor.questions.map((question) => {
+          if (anchor.id !== anchorId || question.id !== questionId) return question;
+          const responses = [
+            ...(question.responses ?? []).filter((response) => response.respondentKey !== answer.respondentKey),
+            answer,
+          ].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+          return { ...question, responses, mine: answer };
+        }),
+      }));
+      for (const anchor of anchors) {
+        for (const question of anchor.questions) {
+          for (const response of question.responses ?? []) {
+            answers += 1;
+            if (!respondentKeys.has(response.respondentKey)) {
+              respondentKeys.add(response.respondentKey);
+              respondents += 1;
+            }
+          }
+        }
+      }
+      return { ...previous, anchors, summary: { ...previous.summary, respondents, answers } };
+    });
+  }
+
+  async function save(anchor: CollabV2AnchorView, question: CollabV2QuestionView, draft: Draft) {
     if (!name.trim() || name.trim().length < 2) {
       setNameWarn(true);
       nameRef.current?.focus();
       return;
     }
+    if (!draft.picked && !draft.text.trim()) {
+      setError("Write your perspective or choose an answer option first.");
+      return;
+    }
     if (share?.status === "closed") {
-      setError("This study set is closed. The owner is no longer collecting answers.");
+      setError("This share is closed. The owner is no longer collecting answers.");
       return;
     }
     const key = `${anchor.id}::${question.id}`;
     setNameWarn(false);
-    setBusy(key);
     setError("");
+    setBusy(key);
     try {
       const response = await fetch(`/api/collab/shares/${encodeURIComponent(token)}/respond`, {
         method: "POST",
@@ -193,42 +253,64 @@ export default function ShareSetView({ token }: { token: string }) {
         body: JSON.stringify({
           anchorId: anchor.id,
           questionId: question.id,
-          picked,
+          picked: draft.picked,
+          text: draft.text.trim(),
+          basedOn: draft.basedOn,
           name: name.trim(),
           respondentKey,
         }),
       });
       const data = (await response.json()) as {
-        correct?: boolean;
-        answer?: string;
-        explanation?: string;
-        revision?: number;
+        answer?: CollabV2AnswerView;
         error?: string;
       };
-      if (!response.ok || typeof data.correct !== "boolean") {
-        setError(data.error ?? "The answer could not be saved.");
+      if (!response.ok || !data.answer) {
+        setError(data.error ?? "Your perspective could not be saved.");
         return;
       }
-      setVerdicts((previous) => ({
-        ...previous,
-        [key]: {
-          picked,
-          correct: data.correct === true,
-          answer: data.answer ?? "",
-          explanation: data.explanation ?? "",
-          revision: data.revision ?? 1,
-        },
-      }));
+      replaceMyAnswer(anchor.id, question.id, data.answer);
+      setDrafts((previous) => ({ ...previous, [key]: draftFromMine(data.answer) }));
+      setSaved(key);
+      window.setTimeout(() => setSaved((current) => (current === key ? null : current)), 2200);
       try {
         window.localStorage.setItem(NAME_KEY, name.trim());
       } catch {
         /* private mode */
       }
     } catch {
-      setError("The answer could not be saved. Check your connection and try again.");
+      setError("Your perspective could not be saved. Check your connection and try again.");
     } finally {
       setBusy(null);
     }
+  }
+
+  function useExisting(anchor: CollabV2AnchorView, question: CollabV2QuestionView, answer: CollabV2AnswerView) {
+    const draft: Draft = {
+      picked: answer.picked,
+      text: answer.text,
+      basedOn: {
+        respondentKey: answer.respondentKey,
+        name: answer.name,
+        picked: answer.picked,
+        text: answer.text,
+      },
+    };
+    void save(anchor, question, draft);
+  }
+
+  function useAndEdit(anchor: CollabV2AnchorView, question: CollabV2QuestionView, answer: CollabV2AnswerView) {
+    const key = `${anchor.id}::${question.id}`;
+    setDraft(key, {
+      picked: answer.picked,
+      text: answer.text,
+      basedOn: {
+        respondentKey: answer.respondentKey,
+        name: answer.name,
+        picked: answer.picked,
+        text: answer.text,
+      },
+    });
+    window.setTimeout(() => document.getElementById(`share2-draft-${key}`)?.focus(), 30);
   }
 
   async function copyLink() {
@@ -244,7 +326,7 @@ export default function ShareSetView({ token }: { token: string }) {
   if (loading) {
     return (
       <div className="share2-view">
-        <p className="share2-muted py-20 text-center">Opening the study set…</p>
+        <p className="share2-muted py-20 text-center">Opening the share…</p>
       </div>
     );
   }
@@ -253,9 +335,9 @@ export default function ShareSetView({ token }: { token: string }) {
     return (
       <div className="share2-view">
         <header className="share2-view-head">
-          <p className="share2-kicker">PAST GRAPH · STUDY SET</p>
+          <p className="share2-kicker">PAST GRAPH · SHARE</p>
           <h1 className="display">This link is not open.</h1>
-          <p className="share2-sub">{error || "The study set may have been removed, or the link is incomplete."}</p>
+          <p className="share2-sub">{error || "The share may have been removed, or the link is incomplete."}</p>
           <Link href="/" className="btn btn-secondary !py-2.5 !px-4 !text-[14px] mt-5">Past Graph home →</Link>
         </header>
       </div>
@@ -268,34 +350,35 @@ export default function ShareSetView({ token }: { token: string }) {
   const activeNumber = anchorIndex(active?.id ?? null);
   const closed = share.status === "closed";
   const isVideo = share.target.kind === "video" || share.target.kind === "youtube";
-  const complete = totalQuestions > 0 && answeredCount === totalQuestions;
   const questionPage = share.target.kind === "article" ? `/articles/${share.target.id}` : null;
 
   const renderQuestions = (anchor: CollabV2AnchorView, startIndex = 0) => (
     <div className="share2-qlist">
       {anchor.questions.map((question, index) => {
         const key = `${anchor.id}::${question.id}`;
-        const verdict = verdicts[key];
+        const draft = drafts[key] ?? draftFromMine(question.mine);
+        const responses = question.responses ?? [];
+        const mine = question.mine;
+        const hasDraft = Boolean(draft.picked || draft.text.trim());
         return (
-          <article className="share2-q" key={key} data-answered={verdict ? "1" : "0"}>
+          <article className="share2-q" key={key} data-answered={mine ? "1" : "0"}>
             <p className="share2-qstem">
               <span className="share2-qn">{String(startIndex + index + 1).padStart(2, "0")}</span>
               <MathText text={question.stem} />
             </p>
-            <div className="share2-opts">
+
+            <div className="share2-opts" role="group" aria-label="Answer options">
               {question.options.map((option) => {
-                const picked = verdict?.picked === option.label;
-                const right = Boolean(verdict && verdict.answer === option.label);
+                const picked = draft.picked === option.label;
                 return (
                   <button
                     key={option.label}
                     type="button"
                     className="share2-opt"
                     data-picked={picked ? "1" : "0"}
-                    data-right={right ? "1" : "0"}
-                    data-wrong={verdict && picked && !verdict.correct ? "1" : "0"}
+                    aria-pressed={picked}
                     disabled={closed || busy === key}
-                    onClick={() => void submit(anchor, question, option.label)}
+                    onClick={() => setDraft(key, { picked: picked ? "" : option.label })}
                   >
                     <span className="share2-opt-label">{option.label}</span>
                     <span className="min-w-0"><MathText text={option.text} /></span>
@@ -303,33 +386,124 @@ export default function ShareSetView({ token }: { token: string }) {
                 );
               })}
             </div>
-            {verdict && (
-              <div className={`share2-verdict ${verdict.correct ? "is-right" : "is-wrong"}`}>
-                <p className="share2-verdict-line">
-                  <strong>{verdict.correct ? "Correct ✓" : "Not quite"}</strong>
-                  {!verdict.correct && verdict.answer && (
-                    <span> · the key is {verdict.answer}{optionText(question, verdict.answer) ? ` — ${optionText(question, verdict.answer)}` : ""}</span>
-                  )}
-                </p>
-                {verdict.explanation && <p className="share2-verdict-note">{verdict.explanation}</p>}
-                {!closed && (
-                  <button
-                    type="button"
-                    className="share2-change"
-                    onClick={() =>
-                      setVerdicts((previous) => {
-                        const next = { ...previous };
-                        delete next[key];
-                        return next;
-                      })
-                    }
-                  >
-                    Change answer
-                  </button>
-                )}
-              </div>
+
+            <label className="share2-perspective">
+              <span>YOUR PERSPECTIVE</span>
+              <textarea
+                id={`share2-draft-${key}`}
+                value={draft.text}
+                onChange={(event) => setDraft(key, { text: event.target.value })}
+                placeholder="Explain how you see it. There is no grade here — just your reasoning."
+                maxLength={1200}
+                rows={3}
+                disabled={closed || busy === key}
+              />
+            </label>
+            {draft.basedOn && (
+              <p className="share2-based-note">
+                Building on <strong>{draft.basedOn.name}</strong>&apos;s answer
+                <button
+                  type="button"
+                  className="share2-linkbtn"
+                  onClick={() => setDraft(key, { basedOn: undefined })}
+                >
+                  clear
+                </button>
+              </p>
             )}
-            {busy === key && <p className="share2-saving">Saving…</p>}
+            <div className="share2-qactions">
+              <button
+                type="button"
+                className="btn btn-primary !py-2 !px-4 !text-[13px]"
+                disabled={closed || busy === key || !hasDraft}
+                onClick={() => void save(anchor, question, draft)}
+              >
+                {busy === key
+                  ? "Saving…"
+                  : mine
+                    ? "Update my perspective"
+                    : "Share my perspective"}
+              </button>
+              {mine && (
+                <button
+                  type="button"
+                  className="share2-linkbtn"
+                  disabled={closed || busy === key}
+                  onClick={() => setDraft(key, draftFromMine(mine))}
+                >
+                  Reset to saved
+                </button>
+              )}
+              {saved === key && <span className="share2-saved-note" role="status">Saved · visible to everyone</span>}
+            </div>
+
+            <section className="share2-answers" aria-label="Everyone's answers">
+              <header className="share2-answers-head">
+                <span className="share2-kicker">EVERYONE&apos;S ANSWERS</span>
+                <span className="share2-answers-count">
+                  {responses.length} {responses.length === 1 ? "answer" : "answers"}
+                </span>
+              </header>
+              {responses.length === 0 ? (
+                <p className="share2-no-response">No one has answered this yet. Be the first perspective.</p>
+              ) : (
+                <div className="share2-responses">
+                  {responses.map((response) => {
+                    const isMine = response.respondentKey === respondentKey;
+                    return (
+                      <article
+                        className="share2-response-card"
+                        key={`${response.respondentKey}-${response.revision}`}
+                        data-mine={isMine ? "1" : "0"}
+                      >
+                        <header className="share2-response-top">
+                          <span className="share2-response-name">
+                            {response.name}
+                            {isMine && <em> · you</em>}
+                          </span>
+                          <span className="share2-response-when">{when(response.createdAt)}</span>
+                        </header>
+                        {response.picked && (
+                          <p className="share2-response-pick">
+                            <b>{response.picked}</b>{" "}
+                            {pickText(question, response.picked) || "Option"}
+                          </p>
+                        )}
+                        {response.text && <p className="share2-response-text">{response.text}</p>}
+                        {response.basedOn && (
+                          <p className="share2-response-based">Used {response.basedOn.name}&apos;s answer</p>
+                        )}
+                        <footer className="share2-response-foot">
+                          {response.revision > 1 && <span>rev {response.revision}</span>}
+                          {!isMine && !closed && (
+                            <>
+                              <button
+                                type="button"
+                                className="share2-linkbtn"
+                                disabled={busy === key}
+                                onClick={() => useExisting(anchor, question, response)}
+                              >
+                                Use this answer
+                              </button>
+                              <button
+                                type="button"
+                                className="share2-linkbtn"
+                                disabled={busy === key}
+                                onClick={() => useAndEdit(anchor, question, response)}
+                              >
+                                Use + add mine
+                              </button>
+                            </>
+                          )}
+                        </footer>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {error && <p className="share2-error" role="alert">{error}</p>}
           </article>
         );
       })}
@@ -362,23 +536,23 @@ export default function ShareSetView({ token }: { token: string }) {
               {copied ? "Copied ✓" : "Copy link"}
             </button>
             {questionPage && (
-              <a href={questionPage} className="watch-tool">Open the full piece ↗</a>
+              <a href={questionPage} className="watch-tool">Open the full piece →</a>
             )}
           </div>
         </div>
-        {share.note && <blockquote className="share2-note">“{share.note}”</blockquote>}
+        {share.note && <blockquote className="share2-note">&ldquo;{share.note}&rdquo;</blockquote>}
         {view.isOwner && (
           <p className="share2-owner-note">
-            You are viewing your own study set as a recipient. The answer sheet lives in{" "}
-            <a href={`/shares/${share.token}`}>the owner inbox →</a>
+            You are viewing your own share as a recipient. The owner sheet lives in{" "}
+            <a href={`/shares/${share.token}`}>your share sheet →</a>
           </p>
         )}
       </header>
 
       {view.gated ? (
         <section className="share2-gate card">
-          <p className="share2-kicker">PREMIUM ARCHIVE · ★</p>
-          <h2 className="display text-[24px] mt-1.5">This study set sits on the premium shelf.</h2>
+          <p className="share2-kicker">PREMIUM ARCHIVE · ◇</p>
+          <h2 className="display text-[24px] mt-1.5">This share sits on the premium shelf.</h2>
           <p className="share2-muted mt-2 max-w-[58ch]">
             The passages and questions are attached, but the source opens with Premium. ₦1,500 covers a
             three-month term, or ask the sender for a free-shelf source.
@@ -461,7 +635,7 @@ export default function ShareSetView({ token }: { token: string }) {
                   })
                 )}
                 <footer className="share2-reading-foot">
-                  <p className="share2-muted">The highlighted passages carry the questions. Use the margin to answer.</p>
+                  <p className="share2-muted">The highlighted passages carry the questions. Open a passage to see every perspective.</p>
                   {questionPage && <a href={questionPage} className="watch-tool">Open the full piece →</a>}
                 </footer>
               </article>
@@ -471,14 +645,14 @@ export default function ShareSetView({ token }: { token: string }) {
           <aside
             ref={sidebarRef}
             className={`share2-side ${panelOpen ? "is-open" : ""}`}
-            aria-label="Attached questions"
+            aria-label="Attached questions and answers"
           >
             <div className="share2-side-grip" aria-hidden="true" />
             <header className="share2-side-head">
               <div>
-                <p className="share2-kicker">THE QUESTIONS</p>
+                <p className="share2-kicker">QUESTIONS &amp; PERSPECTIVES</p>
                 <p className="share2-side-count">
-                  {answeredCount}/{totalQuestions} answered
+                  {mineCount}/{totalQuestions} answered by you
                 </p>
               </div>
               <button
@@ -492,7 +666,7 @@ export default function ShareSetView({ token }: { token: string }) {
             </header>
 
             <div className="share2-progress" aria-hidden="true">
-              <span style={{ width: `${totalQuestions ? (answeredCount / totalQuestions) * 100 : 0}%` }} />
+              <span style={{ width: `${totalQuestions ? (mineCount / totalQuestions) * 100 : 0}%` }} />
             </div>
 
             <label className="share2-name" htmlFor="share2-name">
@@ -502,23 +676,24 @@ export default function ShareSetView({ token }: { token: string }) {
                 id="share2-name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="So the sender knows who answered"
+                placeholder="So everyone knows whose perspective this is"
                 maxLength={40}
                 className={nameWarn ? "is-warn" : ""}
                 aria-invalid={nameWarn}
               />
-              <small>No account needed. Answers go back to {share.fromName}.</small>
+              <small>No account needed. Your answers appear beside the shared piece.</small>
             </label>
 
             {closed && (
               <p className="share2-closed" role="status">
-                This study set is closed. You can read the passages and questions, but answers are no longer collected.
+                This share is closed. You can still read the passages and every perspective already shared, but new answers are not being collected.
               </p>
             )}
 
             <div className="share2-anchor-tabs" role="tablist" aria-label="Passages and moments">
               {view.anchors.map((anchor, index) => {
-                const done = answeredIn(anchor);
+                const done = anchor.questions.filter((question) => question.mine).length;
+                const answers = anchor.questions.reduce((sum, question) => sum + (question.responses?.length ?? 0), 0);
                 return (
                   <button
                     key={anchor.id}
@@ -531,7 +706,7 @@ export default function ShareSetView({ token }: { token: string }) {
                   >
                     <span className="share2-anchor-n">{String(index + 1).padStart(2, "0")}</span>
                     <span className="share2-anchor-label">{anchor.label}</span>
-                    <span className="share2-anchor-count">{done}/{anchor.questions.length}</span>
+                    <span className="share2-anchor-count">{answers} answer{answers === 1 ? "" : "s"}</span>
                   </button>
                 );
               })}
@@ -550,27 +725,15 @@ export default function ShareSetView({ token }: { token: string }) {
                   )}
                 </header>
                 {renderQuestions(active)}
-                {answeredIn(active) === active.questions.length && active.questions.length > 0 && (
-                  <p className="share2-anchor-done">Every question on this anchor is answered.</p>
-                )}
               </section>
             )}
 
             {error && <p className="share2-error" role="alert">{error}</p>}
-
-            {complete && (
-              <div className="share2-done">
-                <p className="share2-done-title">All {totalQuestions} answered</p>
-                <p className="share2-muted">
-                  {share.fromName} sees every answer grouped by passage or moment. You can close this page now.
-                </p>
-              </div>
-            )}
           </aside>
 
           {!panelOpen && (
             <button type="button" className="share2-fab" onClick={() => setPanelOpen(true)}>
-              Questions · {answeredCount}/{totalQuestions}
+              Questions &amp; answers · {mineCount}/{totalQuestions}
             </button>
           )}
         </div>
@@ -622,9 +785,6 @@ function VideoStage({
         return;
       }
       window.clearTimeout(failTimer);
-      // The YouTube API replaces its mount node with an iframe. Keep the host
-      // free of React-rendered children so React never tries to remove a node
-      // the API has already moved.
       host.current.replaceChildren();
       const target = document.createElement("div");
       host.current.appendChild(target);
@@ -721,10 +881,10 @@ function VideoStage({
       </div>
       <p className="share2-player-caption">
         {failed
-          ? "The player API did not load. Use a moment below; the embed opens at that time and the questions open beside it."
-          : "Playback pauses when it reaches a moment. You can also jump with a moment below."}
+          ? "The player API did not load. Use a timestamp below; the embed opens at that time and the questions appear beside it."
+          : "Playback pauses when it reaches a timestamp. Click any timestamp to jump there and open its questions."}
       </p>
-      <div className="share2-moment-bar" aria-label="Video moments">
+      <div className="share2-moment-bar" aria-label="Video timestamps">
         <div className="share2-moment-track" aria-hidden="true">
           {duration > 0 &&
             anchors.map((anchor) =>

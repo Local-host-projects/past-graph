@@ -63,7 +63,7 @@ export function makeGroup(subject: string, topic: string, topicName: string | nu
 }
 
 /** A note, video, question, voice note or authored practice extra attached to a chat message. */
-export type ClubExtraType = "trail" | "roleplay" | "reaction" | "sim";
+export type ClubExtraType = "trail" | "story" | "reaction" | "sim";
 
 export type ClubAttachment =
   | { kind: "note"; title: string; text: string }
@@ -256,7 +256,7 @@ export function cleanAttachment(raw: unknown): ClubAttachment | null {
   }
   if (a.kind === "extra") {
     const extraType = typeof a.extraType === "string" ? a.extraType : "";
-    if (!["trail", "roleplay", "reaction", "sim"].includes(extraType)) return null;
+    if (!["trail", "story", "reaction", "sim"].includes(extraType)) return null;
     const id = typeof a.id === "string" ? a.id.trim().slice(0, 70) : "";
     if (!/^[a-z0-9][a-z0-9-]{0,69}$/.test(id)) return null;
     const title = typeof a.title === "string" ? a.title.trim().slice(0, 140) : "";

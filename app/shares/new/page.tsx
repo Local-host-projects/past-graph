@@ -4,9 +4,9 @@ import { redirect } from "next/navigation";
 import ShareSetComposer from "@/components/ShareSetComposer";
 
 export const metadata: Metadata = {
-  title: "Build a video study set — Past Graph",
+  title: "Build a video share — Past Graph",
   description:
-    "Attach free questions to several video moments and send one link. Answers come back to the sender.",
+    "Attach free questions to several video moments and save one link, shared or private. Perspectives gather on the wall.",
   robots: { index: false, follow: false },
 };
 
@@ -22,13 +22,14 @@ export default async function NewShareSetPage({
   const sp = await searchParams;
   const article = one(sp.article).trim();
   if (article) {
-    /* Article study sets live on the article itself: highlight, ask, share. */
-    const next = new URLSearchParams({ study: "1" });
-    const quote = one(sp.quote).trim();
-    const heading = one(sp.heading).trim();
-    if (quote) next.set("quote", quote);
-    if (heading) next.set("heading", heading);
-    redirect(`/articles/${encodeURIComponent(article)}?${next.toString()}`);
+    /* Article shares live in their own builder route, separate from the clean article page. */
+    const next = new URLSearchParams();
+    for (const key of ["quote", "section", "heading"] as const) {
+      const value = one(sp[key]).trim();
+      if (value) next.set(key, value);
+    }
+    const query = next.toString();
+    redirect(`/articles/${encodeURIComponent(article)}/share${query ? `?${query}` : ""}`);
   }
   return (
     <Suspense fallback={<p className="share2-muted py-20 text-center">Opening the composer…</p>}>

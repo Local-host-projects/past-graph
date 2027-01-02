@@ -1,5 +1,8 @@
 /**
- * Collaboration v2 — a study set with many article passages or video moments.
+ * Share v2 — a persistent set of article passages or video moments, each with
+ * questions and a shared wall of perspectives. No quiz key, no grading: a
+ * respondent may pick an option, write their own view, use an existing answer,
+ * or keep both.
  *
  * v1 keeps its single-anchor `events` records untouched. v2 is additive:
  *
@@ -65,9 +68,19 @@ export type CollabV2Share = {
   anchors: CollabV2Anchor[];
   note?: string;
   recipient?: string;
+  /** "private" shares only open for the signed-in owner; default is shared. */
+  visibility?: "shared" | "private";
   status: "open" | "closed";
   createdAt: string;
   updatedAt: string;
+};
+
+export type CollabV2BasedOn = {
+  respondentKey: string;
+  name: string;
+  /** the answer text or option that was borrowed, for transparency */
+  picked?: string;
+  text?: string;
 };
 
 export type CollabV2Answer = {
@@ -75,8 +88,14 @@ export type CollabV2Answer = {
   token: string;
   anchorId: string;
   questionId: string;
-  picked: string;
-  correct: boolean;
+  /** optional option label — older rows always have one */
+  picked?: string;
+  /** the respondent's own perspective (may be empty only for legacy rows) */
+  text?: string;
+  /** set when the respondent explicitly used someone else's answer */
+  basedOn?: CollabV2BasedOn;
+  /** legacy graded rows: kept in storage shape, never shown or computed */
+  correct?: boolean;
   name: string;
   respondentKey: string;
   userId?: string | null;
@@ -92,26 +111,18 @@ export type CollabV2QuestionView = {
   qnum: number;
   topic_slug: string;
   is_free?: boolean;
-  /** owner-only */
-  answer?: string;
-  explanation?: string;
+  /** every respondent's latest answer, newest last; visible to everyone */
   responses?: CollabV2AnswerView[];
   /** the requesting respondent's own latest answer, when one exists */
-  mine?: {
-    picked: string;
-    correct: boolean;
-    answer: string;
-    explanation: string;
-    revision: number;
-    createdAt: string;
-  };
+  mine?: CollabV2AnswerView;
 };
 
 export type CollabV2AnswerView = {
   name: string;
   respondentKey: string;
   picked: string;
-  correct: boolean;
+  text: string;
+  basedOn?: CollabV2BasedOn;
   revision: number;
   createdAt: string;
 };
@@ -128,7 +139,6 @@ export type CollabV2ShareView = {
   summary: {
     respondents: number;
     answers: number;
-    correct: number;
     possible: number;
   };
   isOwner?: boolean;
@@ -144,6 +154,7 @@ export const MAX_QUESTIONS_PER_ANCHOR = 5;
 export const MAX_TOTAL_QUESTIONS = 30;
 export const MAX_ARTICLE_QUOTE = 420;
 export const MAX_ANCHOR_LABEL = 160;
+export const MAX_ANSWER_TEXT = 1200;
 export const MAX_VIDEO_SECONDS = 6 * 60 * 60;
 export const MAX_RANGE_SECONDS = 60 * 60;
 
@@ -161,6 +172,10 @@ export function newAnchorId(): string {
 
 export function isShareV2Token(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{32}$/.test(value);
+}
+
+export function isPrivateShare(share: Pick<CollabV2Share, "visibility">): boolean {
+  return share.visibility === "private";
 }
 
 export function isShareV2Kind(value: unknown): value is CollabV2Kind {
@@ -249,8 +264,10 @@ export function parseAnswerV2Ref(ref: unknown): CollabV2Answer | null {
     if (value?.version !== 2 || !isShareV2Token(value.token)) return null;
     if (typeof value.anchorId !== "string" || typeof value.questionId !== "string") return null;
     if (typeof value.name !== "string" || !value.name.trim()) return null;
-    if (typeof value.picked !== "string" || !value.picked) return null;
     if (typeof value.respondentKey !== "string") return null;
+    const hasPicked = typeof value.picked === "string" && value.picked.trim().length > 0;
+    const hasText = typeof value.text === "string" && value.text.trim().length > 0;
+    if (!hasPicked && !hasText) return null;
     return value;
   } catch {
     return null;

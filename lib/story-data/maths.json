@@ -1,0 +1,3112 @@
+[
+  {
+    "id": "math-quadratic-roots",
+    "title": "Two Roots Appear",
+    "subject": "Mathematics",
+    "topic": "Quadratic Equations",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.5,
+              -0.7
+            ],
+            "params": {
+              "w": 2.6
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "On the board",
+        "say": "Tunde writes x squared minus five x plus six on the blackboard. He asks Amaka which pair of numbers multiplies to six and adds to minus five.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "x2 - 5x + 6 = 0",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Those roots multiply to six but add to minus five; they solve x squared plus five x plus six.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One and six multiply to six but add to seven, not five, so the middle term fails.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Find the roots",
+        "say": "Amaka scans the factors of six while the class waits for the roots.",
+        "ask": "What are the roots of x squared minus 5x plus 6 = 0?",
+        "choices": [
+          {
+            "label": "2 and 3",
+            "correct": true,
+            "goto": "mid",
+            "why": "They multiply to six and add to five, so the roots are two and three."
+          },
+          {
+            "label": "-2 and -3",
+            "goto": "w1_0",
+            "why": "Those roots multiply to six but add to minus five; they solve x squared plus five x plus six."
+          },
+          {
+            "label": "1 and 6",
+            "goto": "w1_1",
+            "why": "One and six multiply to six but add to seven, not five, so the middle term fails."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Factor the trinomial",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Factored form",
+        "say": "Minus two and minus three do the job. The expression factors as x minus two times x minus three, so the roots are two and three.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Product 6, sum 5",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Forty nine comes from adding four a c instead of subtracting it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sign is wrong; twenty five minus twenty four is positive one.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Check discriminant",
+        "say": "Tunde writes the discriminant next: b squared minus four a c. Here b is minus five, a is one and c is six.",
+        "ask": "What is the discriminant of x squared minus 5x plus 6 = 0?",
+        "choices": [
+          {
+            "label": "1",
+            "correct": true,
+            "goto": "end",
+            "why": "Minus five squared is twenty five, and four times one times six is twenty four, leaving one."
+          },
+          {
+            "label": "49",
+            "goto": "w2_0",
+            "why": "Forty nine comes from adding four a c instead of subtracting it."
+          },
+          {
+            "label": "-1",
+            "goto": "w2_1",
+            "why": "The sign is wrong; twenty five minus twenty four is positive one."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "b2 - 4ac",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Two real roots",
+        "say": "A positive discriminant means two distinct real roots. Here both solutions are rational and easy to check by substitution.",
+        "end": {
+          "formula": "D = 1",
+          "sub": "Positive discriminant: two real roots"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "D = 1",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-simultaneous-elimination",
+    "title": "Balanced Equations",
+    "subject": "Mathematics",
+    "topic": "Simultaneous Equations",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "clock",
+            "obj": "clock",
+            "at": [
+              2.4,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "clock"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Two unknowns",
+        "say": "Amaka puts two equations on the board: two x plus y equals seven, and x minus y equals two. Tunde wants one clean way to find both letters.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2x + y = 7, x - y = 2",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Substitution gives 2 + 3 = 5 instead of seven, so the first equation fails.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "It fits the first equation but 2 - 3 gives minus one, not two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Solve the pair",
+        "say": "Tunde points at the y terms. One is positive and the other negative, which suggests a quick move.",
+        "ask": "What is the solution to 2x + y = 7 and x - y = 2?",
+        "choices": [
+          {
+            "label": "x = 3, y = 1",
+            "correct": true,
+            "goto": "mid",
+            "why": "Check: 2(3) + 1 = 7 and 3 - 1 = 2, so both equations hold."
+          },
+          {
+            "label": "x = 1, y = 3",
+            "goto": "w1_0",
+            "why": "Substitution gives 2 + 3 = 5 instead of seven, so the first equation fails."
+          },
+          {
+            "label": "x = 2, y = 3",
+            "goto": "w1_1",
+            "why": "It fits the first equation but 2 - 3 gives minus one, not two."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Eliminate a letter",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Add and divide",
+        "say": "Adding the equations cancels y and gives three x equals nine, so x is three. Then x minus y equals two gives y equals one.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "3x = 9, x = 3",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Subtracting changes y minus minus y into two y, so y remains in the result.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That doubles y, but the second equation still has minus y, so they do not cancel.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Best first move",
+        "say": "Amaka asks the class which operation removes one letter immediately.",
+        "ask": "Which operation eliminates y in one step from the two equations?",
+        "choices": [
+          {
+            "label": "Add the two equations",
+            "correct": true,
+            "goto": "end",
+            "why": "The y terms are plus y and minus y, so they cancel when the equations are added."
+          },
+          {
+            "label": "Subtract the second from first",
+            "goto": "w2_0",
+            "why": "Subtracting changes y minus minus y into two y, so y remains in the result."
+          },
+          {
+            "label": "Multiply the first by two",
+            "goto": "w2_1",
+            "why": "That doubles y, but the second equation still has minus y, so they do not cancel."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Look at coefficients",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Check both",
+        "say": "Always substitute both values back into the original pair. Here three and one satisfy both equations, so the solution is confirmed.",
+        "end": {
+          "formula": "x = 3, y = 1",
+          "sub": "Adding equations removes y"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "x = 3, y = 1",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-ap-nth-term",
+    "title": "Steps in a Pattern",
+    "subject": "Mathematics",
+    "topic": "Arithmetic Progressions",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.5,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Counting steps",
+        "say": "Tunde writes the sequence four, seven, ten and thirteen on the board. Each term grows by the same amount, and he asks for the tenth term.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4, 7, 10, 13 ...",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twenty eight is the ninth term, four plus eight times three.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Thirty four adds another three and lands on the eleventh term.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Tenth term",
+        "say": "Amaka counts the common difference first, then applies the nth term rule.",
+        "ask": "What is the 10th term of the arithmetic progression 4, 7, 10, ...?",
+        "choices": [
+          {
+            "label": "31",
+            "correct": true,
+            "goto": "mid",
+            "why": "Starting at four and adding three nine times gives four plus twenty seven, which is thirty one."
+          },
+          {
+            "label": "28",
+            "goto": "w1_0",
+            "why": "Twenty eight is the ninth term, four plus eight times three."
+          },
+          {
+            "label": "34",
+            "goto": "w1_1",
+            "why": "Thirty four adds another three and lands on the eleventh term."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Common difference 3",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Nth term rule",
+        "say": "The first term a is four and the common difference d is three. The nth term is a plus n minus one times d, so the tenth term is thirty one.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "a + (n - 1)d",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That adds d one extra time and gives the term after the nth.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That expression gives the sum of the first n terms, not one term.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Name the formula",
+        "say": "Tunde asks which expression gives the nth term of any arithmetic progression.",
+        "ask": "Which formula gives the nth term of an arithmetic progression?",
+        "choices": [
+          {
+            "label": "a + (n - 1)d",
+            "correct": true,
+            "goto": "end",
+            "why": "You add the common difference one fewer time than the term number."
+          },
+          {
+            "label": "a + nd",
+            "goto": "w2_0",
+            "why": "That adds d one extra time and gives the term after the nth."
+          },
+          {
+            "label": "n/2 (2a + (n - 1)d)",
+            "goto": "w2_1",
+            "why": "That expression gives the sum of the first n terms, not one term."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "First term a, difference d",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Linear growth",
+        "say": "Arithmetic progressions grow by a constant step, so their nth term is always linear in n.",
+        "end": {
+          "formula": "T10 = 31",
+          "sub": "a = 4, d = 3, n = 10"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "T10 = 31",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-gp-sum",
+    "title": "Doubling Up",
+    "subject": "Mathematics",
+    "topic": "Geometric Progressions",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.4,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Tripling terms",
+        "say": "Amaka lists two, six, eighteen and fifty four on the board. Every term multiplies by the same factor, and she wants the total of all four.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2, 6, 18, 54",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Seventy two adds only the first three terms and leaves out fifty four.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One hundred and sixty two multiplies by three again; it is the fifth term, not the sum.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Sum of four",
+        "say": "Tunde adds the four terms directly while checking the common ratio.",
+        "ask": "What is the sum of the first four terms of 2, 6, 18, 54?",
+        "choices": [
+          {
+            "label": "80",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two plus six plus eighteen plus fifty four gives eighty."
+          },
+          {
+            "label": "72",
+            "goto": "w1_0",
+            "why": "Seventy two adds only the first three terms and leaves out fifty four."
+          },
+          {
+            "label": "162",
+            "goto": "w1_1",
+            "why": "One hundred and sixty two multiplies by three again; it is the fifth term, not the sum."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Add all four terms",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Common ratio",
+        "say": "Each term is three times the one before, so the common ratio is three. Adding the four terms confirms the sum is eighty.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Ratio = 3",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Doubling two gives four, not six, so the factor cannot be two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Six is the second term itself, not the multiplier between terms.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Find the ratio",
+        "say": "Amaka asks what number each term is multiplied by to get the next.",
+        "ask": "What is the common ratio of the progression 2, 6, 18, 54?",
+        "choices": [
+          {
+            "label": "3",
+            "correct": true,
+            "goto": "end",
+            "why": "Six divided by two is three, and eighteen divided by six is also three."
+          },
+          {
+            "label": "2",
+            "goto": "w2_0",
+            "why": "Doubling two gives four, not six, so the factor cannot be two."
+          },
+          {
+            "label": "6",
+            "goto": "w2_1",
+            "why": "Six is the second term itself, not the multiplier between terms."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Divide a term by previous",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Geometric sum",
+        "say": "In a geometric progression each term is a constant multiple of the previous one. Here the ratio is three and the four term sum is eighty.",
+        "end": {
+          "formula": "S4 = 80",
+          "sub": "Common ratio r = 3"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "S4 = 80",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-probability-dice",
+    "title": "Fair Dice",
+    "subject": "Mathematics",
+    "topic": "Probability",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.4
+            }
+          },
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.7
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "desk",
+            "board"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "One roll",
+        "say": "Tunde rolls a fair die on the desk. Amaka asks for the chance that the result is even or greater than four, and warns that the events overlap.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Even OR greater than 4",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That counts only the even faces and forgets that five also qualifies.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That counts only five and six, missing the even faces two and four.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Union of events",
+        "say": "Amaka lists the faces that satisfy either condition without counting any face twice.",
+        "ask": "A fair die is rolled once. What is the probability of an even number or a number greater than 4?",
+        "choices": [
+          {
+            "label": "2/3",
+            "correct": true,
+            "goto": "mid",
+            "why": "The favourable faces are two, four, five and six, four out of six outcomes."
+          },
+          {
+            "label": "1/2",
+            "goto": "w1_0",
+            "why": "That counts only the even faces and forgets that five also qualifies."
+          },
+          {
+            "label": "1/3",
+            "goto": "w1_1",
+            "why": "That counts only five and six, missing the even faces two and four."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "List favourable faces",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Four of six",
+        "say": "Even results are two, four and six, and results above four are five and six. Together they give four faces out of six, which simplifies to two thirds.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4 of 6 = 2/3",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One third would mean only two even faces, but a die has three.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Two thirds would need four even faces out of six.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Single condition",
+        "say": "Tunde asks a simpler question to check the basic idea of probability.",
+        "ask": "What is the probability of scoring an even number on a fair die?",
+        "choices": [
+          {
+            "label": "1/2",
+            "correct": true,
+            "goto": "end",
+            "why": "Two, four and six are three of six equally likely faces, which is one half."
+          },
+          {
+            "label": "1/3",
+            "goto": "w2_0",
+            "why": "One third would mean only two even faces, but a die has three."
+          },
+          {
+            "label": "2/3",
+            "goto": "w2_1",
+            "why": "Two thirds would need four even faces out of six."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Three even faces",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Count carefully",
+        "say": "When events overlap, list the outcomes in the union once. A single die has six equally likely faces, so probability counts favourable faces over six.",
+        "end": {
+          "formula": "P = 2/3",
+          "sub": "4 favourable faces out of 6"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "P = 2/3",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-mean-data",
+    "title": "Average Score",
+    "subject": "Mathematics",
+    "topic": "Statistics",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.4
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Five scores",
+        "say": "Amaka writes five quiz scores on the board: three, seven, seven, nine and twelve. Tunde wants the mean and expects it to divide evenly.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "3, 7, 7, 9, 12",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Seven is the median and mode; the mean must divide the total thirty eight.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eight would need a total of forty, but the scores add to thirty eight.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Find the mean",
+        "say": "Amaka adds the scores first and then shares the total equally among five values.",
+        "ask": "What is the mean of 3, 7, 7, 9 and 12?",
+        "choices": [
+          {
+            "label": "7.6",
+            "correct": true,
+            "goto": "mid",
+            "why": "The total is thirty eight, and thirty eight divided by five is seven point six."
+          },
+          {
+            "label": "7",
+            "goto": "w1_0",
+            "why": "Seven is the median and mode; the mean must divide the total thirty eight."
+          },
+          {
+            "label": "8",
+            "goto": "w1_1",
+            "why": "Eight would need a total of forty, but the scores add to thirty eight."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Total divided by count",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Total and share",
+        "say": "Adding the five values gives thirty eight. Dividing by five gives a mean of seven point six, even though no score equals that value.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "38 / 5 = 7.6",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is the mean; the median is the middle score in ordered data.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Nine is the fourth value, not the middle third value.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Middle value",
+        "say": "Tunde now asks for the median of the same five scores.",
+        "ask": "What is the median of 3, 7, 7, 9 and 12?",
+        "choices": [
+          {
+            "label": "7",
+            "correct": true,
+            "goto": "end",
+            "why": "With five values in order, the third value is the median and it is seven."
+          },
+          {
+            "label": "7.6",
+            "goto": "w2_0",
+            "why": "That is the mean; the median is the middle score in ordered data."
+          },
+          {
+            "label": "9",
+            "goto": "w2_1",
+            "why": "Nine is the fourth value, not the middle third value."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Ordered data: find middle",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Mean and median",
+        "say": "The mean uses the total, while the median uses position. Here the mean is seven point six and the median is seven.",
+        "end": {
+          "formula": "mean = 7.6",
+          "sub": "Total 38 shared among 5 values"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "mean = 7.6",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-circle-angle",
+    "title": "Angle at the Centre",
+    "subject": "Mathematics",
+    "topic": "Circle Geometry",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.4
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Same arc",
+        "say": "Amaka draws a circle on the board with an arc subtending one hundred and ten degrees at the centre. Tunde marks a point on the remaining circumference.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Centre angle 110 degrees",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The central angle is twice the circumference angle, not equal to it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That doubles the given angle instead of halving it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Angle at edge",
+        "say": "The same arc stands on the circumference angle that Tunde must calculate.",
+        "ask": "An arc subtends 110 degrees at the centre of a circle. What angle does it subtend at the circumference?",
+        "choices": [
+          {
+            "label": "55 degrees",
+            "correct": true,
+            "goto": "mid",
+            "why": "The circumference angle is half the central angle on the same arc, so half of 110 is 55."
+          },
+          {
+            "label": "110 degrees",
+            "goto": "w1_0",
+            "why": "The central angle is twice the circumference angle, not equal to it."
+          },
+          {
+            "label": "220 degrees",
+            "goto": "w1_1",
+            "why": "That doubles the given angle instead of halving it."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Centre is double edge",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Halve the centre",
+        "say": "The angle at the centre is twice any angle at the circumference standing on the same arc. Half of one hundred and ten is fifty five degrees.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "centre = 2 x edge",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twenty halves the angle again; the central angle is larger, not smaller.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "They are not equal unless the central angle is zero, which is impossible here.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Go the other way",
+        "say": "Tunde now gives a circumference angle of forty degrees on one arc and asks for the central angle.",
+        "ask": "If a circumference angle subtending an arc is 40 degrees, what is the central angle on that arc?",
+        "choices": [
+          {
+            "label": "80 degrees",
+            "correct": true,
+            "goto": "end",
+            "why": "Double the circumference angle to get the central angle, so 40 becomes 80."
+          },
+          {
+            "label": "20 degrees",
+            "goto": "w2_0",
+            "why": "Twenty halves the angle again; the central angle is larger, not smaller."
+          },
+          {
+            "label": "40 degrees",
+            "goto": "w2_1",
+            "why": "They are not equal unless the central angle is zero, which is impossible here."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Reverse the relation",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Twice or half",
+        "say": "For angles standing on the same arc, the centre angle is double the circumference angle. Use this relation in either direction.",
+        "end": {
+          "formula": "centre = 2 x edge",
+          "sub": "110 at centre gives 55 at edge"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "centre = 2 x edge",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-log-value",
+    "title": "Powers and Logs",
+    "subject": "Mathematics",
+    "topic": "Logarithms",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "What power?",
+        "say": "Tunde writes log base two of thirty two on the board. Amaka reminds the class that a logarithm is really a question about powers.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "log2 32 = ?",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Two to the fourth is sixteen, which falls short of thirty two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Sixteen is half of thirty two, not the exponent needed.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Power of two",
+        "say": "Amaka builds powers of two until she reaches thirty two.",
+        "ask": "What is log base 2 of 32?",
+        "choices": [
+          {
+            "label": "5",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two to the fifth power is thirty two, so the logarithm is five."
+          },
+          {
+            "label": "4",
+            "goto": "w1_0",
+            "why": "Two to the fourth is sixteen, which falls short of thirty two."
+          },
+          {
+            "label": "16",
+            "goto": "w1_1",
+            "why": "Sixteen is half of thirty two, not the exponent needed."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2 to what power?",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Read it backwards",
+        "say": "Ask what power of two gives thirty two. Since two raised to five equals thirty two, log base two of thirty two is five.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2^5 = 32",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Ten squared is one hundred; one more factor of ten is needed.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Ten is the base, not the exponent that produces one thousand.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Base ten",
+        "say": "Tunde changes the base to ten and writes log base ten of one thousand.",
+        "ask": "What is log base 10 of 1000?",
+        "choices": [
+          {
+            "label": "3",
+            "correct": true,
+            "goto": "end",
+            "why": "Ten cubed is one thousand, so the logarithm to base ten is three."
+          },
+          {
+            "label": "2",
+            "goto": "w2_0",
+            "why": "Ten squared is one hundred; one more factor of ten is needed."
+          },
+          {
+            "label": "10",
+            "goto": "w2_1",
+            "why": "Ten is the base, not the exponent that produces one thousand."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Ten to what power?",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Logs are powers",
+        "say": "A logarithm tells you the exponent. Log base two of thirty two is five, and log base ten of one thousand is three.",
+        "end": {
+          "formula": "log2 32 = 5",
+          "sub": "2 x 2 x 2 x 2 x 2 = 32"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "log2 32 = 5",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-permutation-books",
+    "title": "Order on the Shelf",
+    "subject": "Mathematics",
+    "topic": "Permutations and Combinations",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.6
+            }
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.7
+            ],
+            "scale": 0.8
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "desk",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Four books",
+        "say": "Amaka places four different books on the desk and asks how many different orders can be made on the shelf. Tunde starts listing possibilities.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4 different books",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twelve is half the true count; all four positions can still vary.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Sixteen is four times four and incorrectly allows a book to repeat.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Arrange all four",
+        "say": "Amaka counts the choices for each position one after another.",
+        "ask": "In how many ways can four different books be arranged on a shelf?",
+        "choices": [
+          {
+            "label": "24",
+            "correct": true,
+            "goto": "mid",
+            "why": "Four choices for first, then three, then two, then one gives four factorial, which is twenty four."
+          },
+          {
+            "label": "12",
+            "goto": "w1_0",
+            "why": "Twelve is half the true count; all four positions can still vary."
+          },
+          {
+            "label": "16",
+            "goto": "w1_1",
+            "why": "Sixteen is four times four and incorrectly allows a book to repeat."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Use factorial",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Multiply choices",
+        "say": "There are four choices for the first position, three for the second, two for the third and one for the last. The product is twenty four.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4 x 3 x 2 x 1 = 24",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twelve counts ordered pairs; choosing a pair ignores order, so divide by two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Four chooses just one book at a time, not a pair.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Choose a pair",
+        "say": "Tunde changes the task: choose two of the four books for a prize pair, without caring which comes first.",
+        "ask": "In how many ways can two of the four books be chosen when order does not matter?",
+        "choices": [
+          {
+            "label": "6",
+            "correct": true,
+            "goto": "end",
+            "why": "There are four times three ordered pairs, but each unordered pair is counted twice, giving six."
+          },
+          {
+            "label": "12",
+            "goto": "w2_0",
+            "why": "Twelve counts ordered pairs; choosing a pair ignores order, so divide by two."
+          },
+          {
+            "label": "4",
+            "goto": "w2_1",
+            "why": "Four chooses just one book at a time, not a pair."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Combination, order ignored",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Order or not",
+        "say": "Arrangements care about order and use factorials. Choosing a group ignores order and divides out the repeated orderings.",
+        "end": {
+          "formula": "4! = 24",
+          "sub": "Choosing 2 of 4 gives 6"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4! = 24",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-differentiate-poly",
+    "title": "Slope at a Point",
+    "subject": "Mathematics",
+    "topic": "Differentiation",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.3,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Changing curve",
+        "say": "Amaka writes y equals three x squared plus two x and wants the slope of the curve at x equals two. Tunde reaches for the power rule.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "y = 3x2 + 2x",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That leaves out the derivative of two x, which adds two to twelve.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That mistakes the derivative of three x squared and misses the correct six x plus two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Evaluate the slope",
+        "say": "Tunde differentiates term by term before substituting x equals two.",
+        "ask": "If y = 3x squared + 2x, what is dy/dx when x = 2?",
+        "choices": [
+          {
+            "label": "14",
+            "correct": true,
+            "goto": "mid",
+            "why": "The derivative is six x plus two, so at x equals two the slope is twelve plus two, which is fourteen."
+          },
+          {
+            "label": "10",
+            "goto": "w1_0",
+            "why": "That leaves out the derivative of two x, which adds two to twelve."
+          },
+          {
+            "label": "16",
+            "goto": "w1_1",
+            "why": "That mistakes the derivative of three x squared and misses the correct six x plus two."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Differentiate first",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Power rule",
+        "say": "Three x squared differentiates to six x and two x differentiates to two. Substituting x equals two gives twelve plus two, which is fourteen.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "dy/dx = 6x + 2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Seven is the value of the constant, not its rate of change.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The derivative of x is one; a constant has no x term.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Constant slope",
+        "say": "Tunde asks a quick check: what is the derivative of the constant seven?",
+        "ask": "What is the derivative of a constant such as 7?",
+        "choices": [
+          {
+            "label": "0",
+            "correct": true,
+            "goto": "end",
+            "why": "A constant never changes, so its gradient or rate of change is zero."
+          },
+          {
+            "label": "7",
+            "goto": "w2_0",
+            "why": "Seven is the value of the constant, not its rate of change."
+          },
+          {
+            "label": "1",
+            "goto": "w2_1",
+            "why": "The derivative of x is one; a constant has no x term."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Rate of change of a constant",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Slope found",
+        "say": "Differentiation gives a formula for slope at any point. For this curve the gradient at x equals two is fourteen.",
+        "end": {
+          "formula": "dy/dx = 6x + 2",
+          "sub": "At x = 2 the slope is 14"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "dy/dx = 6x + 2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "math-trig-special",
+    "title": "Special Angles",
+    "subject": "Mathematics",
+    "topic": "Trigonometry",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.4
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "tunde",
+            "amaka",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Triangle ratios",
+        "say": "Amaka draws a right triangle on the board and marks a thirty degree angle. She reminds Tunde that the opposite side is half the hypotenuse.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Right triangle, 30 degrees",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is sin 60 degrees, not sin 30.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One is sin 90 degrees, the peak of the sine curve.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Sine of thirty",
+        "say": "Tunde writes sine as opposite over hypotenuse.",
+        "ask": "What is the value of sin 30 degrees?",
+        "choices": [
+          {
+            "label": "1/2",
+            "correct": true,
+            "goto": "mid",
+            "why": "The side opposite thirty degrees is half the hypotenuse, so sin 30 equals one half."
+          },
+          {
+            "label": "sqrt3/2",
+            "goto": "w1_0",
+            "why": "That is sin 60 degrees, not sin 30."
+          },
+          {
+            "label": "1",
+            "goto": "w1_1",
+            "why": "One is sin 90 degrees, the peak of the sine curve."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "opposite / hypotenuse",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Half the hypotenuse",
+        "say": "In a thirty sixty ninety triangle, the side opposite thirty is half the hypotenuse. That makes sin thirty equal one half.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin30 = 1/2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Zero is tan zero, where the opposite side has no length.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One half is sin 30, not tan 45.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Tangent of forty five",
+        "say": "Amaka now asks for tan forty five, where the opposite and adjacent sides are equal.",
+        "ask": "What is tan 45 degrees?",
+        "choices": [
+          {
+            "label": "1",
+            "correct": true,
+            "goto": "end",
+            "why": "At forty five degrees opposite and adjacent are equal, so their ratio is one."
+          },
+          {
+            "label": "0",
+            "goto": "w2_0",
+            "why": "Zero is tan zero, where the opposite side has no length."
+          },
+          {
+            "label": "1/2",
+            "goto": "w2_1",
+            "why": "One half is sin 30, not tan 45."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "opposite / adjacent",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Remember the ratios",
+        "say": "Special angles come from simple right triangles. Sine thirty is one half, tan forty five is one and cosine sixty is one half.",
+        "end": {
+          "formula": "sin30 = 1/2",
+          "sub": "tan45 = 1 and cos60 = 1/2"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin30 = 1/2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

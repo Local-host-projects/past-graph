@@ -1,0 +1,3130 @@
+[
+  {
+    "id": "phy-newton-second-law",
+    "title": "Push the Crate",
+    "subject": "Physics",
+    "topic": "Newton's Laws of Motion",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "crate",
+            "obj": "crate",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.6
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "crate",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Steady push",
+        "say": "Musa sets a ten kilogram crate on the smooth workshop floor and pushes it with a steady twenty newton force. Ife asks how quickly it will accelerate.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "F = 20 N, m = 10 kg",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That multiplies force by mass; acceleration divides force by mass.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides mass by force the wrong way round, giving ten over twenty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Find acceleration",
+        "say": "Ife writes Newton's second law and rearranges it for acceleration.",
+        "ask": "A net force of 20 N acts on a 10 kg crate. What is its acceleration?",
+        "choices": [
+          {
+            "label": "2 m/s2",
+            "correct": true,
+            "goto": "mid",
+            "why": "Acceleration is force divided by mass: twenty divided by ten is two metres per second squared."
+          },
+          {
+            "label": "200 m/s2",
+            "goto": "w1_0",
+            "why": "That multiplies force by mass; acceleration divides force by mass."
+          },
+          {
+            "label": "0.5 m/s2",
+            "goto": "w1_1",
+            "why": "That divides mass by force the wrong way round, giving ten over twenty."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "a = F / m",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Force and mass",
+        "say": "Newton's second law says force equals mass times acceleration. Rearranging gives acceleration equals force divided by mass, so twenty newtons on ten kilograms is two metres per second squared.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "F = m a",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Halving the force would halve the acceleration instead of doubling it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Doubling the mass while keeping force fixed would halve the acceleration.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Double the push",
+        "say": "Musa asks what happens to acceleration if the net force doubles while the mass stays the same.",
+        "ask": "If the mass stays the same, how can the acceleration be doubled?",
+        "choices": [
+          {
+            "label": "Double the net force",
+            "correct": true,
+            "goto": "end",
+            "why": "Acceleration is directly proportional to net force when mass is fixed."
+          },
+          {
+            "label": "Halve the net force",
+            "goto": "w2_0",
+            "why": "Halving the force would halve the acceleration instead of doubling it."
+          },
+          {
+            "label": "Double the mass",
+            "goto": "w2_1",
+            "why": "Doubling the mass while keeping force fixed would halve the acceleration."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "a is proportional to F",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Second law",
+        "say": "Net force, mass and acceleration are linked by one equation. With twenty newtons on ten kilograms the crate accelerates at two metres per second squared.",
+        "end": {
+          "formula": "F = m a",
+          "sub": "20 N divided by 10 kg gives 2 m/s2"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "F = m a",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-ohm-law-current",
+    "title": "Lamp Circuit",
+    "subject": "Physics",
+    "topic": "Current Electricity",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.3
+            ],
+            "params": {
+              "w": 3.2
+            }
+          },
+          {
+            "id": "gen",
+            "obj": "generator",
+            "at": [
+              -0.9,
+              -1.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "gen"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Twelve volts",
+        "say": "Ife connects a twelve volt source across a three ohm resistor. Musa checks the ammeter and wants to predict the current before the switch closes.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = 12 V, R = 3 ohm",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Thirty six multiplies volts by ohms; current is voltage divided by resistance.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides resistance by voltage; Ohm's law gives voltage over resistance.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Current in circuit",
+        "say": "Musa rearranges Ohm's law to solve for current.",
+        "ask": "A 12 V source is connected across a 3 ohm resistor. What current flows?",
+        "choices": [
+          {
+            "label": "4 A",
+            "correct": true,
+            "goto": "mid",
+            "why": "Current is voltage divided by resistance, so twelve divided by three is four amperes."
+          },
+          {
+            "label": "36 A",
+            "goto": "w1_0",
+            "why": "Thirty six multiplies volts by ohms; current is voltage divided by resistance."
+          },
+          {
+            "label": "0.25 A",
+            "goto": "w1_1",
+            "why": "That divides resistance by voltage; Ohm's law gives voltage over resistance."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "I = V / R",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Ohm's law",
+        "say": "Voltage equals current times resistance. With twelve volts across three ohms, the current is twelve divided by three, which is four amperes.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = I R",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Higher resistance opposes current more strongly, so current falls rather than rises.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "With the same voltage and more resistance, Ohm's law requires a smaller current.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Double resistance",
+        "say": "Ife swaps in a six ohm resistor while keeping the voltage at twelve volts.",
+        "ask": "What happens to the current when resistance doubles at constant voltage?",
+        "choices": [
+          {
+            "label": "It halves",
+            "correct": true,
+            "goto": "end",
+            "why": "At fixed voltage, current is inversely proportional to resistance, so doubling resistance halves current."
+          },
+          {
+            "label": "It doubles",
+            "goto": "w2_0",
+            "why": "Higher resistance opposes current more strongly, so current falls rather than rises."
+          },
+          {
+            "label": "It stays the same",
+            "goto": "w2_1",
+            "why": "With the same voltage and more resistance, Ohm's law requires a smaller current."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "I and R are inverse",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Circuit relation",
+        "say": "Voltage, current and resistance always satisfy Ohm's law. Twelve volts across three ohms gives four amperes.",
+        "end": {
+          "formula": "V = I R",
+          "sub": "12 V divided by 3 ohm gives 4 A"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = I R",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-density-block",
+    "title": "The Heavy Block",
+    "subject": "Physics",
+    "topic": "Measurement and Density",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "tank",
+            "obj": "water_tank",
+            "at": [
+              0,
+              -1.6
+            ],
+            "scale": 0.6
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "tank"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Mass and volume",
+        "say": "Musa places a metal block on the balance and reads four hundred grams. By displacement its volume is two hundred cubic centimetres, and Ife wants the density.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "m = 400 g, V = 200 cm3",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That multiplies mass by volume; density is mass divided by volume.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides volume by mass the wrong way round.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Find density",
+        "say": "Ife prepares to divide mass by volume, watching the units carefully.",
+        "ask": "A block has mass 400 g and volume 200 cm3. What is its density?",
+        "choices": [
+          {
+            "label": "2 g/cm3",
+            "correct": true,
+            "goto": "mid",
+            "why": "Four hundred grams divided by two hundred cubic centimetres gives two grams per cubic centimetre."
+          },
+          {
+            "label": "80,000 g/cm3",
+            "goto": "w1_0",
+            "why": "That multiplies mass by volume; density is mass divided by volume."
+          },
+          {
+            "label": "0.5 g/cm3",
+            "goto": "w1_1",
+            "why": "That divides volume by mass the wrong way round."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "density = m / V",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Ratio of mass",
+        "say": "Density compares mass with volume. Four hundred divided by two hundred gives two grams per cubic centimetre.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "400 / 200 = 2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Mass and volume both fall by half, so density does not fall to one.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Halving both quantities cannot double the mass to volume ratio.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Cut it in half",
+        "say": "Musa cuts the block into two equal halves and asks about one half.",
+        "ask": "What is the density of each half of the block?",
+        "choices": [
+          {
+            "label": "2 g/cm3",
+            "correct": true,
+            "goto": "end",
+            "why": "Both mass and volume halve, so their ratio and the density stay unchanged."
+          },
+          {
+            "label": "1 g/cm3",
+            "goto": "w2_0",
+            "why": "Mass and volume both fall by half, so density does not fall to one."
+          },
+          {
+            "label": "4 g/cm3",
+            "goto": "w2_1",
+            "why": "Halving both quantities cannot double the mass to volume ratio."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Same material",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Material property",
+        "say": "Density belongs to the material, not the size of the piece. Cutting the block in half does not change its density.",
+        "end": {
+          "formula": "density = m / V",
+          "sub": "400 g divided by 200 cm3 is 2 g/cm3"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "density = m / V",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-kinetic-energy-ball",
+    "title": "Rolling Energy",
+    "subject": "Physics",
+    "topic": "Work, Energy and Power",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "ball",
+            "obj": "ball",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.6
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "ball",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Ball in motion",
+        "say": "Ife rolls a two kilogram ball at four metres per second across the workshop floor. Musa reaches for the kinetic energy formula.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "m = 2 kg, v = 4 m/s",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eight is mass times speed; kinetic energy uses half the mass times speed squared.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Thirty two forgets the factor of one half in the kinetic energy formula.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Kinetic energy",
+        "say": "Musa squares the speed before multiplying by half the mass.",
+        "ask": "What is the kinetic energy of a 2 kg ball moving at 4 m/s?",
+        "choices": [
+          {
+            "label": "16 J",
+            "correct": true,
+            "goto": "mid",
+            "why": "Half of two is one, and four squared is sixteen, so the energy is sixteen joules."
+          },
+          {
+            "label": "8 J",
+            "goto": "w1_0",
+            "why": "Eight is mass times speed; kinetic energy uses half the mass times speed squared."
+          },
+          {
+            "label": "32 J",
+            "goto": "w1_1",
+            "why": "Thirty two forgets the factor of one half in the kinetic energy formula."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "KE = 1/2 m v2",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Square the speed",
+        "say": "One half times two kilograms times four squared gives sixteen joules. The energy grows with the square of speed.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "0.5 x 2 x 16 = 16",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Doubling speed squares the factor to four, not two.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A faster ball carries more energy because its speed squared increases.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Double the speed",
+        "say": "Ife asks what happens to kinetic energy if the ball moves twice as fast.",
+        "ask": "If speed doubles while mass stays the same, kinetic energy becomes...",
+        "choices": [
+          {
+            "label": "Four times larger",
+            "correct": true,
+            "goto": "end",
+            "why": "Kinetic energy depends on speed squared, so doubling speed multiplies energy by four."
+          },
+          {
+            "label": "Twice as large",
+            "goto": "w2_0",
+            "why": "Doubling speed squares the factor to four, not two."
+          },
+          {
+            "label": "Unchanged",
+            "goto": "w2_1",
+            "why": "A faster ball carries more energy because its speed squared increases."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Speed is squared",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Energy of motion",
+        "say": "Kinetic energy is one half mass times speed squared. A two kilogram ball at four metres per second carries sixteen joules.",
+        "end": {
+          "formula": "KE = 1/2 m v2",
+          "sub": "Half x 2 x 16 = 16 J"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "KE = 1/2 m v2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-projectile-height",
+    "title": "Up and Down",
+    "subject": "Physics",
+    "topic": "Projectile Motion",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "street",
+        "place": [
+          {
+            "id": "ball",
+            "obj": "ball",
+            "at": [
+              0,
+              -0.8
+            ]
+          },
+          {
+            "id": "lamp",
+            "obj": "street_lamp",
+            "at": [
+              -1.6,
+              -1.4
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "ball",
+            "lamp"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Straight up",
+        "say": "Musa throws a ball straight upward at twenty metres per second. Ife takes gravity as ten metres per second squared and wants the greatest height.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "u = 20 m/s, g = 10 m/s2",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Ten metres divides by g but forgets the factor of two in the denominator.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Forty doubles the result; the rise is speed squared over two g.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Maximum height",
+        "say": "Ife uses the relation between speed, gravity and vertical rise.",
+        "ask": "A ball is thrown upward at 20 m/s. Taking g = 10 m/s2, what maximum height does it reach?",
+        "choices": [
+          {
+            "label": "20 m",
+            "correct": true,
+            "goto": "mid",
+            "why": "Speed squared four hundred divided by twice gravity twenty gives twenty metres."
+          },
+          {
+            "label": "10 m",
+            "goto": "w1_0",
+            "why": "Ten metres divides by g but forgets the factor of two in the denominator."
+          },
+          {
+            "label": "40 m",
+            "goto": "w1_1",
+            "why": "Forty doubles the result; the rise is speed squared over two g."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "H = u2 / 2g",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Rise to a stop",
+        "say": "At the top the vertical speed is momentarily zero. Using speed squared equals two g h gives a height of twenty metres.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "400 / 20 = 20",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The ball has already slowed from twenty to zero at the top.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is the launch speed; gravity reduces it to zero at the highest point.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "At the very top",
+        "say": "Ife asks about the ball's velocity at the highest point of its path.",
+        "ask": "What is the ball's velocity at its highest point?",
+        "choices": [
+          {
+            "label": "0 m/s",
+            "correct": true,
+            "goto": "end",
+            "why": "At the top the ball pauses before falling, so its vertical velocity is zero."
+          },
+          {
+            "label": "10 m/s",
+            "goto": "w2_0",
+            "why": "The ball has already slowed from twenty to zero at the top."
+          },
+          {
+            "label": "20 m/s",
+            "goto": "w2_1",
+            "why": "That is the launch speed; gravity reduces it to zero at the highest point."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Turning point",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Up then down",
+        "say": "A ball thrown straight up slows uniformly until its speed is zero at maximum height, then falls back with the same magnitude of acceleration.",
+        "end": {
+          "formula": "H = u2 / 2g",
+          "sub": "400 / 20 = 20 m"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "H = u2 / 2g",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-wave-speed",
+    "title": "Ripples in the Tank",
+    "subject": "Physics",
+    "topic": "Waves",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "tank",
+            "obj": "water_tank",
+            "at": [
+              0,
+              -1.3
+            ],
+            "scale": 0.7
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.7
+            ],
+            "params": {
+              "w": 3.2
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "tank",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Counting ripples",
+        "say": "Ife shakes the water tank so that ripples have frequency fifty hertz and wavelength zero point four metres. Musa asks how fast the wave travels.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "f = 50 Hz, wavelength 0.4 m",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides frequency by wavelength instead of multiplying them.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That adds the two values; wave speed is their product.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Wave speed",
+        "say": "Musa multiplies the number of waves per second by the length of one wave.",
+        "ask": "A wave has frequency 50 Hz and wavelength 0.4 m. What is its speed?",
+        "choices": [
+          {
+            "label": "20 m/s",
+            "correct": true,
+            "goto": "mid",
+            "why": "Fifty hertz times zero point four metres gives twenty metres per second."
+          },
+          {
+            "label": "125 m/s",
+            "goto": "w1_0",
+            "why": "That divides frequency by wavelength instead of multiplying them."
+          },
+          {
+            "label": "50.4 m/s",
+            "goto": "w1_1",
+            "why": "That adds the two values; wave speed is their product."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "v = f x wavelength",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Frequency times length",
+        "say": "Wave speed is the distance one wavelength covers every period, so multiplying frequency by wavelength gives twenty metres per second.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "50 x 0.4 = 20",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "More waves per second at the same wavelength means greater speed, not less.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "For a fixed wavelength, speed changes directly with frequency.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Faster ripples",
+        "say": "Ife doubles the frequency while keeping the wavelength unchanged.",
+        "ask": "If frequency doubles and wavelength stays the same, wave speed...",
+        "choices": [
+          {
+            "label": "Doubles",
+            "correct": true,
+            "goto": "end",
+            "why": "Speed equals frequency times wavelength, so doubling frequency doubles the speed."
+          },
+          {
+            "label": "Halves",
+            "goto": "w2_0",
+            "why": "More waves per second at the same wavelength means greater speed, not less."
+          },
+          {
+            "label": "Stays the same",
+            "goto": "w2_1",
+            "why": "For a fixed wavelength, speed changes directly with frequency."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "v is proportional to f",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Wave equation",
+        "say": "Frequency, wavelength and speed are connected by one simple product. Fifty hertz and zero point four metres give twenty metres per second.",
+        "end": {
+          "formula": "v = f x wavelength",
+          "sub": "50 Hz x 0.4 m = 20 m/s"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "v = f x wavelength",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-critical-angle",
+    "title": "Bending Light",
+    "subject": "Physics",
+    "topic": "Refraction of Light",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "flask",
+            "obj": "flask",
+            "at": [
+              0.2,
+              -0.9
+            ],
+            "scale": 1.1
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "flask"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Glass to air",
+        "say": "Ife shines a ray from glass toward air. The glass has refractive index two, and Musa wants the critical angle where the ray just skims the surface.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "n = 2, glass to air",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sine of sixty is root three over two, not one half.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sine of forty five is about zero point seven one, not one half.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Critical angle",
+        "say": "Musa uses the condition that the refracted angle is ninety degrees.",
+        "ask": "The refractive index of a glass is 2. What is its critical angle in air?",
+        "choices": [
+          {
+            "label": "30 degrees",
+            "correct": true,
+            "goto": "mid",
+            "why": "One over the refractive index is one half, and the angle whose sine is half is thirty degrees."
+          },
+          {
+            "label": "60 degrees",
+            "goto": "w1_0",
+            "why": "The sine of sixty is root three over two, not one half."
+          },
+          {
+            "label": "45 degrees",
+            "goto": "w1_1",
+            "why": "The sine of forty five is about zero point seven one, not one half."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin C = 1 / n",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Sine of the limit",
+        "say": "At the critical angle the refracted ray runs along the boundary. Sin C equals one over n, which is one half, so C is thirty degrees.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin C = 1/2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Entering denser glass bends the ray toward the normal, so total internal reflection cannot happen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Vacuum and air have almost the same refractive index, so there is no critical angle.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "When it reflects",
+        "say": "Ife asks which direction allows total internal reflection.",
+        "ask": "Total internal reflection can occur when light travels from...",
+        "choices": [
+          {
+            "label": "Glass into air",
+            "correct": true,
+            "goto": "end",
+            "why": "Light moving from a denser medium to a less dense one can bend away enough to reflect totally."
+          },
+          {
+            "label": "Air into glass",
+            "goto": "w2_0",
+            "why": "Entering denser glass bends the ray toward the normal, so total internal reflection cannot happen."
+          },
+          {
+            "label": "Vacuum into air",
+            "goto": "w2_1",
+            "why": "Vacuum and air have almost the same refractive index, so there is no critical angle."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Denser to less dense",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Total reflection",
+        "say": "Total internal reflection needs light leaving a denser medium and an angle larger than the critical angle. Here the critical angle is thirty degrees.",
+        "end": {
+          "formula": "sin C = 1 / n",
+          "sub": "sin C = 1/2 gives C = 30 degrees"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin C = 1 / n",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-heat-capacity-water",
+    "title": "Boiling Kettle",
+    "subject": "Physics",
+    "topic": "Heat Energy",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "heater",
+            "obj": "generator",
+            "at": [
+              -0.9,
+              -1.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "heater"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Warming water",
+        "say": "Ife places two kilograms of water on a heater. The water warms by ten degrees Celsius, and its specific heat capacity is four thousand two hundred.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "m = 2 kg, change = 10 C",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is ten times too small; the temperature rise of ten must multiply the product.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That uses only one kilogram; there are two kilograms being heated.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Heat required",
+        "say": "Ife multiplies mass, specific heat capacity and temperature rise.",
+        "ask": "How much heat raises 2 kg of water by 10 degrees C? Take c = 4200 J/kg K.",
+        "choices": [
+          {
+            "label": "84,000 J",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two times four thousand two hundred times ten equals eighty four thousand joules."
+          },
+          {
+            "label": "8,400 J",
+            "goto": "w1_0",
+            "why": "That is ten times too small; the temperature rise of ten must multiply the product."
+          },
+          {
+            "label": "42,000 J",
+            "goto": "w1_1",
+            "why": "That uses only one kilogram; there are two kilograms being heated."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Q = m c dT",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Mass times capacity",
+        "say": "Heat energy equals mass times specific heat capacity times temperature change. Two times four thousand two hundred times ten gives eighty four thousand joules.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2 x 4200 x 10",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Heat capacity is joules per kelvin for a whole body, without dividing by mass.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Latent heat is energy per kilogram during a change of state, with no kelvin.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Name the quantity",
+        "say": "Musa asks which property is measured in joules per kilogram per kelvin.",
+        "ask": "Which quantity is measured in joules per kilogram per kelvin?",
+        "choices": [
+          {
+            "label": "Specific heat capacity",
+            "correct": true,
+            "goto": "end",
+            "why": "Specific heat capacity is the heat needed to raise one kilogram by one kelvin."
+          },
+          {
+            "label": "Heat capacity",
+            "goto": "w2_0",
+            "why": "Heat capacity is joules per kelvin for a whole body, without dividing by mass."
+          },
+          {
+            "label": "Latent heat",
+            "goto": "w2_1",
+            "why": "Latent heat is energy per kilogram during a change of state, with no kelvin."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Energy per mass per kelvin",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Heating equation",
+        "say": "Specific heat capacity tells how much energy each kilogram needs per degree. Two kilograms warmed by ten degrees absorb eighty four thousand joules.",
+        "end": {
+          "formula": "Q = m c dT",
+          "sub": "2 x 4200 x 10 = 84,000 J"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Q = m c dT",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-electric-power-heater",
+    "title": "Power Rating",
+    "subject": "Physics",
+    "topic": "Electrical Energy and Power",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "gen",
+            "obj": "generator",
+            "at": [
+              -0.9,
+              -1.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "gen"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Heater on mains",
+        "say": "Musa plugs a heater into a two hundred and forty volt supply. A current of two amperes flows through it, and Ife asks how much power it uses.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = 240 V, I = 2 A",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides volts by current; electrical power is voltage times current.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That adds voltage and current; power comes from their product.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Power used",
+        "say": "Ife multiplies voltage by current to find the power.",
+        "ask": "An appliance draws 2 A from a 240 V supply. What power does it use?",
+        "choices": [
+          {
+            "label": "480 W",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two hundred and forty volts times two amperes gives four hundred and eighty watts."
+          },
+          {
+            "label": "120 W",
+            "goto": "w1_0",
+            "why": "That divides volts by current; electrical power is voltage times current."
+          },
+          {
+            "label": "242 W",
+            "goto": "w1_1",
+            "why": "That adds voltage and current; power comes from their product."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "P = V x I",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Volts times amps",
+        "say": "Electrical power is the product of voltage and current. Two hundred and forty times two gives four hundred and eighty watts.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "240 x 2 = 480 W",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That keeps power in watts; you must divide by one thousand to get kilowatts.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That would need ten times more power or time than the heater has.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Energy in kWh",
+        "say": "Ife leaves the 480 watt heater running for two hours and wants the energy in kilowatt hours.",
+        "ask": "How much energy does a 480 W heater use in 2 hours?",
+        "choices": [
+          {
+            "label": "0.96 kWh",
+            "correct": true,
+            "goto": "end",
+            "why": "480 watts is 0.48 kilowatts, and times two hours gives 0.96 kilowatt hours."
+          },
+          {
+            "label": "960 kWh",
+            "goto": "w2_0",
+            "why": "That keeps power in watts; you must divide by one thousand to get kilowatts."
+          },
+          {
+            "label": "4.8 kWh",
+            "goto": "w2_1",
+            "why": "That would need ten times more power or time than the heater has."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Convert watts to kilowatts",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Power and energy",
+        "say": "Power is voltage times current, and energy is power times time. A 480 watt heater running two hours uses 0.96 kilowatt hours.",
+        "end": {
+          "formula": "P = V x I",
+          "sub": "240 V x 2 A = 480 W"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "P = V x I",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-momentum-ball",
+    "title": "Catch the Ball",
+    "subject": "Physics",
+    "topic": "Momentum and Collisions",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "workshop",
+        "place": [
+          {
+            "id": "ball",
+            "obj": "ball",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.6
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "ball",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Rolling toward hands",
+        "say": "Ife rolls a half kilogram ball at ten metres per second toward Musa. He wants its momentum before he catches it.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "m = 0.5 kg, v = 10 m/s",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twenty divides by half instead of multiplying by half.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That adds mass and speed; momentum is their product.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Find momentum",
+        "say": "Musa multiplies the mass by the velocity.",
+        "ask": "What is the momentum of a 0.5 kg ball moving at 10 m/s?",
+        "choices": [
+          {
+            "label": "5 kg m/s",
+            "correct": true,
+            "goto": "mid",
+            "why": "Half a kilogram times ten metres per second gives five kilogram metres per second."
+          },
+          {
+            "label": "20 kg m/s",
+            "goto": "w1_0",
+            "why": "Twenty divides by half instead of multiplying by half."
+          },
+          {
+            "label": "10.5 kg m/s",
+            "goto": "w1_1",
+            "why": "That adds mass and speed; momentum is their product."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "p = m x v",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Mass times velocity",
+        "say": "Momentum is mass times velocity. Half a kilogram at ten metres per second carries five kilogram metres per second.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "0.5 x 10 = 5",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That multiplies momentum by time; force divides momentum by time.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That forgets to divide by the half second stopping time.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Stopping force",
+        "say": "The ball stops in Musa's hands in half a second. He asks for the average force that stopped it.",
+        "ask": "If the ball stops in 0.5 s, what average force stops it?",
+        "choices": [
+          {
+            "label": "10 N",
+            "correct": true,
+            "goto": "end",
+            "why": "Momentum change five divided by half a second gives ten newtons."
+          },
+          {
+            "label": "2.5 N",
+            "goto": "w2_0",
+            "why": "That multiplies momentum by time; force divides momentum by time."
+          },
+          {
+            "label": "5 N",
+            "goto": "w2_1",
+            "why": "That forgets to divide by the half second stopping time."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "F = change in p / t",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Momentum change",
+        "say": "Momentum is mass times velocity. Stopping a five kilogram metre per second ball in half a second requires ten newtons.",
+        "end": {
+          "formula": "p = m x v",
+          "sub": "0.5 x 10 = 5 kg m/s"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "p = m x v",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phy-half-life-sample",
+    "title": "Halving Atoms",
+    "subject": "Physics",
+    "topic": "Radioactivity",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "sample",
+            "obj": "flask",
+            "at": [
+              0,
+              -0.9
+            ],
+            "params": {
+              "color": "#9ad0c2",
+              "level": 0.7
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "ife",
+            "who": "ife",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "musa",
+            "ife",
+            "bench",
+            "sample"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Nine days later",
+        "say": "Musa places eighty grams of a radioactive sample on the bench. Its half life is three days, and Ife asks what remains after nine days.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "80 g, half-life 3 days",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twenty grams remains after two half lives of six days, not nine.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Forty grams is the amount left after one half life of three days.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Mass after decay",
+        "say": "Ife counts how many half lives fit into nine days.",
+        "ask": "A radioactive sample of 80 g has a half-life of 3 days. What mass remains after 9 days?",
+        "choices": [
+          {
+            "label": "10 g",
+            "correct": true,
+            "goto": "mid",
+            "why": "Nine days is three half lives, so eighty grams halves to forty, then twenty, then ten grams."
+          },
+          {
+            "label": "20 g",
+            "goto": "w1_0",
+            "why": "Twenty grams remains after two half lives of six days, not nine."
+          },
+          {
+            "label": "40 g",
+            "goto": "w1_1",
+            "why": "Forty grams is the amount left after one half life of three days."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Count half-lives",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Three halvings",
+        "say": "Nine divided by three gives three half lives. Each half life halves the mass: eighty to forty to twenty to ten grams.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "80 -> 40 -> 20 -> 10",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Halving three times divides by two cubed, which is eight, not six.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That divides by three; each half life halves the remaining amount.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ife",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Fraction remaining",
+        "say": "Musa asks what fraction of the original sample is left after three half lives.",
+        "ask": "What fraction of the original sample remains after three half-lives?",
+        "choices": [
+          {
+            "label": "1/8",
+            "correct": true,
+            "goto": "end",
+            "why": "Each half life halves the amount, and halving three times divides by eight."
+          },
+          {
+            "label": "1/6",
+            "goto": "w2_0",
+            "why": "Halving three times divides by two cubed, which is eight, not six."
+          },
+          {
+            "label": "1/3",
+            "goto": "w2_1",
+            "why": "That divides by three; each half life halves the remaining amount."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Halve three times",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Constant half-life",
+        "say": "Radioactive decay halves the undecayed nuclei every half life. Three half lives reduce eighty grams to ten grams.",
+        "end": {
+          "formula": "N = N0 / 2n",
+          "sub": "80 g halved 3 times gives 10 g"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "N = N0 / 2n",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

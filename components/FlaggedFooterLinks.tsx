@@ -6,7 +6,7 @@ import { useFeatureFlags } from "@/lib/use-features";
 const LINKS = [
   { href: "/pricing", label: "Premium", flag: "pricing" },
   { href: "/music", label: "Music", flag: "ambience" },
-  { href: "/shares", label: "Study sets", flag: "collab-v2" },
+  { href: "/shares", label: "Share", flag: "collab-v2" },
   { href: "/clubs", label: "Clubs", flag: "clubs" },
   { href: "/progress", label: "Progress", flag: "progress" },
   { href: "/pathfinder", label: "Pathfinder", flag: "pathfinder" },

@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { premiumUntil, settlePayment } from "@/lib/premium";
 import { createAdminClient } from "@/utils/supabase/admin";
+import { sendPremiumReceipt } from "@/lib/email-notifications";
 
 /**
  * Verifies a Paystack reference (never trusts the client) and flips premium.
@@ -60,7 +61,21 @@ export async function POST(req: Request) {
   if (settled.state === "missing") return NextResponse.json({ error: "bad_reference" }, { status: 400 });
   if (settled.userId !== auth.user.id) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   if (settled.state === "grant_failed") return NextResponse.json({ error: "grant_failed" }, { status: 502 });
-  if (settled.state === "granted") return NextResponse.json({ paid: true, premium_until: settled.until });
+  if (settled.state === "granted") {
+    const origin = new URL(req.url).origin;
+    after(() =>
+      sendPremiumReceipt({
+        userId: settled.userId,
+        reference,
+        until: settled.until,
+        months: settled.months,
+        amount: settled.amount,
+        email: auth.user.email ?? null,
+        origin,
+      })
+    );
+    return NextResponse.json({ paid: true, premium_until: settled.until });
+  }
 
   return NextResponse.json({ paid: true, premium_until: await premiumUntil(auth.user.id) });
 }

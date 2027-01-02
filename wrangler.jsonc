@@ -41,7 +41,8 @@
       "SUPABASE_SERVICE_ROLE_KEY",
       "FLW_SECRET_KEY",
       "FLW_SECRET_HASH",
-      "GEMINI_API_KEY"
+      "GEMINI_API_KEY",
+      "RESEND_API_KEY"
     ]
   }
 }

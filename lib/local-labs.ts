@@ -15,8 +15,6 @@ export type LocalLabKind =
   | "titration"
   | "contour"
   | "bill-to-law"
-  | "committee-room"
-  | "policy-room"
   | "ledger";
 
 export type LocalLab = {
@@ -145,44 +143,6 @@ export const LOCAL_LABS: LocalLab[] = [
         "Find the point where a presidential veto stops the bill and what happens next.",
       ],
       note: "A bill becomes law only after both houses pass it and the president assents. A veto returns it to the legislature; it is not the end of the process.",
-    },
-  },
-  {
-    slug: "committee-room",
-    kind: "committee-room",
-    title: "The committee room",
-    blurb: "Chair a bill through a room of actors with agendas. Every move changes the facts, the meters and what the room does next.",
-    subject: "Government",
-    topic: "Institutions of Government",
-    shelf: "civic",
-    hint: "Pick a sitting move. The room answers with a deterministic actor decision; read the reasons before the next sitting.",
-    lab: {
-      brief: "Three committee paths. Tick one when the room has shown it.",
-      challenges: [
-        "Report a bill that is public, costed and textually clear before the fifth sitting ends.",
-        "Watch Finance refuse to publish a cost note until you have asked for the costing.",
-        "Call the vote early and read why the floor refuses an unready bill.",
-      ],
-      note: "A committee report is not a formality. The public case, the fiscal case and the clause text have to be built in the room before the floor can debate them.",
-    },
-  },
-  {
-    slug: "policy-room",
-    kind: "policy-room",
-    title: "The policy room",
-    blurb: "Chair the Monetary Policy Committee through an inflation shock. Rate moves, guidance and liquidity trade off — and the room answers back.",
-    subject: "Economics",
-    topic: "Money and Banking",
-    shelf: "civic",
-    hint: "Pick one policy move each sitting. The room answers with a scored actor decision; read the meters and reasons before the next move.",
-    lab: {
-      brief: "Three policy paths. Tick one when the room has shown it.",
-      challenges: [
-        "Publish a rate decision that clears inflation control, credibility and growth before the sixth sitting ends.",
-        "Watch the Governor refuse a cut while inflation control is still weak.",
-        "Try to buy growth with a rate cut and read what happens to credibility.",
-      ],
-      note: "Monetary policy works through expectations and liquidity, not just the policy rate. A decision is credible when the forecast, the vote and the reason are on the record.",
     },
   },
   {

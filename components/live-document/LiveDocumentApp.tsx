@@ -840,10 +840,13 @@ function EditSheetContent({
       setBusy(false);
       return;
     }
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), 8_000);
     try {
       const res = await fetch("/api/live-document/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: ctrl.signal,
         body: JSON.stringify({
           slug: cfg.slug,
           mode: "interpret",
@@ -860,11 +863,16 @@ function EditSheetContent({
             : data.note || "The rules interpreter read this edit."
         );
       } else if (rules) {
-        setSourceNote("The rules interpreter read this edit; AI interpretation was unavailable.");
+        setSourceNote(
+          data.error === "premium_required"
+            ? "Live Document AI is part of Premium; the rules interpreter read this edit."
+            : "The rules interpreter read this edit; AI interpretation was unavailable."
+        );
       }
     } catch {
-      if (rules) setSourceNote("The rules interpreter read this edit; AI could not be reached.");
+      if (rules) setSourceNote("The rules interpreter read this edit; AI could not be reached in time.");
     } finally {
+      window.clearTimeout(timer);
       setBusy(false);
     }
   }
@@ -1081,6 +1089,7 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
   const rafRef = useRef<number | null>(null);
   const aiAbortRef = useRef<AbortController | null>(null);
   const lastAiAtRef = useRef(0);
+  const lastAiKeyRef = useRef("");
 
   /* ---------- hydrate / persist ---------- */
 
@@ -1105,10 +1114,16 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
     setSelectedKey(null);
     setSelectedSentence(null);
     setSheet(null);
+    if (aiAbortRef.current) {
+      aiAbortRef.current.abort();
+      aiAbortRef.current = null;
+    }
     setAiEnabled(false);
     setAiPlan(null);
     setAiStatus("rules");
     setAiNote("");
+    lastAiAtRef.current = 0;
+    lastAiKeyRef.current = "";
     setClaimTally({ held: 0, refuted: 0 });
     setUndoStack([]);
     undoRef.current = [];
@@ -1554,10 +1569,11 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
     setAiStatus("loading");
     setAiNote("");
     lastAiAtRef.current = Date.now();
+    lastAiKeyRef.current = JSON.stringify({ params, pins, absorbedKey, weightsKey });
     if (aiAbortRef.current) aiAbortRef.current.abort();
     const ctrl = new AbortController();
     aiAbortRef.current = ctrl;
-    const timer = window.setTimeout(() => ctrl.abort(), 30_000);
+    const timer = window.setTimeout(() => ctrl.abort(), 12_000);
     try {
       const res = await fetch("/api/live-document/ai", {
         method: "POST",
@@ -1576,15 +1592,18 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (aiAbortRef.current !== ctrl) return;
       if (!res.ok || !data.ok || !data.sections) {
         setAiPlan(null);
         setAiStatus("error");
         setAiNote(
-          data.error === "no_key"
-            ? "No AI key is configured on the server — the rules wording stays."
-            : data.error === "rate_limit"
-              ? "AI is busy right now — the rules wording stays."
-              : "AI wording is unavailable — the rules wording stays."
+          data.error === "premium_required"
+            ? "Live Document AI is part of Premium — the rules wording stays."
+            : data.error === "no_key"
+              ? "No AI key is configured on the server — the rules wording stays."
+              : data.error === "rate_limit"
+                ? "AI is busy right now — the rules wording stays."
+                : "AI wording is unavailable — the rules wording stays."
         );
         return;
       }
@@ -1607,17 +1626,20 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
         setAiNote("");
       }
     } catch (e: any) {
+      if (aiAbortRef.current !== ctrl) return;
       setAiPlan(null);
       setAiStatus("error");
       setAiNote(e?.name === "AbortError" ? "AI request timed out — the rules wording stays." : "AI request failed — the rules wording stays.");
     } finally {
       window.clearTimeout(timer);
     }
-  }, [cfg, params, pins, absorbed, weights, marks]);
+  }, [cfg, params, pins, absorbed, absorbedKey, weights, weightsKey, marks]);
 
   const toggleAi = useCallback(() => {
     if (aiEnabled) {
-      if (aiAbortRef.current) aiAbortRef.current.abort();
+      const ctrl = aiAbortRef.current;
+      aiAbortRef.current = null;
+      if (ctrl) ctrl.abort();
       setAiEnabled(false);
       setAiPlan(null);
       setAiStatus("rules");
@@ -1630,9 +1652,13 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (!aiEnabled || !cfg) return;
-    const t = window.setTimeout(() => {
-      if (Date.now() - lastAiAtRef.current >= 2500) writeWithAi();
-    }, 1700);
+    const key = JSON.stringify({ params, pins, absorbedKey, weightsKey });
+    if (lastAiKeyRef.current === key) return;
+    /* Snappy trailing debounce: wait ~850ms after the last control move,
+       never stacking requests faster than ~1.4s apart. */
+    const since = Date.now() - lastAiAtRef.current;
+    const delay = Math.max(850, 1400 - since);
+    const t = window.setTimeout(() => writeWithAi(), delay);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiEnabled, params, pins, absorbedKey, weightsKey]);
@@ -1779,7 +1805,7 @@ export default function LiveDocumentApp({ slug }: { slug: string }) {
           </div>
           <p className="ld-about">{cfg.about}</p>
           <div className="ld-statusline">
-            <span className={`ld-pill ld-pill-ai is-${aiStatus}`} role="status">
+            <span className={`ld-pill ld-pill-ai is-${aiStatus}`} role="status" aria-busy={aiStatus === "loading"}>
               {aiLabel}
             </span>
             {aiNote ? <span className="ld-ai-note">{aiNote}</span> : null}

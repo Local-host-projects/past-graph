@@ -130,10 +130,11 @@ export default function ShareSetComposer() {
   const [anchors, setAnchors] = useState<DraftAnchor[]>([]);
   const [note, setNote] = useState("");
   const [recipient, setRecipient] = useState("");
+  const [visibility, setVisibility] = useState<"shared" | "private">("shared");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
-  const [created, setCreated] = useState<{ url: string; token: string; title: string } | null>(null);
+  const [created, setCreated] = useState<{ url: string; token: string; title: string; visibility?: "shared" | "private" } | null>(null);
   const [copied, setCopied] = useState(false);
   const [now, setNow] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -268,7 +269,7 @@ export default function ShareSetComposer() {
     const t = roundTime(time);
     const existing = editKey ? anchors.find((anchor) => anchor.key === editKey) : anchors.find((anchor) => Math.abs(anchor.tStart - t) < 0.05);
     if (!existing && anchors.length >= MAX_ANCHORS) {
-      setNotice(`A study set can carry at most ${MAX_ANCHORS} moments. Remove one before adding another.`);
+      setNotice(`A share can carry at most ${MAX_ANCHORS} moments. Remove one before adding another.`);
       return;
     }
     setError("");
@@ -300,7 +301,7 @@ export default function ShareSetComposer() {
     } else {
       if (anchors.length >= MAX_ANCHORS) {
         setPending(null);
-        setNotice(`A study set can carry at most ${MAX_ANCHORS} moments. Remove one before adding another.`);
+        setNotice(`A share can carry at most ${MAX_ANCHORS} moments. Remove one before adding another.`);
         return;
       }
       const time = roundTime(pending.time);
@@ -340,7 +341,7 @@ export default function ShareSetComposer() {
       return;
     }
     if (totalQuestions > MAX_TOTAL_QUESTIONS) {
-      setError(`A study set can carry at most ${MAX_TOTAL_QUESTIONS} questions.`);
+      setError(`A share can carry at most ${MAX_TOTAL_QUESTIONS} questions.`);
       return;
     }
     let target:
@@ -373,6 +374,7 @@ export default function ShareSetComposer() {
           })),
           note: note.trim(),
           recipient: recipient.trim(),
+          visibility,
         }),
       });
       const data = (await res.json()) as {
@@ -381,16 +383,17 @@ export default function ShareSetComposer() {
         share?: { token?: string; target?: { title?: string } };
       };
       if (!res.ok || !data.url || !data.share?.token) {
-        setError(data.error ?? "The study set could not be created.");
+        setError(data.error ?? "The share could not be created.");
         return;
       }
       setCreated({
         url: data.url,
         token: data.share.token,
-        title: data.share.target?.title ?? (videoTargetTitle || "Study set"),
+        title: data.share.target?.title ?? (videoTargetTitle || "Share"),
+        visibility,
       });
     } catch {
-      setError("The study set could not be created. Check your connection and try again.");
+      setError("The share could not be created. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -411,11 +414,15 @@ export default function ShareSetComposer() {
     return (
       <div className="share2-page">
         <header className="share2-head">
-          <p className="share2-kicker">STUDY SET · LINK READY</p>
-          <h1 className="display">One link. Every question on the moment.</h1>
+          <p className="share2-kicker">{created.visibility === "private" ? "PRIVATE SHARE · SAVED" : "SHARE · LINK READY"}</p>
+          <h1 className="display">
+            {created.visibility === "private" ? "Saved for your eyes only." : "One link. Every question on the moment."}
+          </h1>
           <p className="share2-sub">
-            {recipient.trim() ? `${recipient.trim()} can` : "They can"} open the link without an account. The video
-            pauses at each moment with its questions beside it; every answer comes back to you.
+            {created.visibility === "private"
+              ? "Only you can open this share while signed in. Your tagged moments and questions stay attached."
+              : `${recipient.trim() ? `${recipient.trim()} can` : "They can"} open the link without an account. The video
+            pauses at each moment with its questions beside it; every perspective joins the wall.`}
           </p>
         </header>
         <section className="share2-done card">
@@ -425,7 +432,7 @@ export default function ShareSetComposer() {
             {anchors.length} {anchors.length === 1 ? "moment" : "moments"} · {totalQuestions} questions
           </p>
           <div className="share2-linkbox">
-            <input readOnly value={created.url} aria-label="Study-set link" onFocus={(e) => e.currentTarget.select()} />
+            <input readOnly value={created.url} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} />
             <button type="button" className="btn btn-primary !py-2.5 !px-4 !text-[13.5px]" onClick={() => void copy()}>
               {copied ? "Copied ✓" : "Copy link"}
             </button>
@@ -434,7 +441,7 @@ export default function ShareSetComposer() {
             <a href={created.url} target="_blank" rel="noreferrer" className="watch-tool">◉ Open as recipient</a>
             <a href={`/shares/${created.token}`} className="watch-tool">▤ See the answers</a>
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${created.title} — study set: ${created.url}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`${created.title} — share: ${created.url}`)}`}
               target="_blank"
               rel="noreferrer"
               className="watch-tool"
@@ -449,6 +456,7 @@ export default function ShareSetComposer() {
                 setAnchors([]);
                 setNote("");
                 setRecipient("");
+                setVisibility("shared");
                 setError("");
                 setNotice("");
               }}
@@ -473,19 +481,19 @@ export default function ShareSetComposer() {
     return (
       <div className="share2-page">
         <header className="share2-head">
-          <p className="share2-kicker">VIDEO STUDY SETS</p>
+          <p className="share2-kicker">SHARE · VIDEO MOMENTS</p>
           <h1 className="display">Send a lecture, with questions on the moments.</h1>
           <p className="share2-sub">
             Scrub or play to a moment, press and hold on the timeline to attach a question, and send one link. Every
-            answer comes back to you.
+            perspective joins the wall beside the moment.
           </p>
         </header>
         <section className="share2-card card">
           <p className="share2-kicker">ONE STEP BEFORE BUILDING</p>
           <h2 className="display text-[24px] mt-1">Sign in to keep the answers.</h2>
           <p className="share2-muted mt-2">
-            A study set needs an owner so replies have somewhere to return. Reading and answering a shared link
-            stays account-free. Building from an article? Open any article and highlight a passage.
+            A share needs an owner so perspectives have somewhere to gather. Reading and answering a shared link
+            stays account-free. Building from an article? Open any article and choose Build a share.
           </p>
           <div className="share2-actions">
             <Link href={loginHref} className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
@@ -499,12 +507,12 @@ export default function ShareSetComposer() {
   return (
     <div className="share2-page">
       <header className="share2-head">
-        <p className="share2-kicker">STUDY SETS · VIDEO MOMENTS</p>
+        <p className="share2-kicker">SHARE · VIDEO MOMENTS</p>
         <h1 className="display">Send a lecture, with the questions in place.</h1>
         <p className="share2-sub">
           Paste a YouTube link or choose a video from the hall, scrub to a moment, then press and hold on the timeline
-          to attach free questions there. The recipient gets one link; you get every answer. For an article, open it
-          and highlight a passage instead.
+          to attach free questions there. The recipient gets one link; every perspective joins the wall beside the
+          moment. For an article, open it and choose Build a share to tag a passage or section.
         </p>
       </header>
 
@@ -697,6 +705,29 @@ export default function ShareSetComposer() {
               <span>WHY THESE QUESTIONS? <em>(optional)</em></span>
               <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={500} placeholder="A sentence of context." />
             </label>
+            <div className="share2-field" role="radiogroup" aria-label="Who can open this share">
+              <span>WHO CAN OPEN IT?</span>
+              <div className="share2-visibility">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={visibility === "shared"}
+                  data-on={visibility === "shared" ? "1" : "0"}
+                  onClick={() => setVisibility("shared")}
+                >
+                  Anyone with the link
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={visibility === "private"}
+                  data-on={visibility === "private" ? "1" : "0"}
+                  onClick={() => setVisibility("private")}
+                >
+                  Private · only me
+                </button>
+              </div>
+            </div>
           </div>
 
           {error && <p className="share2-error" role="alert">{error}</p>}
@@ -712,7 +743,7 @@ export default function ShareSetComposer() {
               disabled={busy || !anchors.length || totalQuestions === 0}
               onClick={() => void create()}
             >
-              {busy ? "Creating the link…" : "Create the study-set link →"}
+              {busy ? "Creating the link…" : visibility === "private" ? "Save private share →" : "Create the share link →"}
             </button>
           </div>
         </section>

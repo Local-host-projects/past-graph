@@ -45,7 +45,7 @@ export async function premiumUntil(userId: string): Promise<string | null> {
 export type Settlement =
   | { state: "missing" }
   | { state: "already"; userId: string }
-  | { state: "granted"; userId: string; until: string }
+  | { state: "granted"; userId: string; until: string; months: number; amount: number }
   | { state: "grant_failed"; userId: string };
 
 /**
@@ -97,5 +97,5 @@ export async function settlePayment(reference: string, months?: number): Promise
       .eq("status", "success");
     return { state: "grant_failed", userId };
   }
-  return { state: "granted", userId, until };
+  return { state: "granted", userId, until, months: grantedMonths, amount: Number(row.amount) };
 }

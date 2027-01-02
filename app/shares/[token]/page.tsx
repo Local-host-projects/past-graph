@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ShareSetOwner from "@/components/ShareSetOwner";
 
 export const metadata: Metadata = {
-  title: "Study-set answers · Past Graph",
-  description: "The respondent sheet for one multi-anchor study set.",
+  title: "Share answers · Past Graph",
+  description: "Every perspective gathered on one share, with its anchor sheet.",
   robots: { index: false, follow: false },
 };
 

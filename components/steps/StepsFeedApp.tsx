@@ -4,22 +4,21 @@ import Link from "next/link";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TRAIL_ITEMS } from "@/lib/step-feed-data";
-import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
+import { STORY_INDEX, type StorySummary } from "@/lib/story-index";
 import type { TrailItem } from "@/lib/step-feed";
-import type { RoleScenario } from "@/lib/roleplay-feed";
 import TrailSlide from "./TrailSlide";
-import RoleplaySlide from "./RoleplaySlide";
+import StorySlide from "../StorySlide";
 
 type Entry =
   | { kind: "trail"; id: string; title: string; kicker: string; item: TrailItem }
-  | { kind: "roleplay"; id: string; title: string; kicker: string; item: RoleScenario };
+  | { kind: "story"; id: string; title: string; kicker: string; item: StorySummary };
 
 type Result = {
   score: number;
   log: string;
   title: string;
   kicker: string;
-  kind: "trail" | "roleplay";
+  kind: "trail" | "story";
 };
 
 function trailEntry(id: string): Entry {
@@ -28,26 +27,26 @@ function trailEntry(id: string): Entry {
   return { kind: "trail", id: item.id, title: item.title, kicker: item.kicker, item };
 }
 
-function roleEntry(id: string): Entry {
-  const item = ROLE_SCENARIOS.find((candidate) => candidate.id === id);
-  if (!item) throw new Error(`Missing role-play scenario: ${id}`);
-  return { kind: "roleplay", id: item.id, title: item.title, kicker: item.kicker, item };
+function storyEntry(id: string): Entry {
+  const item = STORY_INDEX.find((candidate) => candidate.id === id);
+  if (!item) throw new Error(`Missing story: ${id}`);
+  return { kind: "story", id: item.id, title: item.title, kicker: item.subject, item };
 }
 
 /**
- * The feed order interleaves pure-trail multi-step items and branching
- * role-play worlds so each slide changes the kind of thinking required.
+ * The feed order interleaves pure-trail multi-step items and animated
+ * stories so each slide changes the kind of thinking required.
  * Every slide after the first is locked until the slide before it is
  * completed — no skipping, no scrolling ahead into an unfinished item.
  */
 const FEED: Entry[] = [
   trailEntry("quad-complete-square"),
-  roleEntry("bumper-harvest"),
+  storyEntry("agric-fertilizer-npk"),
   trailEntry("bill-to-law"),
-  roleEntry("tax-incidence"),
+  storyEntry("econ-progressive-tax"),
   trailEntry("cash-account-posting"),
   trailEntry("essay-integrity"),
-  roleEntry("veto-override"),
+  storyEntry("gov-checks-balances"),
   trailEntry("ni-expenditure"),
   trailEntry("largest-of-three"),
 ];
@@ -135,7 +134,7 @@ function WrapSlide({
             </strong>
           </div>
           <div className="steps-wrap-stat">
-            <span className="mono">TRAILS · ROLE-PLAYS</span>
+            <span className="mono">TRAILS · STORIES</span>
             <strong>
               6<em> · </em>3
             </strong>
@@ -154,7 +153,7 @@ function WrapSlide({
             return (
               <article key={entry.id} className="steps-wrap-card" data-done={result ? "1" : "0"}>
                 <div className="steps-wrap-card-top">
-                  <span className="ts-tag mono">{entry.kind === "roleplay" ? "ROLE-PLAY" : "TRAIL"}</span>
+                  <span className="ts-tag mono">{entry.kind === "story" ? "STORY" : "TRAIL"}</span>
                   <span className="steps-wrap-card-score mono">
                     {result ? `${result.score}/100` : "not done"}
                   </span>
@@ -163,7 +162,7 @@ function WrapSlide({
                 <h3>{entry.title}</h3>
                 {result && <p className="steps-wrap-card-world">{result.log}</p>}
                 <button type="button" className="steps-wrap-revisit" onClick={() => onJump(i)}>
-                  {entry.kind === "roleplay" ? "Replay this world" : "Revisit this trail"} →
+                  {entry.kind === "story" ? "Replay this story" : "Revisit this trail"} →
                 </button>
               </article>
             );
@@ -300,7 +299,7 @@ export default function StepsFeedApp() {
   const nextLabel =
     activeIndex + 1 >= FEED.length
       ? "See scorecard →"
-      : `Next ${nextEntry?.kind === "roleplay" ? "role-play" : "trail"} →`;
+      : `Next ${nextEntry?.kind === "story" ? "story" : "trail"} →`;
 
   return (
     <div className="steps-page">
@@ -383,8 +382,8 @@ export default function StepsFeedApp() {
             }
             return (
               <div key={entry.id} ref={setRef} className="steps-slide-wrap">
-                <RoleplaySlide
-                  scenario={entry.item}
+                <StorySlide
+                  storyId={entry.id}
                   onComplete={(score, log) => handleComplete(entry, index, score, log)}
                 />
               </div>
@@ -429,7 +428,7 @@ export default function StepsFeedApp() {
           ) : activeEntry && activeResult ? (
             <>
               <span className="steps-bar-note">
-                {activeEntry.kind === "roleplay" ? "World complete" : "Trail complete"} · score {activeResult.score}/100 · next unlocked
+                {activeEntry.kind === "story" ? "Story complete" : "Trail complete"} · score {activeResult.score}/100 · next unlocked
               </span>
               <div className="steps-bar-actions">
                 {activeIndex > 0 && (
@@ -450,7 +449,7 @@ export default function StepsFeedApp() {
                 <span className="steps-lock" aria-hidden="true">
                   ◆
                 </span>
-                Finish this {activeEntry?.kind === "roleplay" ? "world" : "trail"} to unlock the next slide
+                Finish this {activeEntry?.kind === "story" ? "story" : "trail"} to unlock the next slide
               </span>
               <div className="steps-bar-actions">
                 {activeIndex > 0 && (

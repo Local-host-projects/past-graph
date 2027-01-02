@@ -3,7 +3,7 @@ import Logo from "@/components/Logo";
 import MathText from "@/components/MathText";
 import FeatureRail from "@/components/FeatureRail";
 
-const YEARS = Array.from({ length: 26 }, (_, i) => 2000 + i);
+const YEARS = Array.from({ length: 27 }, (_, i) => 2000 + i);
 const FREE_FROM = 2021;
 
 export default function Home() {
@@ -17,15 +17,16 @@ export default function Home() {
         <div className="grid md:grid-cols-[1.08fr_0.92fr] gap-10 md:gap-14 items-center">
           <div>
             <div className="flex items-center gap-3">
-              <span className="sticker">26 years back</span>
-              <span className="sticker sticker-zest">Through 2025</span>
+              <span className="sticker">27 years back</span>
+              <span className="sticker sticker-zest">Through 2026</span>
             </div>
             <h1 className="display text-[44px] sm:text-[72px] mt-5">
-              Every JAMB question, connected.
+              Every UTME year, connected.
             </h1>
             <p className="muted max-w-[54ch] mt-5 text-[17px] sm:text-[19px] leading-relaxed">
-              Answer one UTME question and its live column follows: videos, sims and articles threaded
-              to the exact topic you&apos;re touching. Like the exam itself — full screen, one thing at a time.
+              Answer a past question or an original practice item and its live column follows: videos,
+              sims and articles threaded to the exact topic you&apos;re touching. Like the exam itself —
+              full screen, one thing at a time.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/practice" className="btn btn-primary text-[16px] px-7 py-3.5">Start practising free</Link>
@@ -41,7 +42,7 @@ export default function Home() {
                   <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>
                     PAST GRAPH — UTME REGISTRY
                   </p>
-                  <p className="mono text-[15px] font-semibold mt-1">NO&nbsp;2025-0748-014</p>
+                  <p className="mono text-[15px] font-semibold mt-1">NO&nbsp;2026-0748-014</p>
                 </div>
                 <span className="sticker sticker-ink" style={{ transform: "rotate(6deg)" }}>FREE ENTRY</span>
               </div>
@@ -49,7 +50,7 @@ export default function Home() {
               <div className="grid grid-cols-3 gap-x-2 gap-y-3 mt-5">
                 {[
                   ["SUBJECT", "Physics"],
-                  ["YEAR", "2025"],
+                  ["YEAR", "2026"],
                   ["Q No.", "14"],
                   ["PAPER", "Objective"],
                   ["KEYS", "A–d + N/P"],
@@ -96,6 +97,10 @@ export default function Home() {
           <p className="muted text-[13.5px] mt-3">
             <span className="inline-block w-3 h-3 rounded-full align-[-1px] mr-1.5" style={{ background: "var(--leaf)", border: "1.5px solid var(--line)" }} />
             Lime years are free to practice now. The outlined archive (2000–2020) starts at ₦1,500 for a three-month term.
+          </p>
+          <p className="muted text-[13px] mt-1.5">
+            Back-filled years and the 2026 set are original Past Graph practice questions for the 2027
+            UTME cycle — not recovered JAMB papers.
           </p>
         </div>
       </section>

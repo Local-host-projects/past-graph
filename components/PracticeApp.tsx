@@ -11,12 +11,14 @@ import { isLocked, isMultiStep, maxTries, triesLeft } from "@/lib/attempts";
 import { anchorText, kindIcon, kindLabel, type Connection, type PreviewTarget } from "@/lib/connections";
 import QuestionView from "./QuestionView";
 import ContentPreview from "./ContentPreview";
+import StoryRunner from "./StoryRunner";
+import { STORY_INDEX } from "@/lib/story-index";
 import { sfx, sfxInit, isMuted } from "@/lib/sfx";
 
 type Access = "all" | "free" | "premium";
-type Mode = "paper" | "mock" | "wander";
+type Mode = "paper" | "mock" | "wander" | "stories";
 
-const YEARS = Array.from({ length: 26 }, (_, i) => 2000 + i);
+const YEARS = Array.from({ length: 27 }, (_, i) => 2000 + i);
 const FREE_FROM = 2021;
 /** Every subject in the hall, English first; Pathfinder may save any four. */
 const MOCK_ORDER = [
@@ -47,12 +49,13 @@ export default function PracticeApp() {
   const boot = useMemo(() => {
     const g = (k: string) => params.get(k);
     return {
-      mode: (["paper", "mock", "wander"].includes(g("mode") ?? "") ? (g("mode") as Mode) : "paper"),
+      mode: (["paper", "mock", "wander", "stories"].includes(g("mode") ?? "") ? (g("mode") as Mode) : "paper"),
       subject: g("subject"),
       year: g("year") ? Number(g("year")) : null,
       topic: g("topic") ?? "all",
       enter: g("enter") === "1",
       qid: g("q"),
+      story: g("story"),
       constructive: g("constructive") === "1",
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,6 +64,8 @@ export default function PracticeApp() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [mode, setMode] = useState<Mode>(boot.mode);
   const [subject, setSubject] = useState<string | null>(boot.subject);
+  const [storyId, setStoryId] = useState<string | null>(boot.story);
+  const [storySubject, setStorySubject] = useState<string | null>(boot.subject);
   const [year, setYear] = useState<number | null>(boot.year);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [topic, setTopic] = useState<string>(boot.topic);
@@ -614,6 +619,7 @@ export default function PracticeApp() {
         ["paper", "One paper", "subject → year → full paper"],
         ["mock", "Year mock", "one year, four subjects, like the hall"],
         ["wander", "Wander", "a topic deep-pool, builders included"],
+        ["stories", "Stories", "animated choices across the syllabus"],
       ] as [Mode, string, string][]).map(([m, label, blurb]) => (
         <button
           key={m}
@@ -700,6 +706,24 @@ export default function PracticeApp() {
     </div>
   );
 
+  const storySubjects = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const s of STORY_INDEX) counts.set(s.subject_slug, (counts.get(s.subject_slug) ?? 0) + 1);
+    return [...counts.entries()].map(([slug, count]) => ({
+      slug,
+      count,
+      name:
+        subjects.find((s) => s.slug === slug)?.name ??
+        SUBJECT_NAME[slug] ??
+        STORY_INDEX.find((s) => s.subject_slug === slug)?.subject ??
+        slug,
+    }));
+  }, [subjects]);
+  const visibleStories = storySubject
+    ? STORY_INDEX.filter((s) => s.subject_slug === storySubject)
+    : STORY_INDEX;
+  const activeStory = storyId ? STORY_INDEX.find((s) => s.id === storyId) ?? null : null;
+
   const lockCard = (
     <div className="slip p-6 pl-8 text-left max-w-xl">
       <div className="barcode" style={{ maxWidth: 240 }} aria-hidden="true" />
@@ -708,8 +732,8 @@ export default function PracticeApp() {
       </p>
       <p className="display text-[24px] mt-2">{year} is in the archive.</p>
       <p className="muted text-[14.5px] mt-1.5 leading-relaxed">
-        Papers from 2000–2020 live behind Past Graph Premium — ₦1,500 for a three-month term,
-        or ₦3,000 for the whole six-month UTME season. The five newest years stay free forever.
+        Years 2000–2020 live behind Past Graph Premium — ₦1,500 for a three-month term,
+        or ₦3,000 for the whole six-month UTME season. 2021–2026 stay free forever.
       </p>
       <div className="mt-5 flex gap-2 flex-wrap">
         <Link href="/pricing" className="btn btn-zest" onClick={() => sfx("lock")}>Unlock from ₦1,500</Link>
@@ -727,8 +751,8 @@ export default function PracticeApp() {
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10">
       <h1 className="display text-[40px] sm:text-[52px]">Practice</h1>
       <p className="muted mt-2 text-[15.5px] max-w-[62ch] leading-relaxed">
-        Pick a subject, pick a year, and the paper opens full-screen, one question per swipe — the way the
-        exam keeps your eyes on one thing. Five newest years free; the archive starts at ₦1,500.
+        Pick a subject, pick a year, and the set opens full-screen, one question per swipe — the way the
+        exam keeps your eyes on one thing. 2021–2026 free; the archive starts at ₦1,500.
       </p>
 
       <div className="mt-6">{tabChips}</div>
@@ -774,14 +798,15 @@ export default function PracticeApp() {
               {yearRail((y) => { /* select-only; starting happens on the card */ }, year, undefined, paperYearsFor(subject))}
               {activeSubject && paperYearsFor(subject) && paperYearsFor(subject)!.length > 0 && paperYearsFor(subject)!.length < YEARS.length && (
                 <p className="muted text-[12.5px] mt-2.5">
-                  Checked {paperYearsFor(subject)!.length === 1 ? "paper" : "papers"} in the bank for {activeSubject.name}:{" "}
+                  Practice {paperYearsFor(subject)!.length === 1 ? "set" : "sets"} in the bank for {activeSubject.name}:{" "}
                   <span className="mono font-semibold">{paperYearsFor(subject)!.join(", ")}</span>. Other years are still in authoring.
                 </p>
               )}
               {activeSubject && (
                 <p className="muted text-[12.5px] mt-2.5">
-                  Beyond 2025: no 2026 or later paper is in the bank yet. A year is only added once its
-                  questions can be checked against a real paper — we never invent one to fill the gap.
+                  Back-filled years and the 2026 set are original Past Graph practice questions
+                  (2026 is prepared for the 2027 UTME cycle), not recovered JAMB papers. We never
+                  invent an official paper to hide a gap.
                 </p>
               )}
               <p className="muted text-[13px] mt-2.5">
@@ -808,7 +833,7 @@ export default function PracticeApp() {
               ) : emptyNote ? (
                 <div className="slip p-6 pl-8 mt-7 max-w-xl" role="status">
                   <p className="mono text-[11px] tracking-[0.14em]" style={{ color: "var(--zest-deep)" }}>NO PAPER FOR {year}</p>
-                  <p className="display text-[24px] mt-1.5">{activeSubject?.name ?? subject} has no checked questions for {year} yet.</p>
+                  <p className="display text-[24px] mt-1.5">{activeSubject?.name ?? subject} has no practice questions for {year} yet.</p>
                   <p className="muted text-[14px] mt-1.5 leading-relaxed">{emptyNote}</p>
                   <div className="mt-4 flex gap-2 flex-wrap">
                     <button
@@ -871,7 +896,7 @@ export default function PracticeApp() {
                   </div>
                 )
               ) : (
-                <p className="muted text-[14px] mt-7">Choose a year above — each paper opens at its full length; the eight newer subjects have 40 questions.</p>
+                <p className="muted text-[14px] mt-7">Choose a year above — each set opens full-screen. Back-filled years and 2026 carry 30 authored practice questions.</p>
               )}
             </>
             )
@@ -1086,6 +1111,94 @@ export default function PracticeApp() {
                   </div>
                 </div>
               )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ---- animated stories ---- */}
+      {mode === "stories" && (
+        <div className="mt-8">
+          {activeStory ? (
+            <div className="story-view">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  className="btn btn-secondary !py-2 !px-4 !text-[13.5px]"
+                  onClick={() => {
+                    setStoryId(null);
+                    sfx("tick");
+                  }}
+                >
+                  ← All stories
+                </button>
+                <span className="mono text-[10.5px] tracking-[0.12em] px-2.5 py-1 rounded-full" style={{ background: "var(--paper-2)" }}>
+                  {activeStory.subject.toUpperCase()}
+                </span>
+                <span className="mono text-[11.5px] muted">{activeStory.topic} · {activeStory.questionCount} decisions</span>
+              </div>
+              <h2 className="display text-[28px] sm:text-[34px] mt-4">{activeStory.title}</h2>
+              <div className="mt-4">
+                <StoryRunner storyId={activeStory.id} />
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStorySubject(null);
+                    setStoryId(null);
+                    sfx("tick");
+                  }}
+                  className={`btn !py-2 !px-4 !text-[14px] ${storySubject ? "btn-secondary" : "btn-primary"}`}
+                >
+                  All stories
+                  <span className="mono text-[11px] ml-1.5 opacity-70">{STORY_INDEX.length}</span>
+                </button>
+                {storySubjects.map((s) => (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    onClick={() => {
+                      setStorySubject(s.slug);
+                      setStoryId(null);
+                      sfx("tick");
+                    }}
+                    className={`btn !py-2 !px-4 !text-[14px] ${storySubject === s.slug ? "btn-primary" : "btn-secondary"}`}
+                  >
+                    {s.name}
+                    <span className="mono text-[11px] ml-1.5 opacity-70">{s.count}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="muted text-[13.5px] mt-4 max-w-[64ch] leading-relaxed">
+                Authored animated stories across all 14 subjects. Every story moves scene by scene,
+                asks two decision points and rewinds so you can repair a wrong turn.
+              </p>
+              <div className="story-grid mt-6">
+                {visibleStories.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className="story-card card text-left hover:-translate-y-0.5 transition-transform"
+                    onClick={() => {
+                      setStoryId(s.id);
+                      setStorySubject(s.subject_slug);
+                      sfx("open");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    <span className="mono text-[10px] tracking-[0.12em] uppercase muted">{s.subject}</span>
+                    <strong className="display text-[19px] leading-snug block mt-1.5">{s.title}</strong>
+                    <span className="block text-[12.5px] muted mt-1.5">{s.topic}</span>
+                    <span className="block text-[12px] font-semibold mt-3" style={{ color: "var(--zest-deep)" }}>
+                      Play the story · {s.questionCount} choices →
+                    </span>
+                  </button>
+                ))}
+              </div>
             </>
           )}
         </div>

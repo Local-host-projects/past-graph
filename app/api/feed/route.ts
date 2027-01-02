@@ -10,8 +10,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { hasPremiumAccess } from "@/lib/entitlements";
 import { TRAIL_ITEMS } from "@/lib/step-feed-data";
-import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
+import { storyFeedItems } from "@/lib/stories";
 import { LIVE_REACTIONS } from "@/lib/feed-extras";
+import { getDailyFeedSuggestions, type DailyFeedType } from "@/lib/feed-daily";
 import { buildGoalClub } from "@/lib/clubs-server";
 import { topicKeysForQuery, type GoalClubQuestion } from "@/lib/goal-clubs";
 import type { FeedSignalPayload } from "@/lib/feed-signals";
@@ -477,9 +478,22 @@ export async function POST(req: NextRequest) {
     return `still warm from ${when} — the graph kept this thread for you`;
   };
 
-  /* ---- pools ------------------------------------------------------ */
-  const [poolData, questions] = await Promise.all([loadPools(sb), loadQuestionLite(sb)]);
+  /* ---- pools + daily brief ---------------------------------------- */
+  const [poolData, questions, daily] = await Promise.all([
+    loadPools(sb),
+    loadQuestionLite(sb),
+    getDailyFeedSuggestions(),
+  ]);
   const { videos, articles, sims, annotations: annData } = poolData;
+  const dailyBySubject = new Map<string, { type: DailyFeedType; why: string }>();
+  for (const s of daily.suggestions) {
+    if (!dailyBySubject.has(s.subject)) dailyBySubject.set(s.subject, { type: s.type, why: s.why });
+  }
+  const dailyBoost = (subject: string, type: string) => {
+    const pick = dailyBySubject.get(subject);
+    if (!pick) return 0;
+    return pick.type === type ? 0.26 : 0.17;
+  };
   const annCount = new Map<string, number>();
   const clipsByVideo = new Map<string, ClipRow[]>();
   for (const a of (annData ?? [])) {
@@ -517,6 +531,7 @@ export async function POST(req: NextRequest) {
     const sig = signalOf(q.topic_slug);
     let score = 0.44 * gap + 0.2 * fresh + 0.12 * fit + (multi ? 0.18 : 0) + 0.07 * affinity + 0.05 + 0.2 * sig;
     if (!q.is_free && !premium) score *= 0.78;
+    score += dailyBoost(q.subject_slug, "question");
     const s = topicStats.get(q.topic_slug);
     let reason: string;
     if (signalReason(q.topic_slug)) reason = signalReason(q.topic_slug)!;
@@ -541,7 +556,9 @@ export async function POST(req: NextRequest) {
     const fresh = clamp((q.year - 2013) / 12);
     const fit = clamp(1 - Math.abs((q.difficulty ?? 2) - 2) / 2);
     const sig = signalOf(topic);
-    const score = clamp(0.64 + 0.12 * fresh + 0.08 * fit + 0.1 * gapOf(topic) + 0.12 * sig, 0, 1.3);
+    const score =
+      clamp(0.64 + 0.12 * fresh + 0.08 * fit + 0.1 * gapOf(topic) + 0.12 * sig, 0, 1.3) +
+      dailyBoost(q.subject_slug || topic, "question");
     const reason = `from your goal club “${info.title}” — ${prettyTopic(topic)}`;
     const scored: Scored = {
       score,
@@ -573,7 +590,9 @@ export async function POST(req: NextRequest) {
     const rich = clamp((annCount.get(v.id) ?? 0) / 4);
     const affinity = affinityOf(v.topic_slug);
     const sig = signalOf(v.topic_slug);
-    const score = clamp(0.5 * gap + 0.22 * rich + 0.08 * affinity + 0.14 + 0.2 * sig, 0, 1.02);
+    const score =
+      clamp(0.5 * gap + 0.22 * rich + 0.08 * affinity + 0.14 + 0.2 * sig, 0, 1.02) +
+      dailyBoost(v.subject_slug, "video");
     const n = annCount.get(v.id) ?? 0;
     const reason = signalReason(v.topic_slug) ?? (affinity >= 0.42
       ? warmReason(v.topic_slug) ?? `the explainer for ${v.topic_slug.replace(/-/g, " ")}`
@@ -585,7 +604,9 @@ export async function POST(req: NextRequest) {
     if (seenSet.has(`a:${a.slug}`)) continue;
     const affinity = affinityOf(a.topic_slug);
     const sig = signalOf(a.topic_slug);
-    const score = clamp(0.5 * gapOf(a.topic_slug) + 0.07 * affinity + 0.2 + 0.2 * sig, 0, 1.02);
+    const score =
+      clamp(0.5 * gapOf(a.topic_slug) + 0.07 * affinity + 0.2 + 0.2 * sig, 0, 1.02) +
+      dailyBoost(a.subject_slug, "article");
     out.push({ score, reason: signalReason(a.topic_slug) ?? (affinity >= 0.42 ? warmReason(a.topic_slug) ?? `${a.read_min} min on ${a.topic_slug.replace(/-/g, " ")}` : `${a.read_min} min on ${a.topic_slug.replace(/-/g, " ")} — short goodwill`), item: { ...a, type: "article" } });
   }
 
@@ -599,13 +620,15 @@ export async function POST(req: NextRequest) {
     if (seenSet.has(`sim:${s.slug}`)) continue;
     const affinity = affinityOf(s.topic_slug);
     const sig = signalOf(s.topic_slug);
-    const score = clamp(0.44 * gapOf(s.topic_slug) + 0.08 * affinity + 0.22 + 0.2 * sig, 0, 1.02);
+    const score =
+      clamp(0.44 * gapOf(s.topic_slug) + 0.08 * affinity + 0.22 + 0.2 * sig, 0, 1.02) +
+      dailyBoost(s.subject_slug, "sim");
     out.push({ score, reason: signalReason(s.topic_slug) ?? (affinity >= 0.42 ? warmReason(s.topic_slug) ?? `play ${s.topic_slug.replace(/-/g, " ")} with your own hands` : `play ${s.topic_slug.replace(/-/g, " ")} with your own hands`), item: { ...s, type: "sim" } });
   }
 
   /* Authored interactive problems live in this same ranked feed, not in a
-     separate room: multi-step trails, branching role-play worlds, and the
-     live 3D reaction bench. All are deterministic and work signed out. */
+     separate room: multi-step trails, animated stories and the live 3D
+     reaction bench. All are deterministic and work signed out. */
   const extras: Array<{ key: string; item: Record<string, unknown>; base: number }> = [
     ...TRAIL_ITEMS.map((t) => ({
       key: `t:${t.id}`,
@@ -620,18 +643,13 @@ export async function POST(req: NextRequest) {
       },
       base: 0.2,
     })),
-    ...ROLE_SCENARIOS.map((r) => ({
-      key: `r:${r.id}`,
+    ...storyFeedItems().map(({ key, item }) => ({
+      key,
       item: {
-        type: "roleplay",
-        id: r.id,
-        subject_slug: r.subject,
-        topic_slug: r.topic,
-        title: r.title,
-        kicker: r.kicker,
-        kind: "roleplay",
+        type: "story",
+        ...item,
       },
-      base: 0.2,
+      base: 0.24,
     })),
     ...LIVE_REACTIONS.map((x) => ({
       key: `x:${x.id}`,
@@ -652,16 +670,18 @@ export async function POST(req: NextRequest) {
     const topic = String(extra.item.topic_slug);
     const affinity = affinityOf(topic);
     const sig = signalOf(topic);
-    const score = clamp(0.46 * gapOf(topic) + 0.07 * affinity + extra.base + 0.2 * sig, 0, 1.02);
     const kind = String(extra.item.type);
+    const score =
+      clamp(0.46 * gapOf(topic) + 0.07 * affinity + extra.base + 0.2 * sig, 0, 1.02) +
+      dailyBoost(String(extra.item.subject_slug ?? ""), kind);
     const label = topic.replace(/-/g, " ");
     const reason =
       signalReason(topic) ??
       (affinity >= 0.42
         ? warmReason(topic) ??
-          `a ${kind === "roleplay" ? "branching world" : kind === "reaction" ? "live reaction" : "multi-step build"} on ${label}`
-        : kind === "roleplay"
-          ? `step into a branching ${label} world — every move changes what reacts`
+          `a ${kind === "story" ? "animated story" : kind === "reaction" ? "live reaction" : "multi-step build"} on ${label}`
+        : kind === "story"
+          ? `step into an animated story on ${label} — pick what happens next`
           : kind === "reaction"
             ? `a live 3D reaction on ${label} — watch the endpoint, read the caption`
             : `build ${label} one legal move at a time`);
@@ -673,12 +693,12 @@ export async function POST(req: NextRequest) {
 
   /* ---- diversity merge -------------------------------------------- */
   out.sort((x, y) => y.score - x.score);
-  const ALL_TYPES = ["question", "video", "article", "sim", "trail", "roleplay", "reaction"] as const;
+  const ALL_TYPES = ["question", "video", "article", "sim", "trail", "story", "reaction"] as const;
   const pools: Record<string, Scored[]> = Object.fromEntries(
     ALL_TYPES.map((key) => [key, out.filter((c) => c.item.type === key)])
   );
   const ptrs: Record<string, number> = Object.fromEntries(ALL_TYPES.map((key) => [key, 0]));
-  const interactiveOrder = ["trail", "roleplay", "reaction"] as const;
+  const interactiveOrder = ["story", "trail", "reaction"] as const;
   let interactiveTake = 0;
 
   const takeFrom = (order: readonly string[], lastTopic: string | null, recent: string[]): Scored | null => {
@@ -689,8 +709,8 @@ export async function POST(req: NextRequest) {
         const c = pool[p];
         const topic = String(c.item.topic_slug);
         const qWindow = recent.slice(-4).filter((t) => t === "question").length;
-        const interactive = key === "trail" || key === "roleplay" || key === "reaction";
-        const interactiveWindow = recent.slice(-3).filter((t) => t === "trail" || t === "roleplay" || t === "reaction").length;
+        const interactive = key === "trail" || key === "story" || key === "reaction";
+        const interactiveWindow = recent.slice(-3).filter((t) => t === "trail" || t === "story" || t === "reaction").length;
         const ok = topic !== lastTopic && (key !== "question" || qWindow < 2) && (!interactive || interactiveWindow < 2);
         if (ok) {
           ptrs[key] = p + 1;
@@ -708,8 +728,8 @@ export async function POST(req: NextRequest) {
     const slot = done % 5;
     if (slot === 2 || slot === 4) {
       /* Every five-slide cycle carries two authored interactive slides:
-         the first is usually a trail, the second rotates trail → role-play
-         → live 3D reaction so all three formats sit in the same stream. */
+         the first is usually an animated story, the second rotates story →
+         trail → live 3D reaction so all three formats sit in the same stream. */
       const rotation = interactiveOrder[interactiveTake % interactiveOrder.length];
       interactiveTake += 1;
       const order = [rotation, ...interactiveOrder.filter((k) => k !== rotation), "question", "video", "article", "sim"];
@@ -722,7 +742,7 @@ export async function POST(req: NextRequest) {
     const shift = slot === 0 ? 0 : slot === 1 ? 1 : 2;
     const regularOrder = Array.from({ length: 4 }, (_, n) => REGULAR[(cycle + shift + n) % 4]);
     const picked = takeFrom(
-      slot === 2 || slot === 4 ? [...regularOrder] : [...regularOrder, "trail", "roleplay", "reaction"],
+      slot === 2 || slot === 4 ? [...regularOrder] : [...regularOrder, "story", "trail", "reaction"],
       lastTopic,
       recent
     );
@@ -797,6 +817,29 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  /* Daily brief reasons: the first matching item from each suggestion (same
+     subject, preferring the suggested format) carries the pick's "why". */
+  const dailyLabel = daily.source === "gemini" ? "today's Gemini pick" : "today's pick";
+  const dailyReasonSlots = new Set<number>();
+  for (const suggestion of daily.suggestions) {
+    let exact = -1;
+    let subjectOnly = -1;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i].item;
+      if (String(it.subject_slug ?? "") !== suggestion.subject) continue;
+      if (it.type === "question" && it.is_free === false && !premium) continue;
+      if (it.type === suggestion.type) {
+        exact = i;
+        break;
+      }
+      if (subjectOnly < 0) subjectOnly = i;
+    }
+    const at = exact >= 0 ? exact : subjectOnly;
+    if (at < 0 || dailyReasonSlots.has(at)) continue;
+    dailyReasonSlots.add(at);
+    items[at] = { ...items[at], reason: `${dailyLabel} — ${suggestion.why}` };
+  }
+
   /* Hydrate only the questions that survived the merge with the full row
      (stem, options, answer, explanation, steps). Everything before this point
      ranked on the light index. Hydrated rows are cached by id and stale copies
@@ -858,5 +901,12 @@ export async function POST(req: NextRequest) {
     premium,
     signedIn: Boolean(uid),
     attempted: attemptedMap,
+    daily: {
+      date: daily.date,
+      source: daily.source,
+      headline: daily.headline,
+      note: daily.note,
+      suggestions: daily.suggestions,
+    },
   });
 }

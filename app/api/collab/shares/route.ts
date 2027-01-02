@@ -33,7 +33,7 @@ async function whoAmI() {
 
 export async function GET(req: NextRequest) {
   const user = await whoAmI();
-  if (!user) return NextResponse.json({ error: "Sign in to see your study sets." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Sign in to see your shares." }, { status: 401 });
   if (req.nextUrl.searchParams.get("mine") !== "1") {
     return NextResponse.json({ error: "Nothing to load." }, { status: 400 });
   }
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const user = await whoAmI();
-  if (!user) return NextResponse.json({ error: "Sign in before sharing a study set." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Sign in before creating a share." }, { status: 401 });
 
   const body = await req.json().catch(() => null);
   const rawTarget = body?.target;
@@ -181,7 +181,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (questionIds.size > MAX_TOTAL_QUESTIONS) {
-    return NextResponse.json({ error: `A study set can carry at most ${MAX_TOTAL_QUESTIONS} questions.` }, { status: 400 });
+    return NextResponse.json({ error: `A share can carry at most ${MAX_TOTAL_QUESTIONS} questions.` }, { status: 400 });
   }
 
   const rows = await loadQuestions(admin, [...questionIds]);
@@ -209,6 +209,7 @@ export async function POST(req: NextRequest) {
     anchors,
     note: cleanText(body?.note, 500) || undefined,
     recipient: cleanText(body?.recipient, 120) || undefined,
+    visibility: body?.visibility === "private" ? "private" : "shared",
     status: "open",
     createdAt: now,
     updatedAt: now,
@@ -221,7 +222,7 @@ export async function POST(req: NextRequest) {
   });
   if (error) {
     console.error("collab v2 create failed", error);
-    return NextResponse.json({ error: "The study set could not be saved." }, { status: 500 });
+    return NextResponse.json({ error: "The share could not be saved." }, { status: 500 });
   }
 
   const url = new URL(`/s/${share.token}`, req.nextUrl.origin).toString();

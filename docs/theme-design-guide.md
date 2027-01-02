@@ -180,7 +180,6 @@ Fallback stacks: display → `system-ui, sans-serif`; body → `system-ui, sans-
   - `.share2-kicker`: 10.5px / `0.14em`, `var(--zest-deep)`.
   - `.admin-kicker`: 9.5px, `var(--zest-deep)`.
   - Mobile-sheet header: 10.5px / `0.14em` muted.
-  - `.cinema-prompt-kicker`: 8.5px / `0.10em`, `var(--zest-deep)`.
   - Slip fields: 9.5px / `0.12em` labels, 13.5px semibold values.
 - Inputs on mobile are forced to `font-size: 16px !important` under 640px to stop iOS zooming on focus.
 
@@ -465,7 +464,7 @@ Each entry gives the route/component, visual composition, key copy (verbatim whe
    - Right: the signature exam slip (see §5.3) with "FREE ENTRY" ink sticker, serial, barcode, six fields, tear line, corner "No. 014 ✓" citrus sticker rotated 8°.
 2. **Year rail** — directly below hero, `mt-14`: 26 mono pills 2000–2025; 2021–2025 lime/free, 2000–2020 outlined/paid; legend line: "Lime years are free to practice now. The outlined archive (2000–2020) starts at ₦1,500 for a three-month term." The rails are real data, not decorative dots.
 3. **Feature rail** — full-bleed paper-2 band with ink rules top/bottom and a soft citrus glow at the top-left; see §6.2.
-4. **Two doors in** — paper-2 band, 2-column card grid, `py-14`. Left card chip `chip-soft` "Start with a question", H2 "Practise, then wander.", copy "Each question keeps a live column of videos, sims and articles in step with its topic. One button returns you to the exact question you left.", footer "Open the stream". Right card chip "Start with a video", H2 "Surf, don't scroll.", copy "Reach a timestamp and a pill docks below the player. Tap it: the matching simulation opens beside the running video — 60/40 on a wide screen, stacked upright on a phone.", footer "Browse the index". Both cards lift 2px on hover.
+4. **Two doors in** — paper-2 band, 2-column card grid, `py-14`. Left card chip `chip-soft` "Start with a question", H2 "Practise, then wander.", copy "Each question keeps a live column of videos, sims and articles in step with its topic. One button returns you to the exact question you left.", footer "Open the stream". Right card chip "Start with a video", H2 "Surf, don't scroll.", copy "Reach a timestamp and a pill docks below the player. Tap it: the related moment opens in a popup over the player — centered on desktop, a bottom sheet on a phone.", footer "Browse the index". Both cards lift 2px on hover.
 5. **Constructive questions** — paper section, 2-column `[1.05fr 0.95fr]`. Left: H2 "Answers are built, not guessed.", paragraph "Where it helps, a question unfolds as steps: the equation assembling, the bridge rebuilding, the world reacting to your last move. You tap the next meaningful step with your own intuition ahead of it.", secondary button "Try a constructive question" + link button "Walk the graph feed →". Right: a `.slip` preview: pulsing citrus dot + mono "STEP 3 OF 5"; title "Resolve the launch velocity"; KaTeX prose "A ball leaves the ground at 40 m/s, 45°. Split it first: vertical $v_y = v\sin\theta$."; large equation "$v_y = 40 \times 0.707 = 28.3\,\text{m/s}$"; 8px progress track 60% citrus.
 6. **Pathfinder + Sims** — paper-2 band with ink top border, 2-column cards. Left: `chip-leaf` "Pathfinder", H2 "Know your combination before it costs you a year.", copy "Search a career or course and Pathfinder returns the UTME subject trio, the O'level caveat and the traps — grounded in the brochure, not vibes." Right: `chip-leaf` "Sims lab", H2 "Play the physics instead of watching it.", copy "Projectile motion, waves, Ohm's law — live canvases that re-plot the instant a slider moves. They open beside questions and videos."
 
@@ -548,20 +547,20 @@ Each entry gives the route/component, visual composition, key copy (verbatim whe
 
 **Watch page / The Watcher:**
 
-- Two-pane study environment. On portrait/phone: single column (video up, companion content down). On wide screens (`min-aspect-ratio: 6/5`) when split is on: `grid-template-columns: calc((100% - 26px) * var(--split, 0.6)) 26px 1fr` — default **60/40** video/companion split with a draggable divider (`.watch-divider`, coral/ink styling, grab handle, drag state).
-- **Video shell:** `.video-shell` dark/ink border container with rounded frame, `.video-frame` 16:9; fullscreen support keeps overlays/safe areas; custom controls overlay.
-- **Docked timestamp pill:** appears **below** the player (never over YouTube controls): `.pill-arrive` with mono timestamp + label; tapping it opens the matching simulation/companion beside the running video.
-- **The note pill / overlay:** timestamped note overlays the video (top or bottom depending on state; `.watch-overlay` lets pointer events only on its children). Notes are attached to moments; the overlay must stay inside safe areas on a rotated phone.
+- Single-column study environment at every width: a full-frame video with related moments opening in a popup over it. There is no split pane, divider or companion column.
+- **Video shell:** `.video-shell` dark/ink border container with rounded frame, `.video-frame` 16:9; fullscreen support keeps overlays/safe areas; custom controls overlay. During native fullscreen the timestamp sheet and popup portal into the player shell (`OverlayLayer`) so they remain visible.
+- **Docked timestamp pill:** appears **below** the player (never over YouTube controls): `.pill-arrive` with mono timestamp + label; tapping it opens the matching moment/related content.
+- **Timestamp navigation:** `.watch-ts-nav` holds a clock-icon `.watch-ts-all` button (opens the upright `.watch-ts-sheet` listing every timestamp) and previous/next buttons that step and wrap through annotations, opening each popup immediately. Clicking a row seeks the player and opens `.watch-pop` right away. `.watch-pop` is a centered modal on desktop and a bottom sheet on mobile; the sheet/popup are rendered outside the rotated stage and use z-128/132 backdrops.
+- **The note pill / overlay:** timestamped note overlays the video (`.watch-overlay` lets pointer events only on its children). Notes are attached to moments; the overlay must stay inside safe areas on a rotated phone.
 - **Retrieval popups:** the video quizzes the viewer on its own past. A popup card rides the **top** of the player (the note pill owns the bottom); a wrong answer offers a jump back to the section's timestamp.
 - **Return thread:** when a quiz sends the viewer back, a visible elastic line connects "where I am now" to "where I was"; when the returned-to section finishes playing, the thread pulls the viewer back home.
-- **Companion pane:** tabs for connected content (sims, questions, articles, notes) using `.watch-tools` / `.watch-tool` pills (ink bordered, active citrus fill), companion context cards with mono kicker "REAL-WORLD CONTEXT", wide-screen side panel max width, scroll independent of video.
-- **Compute/Tools row:** secondary actions under the player in small pills; `.watch-tool[aria-pressed="true"]` gets citrus fill.
+- **Tools row:** secondary actions under the player in small pills using `.watch-tools` / `.watch-tool` (ink bordered, active citrus fill), including Cinema and Full screen.
 
 **Cinema mode (phone landscape without rotating the OS):**
 
 - Web-controlled landscape: `.cinema-live::before` fixed near-black `rgba(10,8,6,0.97)` backdrop at z-78; `[data-cinema="left"|"right"] .watch-grid` is fixed at z-82, sized `calc(100dvh - 20px)` wide × `calc(100dvw - 20px)` tall (or full `100dvw/100dvh` in wide mode), rotated 90° around its centre with `background: #0b0907`, 16px radius, 10px padding/gap. Hides `.watch-page-head` and `.watch-extras`.
-- Pure video first; prompt above; 60/40 companion on demand. `.cinema-prompt` is a paper card with 1.5px ink border, 12px radius, hard shadow `2px 3px 0 rgba(0,0,0,0.22)`, mono citrus-deep kicker, 13px bold title, buttons. Includes prompt copy explaining the rotation/exit. The page rotates its content with CSS only — no Screen Orientation API, no OS lock, no accessibility setting.
-- `.cinema-controls` is a dark segmented bar with 1px cream-at-22% borders; `.cinema-seg` buttons; labels are small mono-ish uppercase.
+- Always one full-frame video — the old timed prompt, 60/40 split, divider and companion modes are gone. The page rotates its content with CSS only — no Screen Orientation API, no OS lock, no accessibility setting.
+- `.cinema-controls` is a dark floating bar with 1px cream-at-22% borders, timestamp prev/next + clock-sheet buttons, an optional Flip button (portrait/rotated only) and Back. Controls and overlays stay upright relative to the viewport.
 
 **Feature video slide components:** dark translucent `clip-chip`; all overlays respect `env(safe-area-inset-*)`.
 
@@ -591,7 +590,9 @@ A projectile-motion **reading room**: the page and the shot explain each other. 
 
 ### 6.9 Study sets & sharing
 
-There are two generations of sharing, both live and visually related. Use `share2-*` for multi-item study sets; `share-*` for the single-moment YouTube composer.
+There are two generations of sharing, both live and visually related. Use `share2-*` for multi-item share sets; `share-*` for the single-moment YouTube composer.
+
+**Article-share split (2027-01-02):** `/articles/[slug]` is reading-only — connected `?section=`/`?quote=` deep links highlight the target, and a `Build a share` link opens `/articles/[slug]/share`. The dedicated builder (`ArticleShareBuilder.tsx`) lets the reader select a passage or tag a section, attach free-shelf questions, and save a shared or private link. The floating "Ask a question" pill always renders **under** the selected passage (`rect.bottom + 10`, clamped to the viewport; the page scrolls slightly if needed), never above it, and opens the question picker sheet on desktop and mobile. Legacy `/shares/new?article=…` and `/articles/[slug]?study=1` redirect to the builder. The recipient view (`/s/[token]`) shows the article with annotated passages and the perspective wall (no grading): each respondent can reuse an existing answer, write their own, or both; the owner sees every answer at `/shares/[token]` and in the inbox.
 
 **A. Share a moment — `/share`** (`ExternalShareComposer.tsx`; `.share-page`, `.share-*`):
 
@@ -613,6 +614,8 @@ There are two generations of sharing, both live and visually related. Use `share
 **Source:** `app/live-document/page.tsx`, `components/live-document/LiveDocumentIndex.tsx`, `LiveDocumentApp`, `ArtifactView`, dedicated `app/live-document/livedoc.css` (imported independently; `globals.css` untouched). Product guide: `docs/live-document-guide.md`.
 
 **Concept:** "Interactive teaching models whose prose is planned from the model's state, with checked claims, prediction gates, inverse solving and attachable notes." A Live Document is a split instrument: a manipulative model + its live prose, where changing the model changes sentences and numbers, and clicking a claim highlights its evidence.
+
+**Access:** Premium-only. Non-Premium visitors see `LiveDocumentGate` on the library and document pages; `POST /api/live-document/ai` re-checks entitlement server-side and returns `403 { ok:false, error:"premium_required", fallback:"rules" }` while the page keeps its deterministic rules oracle.
 
 - **Scoped tokens** inside `.ld-page`: `--ld-pink: #ffe1ef`, `--ld-pink-line: #c2255c`, `--ld-blue: #1658c7`, `--ld-violet: #5b4bd6`, `--ld-hair: rgba(32,26,17,0.16)`, `--ld-soft: rgba(32,26,17,0.06)`, `--ld-shadow: 3px 4px 0 rgba(32,26,17,0.1)`. Base chrome stays paper/ink/zest; pink, blue and violet are functional annotation colours on top.
 - **Layout:** `.ld-wrap { max-width: 1180px; margin: 0 auto; padding: 10px 16px 56px; }` (at ≥560px: `16px 22px 64px`). Card grid 1 column → 2 columns (≥560px); prose/rail and bench columns stack on mobile and split on wide screens (`ld-bench`, `ld-prose-col`, `ld-rail`; full multi-column at ≥900px/1020px).
@@ -792,7 +795,7 @@ Tailwind defaults plus custom CSS queries:
 | `>= 900px` / `>= 1020px` | LiveDoc desktop bench/prose/rail grids; full desktop layout |
 | `>= 1024px` (`lg`) | Pricing two-column cards |
 | `>= 768px` (`md`) | Homepage two-column hero/sections |
-| `min-aspect-ratio: 6/5` | Watch split pane (60/40) |
+| `min-aspect-ratio: 6/5` | Wide-screen flag for cinema full-bleed (single video, no split) |
 
 ### 8.2 Mobile-first specifics (observed)
 
@@ -813,7 +816,7 @@ Tailwind defaults plus custom CSS queries:
 - Content sits in centred max-width containers with generous side padding; floating ink nav over paper; footer at bottom with `mt-20`.
 - Hover states are visible on links, buttons, cards (lift), options (white face), chips/buttons; many touch-first controls still look good with hover because hover is a small enhancement.
 - Multi-column layouts for discovery (homepage hero/sections, pricing, feature rail, study sets, LiveDoc, Progress, Admin, Mirror); single-column for reading/auth/account.
-- Wide watch layout is aspect-ratio-driven (`min-aspect-ratio: 6/5`), enabling the 60/40 split on landscape tablets/desktops; portrait phones stack.
+- Watch is a single full-frame column at every width; `min-aspect-ratio: 6/5` only lets cinema fill wide screens edge-to-edge without a quarter turn.
 
 ---
 
@@ -957,7 +960,7 @@ These are real observations from the current code/CSS. They are documented so a 
 1. **Pick the container:** marketing/index pages `max-w-6xl px-5 sm:px-8` (or custom 1120–1240px), reading/auth `max-w-2xl`/`max-w-md`, dense tools `max-w-[1180px]`.
 2. **Header block:** mono kicker (optional, `--zest-deep` or muted) → H1 `.display` (34–44px inner pages, 44–72px homepage, 38px auth) → muted sub max 54–68ch → optional badges/chips row.
 3. **Primary object:** if the surface has an artifact (slip, card, canvas, readout, chat room, track row), make it the hero of the layout with a 1.5px ink border and hard offset shadow (or white subject card in Mirror's case).
-4. **Layout grid:** use 2 columns on desktop (ratios from existing surfaces: hero 1.08/0.92, constructive 1.05/0.95, Mirror 0.92/1.08, Progress 1.55/1, Share2 1fr/380px, Watch 60/40); collapse to one column under 760–900px. Use `minmax(0, …)` and `min-width: 0` on grid children.
+4. **Layout grid:** use 2 columns on desktop (ratios from existing surfaces: hero 1.08/0.92, constructive 1.05/0.95, Mirror 0.92/1.08, Progress 1.55/1, Share2 1fr/380px); Watch stays one full-frame video column with popups/sheets over it. Collapse to one column under 760-900px. Use `minmax(0, …)` and `min-width: 0` on grid children.
 5. **States:** design default, hover/focus, active/pressed, disabled/busy, loading, empty, error, locked/premium, success. Copy for each from §10; empty states must be specific and useful.
 6. **Mobile:** stack, bottom-sheet any overlays, ensure bottom padding clears the tab bar, inputs 16px, controls ≥44px, no horizontal overflow. Add `aria-*` and keyboard handlers (Escape, Enter/Space, arrow keys where appropriate).
 7. **Dark surfaces only when the concept demands it** (Feed, cinema, player/portal, chat tab, ink bands inside Progress/Recap/Admin). Use cream text with alpha and lime/citrus accents; don't flip whole pages to generic dark mode.
@@ -1037,7 +1040,7 @@ These are real observations from the current code/CSS. They are documented so a 
 | 0:00–0:04 | Top-down warm desk. Cream exam slip slides in, barcode/serial catch light. A lime sticker **stamps** on the corner, then a citrus sticker "No. 014 ✓". | `EVERY JAMB QUESTION, CONNECTED.` (Bricolage, big, ink) | Paper swish + soft stamp thump + `tick`. VO: "This is a Past Graph slip." |
 | 0:04–0:10 | Cut to real homepage (1920 desktop + phone crop): hero "Every JAMB question, connected.", exam slip, then year rail 2000–2025 where **2021–2025 lime chips light up in sequence**. | `2000 → 2025 · 26 YEARS` / `2021–2025 FREE` | VO: "Twenty-six years of JAMB and UTME questions — the newest five years free, forever." Soft bed begins. |
 | 0:10–0:20 | Phone screen capture: Practice full-screen reel. One question; tap an option → correct green state + explanation; then a constructive question: step tiles → pick next step → stage/video of equation assembling → segments fill. Use cursor/tap dots and a lime outline. | `ONE QUESTION, FULL SCREEN` → `ANSWERS ARE BUILT, NOT GUESSED.` | UI ticks; `correct` chime on right pick. VO: "Answer one question, and its live column follows — videos, sims and articles threaded to the exact topic you're touching. Where it helps, you build the answer step by step." |
-| 0:20–0:29 | Watch screen: video playing; timestamp pill docks below; tap it → 60/40 split opens with matching sim; quick cut to phone **cinema rotation** (content turns landscape) showing pure video + prompt. | `SURF, DON'T SCROLL.` / `60/40 · VIDEO + SIM` | Docked-pill pop (`pill-arrive`) + `tick`. VO: "Reach a timestamp and a pill docks under the player. Tap it — the matching simulation opens beside the video. On a phone, cinema turns the page." |
+| 0:20–0:29 | Watch screen: video playing; timestamp pill docks below; tap it → related moment opens in a popup over the player (centered on desktop, bottom sheet on a phone); quick cut to phone **cinema rotation** (content turns landscape) showing one full-frame video with clock timestamp button, prev/next and Back controls. | `SURF, DON'T SCROLL.` / `TAP A MOMENT` | Docked-pill pop (`pill-arrive`) + `tick`. VO: "Reach a timestamp and a pill docks under the player. Tap it and the matching moment opens over the video. On a phone, cinema turns the page." |
 | 0:29–0:36 | Quick dark-mode contrast: **Feed** slide with right-hand rail, then **video deck** swipe (active card enlarges, lime dot widens), then **Study sets** screen: one link with passage + questions, selected row lime inset. | `THE GRAPH, AT FULL SCREEN` / `ONE LINK. EVERY PASSAGE AND MOMENT.` | Swipe/click SFX; bed adds a little energy. VO: "Or surf the graph at full screen — question by question, clip by clip. Send a reading or a lecture, with the questions in place." |
 | 0:36–0:45 | **Mirror** screen: prediction gate card ("At what angle is the range greatest?"), click 45° (button lime), shot animates; drag an orange slider; readout sentences re-highlight orange words; dashed orange connector draws to the shot; click a claim → dark portal opens. | `THE PAGE AND THE SHOT EXPLAIN EACH OTHER.` | Soft `open` sweep on portal; slider ticks. VO: "In the Projectile Reading Room, the page and the shot explain each other. Change the model — the prose changes with it, and every claim can be checked." |
 | 0:45–0:53 | Fast, elegant montage in split tiles: **LiveDoc** (drag handle, pink/pale-blue sentence highlights, wet blue numbers), **Clubs** chat + feed (teal chat bubble, then paper club feed), **Music Room** (ink now-playing card, lime Play, local rows), **Literature** shelf/reader, **Progress/Recap** stats. Keep each tile readable for 1.5–2s; mostly light paper, one dark feed/portal flash. | `NOTES THAT MOVE` · `CLUBS & CHAT` · `43 LOCAL RECORDINGS` · `YOUR PROGRESS, WRAPPED` | VO: "Keep a live document. Join a club. Put on a local recording for deep work. Watch six months of progress turn into a recap worth keeping." |
@@ -1081,7 +1084,7 @@ These are real observations from the current code/CSS. They are documented so a 
 
 1. Homepage desktop: hero + slip + year rail (make 2021–2025 lime chips visible) + scroll to feature rail/two doors (avoid showing empty feature rail unless intentionally using its honest slate).
 2. Homepage mobile / Practice reels: full-screen question, option tap → correct state, explanation; one constructive question step sequence with stage; keep flow real and load times trimmed in edit (note in comments if sped up).
-3. Watch: docked timestamp pill → split 60/40 with sim, plus phone cinema rotation.
+3. Watch: docked timestamp pill → timestamp sheet and immediate popup over full-frame video, plus phone cinema rotation with clock/prev-next/Back controls.
 4. Feed: one question slide + right rail; video deck swipe.
 5. Mirror: prediction gate → 45° → slider drag → sentence highlight change + dashed connector → portal.
 6. Study sets composer/viewer: selected question lime inset, title "One link. Every passage and moment."; or viewer.

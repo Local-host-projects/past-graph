@@ -44,7 +44,14 @@ Status: `queued` · `active` · `done` · `parked` (blocked or waiting on data)
 | REQ-034 | 2026-12-10 | Real collaboration: paste a YouTube link or highlight article sections, send either to someone, and receive that person's answers. | built — article highlights already shipped; added external YouTube share composer and recipient video embed | `app/share`, `components/ExternalShareComposer.tsx`, `/api/collab`, `components/CollabAsk.tsx` |
 | REQ-035 | 2026-12-10 | Two-tier pricing: ₦1,500 for 3 months and ₦3,000 for 6 months. Not ₦750 and not five months. | built — plan catalogue, pricing UI, checkout, verify/webhooks, claims and grants all read the same plan table | `lib/plans.ts`, `app/pricing`, checkout routes, `lib/premium.ts` |
 | REQ-036 | 2026-12-10 | Role-play API research/integration: investigate the USL API system and JEV, integrate an optional ranker, and provide all API keys. | built adapter — server-only ranker, timeout and authored fallback; remote provider parked until the owner supplies a real URL/key | `lib/roleplay-ranker.ts`, `app/api/roleplay/rank`, `docs/roleplay-api.md` |
-| REQ-037 | 2026-12-11 | Monthly Wrapped/progress feature: at the end of every month, show the learner their progress and the information drawn from the Backlog. Finish it correctly before starting anything else that depends on it and score it. | built — completed-month aggregation, `?month=` window, account Wrapped card with fresh stamp and premium gate | `components/AccountView.tsx`, `components/RecapApp.tsx`, `app/api/backlog` |
+| REQ-037 | 2026-12-11 | Monthly Wrapped/progress feature: at the end of every month, show the learner their progress and the information drawn from the Backlog. Finish it correctly before starting anything else that depends on it and score it. | built - completed-month aggregation, `?month=` window, account Wrapped card with fresh stamp and premium gate | `components/AccountView.tsx`, `components/RecapApp.tsx`, `app/api/backlog` |
+| REQ-038 | 2027-01-02 | Resend API for emails: wire the supplied send-only Resend key into transactional email. | built - branded transport + welcome, share-answer alert and Premium receipt; key stored only in `.env.local`, Worker secret documented | `lib/email.ts`, `lib/email-notifications.ts`, signup/share/payment routes |
+| REQ-039 | 2027-01-02 | Replace the old role-play presentation with the supplied animated story engine, author roughly 150 stories across all 14 subjects, and integrate them into Practice and the feed. | built - bundled runtime, 150 stories / 295 questions validated, Practice stories mode and feed slides live; old role-play code/CSS removed | `lib/story-engine/`, `lib/story-data/`, `lib/stories.ts`, `components/Story*.tsx`, `components/PracticeApp.tsx`, `components/FeedApp.tsx` |
+| REQ-040 | 2027-01-02 | Make Share a persistent multi-answer page: annotations/tags on article sections and video timestamps, shared or private, recipients add their own perspective (write, reuse an existing answer, or both), many respondents, owner sees all, and recipients jump to the timestamp/section with the question and answers beside it. | built - Share v2 additive over `events`, perspective wall, privacy, owner inbox, deep jumps; v1 `/ask` compatible | `lib/collab-v2*.ts`, `components/ShareSet*.tsx`, `components/ArticleShareBuilder.tsx`, `/api/collab/shares` |
+| REQ-041 | 2027-01-02 | Feed needs a ranking algorithm with a daily Gemini brief suggesting what to study across subjects and formats. | built - once-per-UTC-day Gemini suggestions with deterministic daily fallback, feed boosts and welcome-card picks | `lib/feed-daily.ts`, `app/api/feed/route.ts`, `components/FeedApp.tsx` |
+| REQ-042 | 2027-01-02 | Live Documents and their AI are Premium, and the LiveDoc AI should feel noticeably faster and snappier. | built - server/page gate plus AI 403 `premium_required`, tighter timeouts/token caps, client throttle, abort and stale-response guards | `lib/livedoc/access.ts`, `components/live-document/LiveDocument*.tsx`, `app/api/live-document/ai/route.ts` |
+| REQ-043 | 2027-01-02 | Simplify cinema: remove the 60/40 split-pane modes and divider; one simple icon for all timestamps, move through timestamps, clicking a timestamp opens its popup immediately, and mobile must work. | built - single full-frame video, clock timestamp button + prev/next, immediate seek + popup, fullscreen overlay portal, upright desktop modal/mobile bottom sheet | `components/VideoStage.tsx`, `app/globals.css` |
+| REQ-044 | 2027-01-02 | Article shares must be separate from the main article page; the Ask-question pill must appear under the selected passage (never above, covering text) and work on mobile. | built - `/articles/[slug]` reading-only, dedicated `/articles/[slug]/share` builder, legacy redirects, below-selection pill with edge clamp and mobile picker verified | `app/articles/[slug]/page.tsx`, `app/articles/[slug]/share/page.tsx`, `components/ArticleView.tsx`, `components/ArticleShareBuilder.tsx` |
 
 ## REQ-014 detail
 
@@ -1301,3 +1308,137 @@ linear sequencer works on at least one mathematics or essay construction.
   + matching `FLW_SECRET_HASH` in the dashboard, tick `charge.completed`, and
   run one real transfer to confirm settlement/premium unlock. Local Wrangler
   commands still need Node ≥22.12 (machine has v21.1.0).
+
+### 2027-01-01 - Authored 2000–2020 backfill, 2026 sets, full question audit
+
+- **Original authored practice, not recovered papers.** Added 5,850 original
+  Past Graph items under `scripts/authored-years/<subject>.mjs` (plan in
+  `_plan.mjs`): Accounting, Agric, Civic, Commerce, CRS, Geography, Government
+  and Literature each get 2000–2019 + 2026 (21 × 30 = 630); Economics gets
+  2000–2020 + 2026 (22 × 30 = 660); Biology, Chemistry, English, Mathematics
+  and Physics get 2026 only (30 each). Canonical topic map remains 20 topics
+  per subject / 280 total (`canonical-topics.json`). Items are meaning-
+  preserving transformations of the bank's own single-step seeds
+  (definitions/descriptions 2,088; contextual wrappers 2,289 total; learner
+  matching drills 1,473), preserving the seed answer key and explanation. No
+  new external source was fetched; the 2026 sets are practice for the 2027
+  UTME cycle and make no unverified claims about the new Literature set text.
+- **Validation and import.** `scripts/validate-authored-years.mjs` passes all
+  14 modules (30/year, 20 canonical topics/subject, ≥11 topics/year, ≥6 items
+  per answer letter, ≥5 per difficulty, unique stems). `scripts/apply-authored-
+  years.mjs` validates live topics, is idempotent by normalised stem, continues
+  qnums, retries transient REST failures, uses deterministic pagination and
+  supports `--skip-year=2026`. Imported 5,430 rows; removed two duplicate rows
+  created by the prior unstable pagination. Live bank is now **12,070**
+  questions / 280 topics; dry run shows only 420 2026 rows waiting (all
+  subjects, 30 each). The remaining 2026 gap is caused by the live
+  `questions_year_check` constraint still rejecting 2026 (Postgres 23514), not
+  missing source data.
+- **UI/docs updates.** 2026 rails and copy in `PracticeApp.tsx`,
+  `app/page.tsx`, `app/layout.tsx`, `app/pricing/page.tsx`,
+  `app/api/ai/chat/route.ts`, `public/manifest.webmanifest`, `README.md` and
+  `scripts/coverage.mjs` (2000–2026). Practice UI labels back-filled years and
+  2026 as original practice prepared for the 2027 UTME cycle, not recovered
+  JAMB papers; 2021–2026 is shown as the free band. Provenance, method, limits
+  and reapply steps: `docs/authored-2000-2026.md`.
+- **Full audit.** `scripts/audit-questions.mjs` is a read-only live audit
+  (schema, four options/keys, kinds, canonical topics, year matrix, authored
+  module↔live equality, duplicate stems, answer-key spread, multi-step shape).
+  Snapshot: 12,070 live; 0 hard schema failures; 5,430 authored rows matched
+  live; 420 pending (all 2026); 0 authored-involved duplicate stems; 53
+  pre-existing duplicate-stem groups; 6 pre-existing key-balance warnings and
+  1 pre-existing duplicate-option warning. A deterministic 51-item spot review
+  across all subjects/families found no key/explanation mismatch. Report:
+  `docs/authored-backfill-audit-2027-01-01.md`.
+- **Blocked live step for owner:** re-run `supabase/upgrade-year-2026.sql` in
+  the SQL editor for project `odzeuyonqwjwvjnglghz` (the live constraint is
+  still 2000–2025), verify the constraint definition, then run
+  `node scripts/apply-authored-years.mjs --go` to insert the 420 2026 rows and
+  rerun the audit (expected 12,490 live / 5,850 matched / 0 missing cells).
+
+### 2027-01-02 - Transactional email via Resend (REQ-038)
+
+- **Transport.** `lib/email.ts` posts branded HTML + plain-text mail to Resend's
+  `POST /emails` with a 15s timeout, `Idempotency-Key` support, HTML escaping
+  and safe URL checks. Missing key or Resend errors log and return
+  `{ ok: false }`; no product action waits on email. `RESEND_API_KEY` is a
+  server-only secret in `.env.local` (send-only key), documented in
+  `.env.example`, `README.md`, `wrangler.jsonc` (`secrets.required`) and
+  `docs/cloudflare-setup.md`. `EMAIL_FROM` defaults to
+  `Past Graph <onboarding@resend.dev>`; a verified domain sender must be set
+  before real recipients can receive production mail.
+- **Events.** Welcome email on newly created email/password signup; share-owner
+  alert on the first answer from each respondent on a shared (non-private)
+  share; Premium receipt when a payment first settles (both verify routes and
+  both webhooks, exactly-once via `settlePayment` + idempotency key). Sends run
+  inside Next `after()` so responses stay snappy.
+- **Verification.** `npx tsc --noEmit` exit 0. Resend's API accepted a live
+  test from the stored key to `delivered@resend.dev` (`200`, message id
+  returned); local network was flaky for a follow-up send, production Worker
+  secrets/domain sender are owner actions.
+
+### 2027-01-02 - Product wave: stories, Share v2, daily feed, LiveDoc Premium, cinema, article-share split
+
+- **Animated stories replace role-play (REQ-039).** Bundled the supplied
+  engine under `lib/story-engine/{core,library}/*.js` with `player.js`,
+  `types.ts` and React wrappers `StoryPlayer`, `StorySlide`, `StoryRunner`;
+  no copyrighted media file is bundled, and voice narration remains a later
+  pass. `lib/story-data/*.json` + `lib/story-index.ts` hold 150 original
+  stories / 295 questions across all 14 subjects, served summary-only by
+  `/api/stories?subject=` and by id at `/api/stories/[id]`. Practice has a
+  Stories mode (`?mode=stories`), feed reels and Club Feed render story
+  slides, and `StoryRunner` drives Practice. Deleted the old role-play API/
+  ranker/scenarios, 3D stage, role-play sims and slide, role-play feed extras
+  and their dead CSS rules (`.rps-*`, `.rp-*`, `.committee-*`).
+- **Share v2 perspectives and privacy (REQ-040).** Additive over the `events`
+  ledger (`collab_v2_share`, `collab_v2_state`, `collab_v2_answer`); v1
+  `/ask/<token>` stays compatible. Owners build multi-anchor shares from
+  article passages or video timestamps and pick `shared`/`private` visibility.
+  Recipients jump to the highlighted passage/timestamp with attached questions
+  and the full perspective wall beside it, then answer with an existing
+  perspective, their own words, or both (`picked`/`text`/`basedOn`); edits
+  revise the respondent's own answer. Private shares only load/accept answers
+  for the signed-in owner. The owner inbox and `/shares/<token>` show every
+  respondent's answers with no grading. Resend alerts fire on the first answer
+  from each respondent on shared shares.
+- **Daily Gemini feed brief (REQ-041).** `lib/feed-daily.ts` asks Gemini once
+  per UTC day (in-memory day cache, short timeout, failure cooldown, max 420
+  tokens) for three distinct subject/format suggestions plus headline/note,
+  validating the JSON against the 14-subject catalogue and feed types.
+  `/api/feed` boosts matching subject/type candidates and labels the first
+  matching item, returns `daily` in the response, and the welcome slide shows
+  clickable picks that scroll to matching feed sections. With no key or an
+  upstream failure it falls back to a deterministic date-rotated three-stop
+  brief (`source: "daily"`).
+- **Live Documents gated as Premium + faster AI (REQ-042).** The library and
+  doc pages show `LiveDocumentGate` to visitors without Premium; every AI
+  request re-checks `getLivedocAccess` and returns
+  `403 { ok:false, error:"premium_required", fallback:"rules" }`. AI speed
+  work: 6.5s write / 9s interpret route timeouts, 450/1000 token caps, client
+  12s write / 8s interpretation aborts, trailing throttle around 850ms with
+  minimum 1.4s spacing, request-key dedupe and stale-response guards.
+- **Cinema simplified (REQ-043).** Removed split-pane modes, divider,
+  companion pane and timed prompt; video is always a single full-frame stage.
+  Clock-icon timestamp button opens an upright sheet of all timestamps and
+  prev/next buttons step/wrap through them. Clicking a row seeks immediately
+  and opens its popup at once; during native fullscreen the sheet and popup
+  portal into the player shell so they stay paintable. Desktop uses an upright
+  centered modal, mobile an upright bottom sheet with 44px controls; the live
+  note overlay stays on the player. Removed dead split/cinema prompt/companion
+  CSS.
+- **Article sharing split from reading (REQ-044).** `/articles/[slug]` is
+  clean reading-only with connected deep links (`?section=`/`?quote=`) and a
+  link to its own builder; `/articles/[slug]/share` hosts the highlight/tag
+  builder (`ArticleShareBuilder`). Legacy `/shares/new?article=…` and
+  `/articles/[slug]?study=1` redirect to the builder carrying quote, section
+  and heading. The "Ask a question" pill always sits under the selected
+  passage (`rect.bottom + 10`, viewport-clamped; the page scrolls slightly if
+  room below is tight), never above the selected text, and works on mobile.
+- **Verification.** `npx tsc --noEmit` exit 0; production `npm run build`
+  exit 0 (37/37 static pages); `node scripts/validate-stories.mjs` 150 stories
+  / 295 questions / 0 failures; local production Playwright run
+  `.temp/check-wave-final.mjs` **50/50** (desktop + mobile cinema/timestamp
+  sheet/popup/prev-next, clean article vs builder, Ask pill below selection on
+  desktop and 390px mobile, stories API 150, daily feed 3 suggestions, LiveDoc
+  page gate and AI 403, 0 page errors). Local feed returned the deterministic
+  `daily` fallback because Gemini was unreachable at test time.

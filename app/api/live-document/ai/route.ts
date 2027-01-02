@@ -17,6 +17,7 @@
  */
 import { NextResponse } from "next/server";
 import { AI_MODEL, aiReady, clientIp, geminiGenerate, rateLimit, type GeminiTurn } from "@/lib/ai";
+import { getLivedocAccess } from "@/lib/livedoc/access";
 import { docBySlug } from "@/lib/livedoc/docs";
 import { buildFacts, sanitize } from "@/lib/livedoc/core";
 import {
@@ -260,7 +261,11 @@ async function aiInterpret(
 
   const turns: GeminiTurn[] = [{ role: "user", parts: [{ text: userMessage }] }];
   try {
-    const text = await geminiGenerate(system, turns, { temperature: 0.2, maxOutputTokens: 900 });
+    const text = await geminiGenerate(system, turns, {
+      temperature: 0.2,
+      maxOutputTokens: 450,
+      timeoutMs: 6_500,
+    });
     const parsed = extractJson(text);
     if (!parsed) return null;
     return validateAiInterpretation(cfg, rt, parsed, allowed);
@@ -288,6 +293,16 @@ export async function POST(req: Request) {
   const mode = body.mode === undefined ? "write" : body.mode;
   if (mode !== "write" && mode !== "interpret") {
     return NextResponse.json({ ok: false, error: "bad_mode" }, { status: 400 });
+  }
+
+  /* Live Documents (and their wording AI) are a Premium feature. Re-check on
+     the server for every call so a direct request cannot bypass the page gate. */
+  const access = await getLivedocAccess();
+  if (!access.premium) {
+    return NextResponse.json(
+      { ok: false, error: "premium_required", fallback: "rules" },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   const params = cleanParams(cfg, body.params);
@@ -424,7 +439,11 @@ export async function POST(req: Request) {
   const turns: GeminiTurn[] = [{ role: "user", parts: [{ text: userMessage }] }];
 
   try {
-    const text = await geminiGenerate(system, turns, { temperature: 0.35, maxOutputTokens: 1400 });
+    const text = await geminiGenerate(system, turns, {
+      temperature: 0.35,
+      maxOutputTokens: 1000,
+      timeoutMs: 9_000,
+    });
     const parsed = extractJson(text);
     if (!parsed || typeof parsed !== "object" || !parsed.sections || typeof parsed.sections !== "object") {
       return NextResponse.json({ ok: false, error: "bad_model_output", fallback: "rules" });

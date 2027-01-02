@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { tryCreateAdminClient } from "@/utils/supabase/admin";
 import { rateLimit, clientIp } from "@/lib/ai";
+import { sendWelcomeEmail } from "@/lib/email-notifications";
 
 const CREATE_TIMEOUT_MS = 15_000;
 const PROFILE_TIMEOUT_MS = 2000;
@@ -84,8 +85,13 @@ export async function POST(req: Request) {
 
   const { data, error } = created;
   if (!error) {
-    if (data.user?.id) await ensureProfile(admin, data.user.id, email);
-    return NextResponse.json({ ok: true, id: data.user?.id ?? null });
+    const userId = data.user?.id ?? null;
+    if (userId) await ensureProfile(admin, userId, email);
+    if (userId) {
+      const origin = new URL(req.url).origin;
+      after(() => sendWelcomeEmail({ to: email, userId, origin }));
+    }
+    return NextResponse.json({ ok: true, id: userId });
   }
 
   const code = (error.code ?? "").toLowerCase();

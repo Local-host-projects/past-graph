@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import type { Video, Annotation, Sim, Article } from "@/lib/types";
@@ -51,17 +52,27 @@ function fmt(t: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-type Panel = { kind: "sim" | "article" | "note"; sim?: Sim; article?: Article; note?: Annotation; from?: Annotation };
+type Panel = {
+  kind: "sim" | "article" | "note";
+  from: Annotation;
+  sim?: Sim;
+  article?: Article;
+  note?: Annotation;
+  loading?: boolean;
+  error?: string;
+};
 
-/* Drag geometry: fraction of the wide grid owned by the video pane. */
-const SPLIT_DEFAULT = 0.6;
-const SPLIT_STOPS = [0.45, 0.6, 0.7];
-const SPLIT_MIN = 0.3;
-const SPLIT_MAX = 0.74;
-
-function rubberband(overshoot: number, constant = 0.55) {
-  const dim = 1; // fraction domain
-  return (overshoot * dim * constant) / (dim + constant * Math.abs(overshoot));
+/** Native fullscreen only paints the fullscreen element's subtree, so the
+    timestamp sheet and popup portal into the player shell while fullscreen. */
+function OverlayLayer({
+  portalTo,
+  children,
+}: {
+  portalTo: HTMLElement | null;
+  children: ReactNode;
+}) {
+  if (portalTo) return createPortal(children, portalTo);
+  return <>{children}</>;
 }
 
 export default function VideoStage() {
@@ -76,7 +87,6 @@ export default function VideoStage() {
   const supabase = useMemo(() => createClient(), []);
   const playerRef = useRef<any>(null);
   const playerBox = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   /** true when the video was playing at the instant a quiz intercepted it */
   const quizWasPlaying = useRef(false);
@@ -88,16 +98,14 @@ export default function VideoStage() {
   const [now, setNow] = useState(0);
   const [dismissed, setDismissed] = useState<string | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null);
+  const [tsOpen, setTsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [wide, setWide] = useState(false);
   /* REQ-031 — web-controlled cinema. `left`/`right` is the quarter-turn side;
      the stage is CSS-rotated, never the OS. On an already-wide screen it fills
-     the viewport without a redundant turn. */
+     the viewport without a redundant turn. The stage is always pure video;
+     notes open in a popup on top so nothing is squeezed into a split pane. */
   const [cinema, setCinema] = useState<"left" | "right" | null>(null);
-  /* Cinema opens on the pure video. A timed prompt above the frame is the
-     invitation to pull the 60/40 companion out; closing that pane returns to
-     the uninterrupted frame. */
-  const [cinemaMode, setCinemaMode] = useState<"video" | "split">("video");
   const [dur, setDur] = useState(0);
   const [fsAvailable, setFsAvailable] = useState(false);
   const [isFs, setIsFs] = useState(false);
@@ -126,7 +134,7 @@ export default function VideoStage() {
   const firedRef = useRef<Set<string>>(new Set());
   const [premium, setPremium] = useState<boolean | null>(null);
 
-  /* ---- side-by-side when the viewport is wider than tall (incl. rotated phones) ---- */
+  /* ---- wide viewport flag: cinema fills the screen without a redundant turn ---- */
   useEffect(() => {
     const mq = window.matchMedia("(min-aspect-ratio: 6/5)");
     const apply = () => setWide(mq.matches);
@@ -141,12 +149,6 @@ export default function VideoStage() {
     const onFs = () => setIsFs(document.fullscreenElement === shellRef.current);
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
-  }, []);
-
-  const reducedMotion = useRef(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    reducedMotion.current = mq.matches;
   }, []);
 
   /* ---- load video + annotations -------------------------------------------------- */
@@ -313,124 +315,78 @@ export default function VideoStage() {
     setQuizPick(null);
   }
 
-  /* ---- split divider: 1:1 tracking, rubber-band bounds, velocity spring handoff --- */
-  const drag = useRef<{ startX: number; startSplit: number; width: number; history: { t: number; x: number }[] } | null>(null);
-  const springRef = useRef<number | null>(null);
-
-  function cancelSpring() {
-    if (springRef.current !== null) {
-      cancelAnimationFrame(springRef.current);
-      springRef.current = null;
-    }
-  }
-
-  const splitValue = useRef(SPLIT_DEFAULT);
-
-  function setSplit(v: number) {
-    splitValue.current = v;
-    gridRef.current?.style.setProperty("--split", v.toFixed(4));
-  }
-
-  function springTo(target: number, velocity: number) {
-    cancelSpring();
-    if (reducedMotion.current || Math.abs(target - splitValue.current) < 0.002) {
-      setSplit(target);
-      return;
-    }
-    let x = splitValue.current;
-    let v = Math.max(-4, Math.min(4, velocity)); // cap: a violent flick must not explode the integrator
-    let last = performance.now();
-    let frames = 0;
-    const k = 210;              // spring stiffness
-    const c = 2 * Math.sqrt(k); // critically damped: no overshoot (damping ratio 1.0)
-    const step = () => {
-      const t = performance.now();
-      const dt = Math.min((t - last) / 1000, 1 / 30);
-      last = t;
-      const a = -k * (x - target) - c * v;
-      v = Math.max(-6, Math.min(6, v + a * dt));
-      x = Math.min(SPLIT_MAX + 0.02, Math.max(SPLIT_MIN - 0.02, x + v * dt));
-      setSplit(x);
-      if ((Math.abs(x - target) < 0.0015 && Math.abs(v) < 0.0015) || ++frames > 300) {
-        setSplit(target);
-        springRef.current = null;
-        return;
-      }
-      springRef.current = requestAnimationFrame(step);
-    };
-    springRef.current = requestAnimationFrame(step);
-  }
-
-  function onDividerDown(e: React.PointerEvent<HTMLDivElement>) {
-    e.preventDefault();
-    cancelSpring();
-    const grid = gridRef.current;
-    if (!grid) return;
-    try { (e.target as HTMLElement).setPointerCapture(e.pointerId); } catch { /* synthetic or stale pointer id }; tracking still works while the pointer is over the divider */ }
-    drag.current = {
-      startX: e.clientX,
-      startSplit: splitValue.current,
-      width: grid.getBoundingClientRect().width - 26, // usable span (minus the divider lane)
-      history: [{ t: performance.now(), x: e.clientX }],
-    };
-    e.currentTarget.dataset.drag = "1";
-  }
-
-  function onDividerMove(e: React.PointerEvent<HTMLDivElement>) {
-    const d = drag.current;
-    if (!d) return;
-    d.history.push({ t: performance.now(), x: e.clientX });
-    if (d.history.length > 8) d.history.shift();
-    const raw = d.startSplit + (e.clientX - d.startX) / d.width;
-    let v = raw;
-    if (raw < SPLIT_MIN) v = SPLIT_MIN - rubberband(SPLIT_MIN - raw);
-    else if (raw > SPLIT_MAX) v = SPLIT_MAX + rubberband(raw - SPLIT_MAX);
-    setSplit(v);
-  }
-
-  function onDividerUp(e: React.PointerEvent<HTMLDivElement>) {
-    const d = drag.current;
-    if (!d) return;
-    drag.current = null;
-    e.currentTarget.dataset.drag = "0";
-    /* velocity from the last ~90ms of tracking, in fraction/s */
-    const nowT = performance.now();
-    const recent = d.history.filter((h) => nowT - h.t < 90);
-    const pxPerSec = recent.length >= 2
-      ? ((recent[recent.length - 1].x - recent[0].x) / Math.max(1, recent[recent.length - 1].t - recent[0].t)) * 1000
-      : 0;
-    const velFrac = Math.max(-4, Math.min(4, pxPerSec / d.width));
-    /* momentum projection: where the gesture is headed, then the nearest 60/40-ish stop */
-    const projected = splitValue.current + velFrac * 0.14;
-    const target = SPLIT_STOPS.reduce((best, s) =>
-      Math.abs(s - projected) < Math.abs(best - projected) ? s : best
-    , SPLIT_STOPS[0]);
-    springTo(Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, target)), velFrac);
-    sfx("tick");
-  }
-
   /* ---- actions ------------------------------------------------------------------ */
   async function openAnnotation(a: Annotation) {
     const seq = ++panelReq.current;
     sfx("open");
-    if (cinema) setCinemaMode("split");
-    if (a.kind === "sim" && a.sim_slug) {
-      const { data } = await supabase.from("sims").select("*").eq("slug", a.sim_slug).maybeSingle();
-      if (seq !== panelReq.current) return;
-      setPanel({ kind: "sim", sim: data as Sim, from: a });
-    } else if (a.kind === "article" && a.article_slug) {
-      const { data } = await supabase.from("articles").select("*").eq("slug", a.article_slug).maybeSingle();
-      if (seq !== panelReq.current) return;
-      setPanel({ kind: "article", article: data as Article, from: a });
-    } else {
+    setTsOpen(false);
+    if (a.kind === "note") {
       setPanel({ kind: "note", note: a, from: a });
+      return;
     }
+    if (a.kind === "sim" && a.sim_slug) {
+      /* Open the popup immediately with the note's title while its sim loads. */
+      setPanel({ kind: "sim", from: a, loading: true });
+      try {
+        const { data } = await supabase.from("sims").select("*").eq("slug", a.sim_slug).maybeSingle();
+        if (seq !== panelReq.current) return;
+        if (!data) {
+          setPanel({ kind: "sim", from: a, error: "That simulation could not be found." });
+          return;
+        }
+        setPanel({ kind: "sim", sim: data as Sim, from: a });
+      } catch {
+        if (seq === panelReq.current) {
+          setPanel({ kind: "sim", from: a, error: "Could not load this simulation right now." });
+        }
+      }
+      return;
+    }
+    if (a.kind === "article" && a.article_slug) {
+      setPanel({ kind: "article", from: a, loading: true });
+      try {
+        const { data } = await supabase.from("articles").select("*").eq("slug", a.article_slug).maybeSingle();
+        if (seq !== panelReq.current) return;
+        if (!data) {
+          setPanel({ kind: "article", from: a, error: "That reading could not be found." });
+          return;
+        }
+        setPanel({ kind: "article", article: data as Article, from: a });
+      } catch {
+        if (seq === panelReq.current) {
+          setPanel({ kind: "article", from: a, error: "Could not load this reading right now." });
+        }
+      }
+      return;
+    }
+    setPanel({ kind: "note", note: a, from: a });
   }
 
   function seek(t: number) {
+    setNow(t);
     playerRef.current?.seekTo?.(t, true);
     playerRef.current?.playVideo?.();
     sfx("tick");
+  }
+
+  /** Jump to a timestamp and open its related popup immediately. */
+  function jumpToAnnotation(a: Annotation) {
+    setTsOpen(false);
+    seek(a.t_start);
+    void openAnnotation(a);
+  }
+
+  /** Move backward/forward through the timestamp trail (wraps at the ends). */
+  function stepAnnotation(dir: -1 | 1) {
+    if (annotations.length === 0) return;
+    let target: Annotation | undefined;
+    if (dir > 0) {
+      target = annotations.find((a) => a.t_start > now + 0.75) ?? annotations[0];
+    } else {
+      const earlier = [...annotations].reverse().find((a) => a.t_start < now - 0.75);
+      target = earlier ?? annotations[annotations.length - 1];
+    }
+    if (target) jumpToAnnotation(target);
   }
 
   async function toggleFullscreen() {
@@ -446,42 +402,26 @@ export default function VideoStage() {
     }
   }
 
-  function resetSplit() {
-    cancelSpring();
-    setSplit(SPLIT_DEFAULT);
-    sfx("tick");
-  }
-
   function enterCinema(side: "left" | "right" = "left") {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
     panelReq.current++;
-    setCinema(side);
-    setCinemaMode("video");
     setPanel(null);
+    setTsOpen(false);
+    setCinema(side);
     sfx("open");
   }
 
   function exitCinema() {
     panelReq.current++;
+    setPanel(null);
+    setTsOpen(false);
     setCinema(null);
     sfx("tick");
   }
 
-  /** Close the companion pane and give the whole frame back to the video. */
   function closeCompanion() {
     panelReq.current++;
     setPanel(null);
-    if (cinema) setCinemaMode("video");
-    sfx("tick");
-  }
-
-  /** Cinema layout control: pure video drops the companion and ignores late lookups. */
-  function chooseCinemaMode(mode: "video" | "split") {
-    if (mode === "video") {
-      panelReq.current++;
-      setPanel(null);
-    }
-    setCinemaMode(mode);
     sfx("tick");
   }
 
@@ -509,6 +449,7 @@ export default function VideoStage() {
     if (!cinema) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (panel || tsOpen) return; // the popup/sheet handler closes that layer first
         event.preventDefault();
         exitCinema();
       }
@@ -516,7 +457,7 @@ export default function VideoStage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cinema]);
+  }, [cinema, panel, tsOpen]);
 
   function openAsk() {
     if (!video) return;
@@ -536,15 +477,16 @@ export default function VideoStage() {
     sfx("open");
   }
 
-  /* Esc closes the companion; O opens the live pill. */
+  /* Esc closes the popup or timestamp sheet; O opens the live pill. */
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape" && panel && !cinema) { panelReq.current++; setPanel(null); }
-      if ((e.key === "o" || e.key === "O") && live && !cinema) openAnnotation(live);
+      if (e.key === "Escape" && panel) { panelReq.current++; setPanel(null); }
+      else if (e.key === "Escape" && tsOpen) setTsOpen(false);
+      else if ((e.key === "o" || e.key === "O") && live && !panel) void openAnnotation(live);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [panel, live, cinema]);
+  }, [panel, live, tsOpen]);
 
   if (loading) return <div className="max-w-3xl mx-auto py-24 px-6 muted text-[14px]">Loading video…</div>;
   if (!video) {
@@ -559,8 +501,6 @@ export default function VideoStage() {
   }
 
   const gated = isPremiumVideo(video.youtube_id) && premium === false;
-  const cinemaSplit = Boolean(cinema) && cinemaMode === "split";
-  const splitLayout = cinema ? cinemaSplit : wide && Boolean(panel);
   const simAnnotations = annotations.filter((a) => a.kind === "sim" && a.sim_slug);
   const firstSim = simAnnotations[0] ?? null;
 
@@ -576,40 +516,9 @@ export default function VideoStage() {
         <p className="muted text-[14px] mt-1">{video.channel} — timestamped for Past Graph</p>
       </header>
 
-      <div
-        ref={gridRef}
-        className={`watch-grid mt-6 ${splitLayout ? "split" : ""} ${cinema ? "cinema-grid" : ""}`}
-        data-mode={cinemaMode}
-      >
-        {/* main column: player with the note overlaid ON it, then the timestamp trail */}
-        <div
-          className={`watch-main min-w-0 ${
-            cinema && cinemaMode === "video" && live && !quiz ? "has-cinema-prompt" : ""
-          }`}
-        >
-          {/* In pure-video cinema, the timed prompt sits ABOVE the frame. Clicking
-              it pulls the 60/40 companion out; dismissing it leaves the film alone. */}
-          {cinema && cinemaMode === "video" && live && !quiz && !gated && (
-            <div className="cinema-prompt" role="status">
-              <div className="cinema-prompt-copy">
-                <span className="cinema-prompt-kicker">
-                  AT {fmt(live.t_start)} · {live.kind === "sim" ? "HANDS-ON" : live.kind === "article" ? "READING" : "NOTE"}
-                </span>
-                <p className="cinema-prompt-title">{live.title}</p>
-              </div>
-              <button type="button" className="cinema-prompt-open" onClick={() => void openAnnotation(live)}>
-                Open beside the video →
-              </button>
-              <button
-                type="button"
-                className="cinema-prompt-x"
-                aria-label="Dismiss this prompt"
-                onClick={() => { setDismissed(live.id); sfx("tick"); }}
-              >
-                ✕
-              </button>
-            </div>
-          )}
+      <div className={`watch-grid mt-6 ${cinema ? "cinema-grid" : ""}`}>
+        {/* main column: player with the note overlaid ON it, then the page body */}
+        <div className="watch-main min-w-0">
           {!gated && (
             <ActivityBeacon
               type="video"
@@ -712,9 +621,8 @@ export default function VideoStage() {
                   </button>
                 </div>
               )}
-              {/* the pop-up lives ON the video — unmissable, never docked under it.
-                  In cinema it moves above the frame instead. */}
-              {live && !cinema && (
+              {/* the live note pill rides the video itself — click opens its popup */}
+              {live && (
                 <div className="watch-overlay" aria-live="polite">
                   <div className="dock-pill pill-arrive w-full max-w-full">
                     <button className="flex items-center gap-2.5 flex-1 text-left min-w-0" onClick={() => openAnnotation(live)}>
@@ -739,7 +647,7 @@ export default function VideoStage() {
           </div>
           )}
 
-          {/* the video owns the route: full screen and the 60/40 reset do not navigate */}
+          {/* the video owns the route: cinema and full screen do not navigate */}
           {!gated && (
             <div className="watch-tools watch-extras">
               <button className="watch-tool" onClick={() => enterCinema()}>
@@ -750,20 +658,49 @@ export default function VideoStage() {
                   <span aria-hidden>{isFs ? "⤡" : "⛶"}</span> {isFs ? "Exit full screen" : "Full screen"}
                 </button>
               )}
-              {wide && panel && (
-                <button className="watch-tool" onClick={resetSplit}>
-                  <span aria-hidden>◫</span> Reset 60 / 40
-                </button>
+              {annotations.length > 0 && (
+                <div className="watch-ts-nav" role="group" aria-label="Timestamps">
+                  <button
+                    type="button"
+                    className="watch-tool watch-ts-step"
+                    onClick={() => stepAnnotation(-1)}
+                    aria-label="Previous timestamp"
+                    title="Previous timestamp"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className="watch-tool watch-ts-all"
+                    onClick={() => setTsOpen(true)}
+                    aria-label={`All timestamps, ${annotations.length}`}
+                    aria-haspopup="dialog"
+                    aria-expanded={tsOpen}
+                    title="All timestamps"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>{annotations.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="watch-tool watch-ts-step"
+                    onClick={() => stepAnnotation(1)}
+                    aria-label="Next timestamp"
+                    title="Next timestamp"
+                  >
+                    ›
+                  </button>
+                </div>
               )}
               <button className="watch-tool" onClick={openAsk}>
                 <span aria-hidden>⌇</span> Ask a question here
               </button>
               <a className="watch-tool" href={`/shares/new?video=${encodeURIComponent(video.id)}`}>
-                <span aria-hidden>▤</span> Build a study set
+                <span aria-hidden>▤</span> Build a share
               </a>
-              <span className="watch-tool-note">
-                {wide ? "Landscape: video 60% · companion 40%" : "Portrait: video on top, companion below"}
-              </span>
             </div>
           )}
 
@@ -774,24 +711,6 @@ export default function VideoStage() {
             )}
           </div>
 
-          {/* trail: the whole map, tamper-proof */}
-          {!gated && annotations.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2 watch-trail watch-extras">
-              {annotations.map((a) => (
-                <button
-                  key={a.id}
-                  className="trail-pill"
-                  data-live={a === live ? "1" : "0"}
-                  onClick={() => seek(a.t_start)}
-                  title={`Jump to ${fmt(a.t_start)}`}
-                >
-                  <span className="t">{fmt(a.t_start)}</span>
-                  <span>{a.title}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
           <p className="muted text-[13.5px] mt-5 max-w-[65ch] leading-relaxed watch-blurb watch-extras">{video.blurb}</p>
 
           <div className="watch-collab watch-extras">
@@ -799,188 +718,241 @@ export default function VideoStage() {
           </div>
         </div>
 
-        {/* Cinema's 60/40 companion when no sim/article/note is open yet */}
-        {cinemaSplit && !panel && (
-          <aside className="watch-side cinema-companion" aria-label="Cinema companion">
-            <div className="slip p-5 pl-8 relative">
+      </div>
+
+      {cinema && (
+        <div className="cinema-controls" role="toolbar" aria-label="Landscape cinema controls">
+          <span className="cinema-controls-label">
+            <span aria-hidden>⟳</span> CINEMA · {cinema === "left" ? "90°" : "−90°"}
+          </span>
+          {annotations.length > 0 && (
+            <div className="cinema-ts" role="group" aria-label="Timestamps">
+              <button
+                type="button"
+                className="cinema-btn"
+                onClick={() => stepAnnotation(-1)}
+                aria-label="Previous timestamp"
+                title="Previous timestamp"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="cinema-btn cinema-ts-all"
+                onClick={() => setTsOpen(true)}
+                aria-label={`All timestamps, ${annotations.length}`}
+                aria-haspopup="dialog"
+                aria-expanded={tsOpen}
+                title="All timestamps"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>{annotations.length}</span>
+              </button>
+              <button
+                type="button"
+                className="cinema-btn"
+                onClick={() => stepAnnotation(1)}
+                aria-label="Next timestamp"
+                title="Next timestamp"
+              >
+                ›
+              </button>
+            </div>
+          )}
+          {!wide && (
+            <button type="button" className="cinema-btn" onClick={flipCinema} title="Flip to the other side (F)">
+              ⇵ Flip
+            </button>
+          )}
+          <button type="button" className="cinema-btn is-exit" onClick={exitCinema} title="Back to the page (Esc)">
+            ✕ Back
+          </button>
+        </div>
+      )}
+
+      <OverlayLayer portalTo={isFs ? shellRef.current : null}>
+      {tsOpen && annotations.length > 0 && (
+        <div
+          className="watch-sheet-backdrop"
+          onClick={(e) => { if (e.target === e.currentTarget) setTsOpen(false); }}
+        >
+          <div className="watch-ts-sheet" role="dialog" aria-modal="true" aria-label="All timestamps">
+            <div className="watch-ts-head">
+              <div>
+                <p className="mono text-[10px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>TIMESTAMPS</p>
+                <h2 className="display text-[22px] mt-0.5">{annotations.length} moments in this video</h2>
+              </div>
               <button
                 type="button"
                 className="watch-side-close"
-                onClick={closeCompanion}
-                aria-label="Close the companion and return to 100% video"
+                onClick={() => setTsOpen(false)}
+                aria-label="Close timestamps"
               >
                 ✕
               </button>
-              <p className="mono text-[10.5px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>
-                COMPANION · 40%
-              </p>
-              <h3 className="display text-[22px] mt-1">The film, with its world beside it</h3>
-              <p className="text-[13px] muted mt-1.5 leading-relaxed">
-                The video keeps playing. Pick a timed layer: a hands-on board, a reading slice, or the real
-                place, person or picture behind the idea.
-              </p>
-              {firstSim && (
+            </div>
+            <div className="watch-ts-list">
+              {annotations.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  className="watch-ts-row"
+                  data-live={a === live ? "1" : "0"}
+                  onClick={() => jumpToAnnotation(a)}
+                >
+                  <span className="watch-ts-time">{fmt(a.t_start)}</span>
+                  <span className="watch-ts-copy">
+                    <strong>{a.title}</strong>
+                    <small>{a.kind === "sim" ? "Simulation" : a.kind === "article" ? "Reading" : "Note"}</small>
+                  </span>
+                  <span className="watch-ts-go" aria-hidden>→</span>
+                </button>
+              ))}
+            </div>
+            <div className="watch-ts-foot">
+              <button type="button" className="btn btn-secondary !py-2 !px-4 !text-[13px]" onClick={() => stepAnnotation(-1)}>
+                ← Previous
+              </button>
+              <button type="button" className="btn btn-secondary !py-2 !px-4 !text-[13px]" onClick={() => stepAnnotation(1)}>
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {panel && (
+        <div
+          className="watch-pop-backdrop"
+          onClick={(e) => { if (e.target === e.currentTarget) closeCompanion(); }}
+        >
+          <aside className="watch-pop" role="dialog" aria-modal="true" aria-label="Timestamp popup">
+            <div className="watch-pop-head">
+              <div className="min-w-0">
+                <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>
+                  AT {fmt(panel.from.t_start)} · {panel.kind === "sim" ? "SIMULATION" : panel.kind === "article" ? "ARTICLE" : "NOTE"}
+                </p>
+                <h3 className="display text-[21px] mt-0.5">{panel.from.title}</h3>
+              </div>
+              <button
+                className="watch-side-close"
+                onClick={closeCompanion}
+                aria-label="Close popup"
+              >
+                ✕
+              </button>
+            </div>
+
+            {panel.loading && (
+              <p className="watch-pop-state" role="status">Loading {panel.kind === "sim" ? "simulation" : "reading"}…</p>
+            )}
+            {panel.error && !panel.loading && (
+              <div className="watch-pop-state">
+                <p>{panel.error}</p>
                 <button
                   type="button"
-                  className="companion-sim-cta"
-                  onClick={() => void openAnnotation(firstSim)}
+                  className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-3"
+                  onClick={() => void openAnnotation(panel.from)}
                 >
-                  <span className="companion-kicker">HANDS-ON · {fmt(firstSim.t_start)}</span>
-                  <strong>{firstSim.title}</strong>
-                  <span>Open the simulation beside the video →</span>
-                </button>
-              )}
-              <CompanionContext query={`${video.title} ${video.topic_slug.replace(/-/g, " ")}`} kind="note" />
-              <div className="mt-3 flex flex-col gap-1.5">
-                {annotations.slice(0, 7).map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    className="cinema-companion-link"
-                    onClick={() => void openAnnotation(a)}
-                  >
-                    <span className="mono text-[10px] muted">{fmt(a.t_start)}</span>
-                    <span>{a.title}</span>
-                  </button>
-                ))}
-                {annotations.length === 0 && (
-                  <p className="text-[12.5px] muted">No timed notes on this video — switch to 100% video.</p>
-                )}
-              </div>
-            </div>
-          </aside>
-        )}
-
-        {/* draggable divider — only exists in the side-by-side layout, not cinema */}
-        {wide && panel && !cinema && (
-          <div
-            className="watch-divider"
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Adjust the split between video and companion"
-            onPointerDown={onDividerDown}
-            onPointerMove={onDividerMove}
-            onPointerUp={onDividerUp}
-            onPointerCancel={onDividerUp}
-          />
-        )}
-
-        {/* companion: deeper explanation, a simulation to play with, or an article */}
-        {panel && (
-          <aside className="watch-side" aria-label="Companion panel">
-            <div className="slip p-5 pl-8 sm:p-6 sm:pl-9 pop min-h-[200px]">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  {(panel.kind === "note" ? panel.note : null) && (
-                    <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>
-                      AT {fmt(panel.note!.t_start)} · NOTE
-                    </p>
-                  )}
-                  {panel.kind === "sim" && <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>SIMULATION</p>}
-                  {panel.kind === "article" && <p className="mono text-[11px] tracking-[0.12em]" style={{ color: "var(--muted)" }}>ARTICLE</p>}
-                </div>
-                <button
-                  className="watch-side-close"
-                  onClick={closeCompanion}
-                  aria-label="Close the companion and return to the video"
-                >
-                  ✕
+                  Try again
                 </button>
               </div>
+            )}
 
-              {panel.kind === "sim" && panel.sim && (
-                <div className="mt-4">
-                  <h3 className="display text-[20px]">{panel.sim.title}</h3>
-                  <p className="text-[13.5px] muted mt-0.5 leading-relaxed">{panel.sim.blurb}</p>
-                  <div className="mt-3"><SimView sim={panel.sim} topicSlug={panel.sim.topic_slug} /></div>
-                  <a href={`/sims#${panel.sim.slug}`} className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-3">
-                    Open in the sims lab →
-                  </a>
-                </div>
-              )}
+            {!panel.loading && !panel.error && panel.kind === "sim" && panel.sim && (
+              <div className="mt-3">
+                <p className="text-[13.5px] muted leading-relaxed">{panel.sim.blurb}</p>
+                <div className="mt-3"><SimView sim={panel.sim} topicSlug={panel.sim.topic_slug} /></div>
+                <a href={`/sims#${panel.sim.slug}`} className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-3">
+                  Open in the sims lab →
+                </a>
+              </div>
+            )}
 
-              {panel.kind === "article" && panel.article && (() => {
-                const from = panel.from;
-                const anchorKind = from?.article_anchor_kind ?? "full";
-                const anchor: Anchor =
-                  anchorKind === "quote" && from?.article_anchor
-                    ? { type: "quote", quote: from.article_anchor, heading: from.title }
-                    : anchorKind === "section" && from?.article_anchor
-                      ? { type: "section", heading: from.article_anchor }
-                      : { type: "full" };
-                const excerpt = articleExcerpt(panel.article.body, anchor);
-                return (
-                  <div className="mt-3">
-                    <h3 className="display text-[20px]">{panel.article.title}</h3>
-                    <p className="text-[12.5px] muted mt-0.5">{panel.article.read_min} min read · {anchorKind === "full" ? "full brief" : "connected slice"}</p>
-                    {excerpt.quote && (
-                      <blockquote className="preview-quote mt-3">
-                        <p className="mono text-[10px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>THE QUOTE</p>
-                        <p className="text-[14px] leading-relaxed mt-1"><MathText text={excerpt.quote} /></p>
-                      </blockquote>
-                    )}
-                    {excerpt.heading && <h4 className="text-[15.5px] font-semibold mt-3">{excerpt.heading}</h4>}
-                    <div className="mt-1">
-                      {parseArticleBlocks(excerpt.text).map((b, i) =>
-                        b.kind === "h2" ? (
-                          <h4 key={i} className="mt-3 mb-1 text-[14.5px] font-semibold">{b.text}</h4>
-                        ) : b.kind === "ul" ? (
-                          <ul key={i} className="ml-5 list-disc text-[14px]">
-                            {b.items.map((li, j) => <li key={j} className="mt-0.5"><MathText text={li} /></li>)}
-                          </ul>
-                        ) : (
-                          <p key={i} className="mt-2 text-[14.5px] leading-relaxed"><MathText text={b.text} /></p>
-                        )
-                      )}
-                    </div>
-                    <a
-                      href={previewHref({ kind: "article", id: panel.article.slug, anchor })}
-                      className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-4"
-                    >
-                      Open the full article →
-                    </a>
-                  </div>
-                );
-              })()}
-
-              {panel.kind === "note" && panel.note && (
+            {!panel.loading && !panel.error && panel.kind === "article" && panel.article && (() => {
+              const from = panel.from;
+              const anchorKind = from.article_anchor_kind ?? "full";
+              const anchor: Anchor =
+                anchorKind === "quote" && from.article_anchor
+                  ? { type: "quote", quote: from.article_anchor, heading: from.title }
+                  : anchorKind === "section" && from.article_anchor
+                    ? { type: "section", heading: from.article_anchor }
+                    : { type: "full" };
+              const excerpt = articleExcerpt(panel.article.body, anchor);
+              return (
                 <div className="mt-3">
-                  <h3 className="display text-[21px]">{panel.note.title}</h3>
-                  <div className="mt-2">
-                    {panel.note.body.split("\n\n").map((b, i) =>
-                      b.startsWith("- ") ? (
-                        <ul key={i} className="ml-5 list-disc text-[14.5px] leading-relaxed">
-                          {b.split("\n").filter(Boolean).map((li, j) => <li key={j}>{li.slice(2)}</li>)}
+                  <p className="text-[12.5px] muted">{panel.article.read_min} min read · {anchorKind === "full" ? "full brief" : "connected slice"}</p>
+                  {excerpt.quote && (
+                    <blockquote className="preview-quote mt-3">
+                      <p className="mono text-[10px] tracking-[0.14em]" style={{ color: "var(--muted)" }}>THE QUOTE</p>
+                      <p className="text-[14px] leading-relaxed mt-1"><MathText text={excerpt.quote} /></p>
+                    </blockquote>
+                  )}
+                  {excerpt.heading && <h4 className="text-[15.5px] font-semibold mt-3">{excerpt.heading}</h4>}
+                  <div className="mt-1">
+                    {parseArticleBlocks(excerpt.text).map((b, i) =>
+                      b.kind === "h2" ? (
+                        <h4 key={i} className="mt-3 mb-1 text-[14.5px] font-semibold">{b.text}</h4>
+                      ) : b.kind === "ul" ? (
+                        <ul key={i} className="ml-5 list-disc text-[14px]">
+                          {b.items.map((li, j) => <li key={j} className="mt-0.5"><MathText text={li} /></li>)}
                         </ul>
                       ) : (
-                        <p key={i} className="mt-2 text-[14.5px] leading-relaxed">{b}</p>
+                        <p key={i} className="mt-2 text-[14.5px] leading-relaxed"><MathText text={b.text} /></p>
                       )
                     )}
                   </div>
-                  <button
+                  <a
+                    href={previewHref({ kind: "article", id: panel.article.slug, anchor })}
                     className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-4"
-                    onClick={() => seek(panel.note!.t_start)}
                   >
-                    ↺ Jump back to {fmt(panel.note.t_start)}
-                  </button>
-                  <p className="text-[12px] muted mt-2">The video keeps playing while you stay here.</p>
+                    Open the full article →
+                  </a>
                 </div>
-              )}
+              );
+            })()}
 
-              {firstSim && panel.kind !== "sim" && (
-                <div className="companion-related">
-                  <p className="companion-kicker">MORE HANDS-ON</p>
-                  <button type="button" className="companion-sim-link" onClick={() => void openAnnotation(firstSim)}>
-                    <span className="mono text-[10px] muted">{fmt(firstSim.t_start)}</span>
-                    <span>{firstSim.title}</span>
-                    <span aria-hidden>→</span>
-                  </button>
-                  <Link href="/sims" className="companion-links">
-                    <span>Open the whole sims lab →</span>
-                  </Link>
+            {!panel.loading && !panel.error && panel.kind === "note" && panel.note && (
+              <div className="mt-3">
+                <div className="mt-2">
+                  {panel.note.body.split("\n\n").map((b, i) =>
+                    b.startsWith("- ") ? (
+                      <ul key={i} className="ml-5 list-disc text-[14.5px] leading-relaxed">
+                        {b.split("\n").filter(Boolean).map((li, j) => <li key={j}>{li.slice(2)}</li>)}
+                      </ul>
+                    ) : (
+                      <p key={i} className="mt-2 text-[14.5px] leading-relaxed">{b}</p>
+                    )
+                  )}
                 </div>
-              )}
+                <button
+                  className="btn btn-secondary !py-1.5 !px-3.5 !text-[12.5px] mt-4"
+                  onClick={() => seek(panel.note!.t_start)}
+                >
+                  ↺ Jump back to {fmt(panel.note.t_start)}
+                </button>
+                <p className="text-[12px] muted mt-2">The video keeps playing while you read this.</p>
+              </div>
+            )}
 
+            {!panel.loading && !panel.error && firstSim && panel.kind !== "sim" && (
+              <div className="companion-related">
+                <p className="companion-kicker">MORE HANDS-ON</p>
+                <button type="button" className="companion-sim-link" onClick={() => void openAnnotation(firstSim)}>
+                  <span className="mono text-[10px] muted">{fmt(firstSim.t_start)}</span>
+                  <span>{firstSim.title}</span>
+                  <span aria-hidden>→</span>
+                </button>
+                <Link href="/sims" className="companion-links">
+                  <span>Open the whole sims lab →</span>
+                </Link>
+              </div>
+            )}
+
+            {!panel.loading && !panel.error && (
               <CompanionContext
                 query={`${video.title} ${
                   panel.kind === "sim"
@@ -991,34 +963,11 @@ export default function VideoStage() {
                 }`}
                 kind={panel.kind}
               />
-            </div>
+            )}
           </aside>
-        )}
-      </div>
-
-      {cinema && (
-        <div className="cinema-controls" role="toolbar" aria-label="Landscape cinema controls">
-          <span className="cinema-controls-label">
-            <span aria-hidden>⟳</span> CINEMA · {cinema === "left" ? "90°" : "−90°"}
-          </span>
-          <div className="cinema-seg" role="group" aria-label="Cinema layout">
-            <button type="button" data-on={cinemaMode === "video" ? "1" : "0"} onClick={() => chooseCinemaMode("video")}>
-              100% video
-            </button>
-            <button type="button" data-on={cinemaMode === "split" ? "1" : "0"} onClick={() => chooseCinemaMode("split")}>
-              60 / 40
-            </button>
-          </div>
-          {!wide && (
-            <button type="button" className="cinema-btn" onClick={flipCinema} title="Flip to the other side (F)">
-              ⇵ Flip side
-            </button>
-          )}
-          <button type="button" className="cinema-btn is-exit" onClick={exitCinema} title="Back to the page (Esc)">
-            ✕ Toggle back
-          </button>
         </div>
       )}
+      </OverlayLayer>
 
       {askSource && (
         <CollabComposer

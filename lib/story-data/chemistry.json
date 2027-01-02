@@ -1,0 +1,3135 @@
+[
+  {
+    "id": "chem-mole-water",
+    "title": "Counting Moles",
+    "subject": "Chemistry",
+    "topic": "Mole Concept",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "flask",
+            "obj": "flask",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "color": "#8ecae6",
+              "level": 0.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "flask"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Eighteen grams",
+        "say": "Chidi weighs out eighteen grams of water. Bello reminds him that the molar mass of water is eighteen grams per mole and asks for the amount in moles.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "18 g water, M = 18 g/mol",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eighteen is the mass in grams; divide by the molar mass to get moles.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Half a mole of water would weigh nine grams, not eighteen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Moles present",
+        "say": "Chidi divides the mass by the molar mass.",
+        "ask": "How many moles are in 18 g of water? Take the molar mass as 18 g/mol.",
+        "choices": [
+          {
+            "label": "1 mol",
+            "correct": true,
+            "goto": "mid",
+            "why": "Eighteen grams divided by eighteen grams per mole gives one mole."
+          },
+          {
+            "label": "18 mol",
+            "goto": "w1_0",
+            "why": "Eighteen is the mass in grams; divide by the molar mass to get moles."
+          },
+          {
+            "label": "0.5 mol",
+            "goto": "w1_1",
+            "why": "Half a mole of water would weigh nine grams, not eighteen."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "n = m / M",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Mass over molar",
+        "say": "The mole is the chemist's counting unit. Eighteen grams of water contains exactly one mole because its molar mass is eighteen grams per mole.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "18 / 18 = 1 mol",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eighteen is the molar mass in grams, not the number of particles.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Two is the number of hydrogen atoms in one molecule, not the count of molecules.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "How many particles",
+        "say": "Bello asks how many water molecules are present in that one mole.",
+        "ask": "How many molecules are in 1 mole of water?",
+        "choices": [
+          {
+            "label": "6.02 x 10^23",
+            "correct": true,
+            "goto": "end",
+            "why": "One mole always contains Avogadro's number, about six point zero two times ten to the twenty third particles."
+          },
+          {
+            "label": "18",
+            "goto": "w2_0",
+            "why": "Eighteen is the molar mass in grams, not the number of particles."
+          },
+          {
+            "label": "2",
+            "goto": "w2_1",
+            "why": "Two is the number of hydrogen atoms in one molecule, not the count of molecules."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Avogadro constant",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "The mole",
+        "say": "One mole contains Avogadro's number of particles and weighs the molar mass in grams. Eighteen grams of water is one mole.",
+        "end": {
+          "formula": "n = m / M",
+          "sub": "18 g / 18 g per mol = 1 mol"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "n = m / M",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-molar-volume-gas",
+    "title": "Gas at STP",
+    "subject": "Chemistry",
+    "topic": "Gas Laws and Molar Volume",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "tank",
+            "obj": "water_tank",
+            "at": [
+              0,
+              -1.5
+            ],
+            "scale": 0.6
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "tank"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Volume of gas",
+        "say": "Bello asks Chidi how much space two moles of any gas occupy at standard temperature and pressure. Molar volume is twenty two point four cubic decimetres per mole.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "n = 2 mol, Vm = 22.4 dm3/mol",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is the volume of one mole, not two moles.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eleven point two is half a mole, the opposite direction.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Volume at STP",
+        "say": "Chidi multiplies the amount in moles by the molar volume.",
+        "ask": "What volume does 2 mol of a gas occupy at STP? Take molar volume as 22.4 dm3/mol.",
+        "choices": [
+          {
+            "label": "44.8 dm3",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two moles times twenty two point four cubic decimetres per mole gives forty four point eight cubic decimetres."
+          },
+          {
+            "label": "22.4 dm3",
+            "goto": "w1_0",
+            "why": "That is the volume of one mole, not two moles."
+          },
+          {
+            "label": "11.2 dm3",
+            "goto": "w1_1",
+            "why": "Eleven point two is half a mole, the opposite direction."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = n x Vm",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Molar volume",
+        "say": "At standard temperature and pressure, one mole of any gas occupies about twenty two point four cubic decimetres. Two moles therefore occupy forty four point eight.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2 x 22.4 = 44.8",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Twenty five degrees Celsius is room temperature, not standard temperature.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Standard pressure is one atmosphere, which equals 760 millimetres of mercury, not 760 atmospheres.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Meaning of STP",
+        "say": "Bello asks what standard temperature and pressure actually means.",
+        "ask": "Which conditions describe standard temperature and pressure?",
+        "choices": [
+          {
+            "label": "0 degrees C and 1 atm",
+            "correct": true,
+            "goto": "end",
+            "why": "Standard temperature is zero degrees Celsius and standard pressure is one atmosphere."
+          },
+          {
+            "label": "25 degrees C and 1 atm",
+            "goto": "w2_0",
+            "why": "Twenty five degrees Celsius is room temperature, not standard temperature."
+          },
+          {
+            "label": "0 degrees C and 760 atm",
+            "goto": "w2_1",
+            "why": "Standard pressure is one atmosphere, which equals 760 millimetres of mercury, not 760 atmospheres."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Standard conditions",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Molar volume rule",
+        "say": "At STP one mole of any gas fills twenty two point four cubic decimetres. Two moles fill forty four point eight cubic decimetres.",
+        "end": {
+          "formula": "V = n x 22.4",
+          "sub": "2 mol x 22.4 = 44.8 dm3"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "V = n x 22.4",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-boyle-law",
+    "title": "Squeezing Gas",
+    "subject": "Chemistry",
+    "topic": "Gas Laws",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "flask",
+            "obj": "flask",
+            "at": [
+              0,
+              -0.8
+            ],
+            "scale": 1.1,
+            "params": {
+              "color": "#cdb4db",
+              "level": 0.7
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "flask"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Piston down",
+        "say": "Chidi traps two litres of gas at one atmosphere. He presses the piston until the pressure is four atmospheres at constant temperature. Bello asks for the new volume.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2 L at 1 atm to 4 atm",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eight multiplies pressure and volume; for Boyle's law volume falls as pressure rises.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Volume must fall when the pressure rises fourfold at constant temperature.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "New volume",
+        "say": "Chidi applies Boyle's law for a fixed amount of gas at constant temperature.",
+        "ask": "At constant temperature, 2 L of gas at 1 atm is compressed to 4 atm. What is the new volume?",
+        "choices": [
+          {
+            "label": "0.5 L",
+            "correct": true,
+            "goto": "mid",
+            "why": "Pressure times volume stays constant, so one times two divided by four gives zero point five litres."
+          },
+          {
+            "label": "8 L",
+            "goto": "w1_0",
+            "why": "Eight multiplies pressure and volume; for Boyle's law volume falls as pressure rises."
+          },
+          {
+            "label": "2 L",
+            "goto": "w1_1",
+            "why": "Volume must fall when the pressure rises fourfold at constant temperature."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "P1V1 = P2V2",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Inverse relation",
+        "say": "Pressure and volume are inversely proportional at constant temperature. Since pressure becomes four times larger, volume becomes one quarter, which is zero point five litres.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "1 x 2 = 4 x 0.5",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Pressure and volume are inversely related, not directly proportional.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That would mean pressure does not change as volume changes, which contradicts Boyle's law.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Shape of the graph",
+        "say": "Bello sketches possible graphs of pressure against volume at constant temperature.",
+        "ask": "Which graph best shows pressure against volume at constant temperature?",
+        "choices": [
+          {
+            "label": "A curve falling smoothly",
+            "correct": true,
+            "goto": "end",
+            "why": "The product of pressure and volume is constant, so the graph is a smooth inverse curve."
+          },
+          {
+            "label": "A straight line rising",
+            "goto": "w2_0",
+            "why": "Pressure and volume are inversely related, not directly proportional."
+          },
+          {
+            "label": "A horizontal line",
+            "goto": "w2_1",
+            "why": "That would mean pressure does not change as volume changes, which contradicts Boyle's law."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Boyle's law graph",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Boyle's law",
+        "say": "For a fixed mass of gas at constant temperature, pressure times volume is constant. Compressing two litres from one atmosphere to four leaves half a litre.",
+        "end": {
+          "formula": "P1V1 = P2V2",
+          "sub": "1 x 2 / 4 = 0.5 L"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "P1V1 = P2V2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-periodic-radius",
+    "title": "Size Down the Group",
+    "subject": "Chemistry",
+    "topic": "Periodic Trends",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3.2
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Four atoms",
+        "say": "Bello sets cards for hydrogen, lithium, sodium and potassium on the bench. Chidi must predict which atom has the largest atomic radius.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "H, Li, Na, K",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Hydrogen has only one shell and is the smallest of the four.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Sodium is larger than lithium but still smaller than potassium below it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Largest atom",
+        "say": "Chidi compares the number of electron shells in the group.",
+        "ask": "Which of these atoms has the largest atomic radius: H, Li, Na or K?",
+        "choices": [
+          {
+            "label": "K",
+            "correct": true,
+            "goto": "mid",
+            "why": "Potassium sits lowest in the group with the most shells, so it has the largest radius."
+          },
+          {
+            "label": "H",
+            "goto": "w1_0",
+            "why": "Hydrogen has only one shell and is the smallest of the four."
+          },
+          {
+            "label": "Na",
+            "goto": "w1_1",
+            "why": "Sodium is larger than lithium but still smaller than potassium below it."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "More shells, larger atom",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Down the group",
+        "say": "Atomic radius increases down a group because each step adds an electron shell. Potassium has four shells and is the largest.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Radius grows down",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "No new shell is added across a period, so nuclear pull makes atoms smaller.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Growing nuclear charge pulls the same electron shell inward, so radius does not stay constant.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Across a period",
+        "say": "Bello asks what happens to atomic radius across a period from left to right.",
+        "ask": "How does atomic radius change across a period from left to right?",
+        "choices": [
+          {
+            "label": "Decreases",
+            "correct": true,
+            "goto": "end",
+            "why": "Nuclear charge increases while the shell stays the same, pulling electrons closer and shrinking the atom."
+          },
+          {
+            "label": "Increases",
+            "goto": "w2_0",
+            "why": "No new shell is added across a period, so nuclear pull makes atoms smaller."
+          },
+          {
+            "label": "Stays constant",
+            "goto": "w2_1",
+            "why": "Growing nuclear charge pulls the same electron shell inward, so radius does not stay constant."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Same shell, more protons",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Periodic size",
+        "say": "Radius grows down a group as shells are added and shrinks across a period as nuclear charge pulls the same shell closer.",
+        "end": {
+          "formula": "K is largest",
+          "sub": "Radius grows down a group"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "K is largest",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-electron-config-12",
+    "title": "Twelve Electrons",
+    "subject": "Chemistry",
+    "topic": "Atomic Structure and Electronic Configuration",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "board",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Atomic number twelve",
+        "say": "Chidi writes the atomic number twelve on the board. Bello asks him to arrange the twelve electrons into their shells.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Atomic number 12",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That totals eleven electrons and belongs to sodium.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The second shell must fill to eight before the third shell receives electrons.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Fill the shells",
+        "say": "Chidi fills the first shell, then the second, then places the rest in the third.",
+        "ask": "What is the electronic configuration of an atom with atomic number 12?",
+        "choices": [
+          {
+            "label": "2, 8, 2",
+            "correct": true,
+            "goto": "mid",
+            "why": "Two fill the first shell, eight fill the second, and the remaining two go into the third."
+          },
+          {
+            "label": "2, 8, 1",
+            "goto": "w1_0",
+            "why": "That totals eleven electrons and belongs to sodium."
+          },
+          {
+            "label": "2, 7, 3",
+            "goto": "w1_1",
+            "why": "The second shell must fill to eight before the third shell receives electrons."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Shell capacities 2, 8, 8",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Order of filling",
+        "say": "Electrons fill the lowest shells first. Twelve electrons give two in the first shell, eight in the second and two in the third.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2, 8, 2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Sodium has atomic number eleven, one electron fewer than twelve.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Aluminium has atomic number thirteen, one electron more than twelve.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Name the element",
+        "say": "Bello asks which element has atomic number twelve.",
+        "ask": "Which element has atomic number 12?",
+        "choices": [
+          {
+            "label": "Magnesium",
+            "correct": true,
+            "goto": "end",
+            "why": "Magnesium is the element with twelve protons and electronic configuration two, eight, two."
+          },
+          {
+            "label": "Sodium",
+            "goto": "w2_0",
+            "why": "Sodium has atomic number eleven, one electron fewer than twelve."
+          },
+          {
+            "label": "Aluminium",
+            "goto": "w2_1",
+            "why": "Aluminium has atomic number thirteen, one electron more than twelve."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Periodic table check",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Magnesium",
+        "say": "An atom with twelve electrons is magnesium. Its configuration two, eight, two leaves two electrons in its outer shell.",
+        "end": {
+          "formula": "2, 8, 2",
+          "sub": "Atomic number 12 is magnesium"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2, 8, 2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-ph-strong-acid",
+    "title": "The pH Scale",
+    "subject": "Chemistry",
+    "topic": "Acids, Bases and Salts",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "flask",
+            "obj": "flask",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "color": "#f4a261",
+              "level": 0.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "flask"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Three flasks",
+        "say": "Bello lines up three solutions with pH values two, seven and twelve. Chidi must identify which one is strongly acidic before testing litmus paper.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "pH 2, 7 and 12",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A pH of seven is neutral, like pure water, not acidic.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A pH of twelve is strongly alkaline because it is well above seven.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Strongly acidic",
+        "say": "Chidi recalls where acids sit on the pH scale.",
+        "ask": "Which pH value represents a strongly acidic solution?",
+        "choices": [
+          {
+            "label": "pH 2",
+            "correct": true,
+            "goto": "mid",
+            "why": "A pH of two is far below seven, making the solution strongly acidic."
+          },
+          {
+            "label": "pH 7",
+            "goto": "w1_0",
+            "why": "A pH of seven is neutral, like pure water, not acidic."
+          },
+          {
+            "label": "pH 12",
+            "goto": "w1_1",
+            "why": "A pH of twelve is strongly alkaline because it is well above seven."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Acids: pH below 7",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Below seven",
+        "say": "The pH scale runs from zero to fourteen. Values below seven are acidic, seven is neutral and values above seven are alkaline.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "acid < 7 < base",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Acids turn blue litmus red, the opposite change.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Neutral water leaves litmus paper its original colour.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Litmus test",
+        "say": "Chidi tests one of the solutions and sees red litmus paper turn blue.",
+        "ask": "A solution turns red litmus paper blue. What is it?",
+        "choices": [
+          {
+            "label": "A base",
+            "correct": true,
+            "goto": "end",
+            "why": "Bases turn red litmus blue, which is the classic alkaline test."
+          },
+          {
+            "label": "An acid",
+            "goto": "w2_0",
+            "why": "Acids turn blue litmus red, the opposite change."
+          },
+          {
+            "label": "Neutral water",
+            "goto": "w2_1",
+            "why": "Neutral water leaves litmus paper its original colour."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Litmus colours",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Acidity scale",
+        "say": "Low pH means acidic, high pH means alkaline. A pH of two is strongly acidic, and a base turns red litmus blue.",
+        "end": {
+          "formula": "acid: pH below 7",
+          "sub": "pH 2 is strongly acidic"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "acid: pH below 7",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-redox-electron-loss",
+    "title": "Electrons on the Move",
+    "subject": "Chemistry",
+    "topic": "Redox Reactions",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "flask",
+            "obj": "flask",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "color": "#6fa8dc",
+              "level": 0.9
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "flask"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Displacement",
+        "say": "Chidi watches zinc displace copper from a blue solution. Bello asks what happens to the zinc as it acts as the reducing agent.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Zn acts as reducing agent",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Reduction is gain of electrons; a reducing agent loses them instead.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Gaining electrons would make it the oxidising agent, not the reducing agent.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Role of zinc",
+        "say": "Chidi recalls that a reducing agent gives electrons to another substance.",
+        "ask": "In a redox reaction, what happens to the reducing agent?",
+        "choices": [
+          {
+            "label": "It is oxidised",
+            "correct": true,
+            "goto": "mid",
+            "why": "The reducing agent loses electrons, and loss of electrons is oxidation."
+          },
+          {
+            "label": "It is reduced",
+            "goto": "w1_0",
+            "why": "Reduction is gain of electrons; a reducing agent loses them instead."
+          },
+          {
+            "label": "It gains electrons",
+            "goto": "w1_1",
+            "why": "Gaining electrons would make it the oxidising agent, not the reducing agent."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Reducing agent gives e-",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "OIL RIG",
+        "say": "Oxidation is loss of electrons and reduction is gain. A reducing agent supplies electrons to another species, so it is itself oxidised.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Oxidation Is Loss",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Oxidation is loss of electrons, the reverse process.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Neutralisation is acid plus base forming salt and water, not electron transfer.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Name the gain",
+        "say": "Bello asks for the name of the process in which a species gains electrons.",
+        "ask": "What is the gain of electrons called?",
+        "choices": [
+          {
+            "label": "Reduction",
+            "correct": true,
+            "goto": "end",
+            "why": "Reduction is defined as gain of electrons."
+          },
+          {
+            "label": "Oxidation",
+            "goto": "w2_0",
+            "why": "Oxidation is loss of electrons, the reverse process."
+          },
+          {
+            "label": "Neutralisation",
+            "goto": "w2_1",
+            "why": "Neutralisation is acid plus base forming salt and water, not electron transfer."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Electron gain",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Redox pair",
+        "say": "Oxidation and reduction happen together. Zinc gives two electrons, becomes oxidised and reduces copper ions.",
+        "end": {
+          "formula": "OIL RIG",
+          "sub": "Reducing agent loses electrons"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "OIL RIG",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-alkane-ethane",
+    "title": "The Alkane Family",
+    "subject": "Chemistry",
+    "topic": "Organic Chemistry",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "board",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Saturated carbon",
+        "say": "Bello draws the general formula for alkanes on the board and asks Chidi for the molecular formula of ethane, an alkane with two carbon atoms.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Alkane with 2 carbons",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "C2H4 is ethene, an alkene with a double bond, not a saturated alkane.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "C2H2 is ethyne, an alkyne with a triple bond.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Ethane formula",
+        "say": "Chidi uses the general alkane formula with n equals two.",
+        "ask": "What is the molecular formula of ethane?",
+        "choices": [
+          {
+            "label": "C2H6",
+            "correct": true,
+            "goto": "mid",
+            "why": "With two carbons, hydrogen is two times two plus two, which gives six."
+          },
+          {
+            "label": "C2H4",
+            "goto": "w1_0",
+            "why": "C2H4 is ethene, an alkene with a double bond, not a saturated alkane."
+          },
+          {
+            "label": "C2H2",
+            "goto": "w1_1",
+            "why": "C2H2 is ethyne, an alkyne with a triple bond."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "CnH2n+2 with n = 2",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Saturated chain",
+        "say": "Alkanes follow the pattern carbon n, hydrogen two n plus two. For two carbons that gives C2H6, ethane.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2 x 2 + 2 = 6",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "CnH2n is the alkene series with one double bond.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "CnH2n-2 is the alkyne series with one triple bond.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "General formula",
+        "say": "Bello asks for the general formula that produces all alkanes.",
+        "ask": "What is the general formula of alkanes?",
+        "choices": [
+          {
+            "label": "CnH2n+2",
+            "correct": true,
+            "goto": "end",
+            "why": "Alkanes are saturated, so hydrogen is two more than twice the carbon count."
+          },
+          {
+            "label": "CnH2n",
+            "goto": "w2_0",
+            "why": "CnH2n is the alkene series with one double bond."
+          },
+          {
+            "label": "CnH2n-2",
+            "goto": "w2_1",
+            "why": "CnH2n-2 is the alkyne series with one triple bond."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Saturated hydrocarbons",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Alkanes",
+        "say": "Alkanes contain only single carbon-carbon bonds. They follow the general formula CnH2n+2, so ethane is C2H6.",
+        "end": {
+          "formula": "CnH2n+2",
+          "sub": "Ethane is C2H6"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "CnH2n+2",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-empirical-formula",
+    "title": "Simplest Ratio",
+    "subject": "Chemistry",
+    "topic": "Stoichiometry and Formula Determination",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -1
+            ],
+            "params": {
+              "w": 3
+            }
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.2,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "bench",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Percent composition",
+        "say": "Chidi analyses a compound and finds forty percent carbon, six point seven percent hydrogen and fifty three point three percent oxygen. Bello asks for its empirical formula.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "40% C, 6.7% H, 53.3% O",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The hydrogen ratio works out to two, not one, after dividing by the smallest amount.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is twice the simplest ratio; the empirical formula must use the smallest whole numbers.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Empirical formula",
+        "say": "Chidi converts each percentage to moles and divides by the smallest amount.",
+        "ask": "A compound is 40% C, 6.7% H and 53.3% O by mass. What is its empirical formula? Use C=12, H=1, O=16.",
+        "choices": [
+          {
+            "label": "CH2O",
+            "correct": true,
+            "goto": "mid",
+            "why": "Carbon and oxygen both give about three point three moles and hydrogen gives six point seven, a ratio of one to two to one."
+          },
+          {
+            "label": "CHO",
+            "goto": "w1_0",
+            "why": "The hydrogen ratio works out to two, not one, after dividing by the smallest amount."
+          },
+          {
+            "label": "C2H4O2",
+            "goto": "w1_1",
+            "why": "That is twice the simplest ratio; the empirical formula must use the smallest whole numbers."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Divide by smallest moles",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Mole ratio",
+        "say": "Forty divided by twelve and fifty three point three divided by sixteen both give about three point three moles. Hydrogen gives six point seven moles, twice as much. The simplest ratio is one carbon to two hydrogen to one oxygen.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "1 : 2 : 1",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "CH2O has a molar mass of only thirty, half of the required sixty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Three units would give a molar mass of ninety, which is too high.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Molecular formula",
+        "say": "Bello says the compound has a molar mass of sixty grams per mole and asks for its molecular formula.",
+        "ask": "If the empirical formula is CH2O and the molar mass is 60 g/mol, what is the molecular formula?",
+        "choices": [
+          {
+            "label": "C2H4O2",
+            "correct": true,
+            "goto": "end",
+            "why": "CH2O has mass thirty, so sixty grams per mole means two units, giving C2H4O2."
+          },
+          {
+            "label": "CH2O",
+            "goto": "w2_0",
+            "why": "CH2O has a molar mass of only thirty, half of the required sixty."
+          },
+          {
+            "label": "C3H6O3",
+            "goto": "w2_1",
+            "why": "Three units would give a molar mass of ninety, which is too high."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Compare molar masses",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Two steps",
+        "say": "First find the simplest whole number ratio for the empirical formula. Then compare the molar mass to decide how many units make the molecular formula.",
+        "end": {
+          "formula": "CH2O",
+          "sub": "Mass 30 doubled gives C2H4O2"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "CH2O",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-stoichiometry-water",
+    "title": "Making Water",
+    "subject": "Chemistry",
+    "topic": "Stoichiometry",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "board",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Balanced equation",
+        "say": "Bello writes that two moles of hydrogen react with one mole of oxygen to make two moles of water. Chidi has four moles of hydrogen and plenty of oxygen.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2H2 + O2 -> 2H2O",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Four moles of oxygen would need eight moles of hydrogen, twice too much.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "One mole of oxygen consumes only two moles of hydrogen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Oxygen needed",
+        "say": "Chidi uses the mole ratio from the balanced equation.",
+        "ask": "In 2H2 + O2 -> 2H2O, how many moles of O2 react with 4 mol H2?",
+        "choices": [
+          {
+            "label": "2 mol",
+            "correct": true,
+            "goto": "mid",
+            "why": "The equation needs one oxygen for every two hydrogen, so four hydrogen require two oxygen."
+          },
+          {
+            "label": "4 mol",
+            "goto": "w1_0",
+            "why": "Four moles of oxygen would need eight moles of hydrogen, twice too much."
+          },
+          {
+            "label": "1 mol",
+            "goto": "w1_1",
+            "why": "One mole of oxygen consumes only two moles of hydrogen."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Ratio H2 : O2 = 2 : 1",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Mole ratio",
+        "say": "Coefficients in a balanced equation give mole ratios. Hydrogen to oxygen is two to one, so four moles of hydrogen react with two moles of oxygen.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "4 H2 : 2 O2",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Two moles of water would come from only two moles of hydrogen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The equation makes two water per two hydrogen, not two water per hydrogen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Water produced",
+        "say": "Bello asks how many moles of water form when four moles of hydrogen burn completely.",
+        "ask": "How many moles of water form from 4 mol H2 with excess oxygen?",
+        "choices": [
+          {
+            "label": "4 mol",
+            "correct": true,
+            "goto": "end",
+            "why": "Two hydrogen produce two water, a one to one ratio, so four hydrogen produce four water."
+          },
+          {
+            "label": "2 mol",
+            "goto": "w2_0",
+            "why": "Two moles of water would come from only two moles of hydrogen."
+          },
+          {
+            "label": "8 mol",
+            "goto": "w2_1",
+            "why": "The equation makes two water per two hydrogen, not two water per hydrogen."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Ratio H2 : H2O = 1 : 1",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Balanced ratios",
+        "say": "Use the coefficients to relate moles of reactants and products. Four moles of hydrogen need two moles of oxygen and give four moles of water.",
+        "end": {
+          "formula": "2H2 + O2 -> 2H2O",
+          "sub": "Ratio H2 : H2O = 1 : 1"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "2H2 + O2 -> 2H2O",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chem-isotopes-chlorine",
+    "title": "Same Element, New Mass",
+    "subject": "Chemistry",
+    "topic": "Atomic Structure and Isotopes",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "lab",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "bench",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.8
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "bello",
+            "board",
+            "bench"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Two chlorine atoms",
+        "say": "Chidi compares chlorine thirty five and chlorine thirty seven. Both have atomic number seventeen, and Bello asks what makes them different.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Cl-35 and Cl-37, Z = 17",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Both atoms are chlorine with atomic number seventeen, so proton counts match.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Neutral atoms of the same element have the same seventeen electrons.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "What differs",
+        "say": "Chidi compares protons, electrons and neutrons in the two atoms.",
+        "ask": "What is different between chlorine-35 and chlorine-37?",
+        "choices": [
+          {
+            "label": "Number of neutrons",
+            "correct": true,
+            "goto": "mid",
+            "why": "Both have seventeen protons but eighteen and twenty neutrons respectively, giving different mass numbers."
+          },
+          {
+            "label": "Number of protons",
+            "goto": "w1_0",
+            "why": "Both atoms are chlorine with atomic number seventeen, so proton counts match."
+          },
+          {
+            "label": "Number of electrons",
+            "goto": "w1_1",
+            "why": "Neutral atoms of the same element have the same seventeen electrons."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Isotopes of chlorine",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Isotope definition",
+        "say": "Isotopes of an element have the same number of protons but different numbers of neutrons. Chlorine thirty five has eighteen neutrons, while chlorine thirty seven has twenty.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Same Z, different A",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Thirty five is the mass number of the lighter isotope, not the atomic number.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Eighteen is the neutron count in chlorine thirty five, not the proton count.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Atomic number",
+        "say": "Bello asks for the atomic number of chlorine to test the difference between atomic number and mass number.",
+        "ask": "What is the atomic number of chlorine?",
+        "choices": [
+          {
+            "label": "17",
+            "correct": true,
+            "goto": "end",
+            "why": "Chlorine has seventeen protons, so its atomic number is seventeen."
+          },
+          {
+            "label": "35",
+            "goto": "w2_0",
+            "why": "Thirty five is the mass number of the lighter isotope, not the atomic number."
+          },
+          {
+            "label": "18",
+            "goto": "w2_1",
+            "why": "Eighteen is the neutron count in chlorine thirty five, not the proton count."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Protons in chlorine",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Isotopes",
+        "say": "Isotopes share the same atomic number but differ in mass number because they have different numbers of neutrons. Both chlorine isotopes contain seventeen protons.",
+        "end": {
+          "formula": "same Z, different A",
+          "sub": "Chlorine has 17 protons"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "same Z, different A",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

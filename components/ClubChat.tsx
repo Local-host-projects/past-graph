@@ -347,7 +347,7 @@ function AttachSheet({
           {(
             [
               ["questions", "Questions"],
-              ["extras", "Labs & role-play"],
+              ["extras", "Labs & stories"],
               ["write", "Note or link"],
             ] as const
           ).map(([key, label]) => (

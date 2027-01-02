@@ -40,7 +40,7 @@ type GeminiResponse = {
 export async function geminiGenerate(
   system: string,
   turns: GeminiTurn[],
-  opts: { temperature?: number; maxOutputTokens?: number } = {}
+  opts: { temperature?: number; maxOutputTokens?: number; timeoutMs?: number } = {}
 ): Promise<string> {
   const key = aiKey();
   if (!key) throw Object.assign(new Error("AI key is not configured"), { code: "no_key" });
@@ -60,7 +60,7 @@ export async function geminiGenerate(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
     }
   );
 

@@ -1,0 +1,2808 @@
+[
+  {
+    "id": "civic-voting-duty",
+    "title": "A Voice at the Polls",
+    "subject": "Civic Education",
+    "topic": "Civic duties and political participation",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "ballot",
+            "obj": "paper_sheet",
+            "at": [
+              -2.3,
+              0
+            ],
+            "params": {
+              "text": "BALLOT"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.3,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.5,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.4,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "ballot",
+            "bello"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Election day",
+        "say": "Chidi has just turned eighteen and has registered to vote. On election day, what civic duty should he perform?",
+        "ask": "Chidi is 18 and registered to vote. What civic responsibility should he perform on election day?",
+        "choices": [
+          {
+            "label": "Vote in the election",
+            "goto": "e2",
+            "why": "Voting lets citizens choose their representatives and hold leaders accountable.",
+            "correct": true
+          },
+          {
+            "label": "Sell his voter card",
+            "goto": "e3",
+            "why": "Selling a voter card is illegal and undermines free elections; voting is the civic duty."
+          },
+          {
+            "label": "Tear his voter card",
+            "goto": "e4",
+            "why": "Destroying a voter card silences his voice; voting is the civic responsibility."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "18 and registered to vote",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "Cards are not for sale",
+        "rewind": true,
+        "say": "A voter card is not for sale. Selling it is illegal and undermines free and fair elections. Chidi should vote.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "sad"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Voting is the duty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Do not tear it",
+        "rewind": true,
+        "say": "Destroying a voter card only silences his own voice. Chidi should use it to vote in the election.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Voting is the duty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "Vote",
+        "next": "e5",
+        "say": "Vote in the election. Voting lets citizens choose their representatives and hold leaders accountable.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 0.8,
+            "text": "Vote in elections"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Another duty",
+        "say": "Which of these is also a civic duty of a citizen?",
+        "ask": "Which of these is a civic duty of a citizen?",
+        "choices": [
+          {
+            "label": "Paying taxes",
+            "goto": "e6",
+            "why": "Paying taxes provides public revenue and is a lawful civic duty.",
+            "correct": true
+          },
+          {
+            "label": "Bribing officials",
+            "goto": "e7",
+            "why": "Bribery is corruption and a crime; paying taxes is a lawful civic duty."
+          },
+          {
+            "label": "Avoiding community work",
+            "goto": "e8",
+            "why": "Community service is a civic responsibility; paying taxes is a legal duty."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "ballot",
+            "params": {
+              "text": "CIVIC DUTIES"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Bribery is a crime",
+        "rewind": true,
+        "say": "Bribery is corruption and a crime. Paying taxes is a lawful civic duty of every citizen.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Bribery is corruption",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Serve the community",
+        "rewind": true,
+        "say": "Community work is a civic responsibility, not something to avoid. Paying taxes is also a legal duty of citizens.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Paying taxes is a civic duty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Paying taxes",
+        "say": "Paying taxes. Citizens also have duties such as obeying the law, respecting the rights of others and participating in community affairs.",
+        "end": {
+          "formula": "Rights come with duties",
+          "sub": "Vote, pay taxes, obey the law, respect others' rights"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Paying taxes is a civic duty"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-flag",
+    "title": "Colours of the Flag",
+    "subject": "Civic Education",
+    "topic": "National symbols and national identity",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "GREEN • WHITE • GREEN"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "White stripes",
+        "say": "The Nigerian flag has three vertical bands: green, white and green. What do the white stripes stand for?",
+        "ask": "What does the white band of the Nigerian flag stand for?",
+        "choices": [
+          {
+            "label": "Peace and unity",
+            "goto": "e2",
+            "why": "White stands for peace and unity, while green represents agriculture and the land.",
+            "correct": true
+          },
+          {
+            "label": "Agriculture and land",
+            "goto": "e3",
+            "why": "Green represents agriculture and the land; white stands for peace and unity."
+          },
+          {
+            "label": "Strength and wealth",
+            "goto": "e4",
+            "why": "The white band stands for peace and unity, while green represents agriculture."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Green • White • Green",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "That is green",
+        "rewind": true,
+        "say": "Green represents agriculture and the land. The white band stands for peace and unity.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Green: agriculture; white: peace",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "Not strength",
+        "rewind": true,
+        "say": "The white band stands for peace and unity; green represents agriculture and the land.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "White: peace and unity",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "Peace and unity",
+        "next": "e5",
+        "say": "Peace and unity. The green stripes represent agriculture and the rich land, while white stands for peace and unity.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "WHITE = PEACE AND UNITY"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "White: peace and unity"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Promise of loyalty",
+        "say": "Which national symbol is a solemn promise of loyalty recited by citizens at public functions?",
+        "ask": "Which national symbol is a solemn promise of loyalty recited by citizens?",
+        "choices": [
+          {
+            "label": "National Pledge",
+            "goto": "e6",
+            "why": "The National Pledge is recited as a promise of loyalty to Nigeria.",
+            "correct": true
+          },
+          {
+            "label": "National Anthem",
+            "goto": "e7",
+            "why": "The National Anthem is sung; the National Pledge is the promise recited by citizens."
+          },
+          {
+            "label": "Coat of Arms",
+            "goto": "e8",
+            "why": "The Coat of Arms is an emblem of authority; the National Pledge is the promise recited."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "NATIONAL SYMBOLS"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Anthem is sung",
+        "rewind": true,
+        "say": "The National Anthem is sung as a symbol of national identity. The promise of loyalty that citizens recite is the National Pledge.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "National Pledge: recited",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Coat of Arms",
+        "rewind": true,
+        "say": "The Coat of Arms is an official emblem of the state. The promise of loyalty recited by citizens is the National Pledge.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "National Pledge: recited",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "National Pledge",
+        "say": "The National Pledge. Together with the flag, anthem and coat of arms, it expresses loyalty and national identity.",
+        "end": {
+          "formula": "National symbols build identity",
+          "sub": "Green: agriculture; white: peace and unity"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "National Pledge: loyalty"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-efcc-integrity",
+    "title": "The Integrity Test",
+    "subject": "Civic Education",
+    "topic": "Integrity and anti-corruption agencies",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "report",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "PETITION"
+            }
+          },
+          {
+            "id": "cash",
+            "obj": "money_stack",
+            "at": [
+              0.7,
+              0.1
+            ],
+            "params": {
+              "count": 5
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "report"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Report fraud",
+        "say": "A citizen discovers that a public official is stealing public funds and reports the case to the agency that investigates economic and financial crimes. Which agency is that?",
+        "ask": "Which Nigerian agency investigates economic and financial crimes such as fraud and money laundering?",
+        "choices": [
+          {
+            "label": "EFCC",
+            "goto": "e2",
+            "why": "The EFCC investigates fraud, money laundering and other economic crimes.",
+            "correct": true
+          },
+          {
+            "label": "FRSC",
+            "goto": "e3",
+            "why": "FRSC manages road safety; EFCC investigates economic and financial crimes."
+          },
+          {
+            "label": "NYSC",
+            "goto": "e4",
+            "why": "NYSC runs the national youth service scheme; EFCC fights economic and financial crimes."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Report fraud",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Road safety, not fraud",
+        "rewind": true,
+        "say": "The Federal Road Safety Corps manages road safety. Economic and financial crimes are investigated by the EFCC.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "EFCC investigates fraud",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Youth service",
+        "rewind": true,
+        "say": "The National Youth Service Corps organises youth service. Economic and financial crimes are investigated by the EFCC.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "EFCC investigates fraud",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "EFCC",
+        "next": "e5",
+        "say": "The Economic and Financial Crimes Commission. The EFCC investigates fraud, money laundering and other economic crimes.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "report",
+            "params": {
+              "text": "EFCC"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "EFCC fights economic crimes"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Refusing a bribe",
+        "say": "A public officer refuses a bribe offered to approve an illegal contract. Which value does the officer show?",
+        "ask": "A public officer refuses a bribe offered to approve an illegal contract. Which value does the officer show?",
+        "choices": [
+          {
+            "label": "Integrity",
+            "goto": "e6",
+            "why": "Refusing a bribe is honest and principled, which shows integrity.",
+            "correct": true
+          },
+          {
+            "label": "Dishonesty",
+            "goto": "e7",
+            "why": "Refusing a bribe is honest and principled, which is integrity, not dishonesty."
+          },
+          {
+            "label": "Sectionalism",
+            "goto": "e8",
+            "why": "Sectionalism is favouring one's ethnic group; refusing a bribe shows integrity."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "report",
+            "params": {
+              "text": "INTEGRITY"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Not dishonest",
+        "rewind": true,
+        "say": "Refusing a bribe is honest and principled. That value is integrity, not dishonesty.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Integrity = honesty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Not sectionalism",
+        "rewind": true,
+        "say": "Sectionalism means favouring one's own ethnic group. Refusing a bribe to protect public funds shows integrity.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Integrity = honesty",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Integrity",
+        "say": "Integrity. An official with integrity is honest, transparent and accountable, and places public interest above personal gain.",
+        "end": {
+          "formula": "Integrity: honesty and accountability",
+          "sub": "EFCC investigates economic and financial crimes"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Integrity refuses bribes"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-ndlea-drugs",
+    "title": "Say No to Drugs",
+    "subject": "Civic Education",
+    "topic": "Drug abuse and the NDLEA",
+    "start": "e1",
+    "scenes": {
+      "class": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "text": "DRUG ABUSE"
+            }
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              -0.6,
+              -0.4
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              1.7,
+              -0.6
+            ],
+            "params": {
+              "count": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "bello",
+            "who": "bello",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.1
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "board",
+            "bello",
+            "chidi"
+          ],
+          "elev": 10
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "class",
+        "title": "Which agency?",
+        "say": "A student is offered a hard drug by a friend and is warned that trafficking such drugs is a serious crime. Which Nigerian agency is responsible for combating illicit drug trafficking?",
+        "ask": "Which Nigerian agency is responsible for combating illicit drug trafficking?",
+        "choices": [
+          {
+            "label": "NDLEA",
+            "goto": "e2",
+            "why": "The NDLEA enforces the law against the production, sale and trafficking of illicit drugs.",
+            "correct": true
+          },
+          {
+            "label": "NAFDAC",
+            "goto": "e3",
+            "why": "NAFDAC regulates food and drugs; NDLEA enforces laws against illicit drugs."
+          },
+          {
+            "label": "FRSC",
+            "goto": "e4",
+            "why": "FRSC handles road safety; NDLEA combats illicit drug trafficking."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Drugs ruin futures",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "class",
+        "title": "NAFDAC regulates",
+        "rewind": true,
+        "say": "NAFDAC regulates food, drugs and related products. The agency that combats illicit drug trafficking is the NDLEA.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "NDLEA enforces drug laws",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "class",
+        "title": "FRSC is road safety",
+        "rewind": true,
+        "say": "The FRSC is responsible for road safety. Illicit drug trafficking is combated by the NDLEA.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "NDLEA enforces drug laws",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "class",
+        "title": "NDLEA",
+        "next": "e5",
+        "say": "The National Drug Law Enforcement Agency. The NDLEA enforces the law against the production, sale and trafficking of illicit drugs.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "NDLEA"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "NDLEA enforces drug laws"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "class",
+        "title": "Offered drugs",
+        "say": "A student is offered illicit drugs at a party. What is the best response?",
+        "ask": "A student is offered illicit drugs at a party. What is the best response?",
+        "choices": [
+          {
+            "label": "Refuse firmly and walk away",
+            "goto": "e6",
+            "why": "Refusing firmly and leaving the situation protects health and obeys the law.",
+            "correct": true
+          },
+          {
+            "label": "Try it once",
+            "goto": "e7",
+            "why": "Even trying an illicit drug once is risky and unlawful; refusing firmly is best."
+          },
+          {
+            "label": "Share it with friends",
+            "goto": "e8",
+            "why": "Sharing illicit drugs spreads harm and is a crime; refuse firmly and walk away."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "bello",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "board",
+            "params": {
+              "text": "WHAT WOULD YOU DO?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "class",
+        "title": "Not even once",
+        "rewind": true,
+        "say": "Even trying an illicit drug once is risky and unlawful. The best response is to refuse firmly and walk away.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "sad"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Refuse and walk away",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "class",
+        "title": "Never share drugs",
+        "rewind": true,
+        "say": "Sharing illicit drugs spreads harm and is a crime. Refuse firmly and walk away from the offer.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Refuse and walk away",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "class",
+        "title": "Refuse and leave",
+        "say": "Refuse firmly and walk away. Avoid bad company, seek accurate information and report drug problems to trusted adults or the NDLEA.",
+        "end": {
+          "formula": "Drug abuse harms health and futures",
+          "sub": "Refuse illicit drugs; NDLEA enforces the law"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Refuse and walk away"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-road-safety",
+    "title": "Where to Cross",
+    "subject": "Civic Education",
+    "topic": "Road safety and traffic rules",
+    "start": "e1",
+    "scenes": {
+      "street": {
+        "env": "street",
+        "place": [
+          {
+            "id": "car",
+            "obj": "car",
+            "at": [
+              2.4,
+              -1.2
+            ],
+            "params": {
+              "color": "#e5484d"
+            }
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              -2.4,
+              0.2
+            ],
+            "params": {
+              "text": "USE ZEBRA CROSSING"
+            }
+          },
+          {
+            "id": "lamp",
+            "obj": "street_lamp",
+            "at": [
+              0,
+              -1.8
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              -1.4,
+              0.8
+            ],
+            "ry": 0.4
+          },
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              1.4,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "chidi",
+            "sign",
+            "car"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "street",
+        "title": "Crossing safely",
+        "say": "A pedestrian wants to cross a busy road. Where should the pedestrian cross?",
+        "ask": "Where should a pedestrian cross a busy road?",
+        "choices": [
+          {
+            "label": "At a zebra crossing",
+            "goto": "e2",
+            "why": "Pedestrians should cross at designated zebra crossings or pedestrian bridges.",
+            "correct": true
+          },
+          {
+            "label": "Between moving cars",
+            "goto": "e3",
+            "why": "Crossing between moving vehicles is dangerous; use a zebra crossing."
+          },
+          {
+            "label": "At any sharp bend",
+            "goto": "e4",
+            "why": "Bends block drivers' view; cross at a designated pedestrian crossing."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Busy road ahead",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "street",
+        "title": "Dangerous choice",
+        "rewind": true,
+        "say": "Crossing between moving cars is dangerous. A pedestrian should cross at a zebra crossing or a pedestrian bridge.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "sad"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Zebra crossing is safer",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "street",
+        "title": "Bends are blind",
+        "rewind": true,
+        "say": "Drivers cannot see pedestrians easily at sharp bends. Cross at a designated pedestrian crossing.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Use a zebra crossing",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "street",
+        "title": "Zebra crossing",
+        "next": "e5",
+        "say": "At a zebra crossing. Pedestrians should use designated crossings, look both ways and obey traffic signals.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 0.8,
+            "text": "Use the zebra crossing"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "street",
+        "title": "Road safety agency",
+        "say": "Which agency is responsible for road safety in Nigeria?",
+        "ask": "Which agency is responsible for road safety in Nigeria?",
+        "choices": [
+          {
+            "label": "FRSC",
+            "goto": "e6",
+            "why": "The FRSC enforces traffic rules and works to reduce road accidents.",
+            "correct": true
+          },
+          {
+            "label": "EFCC",
+            "goto": "e7",
+            "why": "EFCC investigates economic crimes; FRSC promotes road safety."
+          },
+          {
+            "label": "NYSC",
+            "goto": "e8",
+            "why": "NYSC runs youth service; FRSC is responsible for road safety."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "ROAD SAFETY"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "street",
+        "title": "Not EFCC",
+        "rewind": true,
+        "say": "The EFCC investigates economic and financial crimes. Road safety is the responsibility of the FRSC.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "FRSC: road safety",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "street",
+        "title": "Not NYSC",
+        "rewind": true,
+        "say": "The NYSC organises the national youth service. Road safety is the responsibility of the FRSC.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "FRSC: road safety",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "street",
+        "title": "FRSC",
+        "say": "The Federal Road Safety Corps. The FRSC enforces traffic rules, registers vehicles and works to reduce road accidents.",
+        "end": {
+          "formula": "Road safety: cross at zebra crossings",
+          "sub": "FRSC promotes safety on Nigerian roads"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "FRSC: road safety"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-tolerance-integration",
+    "title": "Many Peoples, One Nation",
+    "subject": "Civic Education",
+    "topic": "Tolerance, socialization and national integration",
+    "start": "e1",
+    "scenes": {
+      "market": {
+        "env": "market",
+        "place": [
+          {
+            "id": "stall",
+            "obj": "market_stall",
+            "at": [
+              0,
+              -1.6
+            ],
+            "params": {
+              "name": "UNITY MARKET",
+              "color": "#2f8f6b"
+            }
+          },
+          {
+            "id": "t1",
+            "obj": "tomato_basket",
+            "at": [
+              -0.8,
+              0.05
+            ],
+            "params": {
+              "count": 14
+            }
+          },
+          {
+            "id": "t2",
+            "obj": "tomato_basket",
+            "at": [
+              0.8,
+              0.05
+            ],
+            "params": {
+              "count": 14
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -1.8,
+              0.7
+            ],
+            "ry": 0.4
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              1.6,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "risi",
+            "stall"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "market",
+        "title": "Living together",
+        "say": "A community has people from many ethnic and religious groups. Which attitude best promotes peaceful living and national integration?",
+        "ask": "Which attitude best promotes national integration in a diverse society?",
+        "choices": [
+          {
+            "label": "Tolerance and mutual respect",
+            "goto": "e2",
+            "why": "Accepting differences and treating everyone fairly build peaceful coexistence and national unity.",
+            "correct": true
+          },
+          {
+            "label": "Ethnic favouritism",
+            "goto": "e3",
+            "why": "Favouring one ethnic group breeds division; tolerance and mutual respect promote integration."
+          },
+          {
+            "label": "Religious intolerance",
+            "goto": "e4",
+            "why": "Intolerance creates conflict; tolerance and mutual respect strengthen national unity."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Many groups, one nation",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "market",
+        "title": "Favouritism divides",
+        "rewind": true,
+        "say": "Ethnic favouritism unfairly favours one group and breeds resentment. Tolerance and mutual respect promote integration.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Tolerance builds unity",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "market",
+        "title": "Intolerance divides",
+        "rewind": true,
+        "say": "Religious intolerance creates conflict and division. Tolerance and mutual respect strengthen national unity.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Tolerance builds unity",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "market",
+        "title": "Tolerance",
+        "next": "e5",
+        "say": "Tolerance and mutual respect. Accepting differences and treating every citizen fairly help build national unity.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 0.8,
+            "text": "Tolerance builds unity"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "market",
+        "title": "First teacher",
+        "say": "Which of these is an agent of political socialization that first teaches a child values and norms?",
+        "ask": "Which of these is an agent of political socialization that first teaches a child values and norms?",
+        "choices": [
+          {
+            "label": "The family",
+            "goto": "e6",
+            "why": "The family is the first agent of political socialization, teaching values and norms from childhood.",
+            "correct": true
+          },
+          {
+            "label": "INEC",
+            "goto": "e7",
+            "why": "INEC conducts elections; the family is the first agent of political socialization."
+          },
+          {
+            "label": "The EFCC",
+            "goto": "e8",
+            "why": "EFCC fights economic crimes; the family is the first agent of socialization."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "stall",
+            "params": {
+              "name": "UNITY"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "market",
+        "title": "INEC is electoral",
+        "rewind": true,
+        "say": "INEC conducts elections. The family is the first agent of political socialization, where children learn values and norms.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Family is first socializer",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "market",
+        "title": "EFCC is not first",
+        "rewind": true,
+        "say": "The EFCC investigates economic crimes. The family is the first agent of political socialization.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Family is first socializer",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "market",
+        "title": "The family",
+        "say": "The family. It is the first agent of political socialization, where children learn values, norms and attitudes toward authority; schools, peers and the media also socialize citizens.",
+        "end": {
+          "formula": "Tolerance + socialization = national integration",
+          "sub": "Agents: family, school, peer group, mass media"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Family: first socializer"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-rule-of-law",
+    "title": "Equal Before the Law",
+    "subject": "Civic Education",
+    "topic": "Rule of law and due process",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "case",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "CASE FILE"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "case"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "Same law, same court",
+        "say": "A governor and a market trader are accused of the same offence. Both are tried in a court of law under the same law. Which principle does this show?",
+        "ask": "A governor and a trader face trial for the same offence under the same law. Which principle does this show?",
+        "choices": [
+          {
+            "label": "Rule of law",
+            "goto": "e2",
+            "why": "Everyone, including leaders, is subject to the law and equal before it.",
+            "correct": true
+          },
+          {
+            "label": "Diplomatic immunity",
+            "goto": "e3",
+            "why": "Diplomatic immunity protects diplomats; equal treatment under the law is the rule of law."
+          },
+          {
+            "label": "Federal character",
+            "goto": "e4",
+            "why": "Federal character concerns fair representation; the scenario shows equality before the law."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Same law, same court",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Not immunity",
+        "rewind": true,
+        "say": "Diplomatic immunity is a special protection for diplomats. Equal treatment of a governor and a trader shows the rule of law.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Rule of law",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Not federal character",
+        "rewind": true,
+        "say": "Federal character is about fair representation in government. Trying everyone under the same law is the rule of law.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Rule of law",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "Rule of law",
+        "next": "e5",
+        "say": "Rule of law. It means everyone, including leaders, is subject to the law and entitled to equal protection under it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "case",
+            "params": {
+              "text": "RULE OF LAW"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Equality before the law"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Due process",
+        "say": "Which of these best describes due process of law?",
+        "ask": "Which of these best describes due process of law?",
+        "choices": [
+          {
+            "label": "Fair hearing in court",
+            "goto": "e6",
+            "why": "Due process requires fair legal procedures, including a fair hearing in court.",
+            "correct": true
+          },
+          {
+            "label": "Punishment without trial",
+            "goto": "e7",
+            "why": "Punishing without trial denies fair hearing; due process requires fair legal procedures."
+          },
+          {
+            "label": "Secret detention",
+            "goto": "e8",
+            "why": "Secret detention violates personal liberty; due process means fair legal procedures and hearing."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "case",
+            "params": {
+              "text": "DUE PROCESS"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "No trial, no punishment",
+        "rewind": true,
+        "say": "Punishing a person without trial denies fair hearing. Due process requires fair legal procedures and an impartial court.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Due process: fair hearing",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Rules bind leaders",
+        "rewind": true,
+        "say": "Secret detention violates personal liberty. Due process requires that a person be given a fair hearing in court.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Due process: fair hearing",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Fair hearing",
+        "say": "Fair hearing in court. Due process requires that a person is presumed innocent until proven guilty and is given a fair hearing by an impartial court.",
+        "end": {
+          "formula": "Rule of law: everyone is equal before the law",
+          "sub": "Due process: fair hearing and presumption of innocence"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Fair hearing = due process"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-democracy-consent",
+    "title": "Government by Consent",
+    "subject": "Civic Education",
+    "topic": "Democracy and popular participation",
+    "start": "e1",
+    "scenes": {
+      "street": {
+        "env": "street",
+        "place": [
+          {
+            "id": "townhall",
+            "obj": "shop",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "name": "TOWN HALL",
+              "color": "#3b4a7a"
+            }
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              2.8,
+              0.4
+            ],
+            "params": {
+              "text": "VOTE"
+            }
+          },
+          {
+            "id": "tree",
+            "obj": "tree",
+            "at": [
+              -3.6,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -1.5,
+              0.7
+            ],
+            "ry": 0.4
+          },
+          {
+            "id": "musa",
+            "who": "musa",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "musa",
+            "townhall"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "street",
+        "title": "What is democracy?",
+        "say": "In a democracy, government derives its authority from the consent of the people. Which statement best describes democracy?",
+        "ask": "Which statement best describes democracy?",
+        "choices": [
+          {
+            "label": "People choose their leaders",
+            "goto": "e2",
+            "why": "In a democracy, citizens choose their leaders through elections and hold government accountable.",
+            "correct": true
+          },
+          {
+            "label": "Rule by one family",
+            "goto": "e3",
+            "why": "Rule by one family is hereditary rule; democracy is government based on the people's consent."
+          },
+          {
+            "label": "Rule by the military",
+            "goto": "e4",
+            "why": "Military rule takes power by force; democracy rests on the consent of the people expressed through elections."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Consent of the governed",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "street",
+        "title": "Not one family",
+        "rewind": true,
+        "say": "Rule by one family is hereditary rule. Democracy is government based on the consent of the people, expressed through elections.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Democracy = people's consent",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "street",
+        "title": "Not the military",
+        "rewind": true,
+        "say": "Military rule takes power by force and does not rest on popular consent. Democracy requires government by the consent of the people.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Democracy = people's consent",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "street",
+        "title": "People choose",
+        "next": "e5",
+        "say": "People choose their leaders. In a democracy, citizens participate through elections, and government is accountable to them.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "CHOOSE LEADERS"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Democracy = people's consent"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "street",
+        "title": "Key feature",
+        "say": "Which of these is a key feature of democracy?",
+        "ask": "Which of these is a key feature of democracy?",
+        "choices": [
+          {
+            "label": "Regular free elections",
+            "goto": "e6",
+            "why": "Regular free and fair elections allow citizens to choose and replace their leaders.",
+            "correct": true
+          },
+          {
+            "label": "One-party rule forever",
+            "goto": "e7",
+            "why": "Democracy allows competition among parties and regular elections; one-party rule forever is not democratic."
+          },
+          {
+            "label": "Censorship of the press",
+            "goto": "e8",
+            "why": "A free press is essential in democracy; censorship limits citizens' access to information."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "KEY FEATURE?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "street",
+        "title": "Competition needed",
+        "rewind": true,
+        "say": "Democracy allows competition among political parties and regular elections. Permanent one-party rule is not democratic.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Free and fair elections",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "street",
+        "title": "Press must be free",
+        "rewind": true,
+        "say": "A free press helps citizens make informed choices. Censorship limits information, while regular free elections are a key democratic feature.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "musa",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Free and fair elections",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "street",
+        "title": "Free elections",
+        "say": "Regular free elections. Democracy also requires majority rule with respect for minority rights, the rule of law and active citizen participation.",
+        "end": {
+          "formula": "Democracy = government by the consent of the people",
+          "sub": "Free elections, majority rule, minority rights, rule of law"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Free and fair elections"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-human-rights-udhr",
+    "title": "Rights for Every Human",
+    "subject": "Civic Education",
+    "topic": "Human rights and the UDHR",
+    "start": "e1",
+    "scenes": {
+      "hall": {
+        "env": "office",
+        "place": [
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.2
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              -2.2,
+              0
+            ],
+            "params": {
+              "text": "HUMAN RIGHTS"
+            }
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -0.4
+            ],
+            "ry": -0.5
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -1.4,
+              0.7
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "zainab",
+            "paper"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "hall",
+        "title": "The 1948 document",
+        "say": "Which international document adopted by the United Nations in nineteen forty eight proclaims the basic rights and freedoms of all human beings?",
+        "ask": "Which 1948 United Nations document sets out basic rights and freedoms for all people?",
+        "choices": [
+          {
+            "label": "Universal Declaration",
+            "goto": "e2",
+            "why": "The Universal Declaration of Human Rights, adopted in 1948, proclaims basic rights for all people.",
+            "correct": true
+          },
+          {
+            "label": "UN Charter",
+            "goto": "e3",
+            "why": "The UN Charter established the United Nations; the 1948 rights document is the Universal Declaration of Human Rights."
+          },
+          {
+            "label": "Geneva Convention",
+            "goto": "e4",
+            "why": "The Geneva Convention protects victims of armed conflict; the 1948 rights document is the Universal Declaration."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "1948: human rights",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "hall",
+        "title": "Not the UN Charter",
+        "rewind": true,
+        "say": "The UN Charter established the United Nations. The document that proclaims basic rights for all people is the Universal Declaration of Human Rights.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "UDHR 1948",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "hall",
+        "title": "Not Geneva",
+        "rewind": true,
+        "say": "The Geneva Convention protects victims of armed conflict. The 1948 rights document is the Universal Declaration of Human Rights.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "UDHR 1948",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "hall",
+        "title": "The UDHR",
+        "next": "e5",
+        "say": "The Universal Declaration of Human Rights. Adopted in nineteen forty eight, it sets out civil, political, economic, social and cultural rights for all people.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "paper",
+            "params": {
+              "text": "UDHR 1948"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Universal Declaration of Human Rights"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "hall",
+        "title": "Which is a right?",
+        "say": "Which of these is a fundamental human right?",
+        "ask": "Which of these is a fundamental human right?",
+        "choices": [
+          {
+            "label": "Right to life",
+            "goto": "e6",
+            "why": "Every person has the right to life; it is a fundamental human right.",
+            "correct": true
+          },
+          {
+            "label": "Right to drive recklessly",
+            "goto": "e7",
+            "why": "Reckless driving endangers others; it is not a human right. The right to life is fundamental."
+          },
+          {
+            "label": "Right to evade taxes",
+            "goto": "e8",
+            "why": "Paying taxes is a civic duty; evading tax is unlawful and not a human right."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "paper",
+            "params": {
+              "text": "WHICH IS A RIGHT?"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "hall",
+        "title": "Not reckless driving",
+        "rewind": true,
+        "say": "Reckless driving endangers other people and is a traffic offence. It is not a human right; the right to life is fundamental.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Right to life",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "hall",
+        "title": "Taxes are a duty",
+        "rewind": true,
+        "say": "Paying taxes is a civic duty, and evading tax is unlawful. The right to life is a fundamental human right.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Right to life",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "hall",
+        "title": "Right to life",
+        "say": "The right to life. Human rights belong to every person by virtue of being human, and they are universal and inalienable.",
+        "end": {
+          "formula": "UDHR 1948: rights for all human beings",
+          "sub": "Human rights are universal and inalienable"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Right to life"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "civic-environment-waste",
+    "title": "Cleaner Neighbourhood",
+    "subject": "Civic Education",
+    "topic": "Environmental responsibility and sanitation",
+    "start": "e1",
+    "scenes": {
+      "street": {
+        "env": "street",
+        "place": [
+          {
+            "id": "hall",
+            "obj": "shop",
+            "at": [
+              0,
+              -1.8
+            ],
+            "params": {
+              "name": "COMMUNITY HALL",
+              "color": "#2f8f6b"
+            }
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              2.8,
+              0.4
+            ],
+            "params": {
+              "text": "KEEP IT CLEAN"
+            }
+          },
+          {
+            "id": "tree",
+            "obj": "tree",
+            "at": [
+              -3.6,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -1.5,
+              0.7
+            ],
+            "ry": 0.4
+          },
+          {
+            "id": "chidi",
+            "who": "chidi",
+            "at": [
+              1.5,
+              1.2
+            ],
+            "ry": -2.4
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "chidi",
+            "sign"
+          ],
+          "elev": 12
+        }
+      }
+    },
+    "nodes": {
+      "e1": {
+        "scene": "street",
+        "title": "Handling refuse",
+        "say": "After a community clean-up, residents must decide how to handle household waste. What is the most responsible way to dispose of refuse?",
+        "ask": "What is the most responsible way for residents to dispose of household refuse?",
+        "choices": [
+          {
+            "label": "Use approved waste collection",
+            "goto": "e2",
+            "why": "Approved waste collection and bins keep drains clear and reduce disease.",
+            "correct": true
+          },
+          {
+            "label": "Dump it in the gutter",
+            "goto": "e3",
+            "why": "Dumping refuse in gutters blocks drainage, causes flooding and spreads disease."
+          },
+          {
+            "label": "Burn it in the street",
+            "goto": "e4",
+            "why": "Open burning pollutes the air and can cause fires; use approved waste collection."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 0.6,
+            "text": "Clean street, healthy people",
+            "style": "card"
+          }
+        ]
+      },
+      "e3": {
+        "scene": "street",
+        "title": "Gutters block",
+        "rewind": true,
+        "say": "Dumping refuse in gutters blocks drainage, causes flooding and spreads disease. Use approved waste collection.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "sad"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Gutters are not bins",
+            "style": "alert"
+          }
+        ]
+      },
+      "e4": {
+        "scene": "street",
+        "title": "Burning pollutes",
+        "rewind": true,
+        "say": "Burning refuse in the street pollutes the air and can start fires. Use approved waste collection instead.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Do not burn refuse",
+            "style": "alert"
+          }
+        ]
+      },
+      "e2": {
+        "scene": "street",
+        "title": "Approved disposal",
+        "next": "e5",
+        "say": "Use approved waste collection. Sorting waste and using approved collectors or bins keeps drains clear and reduces disease.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "KEEP IT CLEAN"
+            }
+          },
+          {
+            "do": "sticker",
+            "at": 1.2,
+            "text": "Use approved waste disposal"
+          }
+        ]
+      },
+      "e5": {
+        "scene": "street",
+        "title": "Protect the environment",
+        "say": "Which action best protects the environment in a community?",
+        "ask": "Which action best protects the environment in a community?",
+        "choices": [
+          {
+            "label": "Planting trees",
+            "goto": "e6",
+            "why": "Planting trees improves air quality, prevents erosion and beautifies the community.",
+            "correct": true
+          },
+          {
+            "label": "Dumping waste in rivers",
+            "goto": "e7",
+            "why": "Dumping waste in rivers pollutes water and harms health; planting trees protects the environment."
+          },
+          {
+            "label": "Burning tyres at home",
+            "goto": "e8",
+            "why": "Burning tyres releases harmful smoke; planting trees protects the environment."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "set",
+            "at": 0.6,
+            "id": "sign",
+            "params": {
+              "text": "PROTECT OUR ENVIRONMENT"
+            }
+          }
+        ]
+      },
+      "e7": {
+        "scene": "street",
+        "title": "Rivers are not dumps",
+        "rewind": true,
+        "say": "Dumping waste in rivers pollutes drinking water and harms living things. Planting trees is an action that protects the environment.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Plant and protect trees",
+            "style": "alert"
+          }
+        ]
+      },
+      "e8": {
+        "scene": "street",
+        "title": "Tyres pollute",
+        "rewind": true,
+        "say": "Burning tyres releases harmful smoke into the air. Planting trees is an action that protects the environment.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "chidi",
+            "pose": "shrug"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Plant and protect trees",
+            "style": "alert"
+          }
+        ]
+      },
+      "e6": {
+        "scene": "street",
+        "title": "Plant trees",
+        "say": "Planting trees. Trees clean the air, prevent erosion and beautify the community; proper waste disposal also protects public health.",
+        "end": {
+          "formula": "Environmental responsibility = protect public health",
+          "sub": "Use approved waste disposal; plant and protect trees"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1,
+            "text": "Plant and protect trees"
+          }
+        ]
+      }
+    }
+  }
+]

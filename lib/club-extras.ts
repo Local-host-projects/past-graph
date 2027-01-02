@@ -1,13 +1,13 @@
 /**
  * Shareable practice extras for club chat + club feeds.
  *
- * These are the authored role-plays, walk-through trails, live 3D reactions
- * and local simulation labs that already live on the site — no generated
- * content. Used to attach them to chat messages and to bring topic-matched
- * extras into a goal club's feed beside its blended questions.
+ * These are the authored animated stories, walk-through trails, live 3D
+ * reactions and local simulation labs that already live on the site — no
+ * generated content. Used to attach them to chat messages and to bring
+ * topic-matched extras into a goal club's feed beside its blended questions.
  */
 import { TRAIL_ITEMS } from "./step-feed-data";
-import { ROLE_SCENARIOS } from "./roleplay-feed-scenarios";
+import { STORY_INDEX } from "./story-index";
 import { LIVE_REACTIONS } from "./feed-extras";
 import { LOCAL_LABS } from "./local-labs";
 import type { ClubAttachment, ClubExtraType } from "./clubs";
@@ -26,22 +26,22 @@ export type ShareableExtra = {
 
 export const EXTRA_LABEL: Record<ClubExtraType, string> = {
   trail: "Walk-through",
-  roleplay: "Role-play",
+  story: "Animated story",
   reaction: "Live 3D",
   sim: "Simulation",
 };
 
 function authoredExtras(): ShareableExtra[] {
   const out: ShareableExtra[] = [];
-  for (const r of ROLE_SCENARIOS) {
+  for (const s of STORY_INDEX) {
     out.push({
-      extraType: "roleplay",
-      id: r.id,
-      title: r.title,
-      href: "/feed",
-      subject: r.subject,
-      topic: r.topic,
-      kicker: r.kicker,
+      extraType: "story",
+      id: s.id,
+      title: s.title,
+      href: `/practice?mode=stories&story=${s.id}&enter=1`,
+      subject: s.subject_slug,
+      topic: s.topic_slug,
+      kicker: "Animated story",
     });
   }
   for (const x of LIVE_REACTIONS) {
@@ -91,7 +91,7 @@ export function shareableExtra(extraType: string, id: string): ShareableExtra | 
   return ALL.find((x) => x.extraType === extraType && x.id === id) ?? null;
 }
 
-/** Authored role-play / walk-through / 3D extras matched to topic keys. */
+/** Authored story / walk-through / 3D extras matched to topic keys. */
 export function extrasForTopics(topicKeys: string[]): ShareableExtra[] {
   const keys = new Set(topicKeys);
   if (!keys.size) return [];
@@ -101,8 +101,8 @@ export function extrasForTopics(topicKeys: string[]): ShareableExtra[] {
     if (out.some((o) => o.extraType === x.extraType && o.id === x.id)) continue;
     out.push(x);
   }
-  // Role-plays first, then live 3D, then walk-throughs — variety on the walk.
-  const order: Record<ClubExtraType, number> = { roleplay: 0, reaction: 1, trail: 2, sim: 3 };
+  // Stories first, then live 3D, then walk-throughs — variety on the walk.
+  const order: Record<ClubExtraType, number> = { story: 0, reaction: 1, trail: 2, sim: 3 };
   return out.sort((a, b) => order[a.extraType] - order[b.extraType]);
 }
 

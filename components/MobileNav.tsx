@@ -20,7 +20,7 @@ const moreLinks: { href: string; label: string; note: string; flag?: string }[] 
   { href: "/sims", label: "Sims lab", note: "Interactive boards", flag: "sims" },
   { href: "/pathfinder", label: "Pathfinder", note: "Your JAMB combination", flag: "pathfinder" },
   { href: "/share", label: "Share a moment", note: "Send a YouTube link with questions", flag: "external-share" },
-  { href: "/shares", label: "Study sets", note: "Many passages or moments, one answer sheet", flag: "collab-v2" },
+  { href: "/shares", label: "Share", note: "Tag passages or timestamps, gather every perspective", flag: "collab-v2" },
   { href: "/live-document", label: "Live Document", note: "An interactive model and its prose, changing each other", flag: "mirror" },
   { href: "/search", label: "Search", note: "Find any topic or paper", flag: "search" },
   { href: "/pricing", label: "Premium", note: "From ₦1,500 · 3 or 6 months", flag: "pricing" },

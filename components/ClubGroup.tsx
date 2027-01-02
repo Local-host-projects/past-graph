@@ -531,7 +531,7 @@ export default function ClubGroup({ group }: { group: ClubGroup }) {
     if (a.kind === "extra") {
       return (
         <div className="cg-att cg-att-question" key={key}>
-          <span className="cg-att-kind">{a.extraType === "sim" ? "Simulation" : a.extraType === "roleplay" ? "Role-play" : a.extraType === "trail" ? "Walk-through" : "Live 3D"}</span>
+          <span className="cg-att-kind">{a.extraType === "sim" ? "Simulation" : a.extraType === "story" ? "Story" : a.extraType === "trail" ? "Walk-through" : "Live 3D"}</span>
           <strong className="cg-att-title">{a.title}</strong>
           <div className="cg-att-actions">
             <a className="cg-linkbtn" href={a.href}>

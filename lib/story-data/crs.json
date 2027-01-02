@@ -1,0 +1,2830 @@
+[
+  {
+    "id": "crs-creation-first-day",
+    "title": "In the Beginning",
+    "subject": "Christian Religious Studies",
+    "topic": "Creation",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Day one",
+        "say": "Risi reads from the opening of Genesis and asks Ade what God created on the first day before separating light from darkness.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Genesis chapter one",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sun, moon and stars appear on the fourth day, not the first.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Dry land appears on the third day, after light.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "First day",
+        "say": "Ade listens for the first act of creation in the account.",
+        "ask": "According to Genesis, what did God create on the first day?",
+        "choices": [
+          {
+            "label": "Light",
+            "correct": true,
+            "goto": "mid",
+            "why": "God said let there be light on the first day and separated the light from darkness."
+          },
+          {
+            "label": "Sun and moon",
+            "goto": "w1_0",
+            "why": "The sun, moon and stars appear on the fourth day, not the first."
+          },
+          {
+            "label": "Dry land",
+            "goto": "w1_1",
+            "why": "Dry land appears on the third day, after light."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Day one",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Let there be light",
+        "say": "On the first day God called light into being, separated it from darkness and named them day and night.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Day 1: light",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The first day brings light; humans come later.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The fourth day brings the sun, moon and stars.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Creation of humans",
+        "say": "Risi asks on which day God created human beings in the Genesis account.",
+        "ask": "On which day did God create human beings in the Genesis account?",
+        "choices": [
+          {
+            "label": "The sixth day",
+            "correct": true,
+            "goto": "end",
+            "why": "Humans are created on the sixth day after plants and animals."
+          },
+          {
+            "label": "The first day",
+            "goto": "w2_0",
+            "why": "The first day brings light; humans come later."
+          },
+          {
+            "label": "The fourth day",
+            "goto": "w2_1",
+            "why": "The fourth day brings the sun, moon and stars."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Image of God",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Order of creation",
+        "say": "Genesis presents creation in order: light on day one, and human beings on the sixth day made in God's image.",
+        "end": {
+          "formula": "Day 1: light",
+          "sub": "Humans created on day 6"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Day 1: light",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-fall-disobedience",
+    "title": "The Broken Garden",
+    "subject": "Christian Religious Studies",
+    "topic": "The Fall",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Eden",
+        "say": "Ade reads the story of Adam and Eve in the Garden of Eden. Risi asks which act broke their fellowship with God.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Garden of Eden",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The tower of Babel comes later with different people.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That belongs to the Exodus story under Moses, not Eden.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "The disobedience",
+        "say": "Ade recalls the single command God gave in the garden.",
+        "ask": "How did Adam and Eve disobey God in the Garden of Eden?",
+        "choices": [
+          {
+            "label": "They ate the forbidden fruit",
+            "correct": true,
+            "goto": "mid",
+            "why": "They ate from the tree of the knowledge of good and evil, which God had forbidden."
+          },
+          {
+            "label": "They built a tower",
+            "goto": "w1_0",
+            "why": "The tower of Babel comes later with different people."
+          },
+          {
+            "label": "They refused to leave Egypt",
+            "goto": "w1_1",
+            "why": "That belongs to the Exodus story under Moses, not Eden."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Forbidden tree",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Sin enters",
+        "say": "Adam and Eve ate the forbidden fruit. Their eyes were opened, they felt shame and sin entered human experience.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Disobedience",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "They were afraid and hid rather than praising God.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Shame drove them into hiding instead of welcome.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Hiding from God",
+        "say": "Risi asks what Adam and Eve did when they heard God walking in the garden.",
+        "ask": "What did Adam and Eve do when they heard God walking in the garden?",
+        "choices": [
+          {
+            "label": "They hid from God",
+            "correct": true,
+            "goto": "end",
+            "why": "They were afraid and hid among the trees because they knew they had disobeyed."
+          },
+          {
+            "label": "They sang praises",
+            "goto": "w2_0",
+            "why": "They were afraid and hid rather than praising God."
+          },
+          {
+            "label": "They welcomed God",
+            "goto": "w2_1",
+            "why": "Shame drove them into hiding instead of welcome."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Shame and fear",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "The Fall",
+        "say": "Disobedience brought shame, fear and separation from God. Adam and Eve hid when God came walking in the garden.",
+        "end": {
+          "formula": "sin entered the world",
+          "sub": "Disobedience in Eden"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sin entered the world",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-abraham-covenant",
+    "title": "A Sign of Promise",
+    "subject": "Christian Religious Studies",
+    "topic": "Covenant with Abraham",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Promises to Abraham",
+        "say": "Risi recalls God's covenant with Abraham and asks Ade what physical sign marked that covenant.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Covenant with Abraham",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The rainbow was the sign of God's covenant with Noah after the flood.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The Passover lamb marks deliverance from Egypt under Moses.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Sign of covenant",
+        "say": "Ade recalls the sign God gave Abraham and his household.",
+        "ask": "What sign marked God's covenant with Abraham?",
+        "choices": [
+          {
+            "label": "Circumcision",
+            "correct": true,
+            "goto": "mid",
+            "why": "God gave circumcision as the sign of the covenant with Abraham and his descendants."
+          },
+          {
+            "label": "Rainbow",
+            "goto": "w1_0",
+            "why": "The rainbow was the sign of God's covenant with Noah after the flood."
+          },
+          {
+            "label": "Passover lamb",
+            "goto": "w1_1",
+            "why": "The Passover lamb marks deliverance from Egypt under Moses."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Sign of the promise",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Abraham's sign",
+        "say": "God made a covenant with Abraham and commanded circumcision as its sign for Abraham and every male in his household.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Abraham: circumcision",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The burning bush appeared to Moses at Sinai.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "God used stars to illustrate Abraham's descendants, not as Noah's sign.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Noah's sign",
+        "say": "Risi asks which sign God gave Noah after the flood.",
+        "ask": "Which sign did God give Noah after the flood?",
+        "choices": [
+          {
+            "label": "A rainbow",
+            "correct": true,
+            "goto": "end",
+            "why": "God set the rainbow in the clouds as a sign of the covenant never to flood the earth again."
+          },
+          {
+            "label": "A burning bush",
+            "goto": "w2_0",
+            "why": "The burning bush appeared to Moses at Sinai."
+          },
+          {
+            "label": "A star",
+            "goto": "w2_1",
+            "why": "God used stars to illustrate Abraham's descendants, not as Noah's sign."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Covenant with Noah",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Covenant signs",
+        "say": "Circumcision marked God's covenant with Abraham, while the rainbow marked the covenant with Noah after the flood.",
+        "end": {
+          "formula": "Abraham: circumcision",
+          "sub": "Noah: rainbow after flood"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Abraham: circumcision",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-exodus-red-sea",
+    "title": "Out of Egypt",
+    "subject": "Christian Religious Studies",
+    "topic": "The Exodus",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "street",
+        "place": [
+          {
+            "id": "lamp",
+            "obj": "street_lamp",
+            "at": [
+              -1.5,
+              -1.3
+            ]
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              1.5,
+              -1.3
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "lamp",
+            "sign"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Trapped by the sea",
+        "say": "Ade describes the Israelites trapped between Pharaoh's army and the sea. Risi asks how God delivered them through Moses.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Between Egypt and the sea",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The account says the sea opened a dry path, not that they built boats.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "They were told to stand still and see God's deliverance, not fight.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Crossing the sea",
+        "say": "Ade recalls God's instruction to Moses at the water's edge.",
+        "ask": "How did the Israelites escape Pharaoh's army at the sea?",
+        "choices": [
+          {
+            "label": "God parted the water",
+            "correct": true,
+            "goto": "mid",
+            "why": "God told Moses to stretch out his hand and the sea opened a dry path for Israel."
+          },
+          {
+            "label": "They built boats",
+            "goto": "w1_0",
+            "why": "The account says the sea opened a dry path, not that they built boats."
+          },
+          {
+            "label": "They fought the army",
+            "goto": "w1_1",
+            "why": "They were told to stand still and see God's deliverance, not fight."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Deliverance",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Dry ground",
+        "say": "Moses stretched out his hand over the sea and God drove the waters back. Israel crossed on dry ground while Pharaoh's army pursued.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sea parted",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Joshua led after Moses and brought Israel into Canaan.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "David came centuries later and became king of Israel.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Leader of Exodus",
+        "say": "Risi asks who led the Israelites out of Egypt.",
+        "ask": "Who led the Israelites out of Egypt?",
+        "choices": [
+          {
+            "label": "Moses",
+            "correct": true,
+            "goto": "end",
+            "why": "Moses was the leader God used to bring Israel out of Egyptian slavery."
+          },
+          {
+            "label": "Joshua",
+            "goto": "w2_0",
+            "why": "Joshua led after Moses and brought Israel into Canaan."
+          },
+          {
+            "label": "David",
+            "goto": "w2_1",
+            "why": "David came centuries later and became king of Israel."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Leader",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "The Exodus",
+        "say": "God delivered Israel from Egypt through Moses, parting the sea so the people could cross on dry ground.",
+        "end": {
+          "formula": "Exodus by Moses",
+          "sub": "God parted the sea"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Exodus by Moses",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-ten-commandments-sabbath",
+    "title": "The Law on Stone",
+    "subject": "Christian Religious Studies",
+    "topic": "The Ten Commandments",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Two tablets",
+        "say": "Risi lists the Ten Commandments and asks Ade which one commands care for the Sabbath day.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "The Ten Commandments",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The first commands Israel to have no other gods before God.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The fifth commands honouring father and mother.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Sabbath command",
+        "say": "Ade counts through the commandments to find the one about the Sabbath.",
+        "ask": "Which commandment requires remembering the Sabbath day and keeping it holy?",
+        "choices": [
+          {
+            "label": "The fourth commandment",
+            "correct": true,
+            "goto": "mid",
+            "why": "The fourth commandment calls Israel to remember the Sabbath and keep it holy."
+          },
+          {
+            "label": "The first commandment",
+            "goto": "w1_0",
+            "why": "The first commands Israel to have no other gods before God."
+          },
+          {
+            "label": "The fifth commandment",
+            "goto": "w1_1",
+            "why": "The fifth commands honouring father and mother."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Rest and worship",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Day of rest",
+        "say": "The fourth commandment sets apart the Sabbath as a day of rest and worship, following God's rest after creation.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Sabbath = fourth",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sixth commandment forbids murder.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The third commandment forbids taking God's name in vain.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Honour parents",
+        "say": "Risi asks which commandment tells Israel to honour father and mother.",
+        "ask": "Which commandment says to honour your father and your mother?",
+        "choices": [
+          {
+            "label": "The fifth",
+            "correct": true,
+            "goto": "end",
+            "why": "The fifth commandment says to honour your father and your mother."
+          },
+          {
+            "label": "The sixth",
+            "goto": "w2_0",
+            "why": "The sixth commandment forbids murder."
+          },
+          {
+            "label": "The third",
+            "goto": "w2_1",
+            "why": "The third commandment forbids taking God's name in vain."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Family command",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Ten words",
+        "say": "The fourth commandment concerns the Sabbath, and the fifth calls for honour towards father and mother.",
+        "end": {
+          "formula": "Sabbath = fourth",
+          "sub": "Honour parents = fifth"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Sabbath = fourth",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-david-goliath",
+    "title": "The Unlikely Champion",
+    "subject": "Christian Religious Studies",
+    "topic": "David and Goliath",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "The giant's challenge",
+        "say": "Ade tells how the giant Goliath mocked Israel for forty days. Risi asks how the shepherd David answered the challenge.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Goliath mocked Israel",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Chariots belong to kings and armies, not to shepherd David.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Saul's armour was too heavy for David and he removed it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "David's weapons",
+        "say": "Ade recalls that David refused the king's armour and took what he knew from the fields.",
+        "ask": "How did David face Goliath?",
+        "choices": [
+          {
+            "label": "With a sling and stones",
+            "correct": true,
+            "goto": "mid",
+            "why": "David went out with his shepherd's sling and five smooth stones in the name of the Lord."
+          },
+          {
+            "label": "With a chariot and horses",
+            "goto": "w1_0",
+            "why": "Chariots belong to kings and armies, not to shepherd David."
+          },
+          {
+            "label": "With a sword and armour",
+            "goto": "w1_1",
+            "why": "Saul's armour was too heavy for David and he removed it."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Shepherd's tools",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "In God's name",
+        "say": "David refused armour and met Goliath with a sling and five smooth stones, trusting God rather than human weapons.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sling and stones",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Pharaoh ruled Egypt in the time of Moses.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Nebuchadnezzar was a later king of Babylon.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Name the giant",
+        "say": "Risi asks for the name of the Philistine giant David defeated.",
+        "ask": "Who was the giant warrior David defeated?",
+        "choices": [
+          {
+            "label": "Goliath",
+            "correct": true,
+            "goto": "end",
+            "why": "Goliath was the Philistine giant who challenged Israel and was defeated by David."
+          },
+          {
+            "label": "Pharaoh",
+            "goto": "w2_0",
+            "why": "Pharaoh ruled Egypt in the time of Moses."
+          },
+          {
+            "label": "Nebuchadnezzar",
+            "goto": "w2_1",
+            "why": "Nebuchadnezzar was a later king of Babylon."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Philistine champion",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "David and Goliath",
+        "say": "David defeated the giant Goliath with a sling and stones, showing that victory came through faith in God.",
+        "end": {
+          "formula": "David defeats Goliath",
+          "sub": "Faith and a sling"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "David defeats Goliath",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-solomon-wisdom",
+    "title": "The Wise Verdict",
+    "subject": "Christian Religious Studies",
+    "topic": "Solomon's Wisdom",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.3,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "One baby, two mothers",
+        "say": "Risi recalls two women claiming one baby before King Solomon. Ade must explain how Solomon exposed the true mother.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Two mothers, one child",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Payment was not Solomon's test; he used a dramatic threat.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Solomon judged them in his court rather than sending them away.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "The test",
+        "say": "Ade remembers Solomon's shocking order and how the women reacted.",
+        "ask": "How did Solomon reveal the real mother of the baby?",
+        "choices": [
+          {
+            "label": "He ordered the baby divided",
+            "correct": true,
+            "goto": "mid",
+            "why": "Solomon ordered the child cut in two, and the real mother begged him to spare the child."
+          },
+          {
+            "label": "He asked each to pay silver",
+            "goto": "w1_0",
+            "why": "Payment was not Solomon's test; he used a dramatic threat."
+          },
+          {
+            "label": "He sent them to Egypt",
+            "goto": "w1_1",
+            "why": "Solomon judged them in his court rather than sending them away."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Wisdom in judgement",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Love reveals truth",
+        "say": "Solomon watched the women's reactions. The true mother preferred to lose the child to another woman rather than see it killed.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "true mother loves",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "He did not ask for long life, riches or victory over enemies.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "God granted riches too, but Solomon asked first for wisdom.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Solomon's request",
+        "say": "Risi asks what Solomon chose when God offered him anything he wished.",
+        "ask": "What did Solomon ask God for when offered anything?",
+        "choices": [
+          {
+            "label": "Wisdom",
+            "correct": true,
+            "goto": "end",
+            "why": "Solomon asked for a wise and understanding heart to govern God's people."
+          },
+          {
+            "label": "Long life",
+            "goto": "w2_0",
+            "why": "He did not ask for long life, riches or victory over enemies."
+          },
+          {
+            "label": "Great riches",
+            "goto": "w2_1",
+            "why": "God granted riches too, but Solomon asked first for wisdom."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "God's offer",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Solomon's gift",
+        "say": "Solomon asked God for wisdom, and his judgement between the two mothers showed a deep understanding of love and truth.",
+        "end": {
+          "formula": "Solomon asked for wisdom",
+          "sub": "True mother protects the child"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Solomon asked for wisdom",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-beatitudes-meek",
+    "title": "Blessed Are the Meek",
+    "subject": "Christian Religious Studies",
+    "topic": "The Beatitudes",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Teaching on the hill",
+        "say": "Ade reads the Beatitudes from Matthew. Risi asks which group Jesus says will inherit the earth.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "The Beatitudes",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The Beatitudes bless the meek and humble, not the proud.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The blessing here belongs to the meek, not to wealth.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Inherit the earth",
+        "say": "Risi listens for the promise attached to meekness.",
+        "ask": "According to the Beatitudes, who will inherit the earth?",
+        "choices": [
+          {
+            "label": "The meek",
+            "correct": true,
+            "goto": "mid",
+            "why": "Jesus said blessed are the meek, for they shall inherit the earth."
+          },
+          {
+            "label": "The proud",
+            "goto": "w1_0",
+            "why": "The Beatitudes bless the meek and humble, not the proud."
+          },
+          {
+            "label": "The rich",
+            "goto": "w1_1",
+            "why": "The blessing here belongs to the meek, not to wealth."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Blessed are...",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Humble heart",
+        "say": "Jesus taught that the kingdom of God belongs to the humble. The meek will inherit the earth.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "meek inherit earth",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The peacemakers are called children of God.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Those who mourn are promised comfort.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "See God",
+        "say": "Ade asks which group in the Beatitudes is promised that they will see God.",
+        "ask": "Who will see God according to the Beatitudes?",
+        "choices": [
+          {
+            "label": "The pure in heart",
+            "correct": true,
+            "goto": "end",
+            "why": "Jesus said blessed are the pure in heart, for they shall see God."
+          },
+          {
+            "label": "The peacemakers",
+            "goto": "w2_0",
+            "why": "The peacemakers are called children of God."
+          },
+          {
+            "label": "Those who mourn",
+            "goto": "w2_1",
+            "why": "Those who mourn are promised comfort."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Pure heart",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Kingdom values",
+        "say": "The Beatitudes describe the values of God's kingdom: the meek inherit the earth and the pure in heart will see God.",
+        "end": {
+          "formula": "meek inherit earth",
+          "sub": "Pure in heart will see God"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "meek inherit earth",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-good-samaritan",
+    "title": "The Good Neighbour",
+    "subject": "Christian Religious Studies",
+    "topic": "Parable of the Good Samaritan",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "street",
+        "place": [
+          {
+            "id": "lamp",
+            "obj": "street_lamp",
+            "at": [
+              -1.6,
+              -1.3
+            ]
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              1.5,
+              -1.3
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "lamp",
+            "sign"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "By the roadside",
+        "say": "Risi tells of a wounded traveller ignored by a priest and a Levite, then helped by a Samaritan. Ade must state the parable's lesson.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "A traveller in need",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The parable makes the stranger the true neighbour, the opposite of avoidance.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The priest and Levite passed by while the Samaritan showed costly compassion.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Main lesson",
+        "say": "Ade recalls Jesus's closing command after telling the story.",
+        "ask": "What is the main lesson of the Good Samaritan?",
+        "choices": [
+          {
+            "label": "Love your neighbour",
+            "correct": true,
+            "goto": "mid",
+            "why": "Jesus teaches that everyone in need is our neighbour and we must show compassion."
+          },
+          {
+            "label": "Avoid strangers",
+            "goto": "w1_0",
+            "why": "The parable makes the stranger the true neighbour, the opposite of avoidance."
+          },
+          {
+            "label": "Keep the law alone",
+            "goto": "w1_1",
+            "why": "The priest and Levite passed by while the Samaritan showed costly compassion."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Who is my neighbour?",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Compassion in action",
+        "say": "The Samaritan bandaged the man's wounds, brought him to an inn and paid for his care. Jesus says go and do likewise.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "love in action",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The parable names religious figures, not soldiers or merchants.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Peter and Andrew were fishermen; they are not the passers-by here.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Who passed by?",
+        "say": "Ade asks who the first two people were who saw the wounded man and passed by.",
+        "ask": "Who were the first two people who passed by the wounded traveller?",
+        "choices": [
+          {
+            "label": "A priest and a Levite",
+            "correct": true,
+            "goto": "end",
+            "why": "In the parable a priest and a Levite saw the man and crossed to the other side."
+          },
+          {
+            "label": "A soldier and a merchant",
+            "goto": "w2_0",
+            "why": "The parable names religious figures, not soldiers or merchants."
+          },
+          {
+            "label": "Two fishermen",
+            "goto": "w2_1",
+            "why": "Peter and Andrew were fishermen; they are not the passers-by here."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Religious figures",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Good Samaritan",
+        "say": "The parable answers who is my neighbour with a call to compassionate action across social and ethnic boundaries.",
+        "end": {
+          "formula": "love your neighbour",
+          "sub": "Compassion crosses boundaries"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "love your neighbour",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crs-paul-damascus-road",
+    "title": "Light on the Road",
+    "subject": "Christian Religious Studies",
+    "topic": "The Conversion of Paul",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "street",
+        "place": [
+          {
+            "id": "lamp",
+            "obj": "street_lamp",
+            "at": [
+              -1.6,
+              -1.3
+            ]
+          },
+          {
+            "id": "sign",
+            "obj": "signboard",
+            "at": [
+              1.5,
+              -1.3
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "ade",
+            "who": "ade",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "risi",
+            "who": "risi",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "ade",
+            "risi",
+            "lamp",
+            "sign"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "On the road",
+        "say": "Ade recounts how Saul travelled to Damascus to arrest followers of Jesus. Risi asks what stopped him on the road.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Road to Damascus",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Saul was the one imprisoning believers before his conversion.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "His voyage to Rome comes much later when he is a prisoner.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Blinding light",
+        "say": "Ade recalls the encounter that changed Saul's life.",
+        "ask": "What happened to Saul on the road to Damascus?",
+        "choices": [
+          {
+            "label": "A light blinded him",
+            "correct": true,
+            "goto": "mid",
+            "why": "A bright light from heaven flashed around Saul and left him blind for three days."
+          },
+          {
+            "label": "He was thrown in prison",
+            "goto": "w1_0",
+            "why": "Saul was the one imprisoning believers before his conversion."
+          },
+          {
+            "label": "He reached Rome by ship",
+            "goto": "w1_1",
+            "why": "His voyage to Rome comes much later when he is a prisoner."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Encounter with Christ",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Fall and blindness",
+        "say": "Saul fell to the ground under a heavenly light and heard Jesus speaking. He was blind for three days and did not eat or drink.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "blinded for three days",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Barnabas later introduced Saul to the apostles in Jerusalem.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Peter was elsewhere; Ananias was the disciple sent to Saul in Damascus.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "risi",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Sight restored",
+        "say": "Risi asks who God sent to restore Saul's sight in Damascus.",
+        "ask": "Who restored Saul's sight in Damascus?",
+        "choices": [
+          {
+            "label": "Ananias",
+            "correct": true,
+            "goto": "end",
+            "why": "Ananias laid hands on Saul so that he could see again and be filled with the Holy Spirit."
+          },
+          {
+            "label": "Barnabas",
+            "goto": "w2_0",
+            "why": "Barnabas later introduced Saul to the apostles in Jerusalem."
+          },
+          {
+            "label": "Peter",
+            "goto": "w2_1",
+            "why": "Peter was elsewhere; Ananias was the disciple sent to Saul in Damascus."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "A disciple in Damascus",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Conversion of Saul",
+        "say": "Saul met the risen Christ on the road to Damascus, was blinded for three days and was baptised after Ananias restored his sight.",
+        "end": {
+          "formula": "Saul becomes Paul",
+          "sub": "Blinded three days at Damascus"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "ade",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Saul becomes Paul",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

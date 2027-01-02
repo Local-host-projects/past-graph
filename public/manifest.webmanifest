@@ -1,7 +1,7 @@
 {
-  "name": "Past Graph — Every JAMB question, connected",
+  "name": "Past Graph — Every UTME year, connected",
   "short_name": "Past Graph",
-  "description": "Every JAMB (UTME) past question from 2000–2025, threaded into videos, simulations and articles. Practice like the exam: full-screen, one question at a time.",
+  "description": "Every UTME year 2000–2026 — past questions plus clearly-labelled original practice sets — threaded into videos, simulations and articles. Practice like the exam: full-screen, one question at a time.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

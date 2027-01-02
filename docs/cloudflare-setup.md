@@ -69,7 +69,7 @@ every build (local or Workers Builds) from depending on dashboard-only config.
 (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
 `NEXT_PUBLIC_PAYMENT_PROVIDER`, `NEXT_PUBLIC_APP_URL`, `GEMINI_MODEL`), so
 deploys no longer depend on dashboard variables being re-entered. `secrets.required`
-lists the four secret **names** so Wrangler warns/fails early when one is missing;
+lists the five secret **names** so Wrangler warns/fails early when one is missing;
 it never contains values. Secret values are still provisioned by the owner with
 `wrangler secret put <NAME>` or the dashboard. Keep the project vars in
 `wrangler.jsonc` in sync with the Workers Builds build variable
@@ -87,9 +87,11 @@ it never contains values. Secret values are still provisioned by the owner with
 | `FLW_SECRET_KEY` | — | ✅ | **secret** (`secrets.required`) — `FLWSECK_TEST-…` first, then live `FLWSECK-…` |
 | `FLW_SECRET_HASH` | — | ✅ | **secret** (`secrets.required`) — must match the Flutterwave webhook setting |
 | `GEMINI_API_KEY` (or legacy `AI_API_KEY`) | — | ✅ | **secret** (`secrets.required`) — Pathfinder/hints |
+| `RESEND_API_KEY` | - | yes | **secret** (`secrets.required`) - transactional email via Resend (welcome, share-answer alerts, Premium receipts); sending is skipped when unset |
+| `EMAIL_FROM` | - | optional | sender for Resend; defaults to `Past Graph <onboarding@resend.dev>` (owner-only until a domain is verified) |
 
 Add `NEXT_PUBLIC_APP_URL` under Workers Builds → **Build variables and secrets**
-(it is baked into the client bundle at build time). Provision the four secret
+(it is baked into the client bundle at build time). Provision the five secret
 values under Worker → **Settings → Variables and Secrets** as encrypted secrets
 (or `wrangler secret put`); they are runtime-only, never needed by `next build`
 and never committed.
@@ -147,6 +149,7 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 npx wrangler secret put FLW_SECRET_KEY
 npx wrangler secret put FLW_SECRET_HASH
 npx wrangler secret put GEMINI_API_KEY
+npx wrangler secret put RESEND_API_KEY
 npm run deploy
 ```
 

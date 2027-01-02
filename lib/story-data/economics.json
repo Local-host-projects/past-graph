@@ -1,0 +1,3030 @@
+[
+ {
+  "id": "econ-elasticity-bread",
+  "title": "Bread and Elasticity",
+  "subject": "Economics",
+  "topic": "Price elasticity of demand and total revenue",
+  "start": "e1",
+  "scenes": {
+   "shop": {
+    "env": "market",
+    "place": [
+     {
+      "id": "stall",
+      "obj": "market_stall",
+      "at": [
+       0,
+       -1.6
+      ],
+      "params": {
+       "name": "BREAD",
+       "color": "#2f8f6b"
+      }
+     },
+     {
+      "id": "loaves",
+      "obj": "bread_stack",
+      "at": [
+       0.9,
+       0.1
+      ],
+      "params": {
+       "count": 12
+      }
+     },
+     {
+      "id": "board",
+      "obj": "signboard",
+      "at": [
+       2.8,
+       0.4
+      ],
+      "params": {
+       "text": "₦500"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "amaka",
+      "who": "amaka",
+      "at": [
+       -1.6,
+       0.6
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "chidi",
+      "who": "chidi",
+      "at": [
+       1.7,
+       1.3
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "stall",
+      "amaka",
+      "board"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "shop",
+    "title": "Price rises",
+    "say": "Amaka sells bread at five hundred naira and sells one hundred loaves a day. When she raises the price to six hundred naira, sales fall to eighty loaves. What is the price elasticity of demand?",
+    "ask": "Bread sells at ₦500 for 100 loaves a day. At ₦600, sales fall to 80 loaves. Using simple percentage changes, what is the price elasticity of demand?",
+    "choices": [
+     {
+      "label": "0.5",
+      "goto": "e2",
+      "why": "Quantity falls 20% and price rises 20%, so PED is 1, not 0.5."
+     },
+     {
+      "label": "1.0",
+      "goto": "e3",
+      "why": "A 20% fall in quantity divided by a 20% rise in price gives 1.",
+      "correct": true
+     },
+     {
+      "label": "2.0",
+      "goto": "e4",
+      "why": "PED is %ΔQ ÷ %ΔP = 20% ÷ 20% = 1, not 2."
+     }
+    ],
+    "do": [
+     {
+      "do": "sticker",
+      "at": 0.4,
+      "text": "₦500: 100 loaves → ₦600: 80 loaves",
+      "style": "card"
+     },
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "shop",
+    "title": "Not half",
+    "rewind": true,
+    "say": "Quantity falls by twenty percent and price rises by twenty percent. Divide the quantity change by the price change and you get one, not one half. Let us go back.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.4,
+      "who": "amaka",
+      "pose": "sad"
+     },
+     {
+      "do": "sticker",
+      "at": 1.2,
+      "text": "PED = 20% ÷ 20% = 1",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "shop",
+    "title": "Not two",
+    "rewind": true,
+    "say": "The fall in quantity is twenty percent, not forty. Twenty divided by twenty gives one, which is unitary elasticity.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "20% ÷ 20% = 1",
+      "style": "alert"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "shop",
+    "title": "Unitary demand",
+    "next": "e6",
+    "say": "Unitary elasticity. A ten percent rise in price would cut quantity by ten percent, so total spending stays the same.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "set",
+      "at": 0.5,
+      "id": "board",
+      "params": {
+       "text": "PED = 1"
+      }
+     },
+     {
+      "do": "sticker",
+      "at": 1.4,
+      "text": "PED = 1 (unitary)"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "shop",
+    "title": "Raise or cut?",
+    "say": "Amaka wants more revenue, and demand is unitary. What happens to total revenue if she cuts the price by ten percent?",
+    "ask": "Demand has unitary elasticity. If Amaka cuts the price by 10%, what happens to total revenue?",
+    "choices": [
+     {
+      "label": "It rises",
+      "goto": "e7",
+      "why": "With unitary elasticity quantity rises by the same 10%, so revenue is unchanged."
+     },
+     {
+      "label": "It stays the same",
+      "goto": "e9",
+      "why": "Price falls 10% and quantity rises 10%, so total revenue is unchanged.",
+      "correct": true
+     },
+     {
+      "label": "It falls",
+      "goto": "e8",
+      "why": "Quantity rises by the same 10% as price falls, so revenue stays unchanged."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "board",
+      "params": {
+       "text": "Cut 10%?"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "shop",
+    "title": "Not more",
+    "rewind": true,
+    "say": "Cut the price by ten percent and quantity rises by ten percent. Multiply the new price by the new quantity: revenue is unchanged.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "sad"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "10% price cut → 10% more loaves",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "shop",
+    "title": "Not less",
+    "rewind": true,
+    "say": "The lower price is exactly offset by more loaves sold. Total revenue stays the same under unitary elasticity.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Revenue unchanged",
+      "style": "alert"
+     }
+    ]
+   },
+   "e9": {
+    "scene": "shop",
+    "title": "Same revenue",
+    "say": "Total revenue stays the same. Under unitary elasticity, a price change does not change what buyers spend in total.",
+    "end": {
+     "formula": "PED = 1 → revenue unchanged",
+     "sub": "Unitary elasticity: %ΔQ equals %ΔP"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "PED = 1: total revenue unchanged"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-opportunity-cost",
+  "title": "The Tailor's Choice",
+  "subject": "Economics",
+  "topic": "Opportunity cost",
+  "start": "e1",
+  "scenes": {
+   "ws": {
+    "env": "workshop",
+    "place": [
+     {
+      "id": "table",
+      "obj": "table",
+      "at": [
+       0,
+       -1.2
+      ]
+     },
+     {
+      "id": "cloth",
+      "obj": "crate",
+      "at": [
+       1.6,
+       -0.2
+      ]
+     },
+     {
+      "id": "board",
+      "obj": "signboard",
+      "at": [
+       -2.6,
+       0.2
+      ],
+      "params": {
+       "text": "4 shirts or 2 trousers"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "kunle",
+      "who": "kunle",
+      "at": [
+       -1.4,
+       0.6
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "chidi",
+      "who": "chidi",
+      "at": [
+       1.5,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "table",
+      "kunle",
+      "chidi"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "ws",
+    "title": "Shirts or trousers",
+    "say": "Kunle can sew four shirts or two trousers in one working day. He decides to sew trousers. What is the opportunity cost of one trouser?",
+    "ask": "Kunle can make 4 shirts or 2 trousers in a day. What is the opportunity cost of making 1 trouser?",
+    "choices": [
+     {
+      "label": "1 shirt",
+      "goto": "e2",
+      "why": "One trouser takes half a day, and half a day makes 2 shirts."
+     },
+     {
+      "label": "2 shirts",
+      "goto": "e3",
+      "why": "A day makes 4 shirts or 2 trousers, so 1 trouser costs the 2 shirts given up.",
+      "correct": true
+     },
+     {
+      "label": "4 shirts",
+      "goto": "e4",
+      "why": "4 shirts is the cost of both trousers; 1 trouser costs 2 shirts."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "kunle",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "1 day = 4 shirts or 2 trousers",
+      "style": "card"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "ws",
+    "title": "One shirt?",
+    "rewind": true,
+    "say": "One trouser takes half a day. In half a day Kunle could make two shirts, so that is the cost.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "kunle",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Half a day = 2 shirts",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "ws",
+    "title": "All four?",
+    "rewind": true,
+    "say": "Four shirts are given up to make two trousers. Divide by two: each trouser costs two shirts.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "kunle",
+      "pose": "sad"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "4 shirts ÷ 2 trousers = 2 shirts",
+      "style": "alert"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "ws",
+    "title": "Two shirts",
+    "next": "e5",
+    "say": "Two shirts. Opportunity cost is the next best alternative given up, not the money spent.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "kunle",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Opportunity cost = 2 shirts"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "ws",
+    "title": "Forgone alternative",
+    "say": "Opportunity cost is what you give up when you choose. The naira price is a cost, but the true opportunity cost is the alternative use of the same time.",
+    "end": {
+     "formula": "Opportunity cost = next best alternative forgone",
+     "sub": "Count the shirts Kunle did not sew"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "What you give up is the cost"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-multiplier",
+  "title": "The Spending Ripple",
+  "subject": "Economics",
+  "topic": "The multiplier",
+  "start": "e1",
+  "scenes": {
+   "class": {
+    "env": "classroom",
+    "place": [
+     {
+      "id": "board",
+      "obj": "blackboard",
+      "at": [
+       0,
+       -1.8
+      ],
+      "params": {
+       "text": "MPC = 0.8"
+      }
+     },
+     {
+      "id": "desk",
+      "obj": "table",
+      "at": [
+       -0.6,
+       -0.4
+      ]
+     },
+     {
+      "id": "books",
+      "obj": "book_stack",
+      "at": [
+       -1.8,
+       -0.8
+      ],
+      "params": {
+       "count": 3
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "bello",
+      "who": "bello",
+      "at": [
+       -1.9,
+       0.7
+      ],
+      "ry": 0.5
+     },
+     {
+      "id": "chidi",
+      "who": "chidi",
+      "at": [
+       1.6,
+       1.1
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "board",
+      "bello",
+      "chidi"
+     ],
+     "elev": 10
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "class",
+    "title": "Multiplier value",
+    "say": "Mrs Bello writes the marginal propensity to consume on the board. It is zero point eight. What is the value of the multiplier?",
+    "ask": "If the marginal propensity to consume is 0.8, what is the value of the multiplier?",
+    "choices": [
+     {
+      "label": "1.25",
+      "goto": "e2",
+      "why": "1.25 is 1 ÷ MPC. The multiplier is 1 ÷ (1 − MPC) = 1 ÷ 0.2 = 5."
+     },
+     {
+      "label": "5",
+      "goto": "e3",
+      "why": "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ 0.2 = 5.",
+      "correct": true
+     },
+     {
+      "label": "0.2",
+      "goto": "e4",
+      "why": "0.2 is the marginal propensity to save; the multiplier is 1 ÷ 0.2 = 5."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "bello",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "MPC = 0.8, MPS = 0.2",
+      "style": "card"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "class",
+    "title": "Not 1.25",
+    "rewind": true,
+    "say": "The formula is one divided by one minus the marginal propensity to consume. One divided by zero point two equals five.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "k = 1 ÷ (1 − MPC)",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "class",
+    "title": "Not 0.2",
+    "rewind": true,
+    "say": "Zero point two is the marginal propensity to save. One divided by zero point two gives a multiplier of five.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "1 ÷ 0.2 = 5",
+      "style": "alert"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "class",
+    "title": "Five",
+    "next": "e5",
+    "say": "Five. An initial injection of one million naira can create five million naira of total income, if there is spare capacity.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "cheer",
+      "mood": "happy"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "board",
+      "params": {
+       "text": "k = 5"
+      }
+     }
+    ]
+   },
+   "e5": {
+    "scene": "class",
+    "title": "New injection",
+    "say": "Suppose government spends one million naira on roads and the multiplier is five. By how much does national income rise?",
+    "ask": "Government injects ₦1,000,000 and the multiplier is 5. By how much does national income rise?",
+    "choices": [
+     {
+      "label": "₦500,000",
+      "goto": "e6",
+      "why": "Multiply the injection by 5: ₦1,000,000 × 5 = ₦5,000,000."
+     },
+     {
+      "label": "₦5,000,000",
+      "goto": "e7",
+      "why": "Change in income = injection × multiplier = ₦1,000,000 × 5 = ₦5,000,000.",
+      "correct": true
+     },
+     {
+      "label": "₦4,000,000",
+      "goto": "e8",
+      "why": "Use the full multiplier of 5: ₦1,000,000 × 5 = ₦5,000,000."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "bello",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.5,
+      "id": "board",
+      "params": {
+       "text": "Injection ₦1m, k = 5"
+      }
+     }
+    ]
+   },
+   "e6": {
+    "scene": "class",
+    "title": "Multiply",
+    "rewind": true,
+    "say": "Multiply the injection by the multiplier. One million naira times five equals five million naira.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "sad"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "₦1m × 5 = ₦5m",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "class",
+    "title": "Full multiplier",
+    "rewind": true,
+    "say": "Use the full multiplier of five. One million naira times five equals five million naira.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "chidi",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "₦1m × 5 = ₦5m",
+      "style": "alert"
+     }
+    ]
+   },
+   "e7": {
+    "scene": "class",
+    "title": "Five million",
+    "say": "Five million naira. Each round of spending becomes someone else's income, so total income grows by more than the first injection.",
+    "end": {
+     "formula": "k = 1 ÷ (1 − MPC)",
+     "sub": "Income change = injection × multiplier"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "bello",
+      "pose": "clap",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "₦1m × 5 = ₦5m"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-inflation-cpi",
+  "title": "The Shrinking Wage",
+  "subject": "Economics",
+  "topic": "Inflation and real income",
+  "start": "e1",
+  "scenes": {
+   "hall": {
+    "env": "office",
+    "place": [
+     {
+      "id": "table",
+      "obj": "table",
+      "at": [
+       0,
+       -1.2
+      ]
+     },
+     {
+      "id": "cpi",
+      "obj": "paper_sheet",
+      "at": [
+       -2.2,
+       -0.2
+      ],
+      "params": {
+       "text": "CPI 150 → 165"
+      }
+     },
+     {
+      "id": "wage",
+      "obj": "paper_sheet",
+      "at": [
+       2.2,
+       0.2
+      ],
+      "params": {
+       "text": "WAGE ₦50k → ₦55k"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "ade",
+      "who": "ade",
+      "at": [
+       -1.2,
+       0.7
+      ],
+      "ry": 0.5
+     },
+     {
+      "id": "amaka",
+      "who": "amaka",
+      "at": [
+       1.4,
+       1.1
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "ade",
+      "amaka",
+      "cpi"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "hall",
+    "title": "Inflation rate",
+    "say": "The consumer price index rises from one hundred and fifty to one hundred and sixty five. What is the inflation rate?",
+    "ask": "The consumer price index rises from 150 to 165. What is the inflation rate?",
+    "choices": [
+     {
+      "label": "9%",
+      "goto": "e2",
+      "why": "Inflation = (165 − 150) ÷ 150 × 100 = 10%."
+     },
+     {
+      "label": "10%",
+      "goto": "e3",
+      "why": "(165 − 150) ÷ 150 = 0.10, so inflation is 10%.",
+      "correct": true
+     },
+     {
+      "label": "15%",
+      "goto": "e4",
+      "why": "15 is the rise in index points; as a rate, 15 ÷ 150 = 10%."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "CPI: 150 → 165",
+      "style": "card"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "hall",
+    "title": "Check the base",
+    "rewind": true,
+    "say": "Subtract the old index from the new one and divide by the old index. Fifteen divided by one hundred and fifty is ten percent.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "15 ÷ 150 = 10%",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "hall",
+    "title": "Points or percent",
+    "rewind": true,
+    "say": "Fifteen is the rise in index points. As a percentage of the old index of one hundred and fifty, it is ten percent.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "15 ÷ 150 = 10%",
+      "style": "alert"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "hall",
+    "title": "Ten percent",
+    "next": "e5",
+    "say": "Ten percent. Prices rose by one tenth over the period.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "sad"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Inflation = 10%"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "hall",
+    "title": "Real or nominal?",
+    "say": "Amaka's money wage rises from fifty thousand naira to fifty five thousand naira in the same period, while prices rise by ten percent. What happens to her real wage?",
+    "ask": "Amaka's wage rises from ₦50,000 to ₦55,000 while prices rise 10%. What happens to her real wage?",
+    "choices": [
+     {
+      "label": "It rises",
+      "goto": "e6",
+      "why": "Her wage rises 10% and prices rise 10%, so real purchasing power is unchanged."
+     },
+     {
+      "label": "It stays the same",
+      "goto": "e8",
+      "why": "Wage rises 10% and prices rise 10%, so real purchasing power is unchanged.",
+      "correct": true
+     },
+     {
+      "label": "It falls",
+      "goto": "e7",
+      "why": "Both wage and prices rise by 10%, so the real wage is unchanged."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "wage",
+      "params": {
+       "text": "WAGE +10%, PRICES +10%"
+      }
+     }
+    ]
+   },
+   "e6": {
+    "scene": "hall",
+    "title": "Not a real rise",
+    "rewind": true,
+    "say": "Her wage rises by ten percent, exactly matching the ten percent rise in prices. Her real wage is unchanged.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Wage +10%, prices +10% → real wage unchanged",
+      "style": "alert"
+     }
+    ]
+   },
+   "e7": {
+    "scene": "hall",
+    "title": "Not a fall",
+    "rewind": true,
+    "say": "Ten percent more money buys the same basket when prices also rise ten percent. Real wage is unchanged.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Real wage unchanged",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "hall",
+    "title": "Unchanged",
+    "say": "Real wage is unchanged. A raise that only matches inflation leaves purchasing power where it was.",
+    "end": {
+     "formula": "Real wage = nominal wage ÷ price level",
+     "sub": "A 10% raise under 10% inflation changes nothing"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Real wage unchanged"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-money-store-value",
+  "title": "Money Keeps",
+  "subject": "Economics",
+  "topic": "Functions and qualities of money",
+  "start": "e1",
+  "scenes": {
+   "market": {
+    "env": "market",
+    "place": [
+     {
+      "id": "stall",
+      "obj": "market_stall",
+      "at": [
+       0,
+       -1.6
+      ],
+      "params": {
+       "name": "AMAKA'S GOODS",
+       "color": "#3b4a7a"
+      }
+     },
+     {
+      "id": "cash",
+      "obj": "money_stack",
+      "at": [
+       0.8,
+       0.1
+      ],
+      "params": {
+       "count": 8
+      }
+     },
+     {
+      "id": "coins",
+      "obj": "coin_stack",
+      "at": [
+       -0.8,
+       0.15
+      ],
+      "params": {
+       "count": 6
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "amaka",
+      "who": "amaka",
+      "at": [
+       -1.8,
+       0.7
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "risi",
+      "who": "risi",
+      "at": [
+       1.6,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "stall",
+      "amaka",
+      "risi"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "market",
+    "title": "Which function?",
+    "say": "Amaka keeps twenty thousand naira in a safe for next year's rent. She is not buying or pricing anything today. Which function of money is she using?",
+    "ask": "Amaka keeps ₦20,000 in a safe for next year's rent. Which function of money is she using?",
+    "choices": [
+     {
+      "label": "Medium of exchange",
+      "goto": "e2",
+      "why": "Medium of exchange is used when money buys goods and services now, not when it is saved."
+     },
+     {
+      "label": "Store of value",
+      "goto": "e3",
+      "why": "Keeping money for future use transfers purchasing power to the future: store of value.",
+      "correct": true
+     },
+     {
+      "label": "Unit of account",
+      "goto": "e4",
+      "why": "Unit of account is used to quote prices and keep accounts, not to save purchasing power."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "₦20,000 saved for next year",
+      "style": "card"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "market",
+    "title": "Not exchange",
+    "rewind": true,
+    "say": "Money as a medium of exchange buys things now. Here Amaka only keeps the money for next year, so it acts as a store of value.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "point"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Saving = storing value",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "market",
+    "title": "Not account",
+    "rewind": true,
+    "say": "A unit of account is a common measure for prices. Keeping twenty thousand naira for next year is storing value.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Store of value",
+      "style": "alert"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "market",
+    "title": "Store of value",
+    "next": "e5",
+    "say": "Store of value. Money holds purchasing power for future use, though inflation can reduce it.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "cheer",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Store of value"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "market",
+    "title": "Which quality?",
+    "say": "Risi says money must not spoil in the market or lose its shape easily. Which quality of money is she describing?",
+    "ask": "Which quality of money is described by money not spoiling or losing its shape easily?",
+    "choices": [
+     {
+      "label": "Durability",
+      "goto": "e6",
+      "why": "Durability means money lasts through handling and time without spoiling.",
+      "correct": true
+     },
+     {
+      "label": "Portability",
+      "goto": "e7",
+      "why": "Portability is about carrying money easily, not about it lasting without spoiling."
+     },
+     {
+      "label": "Divisibility",
+      "goto": "e8",
+      "why": "Divisibility is about splitting money into smaller units, not about lasting."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.7,
+      "text": "Not spoil. Not lose shape.",
+      "style": "card"
+     }
+    ]
+   },
+   "e7": {
+    "scene": "market",
+    "title": "Portability",
+    "rewind": true,
+    "say": "Carrying money easily is portability. Not spoiling or losing shape is durability.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Durability",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "market",
+    "title": "Divisibility",
+    "rewind": true,
+    "say": "Splitting money into smaller units is divisibility. Lasting without spoiling is durability.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Durability",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "market",
+    "title": "Durable money",
+    "next": "e9",
+    "say": "Durability. Money must last through handling and time, unlike perishable goods such as fresh tomatoes.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "clap",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Durability"
+     }
+    ]
+   },
+   "e9": {
+    "scene": "market",
+    "title": "Money works",
+    "say": "Durability keeps money usable over time. Along with acceptability and portability, it helps money serve as a store of value and a medium of exchange.",
+    "end": {
+     "formula": "Money: exchange, account, store, deferred payment",
+     "sub": "Qualities include durability, portability and divisibility"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Durable money lasts"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-supply-shift",
+  "title": "Maize and Fertilizer",
+  "subject": "Economics",
+  "topic": "Supply curve: shifts and movements",
+  "start": "e1",
+  "scenes": {
+   "market": {
+    "env": "market",
+    "place": [
+     {
+      "id": "stall",
+      "obj": "market_stall",
+      "at": [
+       0,
+       -1.6
+      ],
+      "params": {
+       "name": "MAIZE",
+       "color": "#f2b632"
+      }
+     },
+     {
+      "id": "s1",
+      "obj": "sack",
+      "at": [
+       -0.7,
+       0.05
+      ]
+     },
+     {
+      "id": "s2",
+      "obj": "sack",
+      "at": [
+       0.7,
+       0.05
+      ]
+     },
+     {
+      "id": "board",
+      "obj": "signboard",
+      "at": [
+       2.7,
+       0.4
+      ],
+      "params": {
+       "text": "MAIZE"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "musa",
+      "who": "musa",
+      "at": [
+       -1.9,
+       0.7
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "zainab",
+      "who": "zainab",
+      "at": [
+       1.8,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "stall",
+      "musa",
+      "board"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "market",
+    "title": "Fertilizer falls",
+    "say": "A fall in the price of fertilizer makes maize farming cheaper. What happens to the supply curve of maize?",
+    "ask": "A fall in the price of fertilizer lowers the cost of growing maize. What happens to the supply curve of maize?",
+    "choices": [
+     {
+      "label": "Shifts right",
+      "goto": "e2",
+      "why": "Lower input cost encourages more supply at every price, shifting the curve right.",
+      "correct": true
+     },
+     {
+      "label": "Shifts left",
+      "goto": "e3",
+      "why": "Lower fertilizer prices reduce costs, so farmers offer more at each price: a rightward shift."
+     },
+     {
+      "label": "Stays unchanged",
+      "goto": "e4",
+      "why": "A fall in input cost changes supply at every price, so the curve shifts right."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "musa",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "Fertilizer price falls",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "market",
+    "title": "Wrong direction",
+    "rewind": true,
+    "say": "Lower fertilizer prices reduce costs, so farmers offer more at each price. That is a rightward shift, not leftward.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Costs fall → supply shifts right",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "market",
+    "title": "It does shift",
+    "rewind": true,
+    "say": "A change in fertilizer price is a shift factor, not the price of maize. It shifts supply to the right.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Shift factor: input cost",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "market",
+    "title": "Rightward shift",
+    "next": "e5",
+    "say": "It shifts right. At every price, farmers can supply more maize because production costs are lower.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Supply increases: rightward shift"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "market",
+    "title": "Price of maize",
+    "say": "Now suppose only the market price of maize rises. What happens to the supply curve of maize?",
+    "ask": "If only the market price of maize rises, what happens to the supply curve of maize?",
+    "choices": [
+     {
+      "label": "Moves along the curve",
+      "goto": "e6",
+      "why": "A change in the good's own price causes a movement along its supply curve.",
+      "correct": true
+     },
+     {
+      "label": "Shifts right",
+      "goto": "e7",
+      "why": "A higher price of maize causes a movement along the supply curve, not a shift."
+     },
+     {
+      "label": "Shifts left",
+      "goto": "e8",
+      "why": "A price change moves quantity supplied along the same curve; it does not shift it."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "board",
+      "params": {
+       "text": "MAIZE PRICE UP"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "market",
+    "title": "No shift",
+    "rewind": true,
+    "say": "The rise is in maize's own price, so it moves along the supply curve. Only other factors shift the curve.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "musa",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Own price → movement",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "market",
+    "title": "Not left",
+    "rewind": true,
+    "say": "A higher own price increases quantity supplied along the curve. Shifts come from factors like input costs.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "musa",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "No shift from own price",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "market",
+    "title": "Movement, not shift",
+    "say": "It moves along the supply curve. A higher price raises quantity supplied, while a non-price factor such as fertilizer cost shifts the whole curve.",
+    "end": {
+     "formula": "Own price → movement along supply",
+     "sub": "Input costs and technology shift supply"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "musa",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Higher price → quantity supplied rises"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-shortage-price",
+  "title": "Shortage at ₦400",
+  "subject": "Economics",
+  "topic": "Market equilibrium and price adjustment",
+  "start": "e1",
+  "scenes": {
+   "market": {
+    "env": "market",
+    "place": [
+     {
+      "id": "stall",
+      "obj": "market_stall",
+      "at": [
+       0,
+       -1.6
+      ],
+      "params": {
+       "name": "GRAIN",
+       "color": "#b23a48"
+      }
+     },
+     {
+      "id": "s1",
+      "obj": "sack",
+      "at": [
+       -0.7,
+       0.05
+      ]
+     },
+     {
+      "id": "s2",
+      "obj": "sack",
+      "at": [
+       0.7,
+       0.05
+      ]
+     },
+     {
+      "id": "board",
+      "obj": "signboard",
+      "at": [
+       2.6,
+       0.4
+      ],
+      "params": {
+       "text": "₦400"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "amaka",
+      "who": "amaka",
+      "at": [
+       -1.8,
+       0.7
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "risi",
+      "who": "risi",
+      "at": [
+       1.7,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "stall",
+      "amaka",
+      "board"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "market",
+    "title": "Excess demand",
+    "say": "At four hundred naira a bag, sellers offer eighty bags of maize while buyers want one hundred and twenty bags. What is the market situation?",
+    "ask": "At ₦400 per bag, sellers supply 80 bags while buyers demand 120 bags. What is the market situation?",
+    "choices": [
+     {
+      "label": "Shortage of 40 bags",
+      "goto": "e2",
+      "why": "Demand exceeds supply: 120 − 80 = 40 bags short.",
+      "correct": true
+     },
+     {
+      "label": "Surplus of 40 bags",
+      "goto": "e3",
+      "why": "Demand exceeds supply: 120 − 80 = 40 bags short, not a surplus."
+     },
+     {
+      "label": "Equilibrium",
+      "goto": "e4",
+      "why": "At equilibrium quantity demanded equals quantity supplied; here they differ by 40 bags."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "Demand 120 > Supply 80",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "market",
+    "title": "Not a surplus",
+    "rewind": true,
+    "say": "A surplus means supply is greater than demand. Here demand of one hundred and twenty exceeds supply of eighty, so there is a shortage of forty.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Shortage: Qd > Qs",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "market",
+    "title": "Not equilibrium",
+    "rewind": true,
+    "say": "The market is not in equilibrium. Demand exceeds supply by forty bags, which is a shortage.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Shortage of 40 bags",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "market",
+    "title": "Forty short",
+    "next": "e5",
+    "say": "A shortage of forty bags. Buyers want forty more bags than sellers are offering at that price.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Shortage = 120 − 80 = 40 bags"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "market",
+    "title": "Price pressure",
+    "say": "In a free market, what tends to happen to the price when there is a shortage of maize?",
+    "ask": "In a free market, what happens to the price when a shortage exists?",
+    "choices": [
+     {
+      "label": "Price rises",
+      "goto": "e6",
+      "why": "A shortage means buyers compete for scarce bags, pushing price up.",
+      "correct": true
+     },
+     {
+      "label": "Price falls",
+      "goto": "e7",
+      "why": "A shortage means buyers compete for scarce bags, pushing price up, not down."
+     },
+     {
+      "label": "Price stays fixed",
+      "goto": "e8",
+      "why": "Shortages create upward pressure on price until quantity demanded and supplied move closer."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "board",
+      "params": {
+       "text": "Shortage"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "market",
+    "title": "Upward, not down",
+    "rewind": true,
+    "say": "When buyers want more than sellers offer, competition among buyers pushes the price upward.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Shortage pushes price up",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "market",
+    "title": "Price adjusts",
+    "rewind": true,
+    "say": "A shortage leaves unsatisfied buyers, and their bidding tends to raise the price.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "risi",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Shortage → price rises",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "market",
+    "title": "Price clears market",
+    "say": "Price rises. Higher price encourages sellers to supply more and some buyers to buy less, easing the shortage.",
+    "end": {
+     "formula": "Shortage: Qd > Qs",
+     "sub": "Price rises toward equilibrium"
+    },
+    "do": [
+     {
+      "do": "set",
+      "at": 0.4,
+      "id": "board",
+      "params": {
+       "text": "₦470"
+      }
+     },
+     {
+      "do": "pose",
+      "at": 0.4,
+      "who": "amaka",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Price rises → shortage shrinks"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-per-capita",
+  "title": "Income Per Head",
+  "subject": "Economics",
+  "topic": "National income and per capita income",
+  "start": "e1",
+  "scenes": {
+   "hall": {
+    "env": "office",
+    "place": [
+     {
+      "id": "table",
+      "obj": "table",
+      "at": [
+       0,
+       -1.2
+      ]
+     },
+     {
+      "id": "report",
+      "obj": "paper_sheet",
+      "at": [
+       -2.4,
+       0
+      ],
+      "params": {
+       "text": "INCOME ₦600bn"
+      }
+     },
+     {
+      "id": "cash",
+      "obj": "money_stack",
+      "at": [
+       0.6,
+       0.1
+      ],
+      "params": {
+       "count": 6
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "ade",
+      "who": "ade",
+      "at": [
+       -1.4,
+       0.7
+      ],
+      "ry": 0.5
+     },
+     {
+      "id": "zainab",
+      "who": "zainab",
+      "at": [
+       1.7,
+       1.1
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "ade",
+      "zainab",
+      "report"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "hall",
+    "title": "Per capita income",
+    "say": "A country's national income is six hundred billion naira and its population is twenty million people. What is the per capita income?",
+    "ask": "National income is ₦600 billion and population is 20 million. What is the per capita income?",
+    "choices": [
+     {
+      "label": "₦3,000",
+      "goto": "e3",
+      "why": "₦600 billion ÷ 20 million = ₦30,000, not ₦3,000. Check the zeros."
+     },
+     {
+      "label": "₦30,000",
+      "goto": "e2",
+      "why": "Per capita income = ₦600 billion ÷ 20 million = ₦30,000.",
+      "correct": true
+     },
+     {
+      "label": "₦120,000",
+      "goto": "e4",
+      "why": "Divide, do not multiply: ₦600 billion ÷ 20 million = ₦30,000."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "National income ₦600bn, population 20m",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "hall",
+    "title": "Check zeros",
+    "rewind": true,
+    "say": "Divide six hundred billion by twenty million. Six hundred divided by twenty is thirty, and the zeros give thirty thousand naira per person.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "600bn ÷ 20m = ₦30,000",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "hall",
+    "title": "Divide",
+    "rewind": true,
+    "say": "Per capita income divides total income by population. Six hundred billion divided by twenty million is thirty thousand naira.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Income ÷ population",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "hall",
+    "title": "Thirty thousand",
+    "next": "e5",
+    "say": "Thirty thousand naira per person. Per capita income divides total national income by population.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Per capita income = ₦30,000"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "hall",
+    "title": "Limitation",
+    "say": "Two countries have the same per capita income, but one has very unequal incomes. What does this show about per capita income?",
+    "ask": "Two countries have equal per capita income but very different income distribution. What is the main limitation of per capita income shown here?",
+    "choices": [
+     {
+      "label": "It hides income distribution",
+      "goto": "e6",
+      "why": "An average can be equal across countries while incomes within them are shared very differently.",
+      "correct": true
+     },
+     {
+      "label": "It ignores population",
+      "goto": "e7",
+      "why": "Per capita income uses population in its calculation, but it cannot show how income is shared."
+     },
+     {
+      "label": "It measures prices",
+      "goto": "e8",
+      "why": "Per capita income is an average income, not a price index; it hides distribution."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.7,
+      "text": "Same average, different spread",
+      "style": "card"
+     }
+    ]
+   },
+   "e7": {
+    "scene": "hall",
+    "title": "Population counted",
+    "rewind": true,
+    "say": "Population is already in the calculation. The problem is that one average cannot show how income is shared among people.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Distribution is hidden",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "hall",
+    "title": "Not prices",
+    "rewind": true,
+    "say": "Per capita income measures average income, not prices. Equal averages can still hide unequal distribution.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Average is not distribution",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "hall",
+    "title": "Hidden inequality",
+    "say": "It hides income distribution. An average can look healthy even when many citizens earn far below it.",
+    "end": {
+     "formula": "Per capita income = national income ÷ population",
+     "sub": "An average can hide unequal distribution"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Averages hide inequality"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-progressive-tax",
+  "title": "Two Tax Rates",
+  "subject": "Economics",
+  "topic": "Progressive, regressive and proportional taxes",
+  "start": "e1",
+  "scenes": {
+   "hall": {
+    "env": "office",
+    "place": [
+     {
+      "id": "table",
+      "obj": "table",
+      "at": [
+       0,
+       -1.2
+      ]
+     },
+     {
+      "id": "sheet",
+      "obj": "paper_sheet",
+      "at": [
+       -2.3,
+       0
+      ],
+      "params": {
+       "text": "TAX RATES"
+      }
+     },
+     {
+      "id": "cash",
+      "obj": "money_stack",
+      "at": [
+       0.7,
+       0.1
+      ],
+      "params": {
+       "count": 5
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "ade",
+      "who": "ade",
+      "at": [
+       -1.4,
+       0.7
+      ],
+      "ry": 0.5
+     },
+     {
+      "id": "amaka",
+      "who": "amaka",
+      "at": [
+       1.7,
+       1.1
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "ade",
+      "amaka",
+      "sheet"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "hall",
+    "title": "Which tax?",
+    "say": "A tax takes ten percent of a twenty thousand naira income and twenty percent of a one hundred thousand naira income. What type of tax is this?",
+    "ask": "A tax charges 10% of ₦20,000 income and 20% of ₦100,000 income. What type of tax is this?",
+    "choices": [
+     {
+      "label": "Progressive",
+      "goto": "e2",
+      "why": "The average tax rate rises with income, which is the definition of a progressive tax.",
+      "correct": true
+     },
+     {
+      "label": "Regressive",
+      "goto": "e3",
+      "why": "A regressive tax takes a smaller share from higher incomes; here the share rises from 10% to 20%."
+     },
+     {
+      "label": "Proportional",
+      "goto": "e4",
+      "why": "A proportional tax takes the same rate from all incomes; here the rate rises with income."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "₦20,000 → 10%; ₦100,000 → 20%",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "hall",
+    "title": "Not regressive",
+    "rewind": true,
+    "say": "Regressive taxes take a larger share from low incomes. Here the twenty thousand earner pays ten percent and the hundred thousand earner pays twenty, so the tax is progressive.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Progressive: rate rises with income",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "hall",
+    "title": "Not proportional",
+    "rewind": true,
+    "say": "Proportional means one rate for every income. Two different rates that rise with income describe a progressive tax.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Progressive tax",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "hall",
+    "title": "Progressive",
+    "next": "e5",
+    "say": "Progressive. The average tax rate rises as income rises, so higher earners pay a larger share of their income.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 0.8,
+      "text": "Average rate rises with income"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "hall",
+    "title": "Same rate",
+    "say": "A tax takes the same percentage from every income, such as ten percent from both the poor and the rich. What is it called?",
+    "ask": "A tax takes the same percentage rate from every income. What type of tax is it?",
+    "choices": [
+     {
+      "label": "Proportional",
+      "goto": "e6",
+      "why": "A constant rate applied to every income is a proportional tax.",
+      "correct": true
+     },
+     {
+      "label": "Progressive",
+      "goto": "e7",
+      "why": "Progressive rates rise with income; the same percentage rate is proportional."
+     },
+     {
+      "label": "Regressive",
+      "goto": "e8",
+      "why": "A regressive rate falls as income rises; the same rate is proportional."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "sheet",
+      "params": {
+       "text": "SAME RATE FOR ALL"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "hall",
+    "title": "Not progressive",
+    "rewind": true,
+    "say": "A progressive tax uses rising rates. A single rate for every income is proportional.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Constant rate = proportional",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "hall",
+    "title": "Not regressive",
+    "rewind": true,
+    "say": "A regressive tax takes a falling share as income rises. A constant share is proportional.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "amaka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Same % = proportional",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "hall",
+    "title": "Proportional",
+    "say": "Proportional. The rate is constant, even though the naira amount paid is larger for higher incomes.",
+    "end": {
+     "formula": "Progressive: rate rises with income",
+     "sub": "Proportional: same rate; regressive: rate falls"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ade",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Proportional = constant rate"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-oligopoly",
+  "title": "Four Big Firms",
+  "subject": "Economics",
+  "topic": "Market structures: oligopoly",
+  "start": "e1",
+  "scenes": {
+   "street": {
+    "env": "street",
+    "place": [
+     {
+      "id": "firm1",
+      "obj": "shop",
+      "at": [
+       -5,
+       -1.8
+      ],
+      "params": {
+       "name": "CEMENT A",
+       "color": "#e8b45f"
+      }
+     },
+     {
+      "id": "firm2",
+      "obj": "shop",
+      "at": [
+       0,
+       -1.8
+      ],
+      "params": {
+       "name": "CEMENT B",
+       "color": "#d9a86a"
+      }
+     },
+     {
+      "id": "firm3",
+      "obj": "shop",
+      "at": [
+       5,
+       -1.8
+      ],
+      "params": {
+       "name": "CEMENT C",
+       "color": "#e8b45f"
+      }
+     },
+     {
+      "id": "share",
+      "obj": "signboard",
+      "at": [
+       2.6,
+       0.6
+      ],
+      "params": {
+       "text": "4 FIRMS: 80% SALES"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "zainab",
+      "who": "zainab",
+      "at": [
+       -1.6,
+       0.8
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "ebuka",
+      "who": "ebuka",
+      "at": [
+       1.5,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "firm1",
+      "firm2",
+      "firm3",
+      "zainab"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "street",
+    "title": "Which structure?",
+    "say": "Four large firms control eighty percent of cement sales in the country, and new firms find it very expensive to enter. Which market structure is this?",
+    "ask": "Four large firms control 80% of cement sales and high barriers block new entrants. Which market structure is this?",
+    "choices": [
+     {
+      "label": "Oligopoly",
+      "goto": "e2",
+      "why": "A few large firms dominate the market and entry is difficult: oligopoly.",
+      "correct": true
+     },
+     {
+      "label": "Perfect competition",
+      "goto": "e3",
+      "why": "Perfect competition has many small firms and free entry; here four firms dominate and entry is blocked."
+     },
+     {
+      "label": "Monopoly",
+      "goto": "e4",
+      "why": "A monopoly has one seller; here four large firms dominate, which is an oligopoly."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "4 firms → 80% of sales",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "street",
+    "title": "Not perfect",
+    "rewind": true,
+    "say": "Perfect competition requires many small sellers and easy entry. Four dominant firms with high barriers point to oligopoly.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ebuka",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Few big firms = oligopoly",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "street",
+    "title": "Not monopoly",
+    "rewind": true,
+    "say": "A monopoly is a single seller. When a few large firms share most of the market, the structure is oligopoly.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Oligopoly: few sellers",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "street",
+    "title": "Oligopoly",
+    "next": "e5",
+    "say": "Oligopoly. A few large firms dominate a market with high barriers to entry, and each firm's decisions affect its rivals.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ebuka",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "share",
+      "params": {
+       "text": "OLIGOPOLY"
+      }
+     },
+     {
+      "do": "sticker",
+      "at": 1.2,
+      "text": "Few sellers, high barriers"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "street",
+    "title": "Barriers",
+    "say": "Which of the following is a barrier to entry that helps keep an oligopoly in place?",
+    "ask": "Which factor is a barrier to entry that can sustain an oligopoly?",
+    "choices": [
+     {
+      "label": "Huge capital requirements",
+      "goto": "e6",
+      "why": "When starting costs are enormous, only a few large firms can enter and survive.",
+      "correct": true
+     },
+     {
+      "label": "Easy licensing for all",
+      "goto": "e7",
+      "why": "Easy licensing would lower barriers and invite entrants, weakening an oligopoly."
+     },
+     {
+      "label": "Many small buyers",
+      "goto": "e8",
+      "why": "Many small buyers do not block new sellers; high start-up capital and control of inputs do."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "ebuka",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "share",
+      "params": {
+       "text": "BARRIERS TO ENTRY"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "street",
+    "title": "Easy entry",
+    "rewind": true,
+    "say": "Easy licensing would lower barriers and invite entrants. Oligopoly is sustained by obstacles such as huge capital requirements.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Barriers keep entrants out",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "street",
+    "title": "Buyers not barrier",
+    "rewind": true,
+    "say": "Many small buyers do not block entry. Obstacles such as large capital needs and control of raw materials do.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Entry barriers",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "street",
+    "title": "High start-up cost",
+    "say": "Huge capital requirements. When starting up costs are enormous, only a few large firms can enter and survive.",
+    "end": {
+     "formula": "Oligopoly: few sellers, high entry barriers",
+     "sub": "Each firm watches its rivals' prices and output"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "present"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "High start-up capital blocks entrants"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "econ-average-variable-cost",
+  "title": "Cost Per Unit",
+  "subject": "Economics",
+  "topic": "Short-run costs and average variable cost",
+  "start": "e1",
+  "scenes": {
+   "work": {
+    "env": "workshop",
+    "place": [
+     {
+      "id": "oven",
+      "obj": "oven",
+      "at": [
+       0,
+       -1.8
+      ]
+     },
+     {
+      "id": "paper",
+      "obj": "paper_sheet",
+      "at": [
+       2.4,
+       0
+      ],
+      "params": {
+       "text": "TC ₦80,000"
+      }
+     },
+     {
+      "id": "bread",
+      "obj": "bread_stack",
+      "at": [
+       -2.2,
+       0.1
+      ],
+      "params": {
+       "count": 8
+      }
+     }
+    ],
+    "actors": [
+     {
+      "id": "tunde",
+      "who": "tunde",
+      "at": [
+       -1.6,
+       0.7
+      ],
+      "ry": 0.4
+     },
+     {
+      "id": "zainab",
+      "who": "zainab",
+      "at": [
+       1.5,
+       1.2
+      ],
+      "ry": -2.4
+     }
+    ],
+    "shot": {
+     "frame": [
+      "tunde",
+      "zainab",
+      "oven"
+     ],
+     "elev": 12
+    }
+   }
+  },
+  "nodes": {
+   "e1": {
+    "scene": "work",
+    "title": "Average variable",
+    "say": "A bakery's total cost is eighty thousand naira, fixed cost is thirty thousand naira, and output is five hundred loaves. What is the average variable cost per loaf?",
+    "ask": "Total cost is ₦80,000, fixed cost is ₦30,000, and output is 500 units. What is the average variable cost per unit?",
+    "choices": [
+     {
+      "label": "₦100",
+      "goto": "e2",
+      "why": "Variable cost is ₦50,000, and ₦50,000 ÷ 500 = ₦100.",
+      "correct": true
+     },
+     {
+      "label": "₦160",
+      "goto": "e3",
+      "why": "₦160 is average total cost (₦80,000 ÷ 500). Subtract fixed cost first to get variable cost."
+     },
+     {
+      "label": "₦60",
+      "goto": "e4",
+      "why": "₦60 is fixed cost per unit (₦30,000 ÷ 500), not average variable cost."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "tunde",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 0.6,
+      "text": "TC ₦80,000, FC ₦30,000, Q 500",
+      "style": "card"
+     }
+    ]
+   },
+   "e3": {
+    "scene": "work",
+    "title": "That is ATC",
+    "rewind": true,
+    "say": "Average total cost is eighty thousand divided by five hundred, which is one hundred and sixty naira. Average variable cost uses only variable cost: fifty thousand divided by five hundred equals one hundred naira.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "AVC = (₦80k − ₦30k) ÷ 500 = ₦100",
+      "style": "alert"
+     }
+    ]
+   },
+   "e4": {
+    "scene": "work",
+    "title": "That is AFC",
+    "rewind": true,
+    "say": "Sixty naira is average fixed cost. Total cost minus fixed cost is fifty thousand naira, and dividing by five hundred gives one hundred naira.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "AVC = ₦50,000 ÷ 500 = ₦100",
+      "style": "alert"
+     }
+    ]
+   },
+   "e2": {
+    "scene": "work",
+    "title": "One hundred naira",
+    "next": "e5",
+    "say": "One hundred naira. Variable cost is eighty thousand minus thirty thousand, which gives fifty thousand naira. Divide by five hundred loaves for one hundred naira each.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "paper",
+      "params": {
+       "text": "AVC ₦100"
+      }
+     },
+     {
+      "do": "sticker",
+      "at": 1.2,
+      "text": "VC = ₦50,000; AVC = ₦100"
+     }
+    ]
+   },
+   "e5": {
+    "scene": "work",
+    "title": "Fixed cost",
+    "say": "Which cost stays the same whether the bakery produces zero loaves or five hundred loaves in the short run?",
+    "ask": "Which cost remains the same whether output is zero or 500 loaves in the short run?",
+    "choices": [
+     {
+      "label": "Rent on the bakery",
+      "goto": "e6",
+      "why": "Rent is fixed in the short run: it must be paid even at zero output.",
+      "correct": true
+     },
+     {
+      "label": "Flour used",
+      "goto": "e7",
+      "why": "Flour is a variable cost: more loaves require more flour."
+     },
+     {
+      "label": "Baking fuel",
+      "goto": "e8",
+      "why": "Fuel used in baking varies with output, so it is a variable cost."
+     }
+    ],
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "tunde",
+      "pose": "think"
+     },
+     {
+      "do": "set",
+      "at": 0.6,
+      "id": "paper",
+      "params": {
+       "text": "ZERO OR 500 LOAVES?"
+      }
+     }
+    ]
+   },
+   "e7": {
+    "scene": "work",
+    "title": "Flour varies",
+    "rewind": true,
+    "say": "Flour is used in each loaf, so it rises with output and is a variable cost. Rent is fixed.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "shrug"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Flour = variable cost",
+      "style": "alert"
+     }
+    ]
+   },
+   "e8": {
+    "scene": "work",
+    "title": "Fuel varies",
+    "rewind": true,
+    "say": "Fuel for baking rises with output. Rent stays the same whether output is zero or five hundred, so it is fixed.",
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "zainab",
+      "pose": "think"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Rent = fixed cost",
+      "style": "alert"
+     }
+    ]
+   },
+   "e6": {
+    "scene": "work",
+    "title": "Rent is fixed",
+    "say": "Rent on the bakery. Fixed costs do not change with output in the short run, even when production stops.",
+    "end": {
+     "formula": "AVC = variable cost ÷ output",
+     "sub": "Variable cost = total cost − fixed cost"
+    },
+    "do": [
+     {
+      "do": "pose",
+      "at": 0.3,
+      "who": "tunde",
+      "pose": "present",
+      "mood": "happy"
+     },
+     {
+      "do": "sticker",
+      "at": 1,
+      "text": "Rent is a fixed cost"
+     }
+    ]
+   }
+  }
+ }
+]

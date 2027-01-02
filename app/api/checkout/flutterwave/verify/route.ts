@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { premiumUntil, settlePayment } from "@/lib/premium";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { verifyFlutterwaveTransaction } from "@/lib/flutterwave";
+import { sendPremiumReceipt } from "@/lib/email-notifications";
 
 const noStore = (body: unknown, status = 200) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -83,6 +84,18 @@ export async function POST(req: Request) {
   if (settled.userId !== auth.user.id) return noStore({ error: "forbidden" }, 403);
   if (settled.state === "grant_failed") return noStore({ error: "grant_failed" }, 502);
   if (settled.state === "granted") {
+    const origin = new URL(req.url).origin;
+    after(() =>
+      sendPremiumReceipt({
+        userId: settled.userId,
+        reference,
+        until: settled.until,
+        months: settled.months,
+        amount: settled.amount,
+        email: auth.user.email ?? null,
+        origin,
+      })
+    );
     return noStore({ paid: true, premium_until: settled.until });
   }
 

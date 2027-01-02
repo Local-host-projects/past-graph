@@ -1,8 +1,9 @@
 # Past Graph
 
-Every JAMB/UTME past question 2000–2025, threaded into articles, live simulations and
-timestamped YouTube pop-ups. Full-screen reel practice, constructive multi-step questions,
-a 400-mark era-accurate assessment, and a Pathfinder advisor.
+Every JAMB/UTME year 2000–2026 — past questions plus clearly-labelled original Past Graph
+practice sets — threaded into articles, live simulations and timestamped YouTube pop-ups.
+Full-screen reel practice, constructive multi-step questions, a 400-mark era-accurate
+assessment, and a Pathfinder advisor.
 
 ## Stack
 
@@ -52,6 +53,8 @@ publishable key, payment provider) because they ship to browsers anyway.
 | `SUPABASE_SERVICE_ROLE_KEY` | payments, claims | **server-only**, never `NEXT_PUBLIC_*` |
 | `GEMINI_API_KEY` *or* `AI_API_KEY` | Pathfinder AI chat, question hints | server-only |
 | `GEMINI_MODEL` | optional | default `gemini-3.5-flash` |
+| `RESEND_API_KEY` | transactional email (welcome, share-answer alerts, Premium receipt) | **server-only** send-only key from resend.com |
+| `EMAIL_FROM` | optional | default `Past Graph <onboarding@resend.dev>`; use a verified-domain sender in production |
 | `FLW_SECRET_KEY` | Flutterwave virtual accounts, verify, webhook | `FLWSECK_TEST-…` first, then live |
 | `FLW_SECRET_HASH` | Flutterwave webhook authenticity | must match the dashboard webhook secret hash |
 | `NEXT_PUBLIC_PAYMENT_PROVIDER` | legacy provider label | `flutterwave` |
@@ -60,6 +63,26 @@ publishable key, payment provider) because they ship to browsers anyway.
 | `NEXT_PUBLIC_APP_URL` | public origin (sitemap, API bases) | e.g. `https://past-graph.<account>.workers.dev` |
 | `NEXT_PUBLIC_BANK_ACCOUNT_NUMBER` | legacy manual-claim env | no longer shown on `/pricing` |
 | `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_ACCOUNT_NAME` | legacy manual-claim env | no longer shown on `/pricing` |
+
+### Email (Resend)
+
+Transactional email goes through `lib/email.ts` with `RESEND_API_KEY` (server-only;
+a send-only key is enough). Wired events:
+
+- welcome email for a new email/password account (`/api/auth/signup`);
+- share-answer alert to the owner on the first perspective from each respondent
+  (`/api/collab/shares/[token]/respond`);
+- Premium receipt when a payment first settles (`/api/checkout/verify`,
+  `/api/checkout/flutterwave/verify`, Paystack/Flutterwave webhooks).
+
+Sending is best-effort and runs after the response (`after()`); a missing key or a
+Resend error never blocks sign-up, answering a share or a payment. The default
+sender `Past Graph <onboarding@resend.dev>` only delivers to the Resend account
+owner's address: verify a domain in Resend, set `EMAIL_FROM` (for example
+`Past Graph <hello@yourdomain.com>`) and add `RESEND_API_KEY` as a Worker secret
+for production. If Supabase Auth ever needs its own confirmation emails again,
+point custom SMTP at `smtp.resend.com:465` (username `resend`, password = the
+Resend API key) with a verified sender.
 
 ## Payments
 
@@ -115,7 +138,10 @@ degrade to explicit `no_key` states instead of erroring the UI.
 
 ## Content model
 
-- Five subjects, every year 2025 → 2000, **30 questions per year per subject**.
+- All 14 subjects cover every year 2000–2026. The core five and original science/economics
+  banks carry their past-question sets; back-filled years (2000–2019 for the eight newer
+  subjects, 2000–2020 for Economics) and every 2026 set are **30 original authored practice
+  questions per subject** — not recovered JAMB papers. Sources and limits live in `docs/`.
 - Era markers inside explanations: paper era 2000–2014 (100-Q English / ~250 total),
   CBT-250 2015–2016, CBT-180 + 2h + 400 marks from 2017 (official JAMB manual wording).
 - Novel lineage (English): Forcados 2015–16 → In Dependence 2017–18 → Sweet Sixteen 2019–21 →

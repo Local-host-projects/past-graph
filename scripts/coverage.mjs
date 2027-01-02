@@ -7,7 +7,7 @@
  * the script exits non-zero and leaves the last CSV alone.
  *
  * Usage:
- *   node scripts/coverage.mjs                 # write docs/coverage-2026-12-11.csv
+ *   node scripts/coverage.mjs                 # write docs/coverage-2027-01-01.csv
  *   node scripts/coverage.mjs --out=x.csv     # custom path
  *   node scripts/coverage.mjs --no-write      # print the summary only
  */
@@ -35,7 +35,7 @@ const REST = `${SUPABASE_URL}/rest/v1`;
 const HEADERS = { apikey: SERVICE, Authorization: `Bearer ${SERVICE}` };
 
 const outArg = process.argv.find((a) => a.startsWith("--out="));
-const OUT = outArg ? outArg.slice("--out=".length) : "docs/coverage-2026-12-11.csv";
+const OUT = outArg ? outArg.slice("--out=".length) : "docs/coverage-2027-01-01.csv";
 const NO_WRITE = process.argv.includes("--no-write");
 
 async function restAll(table, query) {
@@ -182,7 +182,7 @@ async function main() {
   }
 
   for (const subject of knownSubjects) {
-    for (let year = 2000; year <= 2025; year++) {
+    for (let year = 2000; year <= 2026; year++) {
       const b = byYear.get(`${subject}|${year}`) ?? zero();
       push({
         generated_at: generatedAt,

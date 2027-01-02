@@ -9,10 +9,9 @@ import { isLocked, maxTries, triesLeft } from "@/lib/attempts";
 import QuestionView from "./QuestionView";
 import FeedStepCard from "./FeedStepCard";
 import TrailSlide from "./steps/TrailSlide";
-import RoleplaySlide from "./steps/RoleplaySlide";
+import StorySlide from "./StorySlide";
 import ReactionSlide from "./ReactionSlide";
 import { TRAIL_ITEMS } from "@/lib/step-feed-data";
-import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
 import { LIVE_REACTIONS } from "@/lib/feed-extras";
 import { attachmentForExtra, EXTRA_LABEL, type ShareableExtra } from "@/lib/club-extras";
 import type { ClubAttachment, ClubRoomState } from "@/lib/clubs";
@@ -25,7 +24,7 @@ import { recordFeedSignal } from "@/lib/feed-signals";
  * Same visual grammar and mechanics as /feed: one full-screen question per
  * snap, right-hand rail for save / follow / share, caption strip with the
  * reason it was picked. Blended questions come first in the club's order;
- * topic-matched authored role-plays / trails / live-3D reactions slot in
+ * topic-matched authored stories / trails / live-3D reactions slot in
  * between them. "Send to chat" hands the current item to the club chat tab.
  */
 
@@ -335,9 +334,8 @@ export default function ClubFeed({
       const item = TRAIL_ITEMS.find((t) => t.id === x.id);
       if (item) return <TrailSlide item={item} onComplete={onExtraComplete} />;
     }
-    if (x.extraType === "roleplay") {
-      const item = ROLE_SCENARIOS.find((r) => r.id === x.id);
-      if (item) return <RoleplaySlide scenario={item} onComplete={onExtraComplete} />;
+    if (x.extraType === "story") {
+      return <StorySlide storyId={x.id} onComplete={onExtraComplete} />;
     }
     if (x.extraType === "reaction") {
       const item = LIVE_REACTIONS.find((r) => r.id === x.id);

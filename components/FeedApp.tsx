@@ -11,11 +11,10 @@ import ContentPreview from "./ContentPreview";
 import FeedTagClub from "./FeedTagClub";
 import VideoDeck, { type DeckClip, type DeckVideo } from "./VideoDeck";
 import TrailSlide from "./steps/TrailSlide";
-import RoleplaySlide from "./steps/RoleplaySlide";
+import StorySlide from "./StorySlide";
 import ReactionSlide from "./ReactionSlide";
 import FeedStepCard from "./FeedStepCard";
 import { TRAIL_ITEMS } from "@/lib/step-feed-data";
-import { ROLE_SCENARIOS } from "@/lib/roleplay-feed-scenarios";
 import { LIVE_REACTIONS } from "@/lib/feed-extras";
 import { buildFeedSignalPayload, recordFeedSignal } from "@/lib/feed-signals";
 
@@ -34,7 +33,7 @@ type Clip = {
 };
 
 type FeedItem = {
-  type: "question" | "video" | "article" | "sim" | "trail" | "roleplay" | "reaction";
+  type: "question" | "video" | "article" | "sim" | "trail" | "story" | "reaction";
   id?: string; slug?: string;
   subject_slug: string; topic_slug: string;
   year?: number; qnum?: number; stem?: string; kind?: string; is_free?: boolean; difficulty?: number;
@@ -48,6 +47,14 @@ type FeedItem = {
   reason?: string;
 };
 
+type DailyBrief = {
+  date: string;
+  source: "gemini" | "daily";
+  headline: string;
+  note: string;
+  suggestions: Array<{ subject: string; subject_name: string; type: string; why: string }>;
+};
+
 type SectionDef = { key: string; node: ReactNode; item?: FeedItem; deck?: FeedItem[] };
 
 function itemKey(it: FeedItem) {
@@ -55,7 +62,7 @@ function itemKey(it: FeedItem) {
   if (it.type === "video") return `v:${it.id}`;
   if (it.type === "article") return `a:${it.slug}`;
   if (it.type === "trail") return `t:${it.id}`;
-  if (it.type === "roleplay") return `r:${it.id}`;
+  if (it.type === "story") return `st:${it.id}`;
   if (it.type === "reaction") return `x:${it.id}`;
   return `sim:${it.slug}`;
 }
@@ -64,6 +71,7 @@ function itemHref(it: FeedItem) {
   if (it.type === "video") return `/videos/${it.id}`;
   if (it.type === "article") return `/articles/${it.slug}`;
   if (it.type === "sim") return "/sims";
+  if (it.type === "story") return `/practice?mode=stories&story=${it.id}&enter=1`;
   return `/feed#${it.type}-${it.id ?? ""}`;
 }
 
@@ -106,6 +114,7 @@ export default function FeedApp() {
   const [items, setItems] = useState<FeedItem[]>([]);
   const [premium, setPremium] = useState(false);
   const [signedIn, setSignedIn] = useState(true);
+  const [daily, setDaily] = useState<DailyBrief | null>(null);
   const [loading, setLoading] = useState(true);
   const [idx, setIdx] = useState(0);
   const [saved, setSaved] = useState<Record<string, boolean>>(() => readMap("pg_feed_saved"));
@@ -143,9 +152,11 @@ export default function FeedApp() {
         premium?: boolean;
         signedIn?: boolean;
         attempted?: Record<string, { picked: string; correct: boolean; tries?: number }>;
+        daily?: DailyBrief | null;
       };
       setPremium(Boolean(data.premium));
       setSignedIn(Boolean(data.signedIn));
+      setDaily(data.daily ?? null);
       const items = (data.items ?? []).map((x, i) => {
         const it = x.item as FeedItem;
         return { ...it, reason: x.reason, id: it.type === "question" || it.type === "video" ? it.id ?? String(i) : it.id ?? it.slug ?? String(i) };
@@ -330,6 +341,18 @@ export default function FeedApp() {
     scrollerRef.current?.querySelector<HTMLElement>(`[data-i="${i}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
+  const scrollToSubject = useCallback((subject: string) => {
+    const ix = sectionsRef.current.findIndex((s) => {
+      if (s.item?.subject_slug === subject) return true;
+      return s.deck?.some((d) => d.subject_slug === subject) ?? false;
+    });
+    if (ix >= 0) {
+      setIdx(ix);
+      scrollTo(ix);
+      sfx("tick");
+    }
+  }, [scrollTo]);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") { window.history.back(); return; }
@@ -454,6 +477,35 @@ export default function FeedApp() {
                 Your weakest threads first, then the video, the sim or the article that explains them.
                 Answer right here — no topic repeats twice in a row.
               </p>
+              {daily && (
+                <div className="feed-daily" aria-label="Today's suggested walk">
+                  <p className="feed-daily-kicker">TODAY&apos;S WALK · {daily.date}</p>
+                  <p className="feed-daily-headline">{daily.headline}</p>
+                  {daily.note && <p className="feed-daily-note">{daily.note}</p>}
+                  <div className="feed-daily-picks">
+                    {daily.suggestions.map((s) => (
+                      <button
+                        key={`${s.subject}:${s.type}`}
+                        type="button"
+                        className="feed-daily-pick"
+                        title={`Jump to the first ${s.subject_name} stop`}
+                        onClick={() => scrollToSubject(s.subject)}
+                      >
+                        <span className="feed-daily-pick-head">
+                          <span className="feed-daily-subject">{s.subject_name}</span>
+                          <span className="feed-daily-type">{s.type}</span>
+                        </span>
+                        <span className="feed-daily-why">{s.why}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="feed-daily-source">
+                    {daily.source === "gemini"
+                      ? "Picked fresh today with Gemini"
+                      : "Daily rotation from the subject shelves"}
+                  </p>
+                </div>
+              )}
               <p className="mono text-[12px] mt-5" style={{ color: "rgba(245,240,228,0.55)" }}>
                 keys: N / P · ← / → inside the film · save ☆ · follow topics · share ↗
               </p>
@@ -585,12 +637,12 @@ export default function FeedApp() {
         return;
       }
 
-      if (it.type === "trail" || it.type === "roleplay" || it.type === "reaction") {
+      if (it.type === "trail" || it.type === "story" || it.type === "reaction") {
         const key = itemKey(it);
         const trail = it.type === "trail" ? TRAIL_ITEMS.find((t) => t.id === it.id) : null;
-        const role = it.type === "roleplay" ? ROLE_SCENARIOS.find((r) => r.id === it.id) : null;
+        const story = it.type === "story" && it.id ? it : null;
         const reaction = it.type === "reaction" ? LIVE_REACTIONS.find((x) => x.id === it.id) : null;
-        if (trail || role || reaction) {
+        if (trail || story || reaction) {
           list.push({
             key,
             item: it,
@@ -599,7 +651,7 @@ export default function FeedApp() {
                 <div className="reel-body feed-step-body">
                   <FeedStepCard>
                     {trail && <TrailSlide item={trail} onComplete={onExtraComplete} />}
-                    {role && <RoleplaySlide scenario={role} onComplete={onExtraComplete} />}
+                    {story && <StorySlide storyId={story.id!} onComplete={onExtraComplete} />}
                     {reaction && <ReactionSlide item={reaction} />}
                   </FeedStepCard>
                 </div>
@@ -677,7 +729,7 @@ export default function FeedApp() {
     sectionsRef.current = list;
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, premium, signedIn, saved, follows, answers, constructed, deckActive, deckVideos, seek, changeDeck, openChapter, openDetails, onExtraComplete]);
+  }, [items, premium, signedIn, daily, scrollToSubject, saved, follows, answers, constructed, deckActive, deckVideos, seek, changeDeck, openChapter, openDetails, onExtraComplete]);
 
   const chrome = (
     <div className="reel-chip-top">

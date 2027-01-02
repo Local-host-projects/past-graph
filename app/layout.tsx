@@ -36,9 +36,9 @@ const spline = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Past Graph — Every JAMB question, connected",
+  title: "Past Graph — Every UTME year, connected",
   description:
-    "The complete catalog of GCE/JAMB (UTME) past questions from 2000–2025, threaded into articles, live simulations and the best YouTube explainers on every path.",
+    "Every GCE/JAMB (UTME) year from 2000–2026, with past questions and clearly-labelled original practice sets, threaded into articles, live simulations and the best YouTube explainers on every path.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icons/icon-192.png",

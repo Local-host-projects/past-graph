@@ -1,0 +1,3099 @@
+[
+  {
+    "id": "lit-tragedy-hamartia",
+    "title": "The Fatal Flaw",
+    "subject": "Literature in English",
+    "topic": "Tragedy",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "The hero's weakness",
+        "say": "Zainab explains that a tragic hero usually falls because of a personal weakness. Tunde must name that weakness.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Tragic hero's flaw",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Hubris means excessive pride; it may be part of a flaw, but the general term is hamartia.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Catharsis is the release of emotion in the audience, not the hero's flaw.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Name the flaw",
+        "say": "Tunde recalls the Greek word used in literary criticism for the hero's error.",
+        "ask": "What is the term for the tragic hero's fatal flaw?",
+        "choices": [
+          {
+            "label": "Hamartia",
+            "correct": true,
+            "goto": "mid",
+            "why": "Hamartia is the error or flaw in a tragic hero that leads to downfall."
+          },
+          {
+            "label": "Hubris",
+            "goto": "w1_0",
+            "why": "Hubris means excessive pride; it may be part of a flaw, but the general term is hamartia."
+          },
+          {
+            "label": "Catharsis",
+            "goto": "w1_1",
+            "why": "Catharsis is the release of emotion in the audience, not the hero's flaw."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Tragic term",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Error to downfall",
+        "say": "Hamartia is the mistake or weakness that brings the hero down. It may be pride, jealousy or a hasty judgement.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "hamartia",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Tragedy works through serious emotion, not mainly amusement.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The audience may feel these, but Aristotle names pity and fear.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Audience feeling",
+        "say": "Zainab asks what emotions a tragedy is meant to stir and purify in the audience.",
+        "ask": "Which emotions does tragedy aim to purge in the audience?",
+        "choices": [
+          {
+            "label": "Pity and fear",
+            "correct": true,
+            "goto": "end",
+            "why": "Tragedy stirs pity for the hero's suffering and fear at the reversal, giving emotional release."
+          },
+          {
+            "label": "Joy and excitement",
+            "goto": "w2_0",
+            "why": "Tragedy works through serious emotion, not mainly amusement."
+          },
+          {
+            "label": "Anger and revenge",
+            "goto": "w2_1",
+            "why": "The audience may feel these, but Aristotle names pity and fear."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Aristotle's idea",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Tragic form",
+        "say": "A tragedy follows a hero with a flaw towards suffering and usually death, stirring pity and fear in the audience.",
+        "end": {
+          "formula": "hamartia",
+          "sub": "The flaw that brings the hero down"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "hamartia",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-soliloquy",
+    "title": "Alone on Stage",
+    "subject": "Literature in English",
+    "topic": "Drama",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.3,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Thinking aloud",
+        "say": "Zainab describes a character standing alone on stage, speaking private thoughts aloud while no other character hears. Tunde must identify the device.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Alone on stage, thinking aloud",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Dialogue is a conversation between two or more characters.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "An aside is a brief remark to the audience while others are present, not a full solo speech.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Name the speech",
+        "say": "Tunde recalls the dramatic term for a solo speech that reveals inner thoughts.",
+        "ask": "What is a speech in which a character alone reveals private thoughts called?",
+        "choices": [
+          {
+            "label": "Soliloquy",
+            "correct": true,
+            "goto": "mid",
+            "why": "A soliloquy is a solo speech in which a character voices private thoughts on stage."
+          },
+          {
+            "label": "Dialogue",
+            "goto": "w1_0",
+            "why": "Dialogue is a conversation between two or more characters."
+          },
+          {
+            "label": "Aside",
+            "goto": "w1_1",
+            "why": "An aside is a brief remark to the audience while others are present, not a full solo speech."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Dramatic device",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Inner voice",
+        "say": "In a soliloquy the character speaks alone and the audience hears thoughts that other characters cannot hear.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "soliloquy = alone",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A monologue is a long speech, often addressed to others, not a hidden remark.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A prologue introduces the play rather than revealing a passing thought.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Quick remark",
+        "say": "Zainab asks for the term for a short comment spoken to the audience that other characters do not hear.",
+        "ask": "What is a brief remark spoken to the audience that other characters do not hear?",
+        "choices": [
+          {
+            "label": "Aside",
+            "correct": true,
+            "goto": "end",
+            "why": "An aside is a brief hidden remark aimed at the audience while other characters are present."
+          },
+          {
+            "label": "Monologue",
+            "goto": "w2_0",
+            "why": "A monologue is a long speech, often addressed to others, not a hidden remark."
+          },
+          {
+            "label": "Prologue",
+            "goto": "w2_1",
+            "why": "A prologue introduces the play rather than revealing a passing thought."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Short and hidden",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Drama terms",
+        "say": "A soliloquy is spoken alone on stage, while an aside is a short remark heard by the audience but not by other characters.",
+        "end": {
+          "formula": "soliloquy = alone",
+          "sub": "Aside is heard by the audience only"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "soliloquy = alone",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-dramatic-irony",
+    "title": "We Know More",
+    "subject": "Literature in English",
+    "topic": "Irony",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Behind the door",
+        "say": "Zainab explains a scene where the audience knows a killer is hiding behind the door, but the character on stage does not. Tunde names the device.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Audience knows, character does not",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Verbal irony is when a speaker says the opposite of what is meant.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Situational irony contrasts what happens with what is expected, not audience knowledge.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Audience advantage",
+        "say": "Tunde links the audience's extra knowledge to a type of irony.",
+        "ask": "When the audience knows something that a character on stage does not, what device is used?",
+        "choices": [
+          {
+            "label": "Dramatic irony",
+            "correct": true,
+            "goto": "mid",
+            "why": "Dramatic irony arises when the audience understands more than the characters on stage."
+          },
+          {
+            "label": "Verbal irony",
+            "goto": "w1_0",
+            "why": "Verbal irony is when a speaker says the opposite of what is meant."
+          },
+          {
+            "label": "Situational irony",
+            "goto": "w1_1",
+            "why": "Situational irony contrasts what happens with what is expected, not audience knowledge."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Knowledge gap",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Suspense",
+        "say": "Dramatic irony makes the audience aware of danger the character cannot see, building suspense or sometimes humour.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "audience knows more",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Dramatic irony depends on the audience knowing more than a character.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Metaphor is a comparison without like or as, not an ironic twist.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Twist of events",
+        "say": "Zainab asks about the contrast between what is expected and what actually happens.",
+        "ask": "What is the contrast between what is expected and what actually happens called?",
+        "choices": [
+          {
+            "label": "Situational irony",
+            "correct": true,
+            "goto": "end",
+            "why": "Situational irony occurs when an outcome differs sharply from what was expected."
+          },
+          {
+            "label": "Dramatic irony",
+            "goto": "w2_0",
+            "why": "Dramatic irony depends on the audience knowing more than a character."
+          },
+          {
+            "label": "Metaphor",
+            "goto": "w2_1",
+            "why": "Metaphor is a comparison without like or as, not an ironic twist."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Expectation fails",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Three ironies",
+        "say": "Dramatic irony depends on audience knowledge, verbal irony on a speaker's opposite meaning and situational irony on an unexpected outcome.",
+        "end": {
+          "formula": "audience knows more",
+          "sub": "Dramatic irony builds suspense"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "audience knows more",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-metaphor",
+    "title": "Direct Comparison",
+    "subject": "Literature in English",
+    "topic": "Figures of Speech",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.3,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "The class is a zoo",
+        "say": "Zainab writes the classroom was a zoo on the board. Tunde must name the figure of speech that says one thing is another without using like or as.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "The classroom was a zoo",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A simile compares using like or as, which the question excludes.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Personification gives human qualities to non-human things rather than equating two nouns.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Name it",
+        "say": "Tunde looks for a comparison made without like or as.",
+        "ask": "Which figure of speech directly compares two things without using 'like' or 'as'?",
+        "choices": [
+          {
+            "label": "Metaphor",
+            "correct": true,
+            "goto": "mid",
+            "why": "A metaphor calls one thing another without using like or as."
+          },
+          {
+            "label": "Simile",
+            "goto": "w1_0",
+            "why": "A simile compares using like or as, which the question excludes."
+          },
+          {
+            "label": "Personification",
+            "goto": "w1_1",
+            "why": "Personification gives human qualities to non-human things rather than equating two nouns."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Comparison",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "X is Y",
+        "say": "A metaphor states that one thing is another: the classroom was a zoo. It creates vivid comparison without like or as.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "metaphor: X is Y",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is a metaphor because it calls him a lion without like or as.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That is personification, giving the wind a human action.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Spot the simile",
+        "say": "Zainab reads three lines and asks Tunde to pick the simile.",
+        "ask": "Which line is a simile?",
+        "choices": [
+          {
+            "label": "He runs like the wind",
+            "correct": true,
+            "goto": "end",
+            "why": "The word like makes this an explicit simile comparison."
+          },
+          {
+            "label": "He is a lion in battle",
+            "goto": "w2_0",
+            "why": "That is a metaphor because it calls him a lion without like or as."
+          },
+          {
+            "label": "The wind whispered softly",
+            "goto": "w2_1",
+            "why": "That is personification, giving the wind a human action."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Look for like or as",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Comparison family",
+        "say": "A simile uses like or as, while a metaphor states a direct comparison without either word.",
+        "end": {
+          "formula": "metaphor: X is Y",
+          "sub": "Simile uses like or as"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "metaphor: X is Y",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-alliteration",
+    "title": "Opening Sounds",
+    "subject": "Literature in English",
+    "topic": "Sound Devices",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Three stormy seas",
+        "say": "Zainab recites three stormy seas and asks Tunde which sound device repeats the opening consonant sounds in nearby words.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "three stormy seas",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Assonance repeats vowel sounds inside words rather than initial consonants.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Onomatopoeia uses words that imitate sounds like buzz or splash.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Repeated initials",
+        "say": "Tunde listens to the repeated s sound at the start of each word.",
+        "ask": "What is the repetition of initial consonant sounds in nearby words called?",
+        "choices": [
+          {
+            "label": "Alliteration",
+            "correct": true,
+            "goto": "mid",
+            "why": "Alliteration repeats the same consonant sound at the start of nearby words."
+          },
+          {
+            "label": "Assonance",
+            "goto": "w1_0",
+            "why": "Assonance repeats vowel sounds inside words rather than initial consonants."
+          },
+          {
+            "label": "Onomatopoeia",
+            "goto": "w1_1",
+            "why": "Onomatopoeia uses words that imitate sounds like buzz or splash."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Sound device",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Tongue twister",
+        "say": "Alliteration repeats initial consonant sounds for rhythm or emphasis, as in three stormy seas or Peter picked a peck.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "start sounds repeat",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Alliteration repeats starting consonants rather than imitating sound.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Rhyme matches sounds at the ends of words, not sound imitation.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Sound imitation",
+        "say": "Zainab now asks about words like buzz, splash and hiss.",
+        "ask": "What is the use of words that imitate sounds called?",
+        "choices": [
+          {
+            "label": "Onomatopoeia",
+            "correct": true,
+            "goto": "end",
+            "why": "Onomatopoeia names words that imitate the sounds they describe."
+          },
+          {
+            "label": "Alliteration",
+            "goto": "w2_0",
+            "why": "Alliteration repeats starting consonants rather than imitating sound."
+          },
+          {
+            "label": "Rhyme",
+            "goto": "w2_1",
+            "why": "Rhyme matches sounds at the ends of words, not sound imitation."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Sound words",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Sound devices",
+        "say": "Alliteration repeats initial consonants, assonance repeats vowels and onomatopoeia imitates sounds.",
+        "end": {
+          "formula": "alliteration = start",
+          "sub": "Repeated initial consonants"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "alliteration = start",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-sonnet",
+    "title": "Fourteen Lines",
+    "subject": "Literature in English",
+    "topic": "Poetry",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.2,
+              -0.7
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Fixed form",
+        "say": "Zainab opens a poetry collection to a fixed form of fourteen lines usually written in iambic pentameter. Tunde must name the form.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "14 lines, iambic pentameter",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "An ode is a lyric poem praising a subject and has no fixed fourteen line form.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A ballad is a narrative song rather than a fourteen line lyric form.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Name the form",
+        "say": "Tunde counts the lines and checks the metre.",
+        "ask": "Which poetic form has fourteen lines and is often written in iambic pentameter?",
+        "choices": [
+          {
+            "label": "Sonnet",
+            "correct": true,
+            "goto": "mid",
+            "why": "A sonnet is a fourteen line poem, usually written in iambic pentameter."
+          },
+          {
+            "label": "Ode",
+            "goto": "w1_0",
+            "why": "An ode is a lyric poem praising a subject and has no fixed fourteen line form."
+          },
+          {
+            "label": "Ballad",
+            "goto": "w1_1",
+            "why": "A ballad is a narrative song rather than a fourteen line lyric form."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "14 lines",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Shakespearean shape",
+        "say": "A sonnet has fourteen lines in iambic pentameter. Shakespearean sonnets divide into three quatrains and a final couplet.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "14 lines",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Four feet would be tetrameter, not pentameter.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Ten is the usual syllable count, grouped into five feet.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Count the feet",
+        "say": "Zainab asks how many metrical feet make up one line of iambic pentameter.",
+        "ask": "How many metrical feet are in a line of iambic pentameter?",
+        "choices": [
+          {
+            "label": "Five",
+            "correct": true,
+            "goto": "end",
+            "why": "Pentameter means five feet, each iamb having two syllables."
+          },
+          {
+            "label": "Four",
+            "goto": "w2_0",
+            "why": "Four feet would be tetrameter, not pentameter."
+          },
+          {
+            "label": "Ten",
+            "goto": "w2_1",
+            "why": "Ten is the usual syllable count, grouped into five feet."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "penta means five",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Sonnet form",
+        "say": "A sonnet has fourteen lines and usually follows iambic pentameter, five metrical feet per line.",
+        "end": {
+          "formula": "sonnet = 14 lines",
+          "sub": "Iambic pentameter has 5 feet"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "sonnet = 14 lines",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-omniscient-narrator",
+    "title": "Knows Every Mind",
+    "subject": "Literature in English",
+    "topic": "Narration",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "All-seeing voice",
+        "say": "Zainab describes a narrator who moves freely into the thoughts of every character in the story. Tunde must name the point of view.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Narrator knows every mind",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A first-person narrator uses I and knows only their own mind.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A limited narrator stays with one character rather than knowing every mind.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Which narrator?",
+        "say": "Tunde considers a storyteller who is not limited to one character's view.",
+        "ask": "Which narrator knows the thoughts and feelings of all characters?",
+        "choices": [
+          {
+            "label": "Omniscient narrator",
+            "correct": true,
+            "goto": "mid",
+            "why": "An omniscient narrator knows every character's thoughts and can move freely between them."
+          },
+          {
+            "label": "First-person narrator",
+            "goto": "w1_0",
+            "why": "A first-person narrator uses I and knows only their own mind."
+          },
+          {
+            "label": "Limited narrator",
+            "goto": "w1_1",
+            "why": "A limited narrator stays with one character rather than knowing every mind."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Point of view",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "God-like view",
+        "say": "The omniscient narrator sees into all characters and moves between places and minds without restriction.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "omniscient = all minds",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Third person uses he, she or they and stands outside the action.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Second person addresses you rather than using I as storyteller.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "I or we",
+        "say": "Zainab asks which point of view uses I or we as the storyteller.",
+        "ask": "Which point of view uses I or we as the storyteller?",
+        "choices": [
+          {
+            "label": "First person",
+            "correct": true,
+            "goto": "end",
+            "why": "First person narration uses I or we and tells the story from inside a character."
+          },
+          {
+            "label": "Third person",
+            "goto": "w2_0",
+            "why": "Third person uses he, she or they and stands outside the action."
+          },
+          {
+            "label": "Second person",
+            "goto": "w2_1",
+            "why": "Second person addresses you rather than using I as storyteller."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Pronoun clue",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Narrator views",
+        "say": "An omniscient narrator knows every mind, while a first-person narrator uses I or we and sees only what that character knows.",
+        "end": {
+          "formula": "omniscient = all minds",
+          "sub": "First person uses I or we"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "omniscient = all minds",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-oxymoron",
+    "title": "Opposites Together",
+    "subject": "Literature in English",
+    "topic": "Figures of Speech",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.3,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Deafening silence",
+        "say": "Zainab writes deafening silence on the board and asks Tunde to name the figure of speech that joins contradictory terms.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "deafening silence",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A paradox is a whole statement that seems self-contradictory; oxymoron is a pair of opposite words.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Hyperbole is deliberate exaggeration, not a pair of contradictory words.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Two opposites",
+        "say": "Tunde notices that two words with opposite meanings sit side by side.",
+        "ask": "What figure of speech joins two contradictory words together, such as deafening silence?",
+        "choices": [
+          {
+            "label": "Oxymoron",
+            "correct": true,
+            "goto": "mid",
+            "why": "An oxymoron places contradictory terms together for effect."
+          },
+          {
+            "label": "Paradox",
+            "goto": "w1_0",
+            "why": "A paradox is a whole statement that seems self-contradictory; oxymoron is a pair of opposite words."
+          },
+          {
+            "label": "Hyperbole",
+            "goto": "w1_1",
+            "why": "Hyperbole is deliberate exaggeration, not a pair of contradictory words."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Contradiction pair",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Opposites attract",
+        "say": "An oxymoron combines opposite terms, like deafening silence, bitter sweet or living death, to create a striking image.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "oxymoron: opposite pair",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Oxymoron joins contradictory terms rather than exaggerating.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Euphemism replaces a harsh expression with a milder one.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Big exaggeration",
+        "say": "Zainab asks for the figure of speech that deliberately exaggerates for effect.",
+        "ask": "Which figure of speech uses deliberate exaggeration for effect?",
+        "choices": [
+          {
+            "label": "Hyperbole",
+            "correct": true,
+            "goto": "end",
+            "why": "Hyperbole exaggerates for emphasis, as in I have told you a million times."
+          },
+          {
+            "label": "Oxymoron",
+            "goto": "w2_0",
+            "why": "Oxymoron joins contradictory terms rather than exaggerating."
+          },
+          {
+            "label": "Euphemism",
+            "goto": "w2_1",
+            "why": "Euphemism replaces a harsh expression with a milder one."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Overstatement",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Word tricks",
+        "say": "An oxymoron pairs opposite words, while hyperbole exaggerates for emphasis.",
+        "end": {
+          "formula": "oxymoron: contradictory",
+          "sub": "Deafening silence"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "oxymoron: contradictory",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-flat-character",
+    "title": "Unchanging Role",
+    "subject": "Literature in English",
+    "topic": "Characterisation",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.3,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Same to the end",
+        "say": "Zainab explains that one character in a novel stays the same from beginning to end and serves a single role. Tunde must name this kind of character.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Never changes",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A round character is complex and develops or changes through the story.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The protagonist is the central character, who may be round or flat.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Unchanging character",
+        "say": "Tunde recalls the term for a simple character who does not develop.",
+        "ask": "What is a character who remains unchanged throughout a story called?",
+        "choices": [
+          {
+            "label": "Flat character",
+            "correct": true,
+            "goto": "mid",
+            "why": "A flat character is simple and remains unchanged throughout the story."
+          },
+          {
+            "label": "Round character",
+            "goto": "w1_0",
+            "why": "A round character is complex and develops or changes through the story."
+          },
+          {
+            "label": "Protagonist",
+            "goto": "w1_1",
+            "why": "The protagonist is the central character, who may be round or flat."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Character type",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Simple and fixed",
+        "say": "A flat character has few traits and stays the same, while a round character is complex and often changes.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "flat = unchanged",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The antagonist opposes the protagonist rather than driving the main action.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The narrator tells the story and may not be a character in it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Central figure",
+        "say": "Zainab asks for the name of the central character who drives the plot.",
+        "ask": "What is the central character of a story who drives the plot called?",
+        "choices": [
+          {
+            "label": "Protagonist",
+            "correct": true,
+            "goto": "end",
+            "why": "The protagonist is the central figure whose actions drive the plot."
+          },
+          {
+            "label": "Antagonist",
+            "goto": "w2_0",
+            "why": "The antagonist opposes the protagonist rather than driving the main action."
+          },
+          {
+            "label": "Narrator",
+            "goto": "w2_1",
+            "why": "The narrator tells the story and may not be a character in it."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Main character",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Character terms",
+        "say": "A flat character stays unchanged, a round character develops, and the protagonist is the central figure of the story.",
+        "end": {
+          "formula": "flat = unchanged",
+          "sub": "Round characters develop"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "flat = unchanged",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-frame-narrative",
+    "title": "A Story Inside",
+    "subject": "Literature in English",
+    "topic": "Narrative Structure",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -1.5
+            ],
+            "params": {
+              "w": 3
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Layers of tale",
+        "say": "Zainab describes a novel in which one character tells a story that contains another character's tale. Tunde must name the layered structure.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "A story within a story",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The climax is the turning point of tension, not a story inside a story.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "An epilogue is a short closing section after the main story.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Nested tale",
+        "say": "Tunde thinks of the outer story that holds the inner ones like a picture frame.",
+        "ask": "What is a story told within another story called?",
+        "choices": [
+          {
+            "label": "Frame narrative",
+            "correct": true,
+            "goto": "mid",
+            "why": "A frame narrative encloses one or more inner stories within an outer narrative."
+          },
+          {
+            "label": "Climax",
+            "goto": "w1_0",
+            "why": "The climax is the turning point of tension, not a story inside a story."
+          },
+          {
+            "label": "Epilogue",
+            "goto": "w1_1",
+            "why": "An epilogue is a short closing section after the main story."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Layered structure",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Outer and inner",
+        "say": "A frame narrative sets an outer story that surrounds inner tales, as when travellers take turns telling stories.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "story within a story",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Exposition introduces background at the start rather than the peak.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Resolution settles the conflict after the climax.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Peak of tension",
+        "say": "Zainab asks for the term for the turning point of a plot where tension reaches its peak.",
+        "ask": "What is the turning point of a plot where tension reaches its peak?",
+        "choices": [
+          {
+            "label": "Climax",
+            "correct": true,
+            "goto": "end",
+            "why": "The climax is the decisive turning point where tension is highest."
+          },
+          {
+            "label": "Exposition",
+            "goto": "w2_0",
+            "why": "Exposition introduces background at the start rather than the peak."
+          },
+          {
+            "label": "Resolution",
+            "goto": "w2_1",
+            "why": "Resolution settles the conflict after the climax."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Plot diagram",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Plot and frame",
+        "say": "A frame narrative holds a story within a story, while the climax is the peak turning point of the plot.",
+        "end": {
+          "formula": "story within a story",
+          "sub": "Frame narrative layers tales"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "story within a story",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lit-oral-literature",
+    "title": "Words Carried by Voice",
+    "subject": "Literature in English",
+    "topic": "Oral Literature",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              0,
+              -0.9
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.3,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "zainab",
+            "who": "zainab",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "tunde",
+            "who": "tunde",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "zainab",
+            "tunde",
+            "books",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Spoken tradition",
+        "say": "Zainab describes folktales passed by word of mouth with repetition, proverbs and audience responses. Tunde must identify this tradition.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Passed by word of mouth",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Oral literature is performed aloud and shared, not read silently.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Print formatting belongs to written literature, not oral performance.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Feature of oral art",
+        "say": "Tunde recalls that oral literature lives in performance rather than on the printed page.",
+        "ask": "Which practice is a common feature of oral literature?",
+        "choices": [
+          {
+            "label": "Repetition and proverbs",
+            "correct": true,
+            "goto": "mid",
+            "why": "Oral performers use repetition, proverbs, songs and formulaic phrases to aid memory and participation."
+          },
+          {
+            "label": "Silent private reading",
+            "goto": "w1_0",
+            "why": "Oral literature is performed aloud and shared, not read silently."
+          },
+          {
+            "label": "Printed chapter headings",
+            "goto": "w1_1",
+            "why": "Print formatting belongs to written literature, not oral performance."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Performance features",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Living performance",
+        "say": "Oral literature is carried in voice and memory. Repetition, formulaic phrases, songs and proverbs help both performer and audience.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "oral = spoken",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A pun is a play on words, not necessarily a wise saying.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A refrain is a repeated line in a song or poem, not a wise teaching.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "tunde",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Wise saying",
+        "say": "Zainab asks for the term for a short wise saying that teaches a lesson.",
+        "ask": "What is a short wise saying that teaches a lesson called?",
+        "choices": [
+          {
+            "label": "Proverb",
+            "correct": true,
+            "goto": "end",
+            "why": "A proverb is a brief traditional saying that offers wisdom or advice."
+          },
+          {
+            "label": "Pun",
+            "goto": "w2_0",
+            "why": "A pun is a play on words, not necessarily a wise saying."
+          },
+          {
+            "label": "Refrain",
+            "goto": "w2_1",
+            "why": "A refrain is a repeated line in a song or poem, not a wise teaching."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Short wisdom",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Oral tradition",
+        "say": "Oral literature is performed aloud and uses repetition, proverbs, songs and audience participation to preserve and share meaning.",
+        "end": {
+          "formula": "oral = spoken",
+          "sub": "Repetition, proverbs and songs"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "zainab",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "oral = spoken",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

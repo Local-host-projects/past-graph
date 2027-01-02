@@ -6,7 +6,7 @@ import { PLANS, money } from "@/lib/plans";
 export const metadata: Metadata = { title: "Premium — Past Graph" };
 
 const included = [
-  "Every paper 2000–2020 — the full archive",
+  "Every year 2000–2020 — the full archive",
   "Constructive multi-step questions with step-by-step reveals",
   "Deep-dive videos with quiz checkpoints at every section",
   "The deep article shelf and the advanced sims",
@@ -36,7 +36,7 @@ export default function Pricing() {
             <p className="text-[13px] muted mt-0.5">No account required to start</p>
             <p className="display text-[40px] mt-4">₦0</p>
             <ul className="mt-4 grid gap-2 text-[14px]">
-              <li>2021–2025 papers in every subject — economics included</li>
+              <li>2021–2026 practice sets in every subject — economics included</li>
               <li>Free field kit on every free question: rule, trap, drill and the earned method</li>
               <li>Lab cards on every starter sim: three things to prove, plus the exam-eye note</li>
               <li>Free video shelf with timed pop-ups and section quizzes</li>

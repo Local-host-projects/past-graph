@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { verifyPaystackSignature } from "@/lib/paystack";
 import { settlePayment } from "@/lib/premium";
 import { planByAmount } from "@/lib/plans";
+import { sendPremiumReceipt } from "@/lib/email-notifications";
 
 /**
  * Paystack webhook — MUST read the raw body (req.text()) for signature validity.
@@ -55,6 +56,19 @@ export async function POST(req: Request) {
     if (settled.state === "missing") return NextResponse.json({ handled: false });
     if (settled.state === "grant_failed") {
       return NextResponse.json({ error: "grant_failed" }, { status: 500 });
+    }
+    if (settled.state === "granted") {
+      const origin = new URL(req.url).origin;
+      after(() =>
+        sendPremiumReceipt({
+          userId: settled.userId,
+          reference,
+          until: settled.until,
+          months: settled.months,
+          amount: settled.amount,
+          origin,
+        })
+      );
     }
     return NextResponse.json({
       handled: true,

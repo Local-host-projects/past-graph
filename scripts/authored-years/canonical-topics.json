@@ -1,0 +1,1430 @@
+{
+  "accounting": [
+    {
+      "slug": "acc-accounting-concepts",
+      "name": "Accounting Concepts & Conventions",
+      "blurb": "Entity, going concern, accrual, prudence and consistency."
+    },
+    {
+      "slug": "acc-accounting-ratios",
+      "name": "Interpretation of Accounts & Ratios",
+      "blurb": "Liquidity, profitability, efficiency and gearing ratios."
+    },
+    {
+      "slug": "acc-bad-debts",
+      "name": "Bad Debts & Provision for Doubtful Debts",
+      "blurb": "Writing off debts, provisions and recoveries."
+    },
+    {
+      "slug": "acc-books-original",
+      "name": "Books of Original Entry",
+      "blurb": "Source documents, journals, ledgers and the trial balance."
+    },
+    {
+      "slug": "acc-branch",
+      "name": "Branch & Departmental Accounts",
+      "blurb": "Branch accounts, invoicing price and departmental results."
+    },
+    {
+      "slug": "acc-cash-bank",
+      "name": "Cash Book & Bank Reconciliation",
+      "blurb": "Two- and three-column cash books, contra entries and bank statements."
+    },
+    {
+      "slug": "acc-company-accounts",
+      "name": "Company Accounts",
+      "blurb": "Share capital, debentures, dividends and reserves."
+    },
+    {
+      "slug": "acc-consignment",
+      "name": "Consignment Accounts",
+      "blurb": "Consignor, consignee, commission and unsold stock."
+    },
+    {
+      "slug": "acc-control-accounts",
+      "name": "Control Accounts & Suspense",
+      "blurb": "Sales and purchases ledger control accounts and suspense accounts."
+    },
+    {
+      "slug": "acc-cost",
+      "name": "Cost & Management Accounting",
+      "blurb": "Prime cost, overheads, break-even and marginal costing."
+    },
+    {
+      "slug": "acc-depreciation",
+      "name": "Depreciation & Disposal of Fixed Assets",
+      "blurb": "Straight-line, reducing-balance and asset disposal."
+    },
+    {
+      "slug": "acc-double-entry",
+      "name": "Double Entry & Ledgers",
+      "blurb": "Debits, credits, the accounting equation and the trial balance."
+    },
+    {
+      "slug": "acc-errors",
+      "name": "Errors & Correction of Errors",
+      "blurb": "Types of errors, their effect on profit and the suspense account."
+    },
+    {
+      "slug": "acc-final-accounts",
+      "name": "Final Accounts",
+      "blurb": "Trading, profit and loss, depreciation and the balance sheet."
+    },
+    {
+      "slug": "acc-incomplete-records",
+      "name": "Incomplete Records & Single Entry",
+      "blurb": "Statement of affairs, missing figures and conversion to double entry."
+    },
+    {
+      "slug": "acc-inventory",
+      "name": "Inventory Valuation",
+      "blurb": "FIFO, LIFO, weighted average and the lower-of-cost rule."
+    },
+    {
+      "slug": "acc-manufacturing",
+      "name": "Manufacturing Accounts",
+      "blurb": "Prime cost, factory overheads and cost of production."
+    },
+    {
+      "slug": "acc-not-for-profit",
+      "name": "Not-for-Profit Organisations",
+      "blurb": "Receipts and payments, income and expenditure and accumulated funds."
+    },
+    {
+      "slug": "acc-partnership",
+      "name": "Partnership Accounts",
+      "blurb": "Appropriation, capital and current accounts, admission."
+    },
+    {
+      "slug": "acc-public",
+      "name": "Public Sector Accounting",
+      "blurb": "Fund accounting, budgets, recurrent and capital expenditure."
+    }
+  ],
+  "agric": [
+    {
+      "slug": "agr-animal-health",
+      "name": "Animal Health & Parasites",
+      "blurb": "Common parasites, diseases, prevention and control."
+    },
+    {
+      "slug": "agr-animal-nutrition",
+      "name": "Animal Nutrition & Feeding",
+      "blurb": "Nutrients, roughage, concentrates and ration formulation."
+    },
+    {
+      "slug": "agr-animal-repro",
+      "name": "Animal Reproduction & Breeding",
+      "blurb": "Oestrus, gestation, breeding systems and parturition."
+    },
+    {
+      "slug": "agr-crop-classification",
+      "name": "Crop Classification & Botany",
+      "blurb": "Cereals, legumes, root crops and other groups."
+    },
+    {
+      "slug": "agr-crops",
+      "name": "Crop Production",
+      "blurb": "Germination, spacing, rotation, pests and harvesting."
+    },
+    {
+      "slug": "agr-diseases",
+      "name": "Crop & Animal Diseases",
+      "blurb": "Causes, spread and control of common diseases."
+    },
+    {
+      "slug": "agr-economics",
+      "name": "Farm Economics",
+      "blurb": "Records, costs, revenue, diminishing returns and marketing."
+    },
+    {
+      "slug": "agr-extension",
+      "name": "Extension & Rural Development",
+      "blurb": "Demonstration, diffusion, cooperatives and rural credit."
+    },
+    {
+      "slug": "agr-finance",
+      "name": "Agricultural Finance & Insurance",
+      "blurb": "Farm credit, insurance, budgeting and risk management."
+    },
+    {
+      "slug": "agr-harvest-storage",
+      "name": "Harvesting, Processing & Storage",
+      "blurb": "Maturity, threshing, drying, storage and value addition."
+    },
+    {
+      "slug": "agr-livestock",
+      "name": "Livestock Production",
+      "blurb": "Ruminant digestion, breeding, health and housing."
+    },
+    {
+      "slug": "agr-nursery",
+      "name": "Nursery & Seedbed Preparation",
+      "blurb": "Raising seedlings, nursery care and transplanting."
+    },
+    {
+      "slug": "agr-pests",
+      "name": "Crop Pests & Control",
+      "blurb": "Insect pests, rodents, birds and integrated pest management."
+    },
+    {
+      "slug": "agr-planting",
+      "name": "Planting & Cultural Practices",
+      "blurb": "Spacing, thinning, mulching, staking and weeding."
+    },
+    {
+      "slug": "agr-soil",
+      "name": "Soil Science",
+      "blurb": "Texture, pH, humus, erosion and soil conservation."
+    },
+    {
+      "slug": "agr-soil-fertility",
+      "name": "Soil Fertility & Fertilizers",
+      "blurb": "Nutrients, organic manure, fertilizers and liming."
+    },
+    {
+      "slug": "agr-soil-formation",
+      "name": "Soil Formation & Profile",
+      "blurb": "Factors of soil formation, horizons and soil types."
+    },
+    {
+      "slug": "agr-tools",
+      "name": "Farm Tools & Machinery",
+      "blurb": "Simple tools, implements and farm machinery."
+    },
+    {
+      "slug": "agr-water",
+      "name": "Water & Irrigation",
+      "blurb": "Soil moisture, irrigation methods and drainage."
+    },
+    {
+      "slug": "agr-weed",
+      "name": "Weed Science & Control",
+      "blurb": "Common weeds, their effects and control methods."
+    }
+  ],
+  "biology": [
+    {
+      "slug": "bio-biotech",
+      "name": "Biotechnology & Genetic Engineering",
+      "blurb": "Recombinant DNA, cloning, tissue culture and fermentation."
+    },
+    {
+      "slug": "bio-cell-division",
+      "name": "Cell Division",
+      "blurb": "Mitosis, meiosis and their significance."
+    },
+    {
+      "slug": "bio-classification",
+      "name": "Classification of Living Things",
+      "blurb": "Taxonomy, binomial nomenclature and the kingdoms of life."
+    },
+    {
+      "slug": "bio-growth-development",
+      "name": "Growth & Development",
+      "blurb": "Measurement of growth, metamorphosis and seed germination."
+    },
+    {
+      "slug": "bio-homeostasis",
+      "name": "Excretion & Homeostasis",
+      "blurb": "Kidneys, skin, liver and regulation of the internal environment."
+    },
+    {
+      "slug": "bio-immunity",
+      "name": "Immunity & Health",
+      "blurb": "Body defences, antibodies, vaccines and immune disorders."
+    },
+    {
+      "slug": "bio-microorganisms",
+      "name": "Microorganisms & Disease",
+      "blurb": "Bacteria, viruses, fungi and their importance."
+    },
+    {
+      "slug": "bio-nutrition",
+      "name": "Nutrition & Digestion",
+      "blurb": "Photosynthesis, food nutrients and digestive enzymes."
+    },
+    {
+      "slug": "bio-plant-hormones",
+      "name": "Plant Hormones & Tropisms",
+      "blurb": "Auxins, tropisms and growth regulators."
+    },
+    {
+      "slug": "bio-respiration",
+      "name": "Respiration & Gas Exchange",
+      "blurb": "Aerobic and anaerobic respiration and respiratory surfaces."
+    },
+    {
+      "slug": "bio-succession",
+      "name": "Ecological Succession & Nutrient Cycles",
+      "blurb": "Succession and the cycling of carbon and nitrogen."
+    },
+    {
+      "slug": "bio-transport",
+      "name": "Transport in Plants & Animals",
+      "blurb": "Diffusion, osmosis, active transport and transport systems."
+    },
+    {
+      "slug": "cell-structure",
+      "name": "Cell Structure",
+      "blurb": "Organelles, plant vs animal, microscopy."
+    },
+    {
+      "slug": "cellular-processes",
+      "name": "Cellular Processes",
+      "blurb": "Photosynthesis, respiration, enzymes, transport."
+    },
+    {
+      "slug": "ecology",
+      "name": "Ecology",
+      "blurb": "Food chains, nutrient cycles, populations."
+    },
+    {
+      "slug": "evolution",
+      "name": "Evolution & Adaptation",
+      "blurb": "Natural selection, evidence, speciation."
+    },
+    {
+      "slug": "excretion-nerve",
+      "name": "Excretion & Coordination",
+      "blurb": "Kidneys, nerves, hormones, homeostasis."
+    },
+    {
+      "slug": "genetics",
+      "name": "Genetics & Heredity",
+      "blurb": "Mendelian ratios, DNA, variation, blood groups."
+    },
+    {
+      "slug": "reproduction",
+      "name": "Reproduction & Growth",
+      "blurb": "Flowers, gametes, development, hormones."
+    },
+    {
+      "slug": "systems",
+      "name": "Nutrition, Circulation & Respiration",
+      "blurb": "Digestion, blood, gas exchange."
+    }
+  ],
+  "chemistry": [
+    {
+      "slug": "acids-bases",
+      "name": "Acids, Bases & Salts",
+      "blurb": "pH, neutralisation, hydrolysis, solubility."
+    },
+    {
+      "slug": "atomic-structure",
+      "name": "Atomic Structure",
+      "blurb": "Subatomic particles, isotopes, electron configuration."
+    },
+    {
+      "slug": "chem-biochemistry",
+      "name": "Carbohydrates, Proteins & Fats",
+      "blurb": "Food molecules and their tests."
+    },
+    {
+      "slug": "chem-energetics",
+      "name": "Chemical Energetics",
+      "blurb": "Enthalpy changes, bond energy and Hess's law."
+    },
+    {
+      "slug": "chem-environment",
+      "name": "Environmental Chemistry",
+      "blurb": "Pollution, greenhouse gases, acid rain and water treatment."
+    },
+    {
+      "slug": "chem-industrial",
+      "name": "Industrial Chemistry",
+      "blurb": "Haber, Contact, Solvay processes and crude oil refining."
+    },
+    {
+      "slug": "chem-lab",
+      "name": "Laboratory Safety & Apparatus",
+      "blurb": "Apparatus, gas collection, heating and safety."
+    },
+    {
+      "slug": "chem-metals-extraction",
+      "name": "Metals: Extraction, Alloys & Corrosion",
+      "blurb": "Reactivity series, extraction and uses of metals."
+    },
+    {
+      "slug": "chem-nuclear",
+      "name": "Nuclear Chemistry & Radioactivity",
+      "blurb": "Radiation types, half-life and nuclear reactions."
+    },
+    {
+      "slug": "chem-polymers",
+      "name": "Polymers & Petrochemicals",
+      "blurb": "Addition and condensation polymerisation."
+    },
+    {
+      "slug": "chem-quant-analysis",
+      "name": "Qualitative & Quantitative Analysis",
+      "blurb": "Tests for ions and gases, titration and analysis."
+    },
+    {
+      "slug": "chem-states",
+      "name": "States of Matter & Kinetic Theory",
+      "blurb": "Kinetic theory, changes of state and diffusion."
+    },
+    {
+      "slug": "chem-water",
+      "name": "Water, Solubility & Hardness",
+      "blurb": "Water treatment, hardness and solubility."
+    },
+    {
+      "slug": "metals-nonmetals",
+      "name": "Metals & Non-metals",
+      "blurb": "Extraction, reactivity, properties, uses."
+    },
+    {
+      "slug": "organic",
+      "name": "Organic Chemistry",
+      "blurb": "Hydrocarbons, alkanols, isomerism, polymers."
+    },
+    {
+      "slug": "periodicity-bonding",
+      "name": "Periodicity & Bonding",
+      "blurb": "Groups, trends, ionic/covalent/metallic bonding."
+    },
+    {
+      "slug": "rates-equilibrium",
+      "name": "Rates & Equilibrium",
+      "blurb": "Collision theory, Le Chatelier, catalysts."
+    },
+    {
+      "slug": "redox-electrochem",
+      "name": "Redox & Electrochemistry",
+      "blurb": "Oxidation numbers, electrolysis, cells."
+    },
+    {
+      "slug": "separation",
+      "name": "Separation Techniques",
+      "blurb": "Filtration, distillation, chromatography, purity."
+    },
+    {
+      "slug": "stoichiometry",
+      "name": "Stoichiometry & Gas Laws",
+      "blurb": "Moles, equations, limiting reagents, gas laws."
+    }
+  ],
+  "civic": [
+    {
+      "slug": "civ-anti-corruption",
+      "name": "Anti-Corruption & Accountability",
+      "blurb": "Corruption, transparency and anti-corruption agencies."
+    },
+    {
+      "slug": "civ-arms",
+      "name": "Arms of Government",
+      "blurb": "Legislature, executive and judiciary and their functions."
+    },
+    {
+      "slug": "civ-citizenship",
+      "name": "Citizenship",
+      "blurb": "Birth, registration, naturalisation and civic duties."
+    },
+    {
+      "slug": "civ-civil-society",
+      "name": "Civil Society & Popular Participation",
+      "blurb": "Civil society organisations, community engagement and accountability."
+    },
+    {
+      "slug": "civ-constitution",
+      "name": "Constitution & Constitutionalism",
+      "blurb": "Types of constitutions, supremacy and amendment."
+    },
+    {
+      "slug": "civ-consumer",
+      "name": "Consumer Rights & Responsibilities",
+      "blurb": "Protecting consumers and fair business practices."
+    },
+    {
+      "slug": "civ-culture",
+      "name": "Culture & National Integration",
+      "blurb": "Shared values, tolerance and national unity."
+    },
+    {
+      "slug": "civ-democracy",
+      "name": "Democracy & Governance",
+      "blurb": "Elections, separation of powers, accountability."
+    },
+    {
+      "slug": "civ-electoral",
+      "name": "Elections, Voter Education & Malpractice",
+      "blurb": "Electoral process, voter registration and electoral offences."
+    },
+    {
+      "slug": "civ-federalism",
+      "name": "Federalism & Government Tiers",
+      "blurb": "Division of powers and the three tiers of government."
+    },
+    {
+      "slug": "civ-foreign",
+      "name": "Nigeria & International Organisations",
+      "blurb": "Nigeria's role in ECOWAS, AU, UN and the Commonwealth."
+    },
+    {
+      "slug": "civ-gender",
+      "name": "Gender Equality & Youth Empowerment",
+      "blurb": "Equal opportunities, inclusion and youth development."
+    },
+    {
+      "slug": "civ-health",
+      "name": "Public Health & Safety",
+      "blurb": "HIV/AIDS, malaria, drug abuse, first aid and road safety."
+    },
+    {
+      "slug": "civ-political",
+      "name": "Political Parties & Pressure Groups",
+      "blurb": "Parties, interest groups and political participation."
+    },
+    {
+      "slug": "civ-poverty",
+      "name": "Poverty Alleviation & Social Welfare",
+      "blurb": "Poverty, social security and empowerment programmes."
+    },
+    {
+      "slug": "civ-public-service",
+      "name": "Public Service & Bureaucracy",
+      "blurb": "Civil service values, efficiency and service delivery."
+    },
+    {
+      "slug": "civ-rights",
+      "name": "Human Rights & Rule of Law",
+      "blurb": "Fundamental rights, limitations, UDHR and remedies."
+    },
+    {
+      "slug": "civ-rule-law",
+      "name": "Rule of Law & Due Process",
+      "blurb": "Equality before the law, fair hearing and remedies."
+    },
+    {
+      "slug": "civ-trafficking",
+      "name": "Human Trafficking & Child Protection",
+      "blurb": "Trafficking, child abuse and protective measures."
+    },
+    {
+      "slug": "civ-values",
+      "name": "National Values & Integrity",
+      "blurb": "Honesty, discipline, patriotism and social responsibility."
+    }
+  ],
+  "commerce": [
+    {
+      "slug": "com-advertising",
+      "name": "Advertising & Sales Promotion",
+      "blurb": "Advertising media, promotion and consumer persuasion."
+    },
+    {
+      "slug": "com-banking",
+      "name": "Banking & Financial Institutions",
+      "blurb": "Commercial banks, central banking and non-bank financial institutions."
+    },
+    {
+      "slug": "com-business",
+      "name": "Business Units",
+      "blurb": "Sole proprietorship, partnership, companies and cooperatives."
+    },
+    {
+      "slug": "com-business-docs",
+      "name": "Business Documents & Book-keeping",
+      "blurb": "Invoices, receipts, debit/credit notes and basic records."
+    },
+    {
+      "slug": "com-communication",
+      "name": "Business Communication & ICT",
+      "blurb": "Communication channels, correspondence and electronic business."
+    },
+    {
+      "slug": "com-contract",
+      "name": "Contract & Sale of Goods",
+      "blurb": "Offer, acceptance, consideration and duties under sale of goods."
+    },
+    {
+      "slug": "com-coop",
+      "name": "Cooperative Societies",
+      "blurb": "Types, principles and advantages of cooperatives."
+    },
+    {
+      "slug": "com-finance",
+      "name": "Business Finance",
+      "blurb": "Capital, working capital, cash books and credit."
+    },
+    {
+      "slug": "com-foreign",
+      "name": "Foreign Trade & Balance of Payments",
+      "blurb": "Imports, exports, terms of trade and the balance of payments."
+    },
+    {
+      "slug": "com-insurance",
+      "name": "Insurance & Risk",
+      "blurb": "Indemnity, insurable interest, marine, fire and life."
+    },
+    {
+      "slug": "com-marketing",
+      "name": "Marketing",
+      "blurb": "The four Ps, segmentation, branding and consumer choice."
+    },
+    {
+      "slug": "com-negotiable",
+      "name": "Negotiable Instruments",
+      "blurb": "Cheques, bills of exchange and promissory notes."
+    },
+    {
+      "slug": "com-retail",
+      "name": "Retail Trade",
+      "blurb": "Retailers, their functions and channels of distribution."
+    },
+    {
+      "slug": "com-stock",
+      "name": "Stock Exchange & Capital Market",
+      "blurb": "Shares, bonds and the functions of the capital market."
+    },
+    {
+      "slug": "com-tax",
+      "name": "Taxation & Business Regulation",
+      "blurb": "Taxes, government regulation and business ethics."
+    },
+    {
+      "slug": "com-tourism",
+      "name": "Tourism & Hospitality",
+      "blurb": "Tourism products, benefits and the hospitality industry."
+    },
+    {
+      "slug": "com-trade",
+      "name": "Trade & Distribution",
+      "blurb": "Home and foreign trade, wholesalers, retailers, channels."
+    },
+    {
+      "slug": "com-transport",
+      "name": "Transport & Logistics",
+      "blurb": "Modes of transport, their advantages and choice of mode."
+    },
+    {
+      "slug": "com-warehousing",
+      "name": "Warehousing",
+      "blurb": "Functions, types and importance of warehouses."
+    },
+    {
+      "slug": "com-wholesale",
+      "name": "Wholesale Trade",
+      "blurb": "Wholesalers, their functions and the chain of distribution."
+    }
+  ],
+  "crs": [
+    {
+      "slug": "crs-african-tradition",
+      "name": "African Traditional Religion",
+      "blurb": "Supreme Being, ancestors, libation, divination and marriage."
+    },
+    {
+      "slug": "crs-church",
+      "name": "Church History & Mission",
+      "blurb": "Pentecost, martyrdom, councils, missions and growth."
+    },
+    {
+      "slug": "crs-civil",
+      "name": "Civil Authority, Peace & Justice",
+      "blurb": "Obedience to lawful authority, peacemaking and justice."
+    },
+    {
+      "slug": "crs-creation",
+      "name": "Creation & The Fall",
+      "blurb": "The creation account, human dignity and the fall in Genesis."
+    },
+    {
+      "slug": "crs-ethics",
+      "name": "Christian Ethics",
+      "blurb": "Love, forgiveness, stewardship, work and justice."
+    },
+    {
+      "slug": "crs-exile-return",
+      "name": "Exile & Return",
+      "blurb": "Assyrian and Babylonian exile, Daniel, Ezra and Nehemiah."
+    },
+    {
+      "slug": "crs-exodus",
+      "name": "Moses, Exodus & The Law",
+      "blurb": "Deliverance from Egypt, the covenant and the Ten Commandments."
+    },
+    {
+      "slug": "crs-faith",
+      "name": "Faith, Prayer & Forgiveness",
+      "blurb": "Core Christian disciplines and virtues."
+    },
+    {
+      "slug": "crs-family",
+      "name": "Marriage, Family & Sexual Ethics",
+      "blurb": "Christian teaching on marriage, family life and purity."
+    },
+    {
+      "slug": "crs-jesus-life",
+      "name": "The Birth & Early Life of Jesus",
+      "blurb": "Annunciation, nativity, baptism and early years."
+    },
+    {
+      "slug": "crs-jesus-ministry",
+      "name": "Miracles, Parables & Teaching",
+      "blurb": "The kingdom of God in Jesus' works and words."
+    },
+    {
+      "slug": "crs-kings",
+      "name": "Kings & Prophets of Israel",
+      "blurb": "Saul, David, Solomon and the divided kingdom."
+    },
+    {
+      "slug": "crs-new-testament",
+      "name": "New Testament",
+      "blurb": "The Gospels, parables, passion, Pentecost and Paul."
+    },
+    {
+      "slug": "crs-old-testament",
+      "name": "Old Testament",
+      "blurb": "Covenant, law, prophets, kings and the exile."
+    },
+    {
+      "slug": "crs-passion",
+      "name": "The Passion, Death & Resurrection",
+      "blurb": "From the Last Supper to the empty tomb."
+    },
+    {
+      "slug": "crs-patriarchs",
+      "name": "The Patriarchs",
+      "blurb": "Abraham, Isaac, Jacob and Joseph."
+    },
+    {
+      "slug": "crs-paul",
+      "name": "Paul's Conversion, Journeys & Letters",
+      "blurb": "The apostle to the Gentiles and his writings."
+    },
+    {
+      "slug": "crs-pentecost",
+      "name": "Pentecost & The Early Church",
+      "blurb": "The Holy Spirit, the first Christian community and mission."
+    },
+    {
+      "slug": "crs-prophets",
+      "name": "The Prophets & Social Justice",
+      "blurb": "Elijah, Amos, Hosea, Isaiah and Jeremiah."
+    },
+    {
+      "slug": "crs-work-wealth",
+      "name": "Work, Wealth & Poverty",
+      "blurb": "Stewardship, diligence, generosity and justice."
+    }
+  ],
+  "economics": [
+    {
+      "slug": "countries",
+      "name": "Economies of Countries",
+      "blurb": "Real national case studies — growth by example."
+    },
+    {
+      "slug": "eco-agriculture",
+      "name": "Agriculture & Economic Development",
+      "blurb": "Role of agriculture in Nigeria and its problems."
+    },
+    {
+      "slug": "eco-basic",
+      "name": "Basic Economic Concepts",
+      "blurb": "Scarcity, choice, opportunity cost and factors of production."
+    },
+    {
+      "slug": "eco-consumer",
+      "name": "Consumer Behaviour & Utility",
+      "blurb": "Total utility, marginal utility, indifference curves and equilibrium."
+    },
+    {
+      "slug": "eco-demand",
+      "name": "Theory of Demand",
+      "blurb": "Law of demand, demand schedules, shifts and elasticity basics."
+    },
+    {
+      "slug": "eco-development",
+      "name": "Economic Development & Planning",
+      "blurb": "Growth versus development, indicators and planning."
+    },
+    {
+      "slug": "eco-elasticity",
+      "name": "Elasticity of Demand & Supply",
+      "blurb": "Price, income and cross elasticity and their applications."
+    },
+    {
+      "slug": "eco-industry",
+      "name": "Industry & Manufacturing",
+      "blurb": "Industrial structure, location and constraints."
+    },
+    {
+      "slug": "eco-inflation",
+      "name": "Inflation & Unemployment",
+      "blurb": "Types, causes, effects and control of inflation; unemployment."
+    },
+    {
+      "slug": "eco-international-trade",
+      "name": "International Trade & Balance of Payments",
+      "blurb": "Comparative advantage, protection and payments."
+    },
+    {
+      "slug": "eco-market-structures",
+      "name": "Market Structures",
+      "blurb": "Perfect competition, monopoly, monopolistic competition and oligopoly."
+    },
+    {
+      "slug": "eco-money-banking",
+      "name": "Money & Banking",
+      "blurb": "Functions of money, banking and credit creation."
+    },
+    {
+      "slug": "eco-petroleum",
+      "name": "Petroleum & the Nigerian Economy",
+      "blurb": "Oil, gas, OPEC and the structure of the Nigerian economy."
+    },
+    {
+      "slug": "eco-population",
+      "name": "Population & Labour Force",
+      "blurb": "Census, population growth, dependency ratio and theories."
+    },
+    {
+      "slug": "eco-production",
+      "name": "Production Theory & Costs",
+      "blurb": "Factors, diminishing returns, costs and scale."
+    },
+    {
+      "slug": "eco-public-finance",
+      "name": "Public Finance & Taxation",
+      "blurb": "Government revenue, budgets, taxes and fiscal policy."
+    },
+    {
+      "slug": "eco-statistics",
+      "name": "Statistics in Economics",
+      "blurb": "Averages, index numbers and data interpretation."
+    },
+    {
+      "slug": "eco-supply",
+      "name": "Theory of Supply",
+      "blurb": "Law of supply, supply shifts and determinants."
+    },
+    {
+      "slug": "macro-growth",
+      "name": "Growth & GDP",
+      "blurb": "What growth is made of, and where the numbers lie."
+    },
+    {
+      "slug": "policy",
+      "name": "Policy & Trade-offs",
+      "blurb": "Tax, spending and trade — who the levers move."
+    }
+  ],
+  "english": [
+    {
+      "slug": "antonyms-synonyms",
+      "name": "Antonyms & Synonyms",
+      "blurb": "Opposites, near-equivalents, register."
+    },
+    {
+      "slug": "comprehension",
+      "name": "Comprehension",
+      "blurb": "Main idea, inference, tone, vocabulary in context."
+    },
+    {
+      "slug": "eng-concord",
+      "name": "Concord & Agreement",
+      "blurb": "Subject-verb agreement rules in standard English."
+    },
+    {
+      "slug": "eng-conditionals",
+      "name": "Conditionals & Subjunctive",
+      "blurb": "Zero, first, second and third conditional structures."
+    },
+    {
+      "slug": "eng-conjunctions",
+      "name": "Conjunctions & Clauses",
+      "blurb": "Coordinating and subordinating conjunctions and clause types."
+    },
+    {
+      "slug": "eng-consonants",
+      "name": "Consonant Sounds & Minimal Pairs",
+      "blurb": "English consonant phonemes and spelling contrasts."
+    },
+    {
+      "slug": "eng-idioms",
+      "name": "Idioms & Figurative Expressions",
+      "blurb": "Common English idioms and their meanings."
+    },
+    {
+      "slug": "eng-passive",
+      "name": "Active & Passive Voice",
+      "blurb": "Transforming sentences between active and passive voice."
+    },
+    {
+      "slug": "eng-phrasal",
+      "name": "Phrasal Verbs & Collocations",
+      "blurb": "Common phrasal verbs and natural word combinations."
+    },
+    {
+      "slug": "eng-prepositions",
+      "name": "Prepositions & Particles",
+      "blurb": "Common prepositions and prepositional phrases."
+    },
+    {
+      "slug": "eng-pronouns",
+      "name": "Pronouns & Reference",
+      "blurb": "Personal, possessive, relative and reflexive pronouns."
+    },
+    {
+      "slug": "eng-punctuation",
+      "name": "Punctuation & Capitalisation",
+      "blurb": "Commas, apostrophes, colons, semicolons and capitals."
+    },
+    {
+      "slug": "eng-reported-speech",
+      "name": "Reported Speech",
+      "blurb": "Direct and indirect speech, tense changes and reporting verbs."
+    },
+    {
+      "slug": "eng-spelling",
+      "name": "Spelling & Word Formation",
+      "blurb": "Commonly misspelt words and word-building."
+    },
+    {
+      "slug": "eng-stress",
+      "name": "Stress, Intonation & Rhyme",
+      "blurb": "Word stress, sentence intonation and rhyme."
+    },
+    {
+      "slug": "eng-summary",
+      "name": "Summary & Cloze",
+      "blurb": "Identifying main ideas, summarizing and cloze tests."
+    },
+    {
+      "slug": "eng-tenses",
+      "name": "Tenses & Aspect",
+      "blurb": "Present, past, perfect and future forms."
+    },
+    {
+      "slug": "lexis-structure",
+      "name": "Lexis & Structure",
+      "blurb": "Concord, tenses, prepositions, word classes."
+    },
+    {
+      "slug": "novel",
+      "name": "Prescribed Novel",
+      "blurb": "Sweet Sixteen (2019–2021) and The Life Changer (2022–2025)."
+    },
+    {
+      "slug": "oral-forms",
+      "name": "Oral Forms",
+      "blurb": "Vowels, stress, intonation, rhymes."
+    }
+  ],
+  "geography": [
+    {
+      "slug": "geo-arid-glacial",
+      "name": "Arid & Glacial Landforms",
+      "blurb": "Desert and cold-region processes and features."
+    },
+    {
+      "slug": "geo-biomes",
+      "name": "Vegetation & Biomes",
+      "blurb": "Major world vegetation types and their characteristics."
+    },
+    {
+      "slug": "geo-climate",
+      "name": "Climate & Vegetation",
+      "blurb": "Latitude, pressure belts, winds and Nigerian seasons."
+    },
+    {
+      "slug": "geo-coasts",
+      "name": "Coastal & Marine Processes",
+      "blurb": "Wave action, erosion and depositional landforms."
+    },
+    {
+      "slug": "geo-earth-motions",
+      "name": "The Earth in Space & Motions",
+      "blurb": "Rotation, revolution, latitude, longitude and seasons."
+    },
+    {
+      "slug": "geo-economic",
+      "name": "Economic & Regional Geography",
+      "blurb": "Agriculture, minerals, industry, trade and resources."
+    },
+    {
+      "slug": "geo-fieldwork",
+      "name": "Fieldwork & Statistical Methods",
+      "blurb": "Data collection, sampling and statistical mapping."
+    },
+    {
+      "slug": "geo-industry",
+      "name": "Industry & Industrial Location",
+      "blurb": "Types of industry and factors of industrial location."
+    },
+    {
+      "slug": "geo-mapwork",
+      "name": "Map Work & Scale",
+      "blurb": "Scale, gradient, contours, bearings and cross-sections."
+    },
+    {
+      "slug": "geo-mining",
+      "name": "Mining & Energy Resources",
+      "blurb": "Minerals, energy resources and mining methods."
+    },
+    {
+      "slug": "geo-nigeria",
+      "name": "Geography of Nigeria",
+      "blurb": "Location, relief, drainage, climate and resources."
+    },
+    {
+      "slug": "geo-physical",
+      "name": "Physical Geography",
+      "blurb": "Plate tectonics, weathering, rivers, coasts and landforms."
+    },
+    {
+      "slug": "geo-population",
+      "name": "Population & Settlement",
+      "blurb": "Pyramids, migration, density, urbanisation and land use."
+    },
+    {
+      "slug": "geo-rivers",
+      "name": "Fluvial Processes & Landforms",
+      "blurb": "River erosion, transport, deposition and landforms."
+    },
+    {
+      "slug": "geo-rocks",
+      "name": "Rocks & Minerals",
+      "blurb": "Igneous, sedimentary and metamorphic rocks and the rock cycle."
+    },
+    {
+      "slug": "geo-soils",
+      "name": "Soils & Soil Geography",
+      "blurb": "Soil types, profiles and soil conservation."
+    },
+    {
+      "slug": "geo-tectonics",
+      "name": "Internal Processes & Landforms",
+      "blurb": "Plate tectonics, earthquakes, volcanoes and folding."
+    },
+    {
+      "slug": "geo-transport-trade",
+      "name": "Transport, Trade & Tourism",
+      "blurb": "Transport modes, trade patterns and tourism."
+    },
+    {
+      "slug": "geo-weather-climate",
+      "name": "Elements of Weather & Climate",
+      "blurb": "Temperature, pressure, wind, humidity and rainfall types."
+    },
+    {
+      "slug": "geo-weathering",
+      "name": "Weathering & Mass Movement",
+      "blurb": "Physical, chemical and biological weathering and slope processes."
+    }
+  ],
+  "government": [
+    {
+      "slug": "gov-basic",
+      "name": "Basic Concepts of Government",
+      "blurb": "Power, authority, legitimacy, sovereignty and the state."
+    },
+    {
+      "slug": "gov-colonial",
+      "name": "Colonial Administration & Nationalism in Nigeria",
+      "blurb": "Indirect rule, crown colony administration and the rise of nationalism."
+    },
+    {
+      "slug": "gov-constitution",
+      "name": "Constitution & Constitutionalism",
+      "blurb": "Rigid and flexible constitutions, amendments, supremacy."
+    },
+    {
+      "slug": "gov-constitutional-dev",
+      "name": "Constitutional Development in Nigeria",
+      "blurb": "From Clifford to the 1999 Constitution."
+    },
+    {
+      "slug": "gov-democracy",
+      "name": "Democracy & Good Governance",
+      "blurb": "Features of democracy, accountability and the rule of law."
+    },
+    {
+      "slug": "gov-elections",
+      "name": "Elections & Political Parties",
+      "blurb": "INEC, voting systems, party systems, pressure groups."
+    },
+    {
+      "slug": "gov-electoral-systems",
+      "name": "Electoral Systems & Franchise",
+      "blurb": "First-past-the-post, proportional representation and the right to vote."
+    },
+    {
+      "slug": "gov-federalism",
+      "name": "Federalism & Local Government",
+      "blurb": "Division of powers, state creation, revenue allocation."
+    },
+    {
+      "slug": "gov-foreign-policy",
+      "name": "Foreign Policy & International Organisations",
+      "blurb": "ECOWAS, AU, the UN and Nigeria's Africa-centred doctrine."
+    },
+    {
+      "slug": "gov-ideologies",
+      "name": "Political Ideologies",
+      "blurb": "Capitalism, socialism, communism, feudalism and fascism."
+    },
+    {
+      "slug": "gov-institutions",
+      "name": "Institutions of Government",
+      "blurb": "Legislature, executive, judiciary, separation of powers."
+    },
+    {
+      "slug": "gov-intergovernmental",
+      "name": "Intergovernmental Relations & Revenue Allocation",
+      "blurb": "Federal-state-local relations and fiscal federalism."
+    },
+    {
+      "slug": "gov-international",
+      "name": "International Organisations",
+      "blurb": "The UN, AU, ECOWAS, Commonwealth and OPEC."
+    },
+    {
+      "slug": "gov-local",
+      "name": "Local Government Administration",
+      "blurb": "The third tier, its functions, reforms and finance."
+    },
+    {
+      "slug": "gov-military",
+      "name": "Military Rule & Civil-Military Relations",
+      "blurb": "Coups, military regimes and the return to civilian rule."
+    },
+    {
+      "slug": "gov-nigeria-foreign",
+      "name": "Nigeria's Foreign Policy",
+      "blurb": "Afrocentrism, non-alignment and national interests."
+    },
+    {
+      "slug": "gov-party-systems",
+      "name": "Political Parties & Party Systems",
+      "blurb": "Functions of parties, party systems and party organisation."
+    },
+    {
+      "slug": "gov-political-culture",
+      "name": "Political Culture & Socialisation",
+      "blurb": "Shared orientations to politics and the agencies that transmit them."
+    },
+    {
+      "slug": "gov-pressure",
+      "name": "Pressure Groups & Public Opinion",
+      "blurb": "Interest groups, their methods and the role of public opinion."
+    },
+    {
+      "slug": "gov-public-admin",
+      "name": "Public Administration & Civil Service",
+      "blurb": "Bureaucracy, the civil service and principles of administration."
+    }
+  ],
+  "literature": [
+    {
+      "slug": "lit-african",
+      "name": "African Literature & Oral Tradition",
+      "blurb": "Folktales, praise poetry, proverbs and the African stage."
+    },
+    {
+      "slug": "lit-character",
+      "name": "Characterisation & Character Types",
+      "blurb": "Flat, round, dynamic and foil characters."
+    },
+    {
+      "slug": "lit-comedy-satire",
+      "name": "Comedy & Satire",
+      "blurb": "Comic forms, laughter and satirical correction."
+    },
+    {
+      "slug": "lit-criticism",
+      "name": "Approaching Unseen Prose & Poetry",
+      "blurb": "Practical criticism, close reading and evidence-based answers."
+    },
+    {
+      "slug": "lit-devices",
+      "name": "Literary Devices",
+      "blurb": "Metaphor, irony, metonymy, alliteration and effect."
+    },
+    {
+      "slug": "lit-diction",
+      "name": "Diction, Register & Tone",
+      "blurb": "Word choice, formality and the writer's attitude."
+    },
+    {
+      "slug": "lit-drama",
+      "name": "Drama",
+      "blurb": "Tragedy, comedy, soliloquy, chorus and stagecraft."
+    },
+    {
+      "slug": "lit-figures",
+      "name": "Figures of Speech",
+      "blurb": "Simile, metaphor, personification, hyperbole and metonymy."
+    },
+    {
+      "slug": "lit-imagery",
+      "name": "Imagery & Symbolism",
+      "blurb": "Visual, auditory, tactile and symbolic language."
+    },
+    {
+      "slug": "lit-irony",
+      "name": "Irony & Paradox",
+      "blurb": "Verbal, situational and dramatic irony."
+    },
+    {
+      "slug": "lit-narrative",
+      "name": "Narrative Techniques & Point of View",
+      "blurb": "First-person, omniscient, stream of consciousness and framing."
+    },
+    {
+      "slug": "lit-oral-forms",
+      "name": "Oral Literature",
+      "blurb": "Folktales, myths, legends, praise songs and proverbs."
+    },
+    {
+      "slug": "lit-plot",
+      "name": "Plot, Structure & Conflict",
+      "blurb": "Exposition, rising action, climax, falling action and conflict."
+    },
+    {
+      "slug": "lit-poetry",
+      "name": "Poetry",
+      "blurb": "Metre, rhyme, imagery, tone and the closed reading."
+    },
+    {
+      "slug": "lit-prose",
+      "name": "Prose",
+      "blurb": "Narrative voice, plot, character, setting and theme."
+    },
+    {
+      "slug": "lit-setting",
+      "name": "Setting & Atmosphere",
+      "blurb": "Place, time and social environment; mood and atmosphere."
+    },
+    {
+      "slug": "lit-sound",
+      "name": "Sound Devices",
+      "blurb": "Alliteration, assonance, onomatopoeia, rhyme and rhythm."
+    },
+    {
+      "slug": "lit-theme",
+      "name": "Theme & Message",
+      "blurb": "Central ideas, motifs and the author's meaning."
+    },
+    {
+      "slug": "lit-tragedy",
+      "name": "Tragedy & the Tragic Hero",
+      "blurb": "Tragic form, hamartia, catharsis and the tragic hero."
+    },
+    {
+      "slug": "lit-versification",
+      "name": "Poetry: Form, Metre & Stanza",
+      "blurb": "Sonnet, ballad, ode, blank verse, free verse and stanza forms."
+    }
+  ],
+  "mathematics": [
+    {
+      "slug": "calculus",
+      "name": "Differentiation & Integration",
+      "blurb": "Limits, gradients, areas under curves."
+    },
+    {
+      "slug": "geometry",
+      "name": "Geometry & Mensuration",
+      "blurb": "Angles, circles, areas, volumes."
+    },
+    {
+      "slug": "indices-logs",
+      "name": "Indices & Logarithms",
+      "blurb": "Laws, equations, change of base."
+    },
+    {
+      "slug": "mat-approximation",
+      "name": "Standard Form & Approximation",
+      "blurb": "Standard form, significant figures, decimal places and rounding."
+    },
+    {
+      "slug": "mat-combinatorics",
+      "name": "Permutations & Combinations",
+      "blurb": "Arrangements, selections and counting principles."
+    },
+    {
+      "slug": "mat-consumer",
+      "name": "Consumer Arithmetic",
+      "blurb": "Profit, loss, discount, simple and compound interest."
+    },
+    {
+      "slug": "mat-coordinate",
+      "name": "Coordinate Geometry",
+      "blurb": "Distance, midpoint, gradient and equations of straight lines."
+    },
+    {
+      "slug": "mat-functions",
+      "name": "Functions & Graphs",
+      "blurb": "Function notation, domain, range, inverse and quadratic graphs."
+    },
+    {
+      "slug": "mat-inequalities",
+      "name": "Inequalities & Absolute Value",
+      "blurb": "Solving linear inequalities, number lines and modulus."
+    },
+    {
+      "slug": "mat-matrices",
+      "name": "Matrices & Determinants",
+      "blurb": "Matrix operations, determinants and inverses."
+    },
+    {
+      "slug": "mat-number-base",
+      "name": "Number Bases",
+      "blurb": "Conversion between bases and arithmetic in non-decimal bases."
+    },
+    {
+      "slug": "mat-ratio",
+      "name": "Ratio, Proportion & Rates",
+      "blurb": "Dividing quantities in ratios and solving rate problems."
+    },
+    {
+      "slug": "mat-sets",
+      "name": "Sets & Venn Diagrams",
+      "blurb": "Set notation, union, intersection and Venn diagram problems."
+    },
+    {
+      "slug": "mat-transformation",
+      "name": "Transformation Geometry",
+      "blurb": "Reflection, rotation, translation and enlargement."
+    },
+    {
+      "slug": "mat-vectors",
+      "name": "Vectors",
+      "blurb": "Vector addition, magnitude, position vectors and section formula."
+    },
+    {
+      "slug": "number-surds",
+      "name": "Number & Surds",
+      "blurb": "Fractions, indices, surds, standard form."
+    },
+    {
+      "slug": "progressions",
+      "name": "Sequences & Series",
+      "blurb": "AP, GP, sums, applications."
+    },
+    {
+      "slug": "quadratics",
+      "name": "Quadratics & Polynomials",
+      "blurb": "Factorising, formula, roots, graphs."
+    },
+    {
+      "slug": "statistics",
+      "name": "Statistics & Probability",
+      "blurb": "Mean, median, spread, basic probability."
+    },
+    {
+      "slug": "trigonometry",
+      "name": "Trigonometry",
+      "blurb": "Ratios, identities, sine/cosine rules."
+    }
+  ],
+  "physics": [
+    {
+      "slug": "dynamics",
+      "name": "Forces & Newton's Laws",
+      "blurb": "Friction, momentum, collisions, circular motion."
+    },
+    {
+      "slug": "electricity",
+      "name": "Electricity",
+      "blurb": "Charge, fields, current, resistance, cells, circuits."
+    },
+    {
+      "slug": "fluids-heat",
+      "name": "Fluids & Heat",
+      "blurb": "Archimedes, gas laws, expansion, latent heat."
+    },
+    {
+      "slug": "kinematics",
+      "name": "Kinematics & Projectiles",
+      "blurb": "Motion in a straight line, graphs, projectiles."
+    },
+    {
+      "slug": "light-optics",
+      "name": "Light & Optics",
+      "blurb": "Reflection, refraction, mirrors, lenses, instruments."
+    },
+    {
+      "slug": "magnetism",
+      "name": "Magnetism & Electronics",
+      "blurb": "Fields, induction, transformers, semiconductors."
+    },
+    {
+      "slug": "measurement",
+      "name": "Measurement & Units",
+      "blurb": "SI units, dimensions, vernier callipers, errors."
+    },
+    {
+      "slug": "modern-physics",
+      "name": "Modern Physics",
+      "blurb": "Photoelectric effect, atomic models, radioactivity."
+    },
+    {
+      "slug": "phys-elasticity",
+      "name": "Elasticity & Hooke's Law",
+      "blurb": "Hooke's law, spring constant, stress, strain and Young modulus."
+    },
+    {
+      "slug": "phys-electrostatics",
+      "name": "Electrostatics & Capacitance",
+      "blurb": "Coulomb's law, electric fields, potential and capacitors."
+    },
+    {
+      "slug": "phys-gravitation",
+      "name": "Circular Motion, Gravitation & Satellites",
+      "blurb": "Centripetal force, escape velocity, Kepler's laws and orbits."
+    },
+    {
+      "slug": "phys-induction",
+      "name": "Electromagnetic Induction & Transformers",
+      "blurb": "Faraday's and Lenz's laws, generators and transformers."
+    },
+    {
+      "slug": "phys-machines",
+      "name": "Simple Machines",
+      "blurb": "Levers, pulleys, efficiency, velocity ratio and mechanical advantage."
+    },
+    {
+      "slug": "phys-moments",
+      "name": "Equilibrium, Moments & Centre of Gravity",
+      "blurb": "Principle of moments, stability and centre of gravity."
+    },
+    {
+      "slug": "phys-momentum",
+      "name": "Momentum, Impulse & Collisions",
+      "blurb": "Linear momentum, impulse and conservation in collisions."
+    },
+    {
+      "slug": "phys-optical-instruments",
+      "name": "The Eye & Optical Instruments",
+      "blurb": "Vision, defects of vision, microscopes and magnifying glasses."
+    },
+    {
+      "slug": "phys-shm",
+      "name": "Simple Harmonic Motion",
+      "blurb": "Acceleration, period, frequency and energy in SHM."
+    },
+    {
+      "slug": "phys-thermal-radiation",
+      "name": "Thermal Radiation & Applications",
+      "blurb": "Black bodies, greenhouse effect, vacuum flasks and cooling."
+    },
+    {
+      "slug": "waves-sound",
+      "name": "Waves & Sound",
+      "blurb": "Wave equation, strings, pipes, Doppler, resonance."
+    },
+    {
+      "slug": "work-energy",
+      "name": "Work, Energy & Power",
+      "blurb": "Conservation, machines, efficiency."
+    }
+  ]
+}

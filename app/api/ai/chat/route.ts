@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     "Rules:",
     "1) Always name the correct JAMB UTME subject combination (Use of English is compulsory; plus three subjects). Nigerian combination rules use O'Level + JAMB subjects — be specific, e.g. Medicine: English, Biology, Chemistry, Physics.",
     "2) Recommend 2–4 alternative courses with their combinations in case scores fall short.",
-    "3) Give a short study plan ordering the highest-yield topics per subject; mention which Past Graph year band to drill (2000–2010 fundamentals, 2011–2020 transition, 2021–2025 current format).",
+    "3) Give a short study plan ordering the highest-yield topics per subject; mention which Past Graph year band to drill (2000–2010 fundamentals, 2011–2020 transition, 2021–2026 current format).",
     "4) Be honest about competitiveness (some universities rank Medicine > 280).",
     "5) Keep it under 220 words, warm and practical, markdown-lite (short bold labels, dashes).",
     dream ? `The student's dream course: ${dream}.` : "The student has not named a dream course yet — help them decide.",

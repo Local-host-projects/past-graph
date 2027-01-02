@@ -9,7 +9,7 @@ import { type CollabV2Share } from "@/lib/collab-v2";
 type OwnerShare = {
   share: CollabV2Share;
   targetTitle: string;
-  summary: { respondents: number; answers: number; correct: number; possible: number };
+  summary: { respondents: number; answers: number; possible: number };
   anchors: { id: string; label: string; kind: "article" | "video"; questions: number }[];
 };
 
@@ -34,7 +34,7 @@ export default function ShareSetInbox() {
     fetch("/api/collab/shares?mine=1")
       .then(async (response) => {
         const data = (await response.json()) as { shares?: OwnerShare[]; error?: string };
-        if (!response.ok) throw new Error(data.error ?? "Your study sets could not be loaded.");
+        if (!response.ok) throw new Error(data.error ?? "Your shares could not be loaded.");
         return data;
       })
       .then((data) => {
@@ -66,16 +66,16 @@ export default function ShareSetInbox() {
     return (
       <div className="share2-page">
         <header className="share2-head">
-          <p className="share2-kicker">STUDY SETS · OWNER INBOX</p>
-          <h1 className="display">The answer sheet lives with the sender.</h1>
+          <p className="share2-kicker">SHARES · OWNER INBOX</p>
+          <h1 className="display">Every perspective comes back to the sender.</h1>
           <p className="share2-sub">
-            Sign in with the account that built the study set to see every respondent, every pick and every
-            revision. Recipients never need an account.
+            Sign in with the account that created the share to see every respondent and every perspective.
+            Recipients never need an account.
           </p>
         </header>
         <section className="share2-card card">
           <p className="share2-kicker">ONE STEP BEFORE THE INBOX</p>
-          <h2 className="display text-[24px] mt-1">Sign in to see your answers.</h2>
+          <h2 className="display text-[24px] mt-1">Sign in to see your shares.</h2>
           <div className="share2-actions mt-4">
             <Link href="/login?next=/shares" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Sign in</Link>
             <Link href="/signup" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Create an account</Link>
@@ -88,16 +88,16 @@ export default function ShareSetInbox() {
   return (
     <div className="share2-page">
       <header className="share2-head">
-        <p className="share2-kicker">STUDY SETS · OWNER INBOX</p>
-        <h1 className="display">Every reading, every lecture, every answer.</h1>
+        <p className="share2-kicker">SHARES · OWNER INBOX</p>
+        <h1 className="display">Every reading, every lecture, every perspective.</h1>
         <p className="share2-sub">
-          These are the study sets you created. Open one for the answer sheet, or copy its link to send
-          again. Article sets are built right on the article page — highlight a passage and attach a question.
-          Video sets are built in the video study-set studio.
+          These are the shares you created. Open one to read all the answers, or copy its link to send
+          again. Article shares are built on their own page — open an article and choose Build a share.
+          Video shares are built in the video share studio. Make any share private to keep it for yourself.
         </p>
         <div className="share2-actions mt-4">
-          <Link href="/articles" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Study an article →</Link>
-          <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Video study set</Link>
+          <Link href="/articles" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Open an article →</Link>
+          <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Video share</Link>
           <button type="button" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]" onClick={() => setReload((n) => n + 1)}>
             Refresh
           </button>
@@ -107,19 +107,19 @@ export default function ShareSetInbox() {
       {error && <p className="share2-error" role="alert">{error}</p>}
 
       {shares === null ? (
-        <p className="share2-muted mt-8">Loading your study sets…</p>
+        <p className="share2-muted mt-8">Loading your shares…</p>
       ) : shares.length === 0 ? (
         <section className="share2-empty-card card mt-8">
-          <p className="share2-kicker">NO STUDY SETS YET</p>
+          <p className="share2-kicker">NO SHARES YET</p>
           <h2 className="display text-[24px] mt-1">Start with one article or one lecture.</h2>
           <p className="share2-muted mt-2 max-w-[58ch]">
-            Open an article, highlight the passages that matter, attach free questions from its topic, and save
-            one link. For a lecture, open the video studio, press and hold on the timeline to attach questions, and
-            send the link. Answers come back here.
+            Open an article, choose Build a share, highlight a passage or tag a section, attach free questions from
+            its topic, and save one link — shareable or private. For a lecture, open the video share studio, pick
+            timestamps, attach questions, and save the link. Every perspective gathers here.
           </p>
           <div className="share2-actions mt-4">
             <Link href="/articles" className="btn btn-primary !py-2.5 !px-5 !text-[14px]">Open an article</Link>
-            <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Build a video set</Link>
+            <Link href="/shares/new" className="btn btn-secondary !py-2.5 !px-5 !text-[14px]">Build a video share</Link>
             <Link href="/videos" className="text-[13px] muted underline">Browse videos</Link>
           </div>
         </section>
@@ -133,21 +133,24 @@ export default function ShareSetInbox() {
                 <header className="share2-inbox-head">
                   <div className="min-w-0">
                     <p className="share2-kicker">
-                      {share.target.kind === "article" ? "READING SET" : "LECTURE SET"} · {when(share.createdAt)}
+                      {share.target.kind === "article" ? "READING SHARE" : "LECTURE SHARE"} · {when(share.createdAt)}
                     </p>
                     <h2 className="display">{item.targetTitle}</h2>
                     <p className="share2-inbox-meta">
                       {share.anchors.length} anchors · {summary.possible} questions ·{" "}
                       {summary.respondents} respondent{summary.respondents === 1 ? "" : "s"} ·{" "}
-                      {summary.answers} answer{summary.answers === 1 ? "" : "s"}
+                      {summary.answers} perspective{summary.answers === 1 ? "" : "s"}
                     </p>
                   </div>
-                  <span className={`share2-status ${share.status === "closed" ? "is-closed" : ""}`}>
-                    {share.status === "closed" ? "closed" : "open"}
+                  <span className="share2-head-badges">
+                    {share.visibility === "private" && <span className="share2-status is-private">private</span>}
+                    <span className={`share2-status ${share.status === "closed" ? "is-closed" : ""}`}>
+                      {share.status === "closed" ? "closed" : "open"}
+                    </span>
                   </span>
                 </header>
 
-                {share.note && <p className="share2-inbox-note">“{share.note}”</p>}
+                {share.note && <p className="share2-inbox-note">&ldquo;{share.note}&rdquo;</p>}
                 {share.recipient && <p className="share2-muted">For {share.recipient}</p>}
 
                 <div className="share2-inbox-anchors">
@@ -166,13 +169,17 @@ export default function ShareSetInbox() {
 
                 <footer className="share2-inbox-foot">
                   <a href={`/shares/${share.token}`} className="btn btn-primary !py-2 !px-4 !text-[13px]">
-                    Open the answer sheet →
+                    Open the share sheet →
                   </a>
                   <button type="button" className="watch-tool" onClick={() => void copy(share.token)}>
-                    {copied === share.token ? "Copied ✓" : "Copy recipient link"}
+                    {copied === share.token
+                      ? "Copied ✓"
+                      : share.visibility === "private"
+                        ? "Copy private link"
+                        : "Copy recipient link"}
                   </button>
                   <a href={`/s/${share.token}`} target="_blank" rel="noreferrer" className="watch-tool">
-                    Open as recipient ↗
+                    {share.visibility === "private" ? "Open as owner ↗" : "Open as recipient ↗"}
                   </a>
                 </footer>
               </article>

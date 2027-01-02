@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ShareSetInbox from "@/components/ShareSetInbox";
 
 export const metadata: Metadata = {
-  title: "Your study sets · Past Graph",
-  description: "Every multi-anchor reading and lecture you shared, with its respondents and answers.",
+  title: "Your shares · Past Graph",
+  description: "Every reading and lecture you shared, with every respondent and perspective.",
   robots: { index: false, follow: false },
 };
 

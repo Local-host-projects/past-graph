@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ShareSetView from "@/components/ShareSetView";
 
 export const metadata: Metadata = {
-  title: "A study set shared with you · Past Graph",
-  description: "Read the passages, watch the moments and answer the questions attached to each one.",
+  title: "A share for you · Past Graph",
+  description: "Read the passages, watch the moments and add your perspective to the questions attached to each one.",
   robots: { index: false, follow: false },
 };
 

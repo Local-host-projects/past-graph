@@ -2,79 +2,10 @@
 /* Feed-native interactive slides: vertical-fit pass                   */
 /* Imported after globals.css. ASCII-only.                             */
 /*                                                                     */
-/* The slide cards (trail, role-play, live 3D reaction) sit inside the */
-/* same snap feed as questions. Their chrome is compacted here and the */
-/* role-play state board is folded into a summary strip so the prompt, */
-/* options, captions and outcomes stay inside one viewport. The        */
-/* FeedStepCard wrapper scales only when authored text still needs a   */
-/* little more room.                                                   */
+/* The slide cards (trail, animated story, live 3D reaction) sit in    */
+/* the same snap feed as questions. Their chrome is compacted here so  */
+/* prompts, options, captions and outcomes stay inside one viewport.   */
 /* ================================================================== */
-
-/* ---------- Role-play state board: disclosure --------------------- */
-.rps-grid { grid-template-columns: minmax(0, 1fr); }
-.rps-fold {
-  margin: 7px 0 0;
-  border: 1.5px solid var(--line);
-  border-radius: 14px;
-  background: var(--card-bg);
-}
-.rps-fold-sum {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 8px;
-  padding: 7px 9px;
-  cursor: pointer;
-  list-style: none;
-}
-.rps-fold-sum::-webkit-details-marker { display: none; }
-.rps-fold-title {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-.rps-fold-meters, .rps-fold-parties { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
-.rps-fold-meter {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(32, 26, 17, 0.18);
-  background: var(--paper-2);
-  font-size: 10px;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.rps-fold-meter strong { font-family: var(--font-mono); font-size: 10px; }
-.rps-fold-meter[data-tone="good"] strong { color: #3d6a12; }
-.rps-fold-meter[data-tone="mid"] strong { color: #9a5b00; }
-.rps-fold-meter[data-tone="low"] strong { color: #9b2529; }
-.rps-fold-party {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 6px;
-  border-left: 3px solid var(--line);
-  border-radius: 5px;
-  background: var(--paper-2);
-  font-size: 10px;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.rps-fold-toggle { margin-left: auto; font-size: 8px; color: var(--muted); white-space: nowrap; }
-.rps-fold[open] .rps-fold-toggle { display: none; }
-.rps-fold[open] .rps-fold-sum { border-bottom: 1px dashed rgba(32, 26, 17, 0.18); }
-.rps-fold .rps-side {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 9px;
-  padding: 9px 10px 10px;
-}
-@media (max-width: 559px) {
-  .rps-fold .rps-side { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* ---------- Wrapper ------------------------------------------------ */
 .feed-step-frame {
@@ -93,7 +24,6 @@
   box-shadow: none;
 }
 .feed-step-card-bare .slip { width: 100%; }
-.feed-step-card .rps-grid { display: block; }
 
 /* ---------- Shared compact chrome inside feed cards ---------------- */
 .feed-step-card .ts-kicker { font-size: 9px; gap: 4px 6px; }
@@ -104,7 +34,6 @@
 .feed-step-card .ts-score { padding: 3px 8px; border-radius: 11px; box-shadow: 2px 2px 0 rgba(32, 26, 17, 0.1); }
 .feed-step-card .ts-score strong { font-size: 17px; }
 .feed-step-card .ts-score span { font-size: 8px; }
-.feed-step-card .rps-premise { margin-top: 2px; font-size: 11.5px; line-height: 1.4; }
 
 /* ---------- Trail: board + play ------------------------------------ */
 .feed-step-card .ts-board {
@@ -164,60 +93,16 @@
 .feed-step-card .ts-tried ul { gap: 3px; }
 .feed-step-card .ts-tried-label, .feed-step-card .ts-tried-why { font-size: 10.5px; line-height: 1.38; }
 .feed-step-card .ts-options { gap: 4px; }
-.feed-step-card .ts-option, .feed-step-card .rps-choice { padding: 6px 8px; border-radius: 11px; gap: 7px; }
+.feed-step-card .ts-option { padding: 6px 8px; border-radius: 11px; gap: 7px; }
 .feed-step-card .ts-option-key { width: 21px; height: 21px; border-radius: 6px; font-size: 9px; }
-.feed-step-card .ts-option-label, .feed-step-card .rps-choice-label { font-size: 12px; line-height: 1.32; }
-.feed-step-card .ts-option-note, .feed-step-card .rps-choice-hint { font-size: 9.5px; line-height: 1.3; }
-.feed-step-card .ts-rule-note, .feed-step-card .rps-rule-note { margin-top: 5px; font-size: 9px; line-height: 1.35; }
+.feed-step-card .ts-option-label { font-size: 12px; line-height: 1.32; }
+.feed-step-card .ts-option-note { font-size: 9.5px; line-height: 1.3; }
+.feed-step-card .ts-rule-note { margin-top: 5px; font-size: 9px; line-height: 1.35; }
 .feed-step-card .ts-finale { margin-top: 6px; padding: 8px 9px; border-radius: 12px; }
 .feed-step-card .ts-finale h3 { margin-top: 4px; font-size: 17px; }
 .feed-step-card .ts-finale p { margin-top: 3px; font-size: 11.5px; line-height: 1.42; }
 .feed-step-card .ts-path { margin-top: 5px; }
 .feed-step-card .ts-path summary { padding: 5px 0; }
-
-/* ---------- Role-play: compact stage + folded board + choices ------ */
-.feed-step-card .rps-stage {
-  height: clamp(104px, 17svh, 158px);
-  border-radius: 12px;
-  box-shadow: 2px 3px 0 rgba(32, 26, 17, 0.12);
-}
-.feed-step-card .rps-role-line { margin-top: 4px; font-size: 10px; gap: 3px 5px; }
-.feed-step-card .rps-fold { margin-top: 5px; border-radius: 11px; }
-.feed-step-card .rps-fold-sum { padding: 4px 7px; gap: 3px 5px; }
-.feed-step-card .rps-fold-title { font-size: 7px; }
-.feed-step-card .rps-fold-meters, .feed-step-card .rps-fold-parties { gap: 3px 4px; }
-.feed-step-card .rps-fold-meter, .feed-step-card .rps-fold-party { padding: 1px 5px; font-size: 8.5px; line-height: 1.3; }
-.feed-step-card .rps-fold-meter strong { font-size: 8.5px; }
-.feed-step-card .rps-fold-toggle { font-size: 7px; }
-.feed-step-card .rps-fold .rps-side { padding: 6px 8px 8px; gap: 6px; }
-.feed-step-card .rps-fold .rps-card { padding: 6px 7px; border-radius: 10px; }
-.feed-step-card .rps-fold .rps-meter-hint, .feed-step-card .rps-fold .rps-party-agenda { font-size: 9px; line-height: 1.35; }
-.feed-step-card .rps-grid { margin-top: 5px; }
-.feed-step-card .rps-node-title { margin-bottom: 3px; font-size: 14px; }
-.feed-step-card .rps-consequence { margin-bottom: 5px; padding: 6px 8px; border-radius: 11px; }
-.feed-step-card .rps-world { margin-top: 3px; font-size: 11px; line-height: 1.4; }
-.feed-step-card .rps-reactions { margin-top: 4px; gap: 3px; }
-.feed-step-card .rps-reaction { padding: 3px 6px 3px 7px; }
-.feed-step-card .rps-reaction-who { font-size: 9.5px; }
-.feed-step-card .rps-reaction-line { font-size: 10.5px; line-height: 1.38; }
-.feed-step-card .rps-effects { margin-top: 4px; gap: 3px; }
-.feed-step-card .rps-feedback { margin-top: 4px; padding-top: 4px; font-size: 10px; line-height: 1.4; }
-.feed-step-card .rps-prompt { margin-bottom: 5px; padding: 6px 8px; border-radius: 10px; }
-.feed-step-card .rps-prompt p { font-size: 12px; line-height: 1.42; }
-.feed-step-card .rps-choices { gap: 4px; }
-.feed-step-card .rps-outcome { padding: 8px 9px 9px; border-radius: 12px; }
-.feed-step-card .rps-outcome h3 { margin-top: 4px; font-size: 17px; }
-.feed-step-card .rps-outcome-body { margin-top: 3px; font-size: 11.5px; line-height: 1.42; }
-.feed-step-card .rps-outcome-target { margin-top: 3px; font-size: 10px; line-height: 1.38; }
-.feed-step-card .rps-trace { margin-top: 5px; padding-top: 5px; }
-.feed-step-card .rps-trace ol { gap: 4px; }
-.feed-step-card .rps-trace li { padding: 4px 6px; border-radius: 8px; }
-.feed-step-card .rps-trace-top strong { font-size: 10.5px; }
-.feed-step-card .rps-trace-world { margin-top: 2px; font-size: 10px; line-height: 1.38; }
-.feed-step-card .rps-trace-fx { margin-top: 1px; font-size: 8.5px; line-height: 1.35; }
-.feed-step-card .rps-outcome-actions { margin-top: 6px; gap: 5px 8px; }
-.feed-step-card .rps-replay { min-height: 32px; padding: 5px 11px; font-size: 11px; }
-.feed-step-card .rps-outcome-note { font-size: 9px; }
 
 /* ---------- Reaction: tighter frame + captions in feed cards ------- */
 .feed-step-card .reaction-caption { margin-top: 7px; padding: 8px 10px 9px; border-radius: 12px; }
@@ -247,7 +132,6 @@
   .feed-step-card .ts-tag { font-size: 6.5px; padding: 1px 4px; }
   .feed-step-card .ts-title { font-size: 16px; line-height: 1.06; }
   .feed-step-card .ts-goal { font-size: 10px; line-height: 1.32; margin-top: 2px; }
-  .feed-step-card .rps-premise { font-size: 10px; line-height: 1.32; }
   .feed-step-card .ts-score { padding: 2px 6px; }
   .feed-step-card .ts-score strong { font-size: 15px; }
   .feed-step-card .ts-head { margin-bottom: 4px; gap: 4px 7px; }
@@ -280,31 +164,17 @@
   .feed-step-card .ts-prompt-head { margin-bottom: 2px; }
   .feed-step-card .ts-prompt { font-size: 11.5px; line-height: 1.36; margin-bottom: 4px; }
   .feed-step-card .ts-options { gap: 3px; }
-  .feed-step-card .ts-option, .feed-step-card .rps-choice { padding: 5px 7px; gap: 6px; border-radius: 9px; }
+  .feed-step-card .ts-option { padding: 5px 7px; gap: 6px; border-radius: 9px; }
   .feed-step-card .ts-option-key { width: 19px; height: 19px; font-size: 8px; }
-  .feed-step-card .ts-option-label, .feed-step-card .rps-choice-label { font-size: 11.5px; line-height: 1.28; }
-  .feed-step-card .ts-option-note, .feed-step-card .rps-choice-hint { font-size: 9px; line-height: 1.25; }
+  .feed-step-card .ts-option-label { font-size: 11.5px; line-height: 1.28; }
+  .feed-step-card .ts-option-note { font-size: 9px; line-height: 1.25; }
   .feed-step-card .ts-tried { padding: 4px 6px; margin-bottom: 4px; }
   .feed-step-card .ts-tried-label, .feed-step-card .ts-tried-why { font-size: 9.5px; line-height: 1.3; }
-  .feed-step-card .ts-rule-note, .feed-step-card .rps-rule-note { display: none; }
+  .feed-step-card .ts-rule-note { display: none; }
   .feed-step-card .ts-finale { padding: 6px 7px; }
   .feed-step-card .ts-finale h3 { font-size: 15px; }
   .feed-step-card .ts-finale p { font-size: 10.5px; line-height: 1.36; }
   .feed-step-card .ts-path summary { font-size: 7.5px; padding: 4px 0; }
-
-  .feed-step-card .rps-stage { height: 74px; min-height: 74px; }
-  .feed-step-card .rps-role-line { display: none; }
-  .feed-step-card .rps-fold { margin-top: 4px; }
-  .feed-step-card .rps-fold-sum { padding: 3px 6px; gap: 2px 4px; }
-  .feed-step-card .rps-fold-meter, .feed-step-card .rps-fold-party { padding: 1px 4px; font-size: 7.5px; }
-  .feed-step-card .rps-fold-meter strong { font-size: 7.5px; }
-  .feed-step-card .rps-node-title { font-size: 12px; margin-bottom: 2px; }
-  .feed-step-card .rps-prompt { padding: 5px 7px; margin-bottom: 4px; }
-  .feed-step-card .rps-prompt p { font-size: 11.5px; line-height: 1.34; }
-  .feed-step-card .rps-consequence { padding: 5px 6px; margin-bottom: 4px; }
-  .feed-step-card .rps-world { font-size: 10px; }
-  .feed-step-card .rps-feedback { font-size: 9.5px; }
-  .feed-step-card .rps-reaction-line { font-size: 10px; }
 
   .feed-step-card .reaction-frame {
     height: clamp(112px, 19svh, 150px);
@@ -327,7 +197,6 @@
   .feed-step-card .ts-tag { font-size: 6.5px; padding: 1px 4px; }
   .feed-step-card .ts-title { font-size: 15px; line-height: 1.05; }
   .feed-step-card .ts-goal { font-size: 9.5px; line-height: 1.3; margin-top: 2px; }
-  .feed-step-card .rps-premise { font-size: 9.5px; line-height: 1.3; }
   .feed-step-card .ts-score { padding: 2px 6px; border-radius: 9px; }
   .feed-step-card .ts-score strong { font-size: 15px; }
   .feed-step-card .ts-head { margin-bottom: 0; gap: 4px 8px; }
@@ -394,50 +263,6 @@
   .feed-step-card .ts-slide .ts-tried-label, .feed-step-card .ts-slide .ts-tried-why { font-size: 9px; line-height: 1.26; }
   .feed-step-card .ts-slide .ts-finale h3 { font-size: 14px; }
   .feed-step-card .ts-slide .ts-finale p { font-size: 9.5px; line-height: 1.3; }
-
-  /* Role-play: 3D stage left, prompt + choices right */
-  .feed-step-card .rps-slide .steps-slide-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    grid-template-areas:
-      "stage head"
-      "stage fold"
-      "stage main";
-    column-gap: 10px;
-    align-items: start;
-  }
-  .feed-step-card .rps-slide .rps-stage { grid-area: stage; height: 100%; min-height: 118px; max-height: 188px; border-radius: 11px; }
-  .feed-step-card .rps-slide .ts-head { grid-area: head; }
-  .feed-step-card .rps-slide .rps-role-line { display: none; }
-  .feed-step-card .rps-slide .rps-fold { grid-area: fold; margin-top: 3px; }
-  .feed-step-card .rps-slide .rps-grid { grid-area: main; margin-top: 4px; }
-  .feed-step-card .rps-slide .rps-fold-sum { padding: 2px 6px; gap: 2px 4px; }
-  .feed-step-card .rps-slide .rps-fold-meter, .feed-step-card .rps-slide .rps-fold-party { padding: 1px 4px; font-size: 7.5px; }
-  .feed-step-card .rps-slide .rps-fold-meter strong { font-size: 7.5px; }
-  .feed-step-card .rps-slide .rps-fold-title { display: none; }
-  .feed-step-card .rps-slide .rps-node-title { font-size: 11.5px; margin-bottom: 2px; }
-  .feed-step-card .rps-slide .rps-prompt { padding: 4px 6px; margin-bottom: 3px; }
-  .feed-step-card .rps-slide .rps-prompt p { font-size: 10.5px; line-height: 1.3; }
-  .feed-step-card .rps-slide .rps-choices { gap: 3px; }
-  .feed-step-card .rps-slide .rps-choice { padding: 4px 6px; border-radius: 8px; gap: 5px; }
-  .feed-step-card .rps-slide .rps-choice-label { font-size: 10.5px; line-height: 1.22; }
-  .feed-step-card .rps-slide .rps-choice-hint { font-size: 8.5px; line-height: 1.2; }
-  .feed-step-card .rps-slide .rps-rule-note { display: none; }
-  .feed-step-card .rps-slide .rps-consequence { padding: 4px 6px; margin-bottom: 3px; border-radius: 9px; }
-  .feed-step-card .rps-slide .rps-world { font-size: 9.5px; line-height: 1.3; }
-  .feed-step-card .rps-slide .rps-reaction-line { font-size: 9px; line-height: 1.25; }
-  .feed-step-card .rps-slide .rps-feedback { font-size: 9px; line-height: 1.3; margin-top: 3px; padding-top: 3px; }
-  .feed-step-card .rps-slide .rps-outcome { padding: 6px 8px; }
-  .feed-step-card .rps-slide .rps-outcome h3 { font-size: 14px; }
-  .feed-step-card .rps-slide .rps-outcome-body { font-size: 9.5px; line-height: 1.3; }
-  .feed-step-card .rps-slide .rps-trace { margin-top: 4px; padding-top: 4px; }
-  .feed-step-card .rps-slide .rps-trace ol { gap: 3px; }
-  .feed-step-card .rps-slide .rps-trace li { padding: 3px 5px; }
-  .feed-step-card .rps-slide .rps-trace-top strong { font-size: 9.5px; }
-  .feed-step-card .rps-slide .rps-trace-world { font-size: 8.5px; line-height: 1.28; }
-  .feed-step-card .rps-slide .rps-trace-fx { display: none; }
-  .feed-step-card .rps-slide .rps-outcome-actions { margin-top: 4px; }
-  .feed-step-card .rps-slide .rps-outcome-note { display: none; }
 
   /* Reaction: frame left, caption right, controls under both */
   .feed-step-card .feed-reaction { gap: 4px 10px; }
@@ -691,7 +516,6 @@
 .feed-step-card .ts-tag { font-size: 10px; padding: 2px 7px; }
 .feed-step-card .ts-title { font-size: clamp(21px, 3vw, 28px); line-height: 1.12; }
 .feed-step-card .ts-goal { font-size: 14px; line-height: 1.45; margin-top: 5px; }
-.feed-step-card .rps-premise { font-size: 14px; line-height: 1.45; }
 .feed-step-card .ts-score strong { font-size: 20px; }
 .feed-step-card .ts-score span { font-size: 10px; }
 .feed-step-card .ts-board { padding: 11px 13px 12px; border-radius: 14px; }
@@ -709,41 +533,16 @@
 .feed-step-card .ts-worked-head { font-size: 13px; line-height: 1.42; }
 .feed-step-card .ts-worked-why { font-size: 13px; line-height: 1.45; }
 .feed-step-card .ts-prompt { font-size: 15px; line-height: 1.48; }
-.feed-step-card .ts-option, .feed-step-card .rps-choice { padding: 10px 12px; border-radius: 13px; gap: 9px; }
+.feed-step-card .ts-option { padding: 10px 12px; border-radius: 13px; gap: 9px; }
 .feed-step-card .ts-option-key { width: 26px; height: 26px; font-size: 12px; }
-.feed-step-card .ts-option-label, .feed-step-card .rps-choice-label { font-size: 14.5px; line-height: 1.38; }
-.feed-step-card .ts-option-note, .feed-step-card .rps-choice-hint { font-size: 12px; line-height: 1.38; }
-.feed-step-card .ts-rule-note, .feed-step-card .rps-rule-note { display: block; font-size: 12px; line-height: 1.4; }
+.feed-step-card .ts-option-label { font-size: 14.5px; line-height: 1.38; }
+.feed-step-card .ts-option-note { font-size: 12px; line-height: 1.38; }
+.feed-step-card .ts-rule-note { display: block; font-size: 12px; line-height: 1.4; }
 .feed-step-card .ts-tried-label, .feed-step-card .ts-tried-why { font-size: 12px; line-height: 1.4; }
 .feed-step-card .ts-finale p { font-size: 13.5px; line-height: 1.48; }
 .feed-step-card .ts-finale h3 { font-size: 21px; }
 
-/* Role-play slide readable sizes */
-.feed-step-card .rps-stage { height: clamp(160px, 25svh, 240px); border-radius: 14px; }
-.feed-step-card .rps-role-line { font-size: 12.5px; }
-.feed-step-card .rps-fold-sum { padding: 7px 9px; gap: 5px 7px; }
-.feed-step-card .rps-fold-title { font-size: 10px; }
-.feed-step-card .rps-fold-meter, .feed-step-card .rps-fold-party { padding: 2px 7px; font-size: 11px; }
-.feed-step-card .rps-fold-meter strong { font-size: 11px; }
-.feed-step-card .rps-fold-toggle { font-size: 10px; }
-.feed-step-card .rps-fold .rps-card { padding: 9px 10px; }
-.feed-step-card .rps-fold .rps-meter-hint, .feed-step-card .rps-fold .rps-party-agenda { font-size: 12px; }
-.feed-step-card .rps-node-title { font-size: 18px; margin-bottom: 5px; }
-.feed-step-card .rps-consequence { padding: 10px 12px; }
-.feed-step-card .rps-world { font-size: 14px; line-height: 1.48; }
-.feed-step-card .rps-reaction-who { font-size: 12px; }
-.feed-step-card .rps-reaction-line { font-size: 13px; line-height: 1.42; }
-.feed-step-card .rps-feedback { font-size: 12.5px; line-height: 1.45; }
-.feed-step-card .rps-prompt { padding: 10px 12px; }
-.feed-step-card .rps-prompt p { font-size: 15px; line-height: 1.48; }
-.feed-step-card .rps-outcome h3 { font-size: 21px; }
-.feed-step-card .rps-outcome-body { font-size: 14px; line-height: 1.48; }
-.feed-step-card .rps-outcome-target { font-size: 12.5px; line-height: 1.42; }
-.feed-step-card .rps-trace-top strong { font-size: 12.5px; }
-.feed-step-card .rps-trace-world { font-size: 12.5px; line-height: 1.42; }
-.feed-step-card .rps-trace-fx { font-size: 11px; line-height: 1.42; }
-.feed-step-card .rps-replay { min-height: 40px; padding: 7px 14px; font-size: 13px; }
-.feed-step-card .rps-outcome-note { font-size: 11px; }
+/* Reaction readable sizes */
 .feed-step-card .reaction-caption-text { font-size: 14px; line-height: 1.48; }
 .feed-step-card .reaction-caption-done { font-size: 12.5px; line-height: 1.42; }
 .feed-step-card .reaction-btn { min-height: 42px; padding: 8px 14px !important; font-size: 13.5px !important; }
@@ -758,14 +557,12 @@
   .feed-step-card .ts-ledger-foot,
   .feed-step-card .ts-calc-given-tag,
   .feed-step-card .ts-essay-placeholder,
-  .feed-step-card .rps-role-line,
   .feed-step-card .reaction-note,
   .feed-step-card .reaction-summary { display: revert; }
-  .feed-step-card .rps-stage { height: clamp(170px, 25svh, 220px); min-height: 170px; }
   .feed-step-card .reaction-frame { height: clamp(170px, 25svh, 230px); min-height: 170px; }
   .feed-step-card .ts-title { font-size: 21px; }
-  .feed-step-card .ts-goal, .feed-step-card .rps-premise { font-size: 14px; }
-  .feed-step-card .ts-option, .feed-step-card .rps-choice { padding: 9px 11px; }
+  .feed-step-card .ts-goal { font-size: 14px; }
+  .feed-step-card .ts-option { padding: 9px 11px; }
 }
 
 /* Multi-step: keep the 3D world visible after construction on phones. */
@@ -846,30 +643,6 @@
 .qview-compact.qview-multi .stepcard .s-opt .m { font-size: 13px; line-height: 1.4; }
 .qview-compact .q-options .opt { font-size: 14px !important; }
 .qview-compact .q-text, .qview-compact > p.qtext { font-size: 16px; line-height: 1.5; }
-
-/* ---------- Role-play interaction pass (2026-12-31) ---------- */
-.rps-stage-wrap { margin-top: 6px; }
-.rps-stage-wrap .rps-subtitle { padding: 18px 8px 7px; }
-.feed-step-card .rps-choice,
-.feed-step-card .rps-slide .rps-choice {
-  min-height: 54px;
-  padding: 10px 12px;
-  gap: 8px;
-  border-radius: 13px;
-}
-.feed-step-card .rps-choice-label,
-.feed-step-card .rps-slide .rps-choice-label { font-size: 14px; line-height: 1.36; }
-.feed-step-card .rps-choice-hint,
-.feed-step-card .rps-slide .rps-choice-hint { font-size: 11.5px; line-height: 1.32; }
-.feed-step-card .rps-slide .rps-choices { gap: 6px; }
-.feed-step-card .rps-subtitle-text { font-size: 12px; }
-@media (max-width: 639px) {
-  .feed-step-card .rps-choice,
-  .feed-step-card .rps-slide .rps-choice { min-height: 52px; padding: 9px 11px; }
-  .feed-step-card .rps-subtitle { padding: 16px 7px 6px; }
-  .feed-step-card .rps-subtitle-text { font-size: 11.5px; -webkit-line-clamp: 2; }
-  .feed-step-card .rps-subtitle-tag { font-size: 7.5px; padding: 1.5px 5px; }
-}
 
 /* ---------- Multi-step trail: terminal screen + options below -------
    No-3D trails present like a terminal session: an off-black window
@@ -1291,4 +1064,98 @@
   .ts-slide .ts-option { padding: 11px 12px; }
   .ts-slide .ts-option-label { font-size: 13.5px; }
   .ts-slide .ts-finale { padding: 18px 14px 15px; }
+}
+
+/* Daily brief card on the feed welcome slide */
+.feed-daily {
+  margin-top: 18px;
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+  padding: 14px 15px;
+  border: 1.5px solid rgba(245, 240, 228, 0.18);
+  border-radius: 18px;
+  background: rgba(245, 240, 228, 0.07);
+  color: var(--paper);
+}
+.feed-daily-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--zest);
+}
+.feed-daily-headline {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.feed-daily-note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(245, 240, 228, 0.74);
+}
+.feed-daily-picks {
+  display: grid;
+  gap: 6px;
+  margin-top: 11px;
+}
+.feed-daily-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(245, 240, 228, 0.14);
+  border-radius: 12px;
+  background: rgba(245, 240, 228, 0.06);
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease, transform 130ms ease;
+}
+.feed-daily-pick:hover {
+  background: rgba(245, 240, 228, 0.12);
+  border-color: var(--zest);
+}
+.feed-daily-pick:active { transform: scale(0.99); }
+.feed-daily-pick:focus-visible { outline: 2px solid var(--zest); outline-offset: 2px; }
+.feed-daily-pick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.feed-daily-subject { font-size: 13px; font-weight: 700; }
+.feed-daily-type {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--zest);
+  color: var(--ink);
+}
+.feed-daily-why {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: rgba(245, 240, 228, 0.68);
+}
+.feed-daily-source {
+  margin: 9px 0 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 228, 0.45);
+}
+@media (max-width: 639px) {
+  .feed-daily { margin-top: 14px; padding: 12px; }
+  .feed-daily-headline { font-size: 18px; }
+  .feed-daily-why { font-size: 11px; }
 }

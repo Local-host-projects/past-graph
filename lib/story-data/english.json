@@ -1,0 +1,3102 @@
+[
+  {
+    "id": "eng-synonym-ubiquitous",
+    "title": "Everywhere at Once",
+    "subject": "English Language",
+    "topic": "Vocabulary and Synonyms",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "One long word",
+        "say": "Amaka writes the word ubiquitous on the board and asks Kunle to choose its closest meaning from three options.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "ubiquitous",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Rarely seen suggests scarce, which is the opposite of ubiquitous.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Hidden is the opposite of being present all around.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Closest meaning",
+        "say": "Kunle thinks about things that seem to be everywhere at once.",
+        "ask": "What does ubiquitous mean?",
+        "choices": [
+          {
+            "label": "Present everywhere",
+            "correct": true,
+            "goto": "mid",
+            "why": "Ubiquitous describes something that is present everywhere at the same time."
+          },
+          {
+            "label": "Rarely seen",
+            "goto": "w1_0",
+            "why": "Rarely seen suggests scarce, which is the opposite of ubiquitous."
+          },
+          {
+            "label": "Carefully hidden",
+            "goto": "w1_1",
+            "why": "Hidden is the opposite of being present all around."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Context clue",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "A synonym",
+        "say": "Ubiquitous describes something present everywhere at once. A common synonym is omnipresent, while its opposite is scarce or rare.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "ubiquitous = everywhere",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Invisible means unseen, not present everywhere.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Fragile means easily broken and has no link to being everywhere.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Best synonym",
+        "say": "Amaka asks which word from the choices is closest in meaning to ubiquitous.",
+        "ask": "Which word is closest in meaning to ubiquitous?",
+        "choices": [
+          {
+            "label": "Omnipresent",
+            "correct": true,
+            "goto": "end",
+            "why": "Omnipresent means present everywhere, the same core idea as ubiquitous."
+          },
+          {
+            "label": "Invisible",
+            "goto": "w2_0",
+            "why": "Invisible means unseen, not present everywhere."
+          },
+          {
+            "label": "Fragile",
+            "goto": "w2_1",
+            "why": "Fragile means easily broken and has no link to being everywhere."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Choose a synonym",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Ubiquitous",
+        "say": "Words are best learned with a synonym and an opposite. Ubiquitous means everywhere at once, with omnipresent as a synonym.",
+        "end": {
+          "formula": "ubiquitous = everywhere",
+          "sub": "Synonym: omnipresent"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "ubiquitous = everywhere",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-antonym-scarce",
+    "title": "The Opposite Word",
+    "subject": "English Language",
+    "topic": "Antonyms",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.6
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Short supply",
+        "say": "Kunle writes scarce on the board after a lesson on water supply. Amaka asks for the best antonym from three possible answers.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "scarce",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Rare is a synonym of scarce, not its opposite.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Costly refers to high price, while scarce refers to short supply.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Opposite of scarce",
+        "say": "Amaka reminds the class that an antonym has the opposite meaning.",
+        "ask": "Which word is the opposite of scarce?",
+        "choices": [
+          {
+            "label": "Abundant",
+            "correct": true,
+            "goto": "mid",
+            "why": "Abundant means plenty, the direct opposite of scarce or limited supply."
+          },
+          {
+            "label": "Rare",
+            "goto": "w1_0",
+            "why": "Rare is a synonym of scarce, not its opposite."
+          },
+          {
+            "label": "Costly",
+            "goto": "w1_1",
+            "why": "Costly refers to high price, while scarce refers to short supply."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Find the antonym",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Plenty or little",
+        "say": "Scarce means limited or in short supply. Its opposite is abundant, which means available in large quantities.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "scarce <-> abundant",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Flooding suggests plenty of rain, which contradicts scarce.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Scarce describes supply, not a person's mood or manner.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Use it well",
+        "say": "Kunle asks the class to choose the sentence that uses scarce correctly.",
+        "ask": "Which sentence uses scarce correctly?",
+        "choices": [
+          {
+            "label": "Fresh water is scarce here",
+            "correct": true,
+            "goto": "end",
+            "why": "The sentence says fresh water is in short supply, which is the correct meaning."
+          },
+          {
+            "label": "The scarce rain flooded roads",
+            "goto": "w2_0",
+            "why": "Flooding suggests plenty of rain, which contradicts scarce."
+          },
+          {
+            "label": "The scarce child laughed loud",
+            "goto": "w2_1",
+            "why": "Scarce describes supply, not a person's mood or manner."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Check meaning in context",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Antonym pair",
+        "say": "Scarce means in short supply and abundant means plentiful. Keep the pair together to remember both meanings.",
+        "end": {
+          "formula": "scarce <-> abundant",
+          "sub": "Scarce means in short supply"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "scarce <-> abundant",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-concord-neither-nor",
+    "title": "Neither and Nor",
+    "subject": "English Language",
+    "topic": "Subject-Verb Agreement",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "One missing verb",
+        "say": "Amaka writes a sentence with neither and nor on the board. Kunle must choose the verb that agrees with the subject.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Neither teacher nor students ...",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Was is singular, but the nearer subject students is plural.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Is is singular present tense and does not fit the plural nearer subject.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Choose the verb",
+        "say": "Kunle looks at the subject closest to the blank space.",
+        "ask": "Neither the teacher nor the students ___ present.",
+        "choices": [
+          {
+            "label": "were",
+            "correct": true,
+            "goto": "mid",
+            "why": "With neither nor, the verb agrees with the nearer subject students, which is plural."
+          },
+          {
+            "label": "was",
+            "goto": "w1_0",
+            "why": "Was is singular, but the nearer subject students is plural."
+          },
+          {
+            "label": "is",
+            "goto": "w1_1",
+            "why": "Is is singular present tense and does not fit the plural nearer subject."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Nearest subject decides",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Agreement rule",
+        "say": "When subjects are joined by neither nor, the verb agrees with the subject nearer to it. Students is plural, so were is correct.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "nearer subject agrees",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Each is singular, so are does not agree with it.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Boys is plural and needs are in this construction.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Spot the correct one",
+        "say": "Amaka tests the rule again with three new sentences.",
+        "ask": "Which sentence is grammatically correct?",
+        "choices": [
+          {
+            "label": "Each of the boys is ready",
+            "correct": true,
+            "goto": "end",
+            "why": "Each is singular, so it takes the singular verb is even before a plural noun."
+          },
+          {
+            "label": "Each of the boys are ready",
+            "goto": "w2_0",
+            "why": "Each is singular, so are does not agree with it."
+          },
+          {
+            "label": "The boys each is ready",
+            "goto": "w2_1",
+            "why": "Boys is plural and needs are in this construction."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Check each subject",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Agreement",
+        "say": "The verb must agree with its subject. After neither nor, the closer subject controls the verb, and each is always singular.",
+        "end": {
+          "formula": "nearest subject agrees",
+          "sub": "Neither teacher nor students were"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "nearest subject agrees",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-future-perfect",
+    "title": "By Next Year",
+    "subject": "English Language",
+    "topic": "Tenses",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "clock",
+            "obj": "clock",
+            "at": [
+              2.4,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "clock"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Before next year",
+        "say": "Kunle writes a sentence about an action that will be completed before next year. Amaka asks him to complete the verb form.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "By next year, she ___ school.",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That states a future action but not that it is completed before next year.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Present perfect cannot place completion before a stated future time here.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Complete the verb",
+        "say": "Amaka points out that the action ends before a future moment.",
+        "ask": "By next year, she ___ school. Choose the correct verb form.",
+        "choices": [
+          {
+            "label": "will have finished",
+            "correct": true,
+            "goto": "mid",
+            "why": "Future perfect shows the action will be complete before next year."
+          },
+          {
+            "label": "will finish",
+            "goto": "w1_0",
+            "why": "That states a future action but not that it is completed before next year."
+          },
+          {
+            "label": "has finished",
+            "goto": "w1_1",
+            "why": "Present perfect cannot place completion before a stated future time here."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Future perfect",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Completed before future",
+        "say": "The future perfect describes an action that will be completed before a specific point in the future. Its form is will have plus the past participle.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "will have + past participle",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Yesterday points to the past, not to a future deadline.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Right now signals present continuous action, not future completion.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Time marker",
+        "say": "Kunle asks which time expression naturally signals the future perfect.",
+        "ask": "Which time marker often signals future perfect?",
+        "choices": [
+          {
+            "label": "By next year",
+            "correct": true,
+            "goto": "end",
+            "why": "By next year marks a future deadline before which the action finishes."
+          },
+          {
+            "label": "Yesterday morning",
+            "goto": "w2_0",
+            "why": "Yesterday points to the past, not to a future deadline."
+          },
+          {
+            "label": "Right now",
+            "goto": "w2_1",
+            "why": "Right now signals present continuous action, not future completion."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Time clues",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Future perfect",
+        "say": "Use will have plus the past participle for actions completed by a future time. By next year signals that deadline.",
+        "end": {
+          "formula": "will have + past participle",
+          "sub": "Completed before next year"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "will have + past participle",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-passive-voice",
+    "title": "Change the Focus",
+    "subject": "English Language",
+    "topic": "Active and Passive Voice",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "chair",
+            "obj": "chair",
+            "at": [
+              2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "chair"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Who broke it?",
+        "say": "Amaka reads the sentence the boy broke the window and asks Kunle to rewrite it in the passive voice.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "The boy broke the window",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That makes the window do the breaking and reverses the meaning.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The boy is the agent who broke the window, not the thing receiving the action.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Passive form",
+        "say": "Kunle moves the receiver of the action to the front.",
+        "ask": "Which sentence is the passive form of 'The boy broke the window'?",
+        "choices": [
+          {
+            "label": "The window was broken by boy",
+            "correct": true,
+            "goto": "mid",
+            "why": "The window receives the action and becomes the subject, with the boy as agent."
+          },
+          {
+            "label": "The window broke the boy",
+            "goto": "w1_0",
+            "why": "That makes the window do the breaking and reverses the meaning."
+          },
+          {
+            "label": "The boy was broken by window",
+            "goto": "w1_1",
+            "why": "The boy is the agent who broke the window, not the thing receiving the action."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Object becomes subject",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Receiver first",
+        "say": "In the passive voice, the object of the active sentence becomes the subject. The window was broken by the boy focuses on the window.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "was + past participle",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The meal receives the action and is the subject, so it is passive.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "This passive sentence omits the doer and focuses on the meal.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Spot the active",
+        "say": "Amaka gives three new sentences and asks which one is active.",
+        "ask": "Which sentence is written in the active voice?",
+        "choices": [
+          {
+            "label": "The chef cooked the meal",
+            "correct": true,
+            "goto": "end",
+            "why": "The doer is the subject and performs the action on the meal."
+          },
+          {
+            "label": "The meal was cooked by chef",
+            "goto": "w2_0",
+            "why": "The meal receives the action and is the subject, so it is passive."
+          },
+          {
+            "label": "The meal was cooked",
+            "goto": "w2_1",
+            "why": "This passive sentence omits the doer and focuses on the meal."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Doer first",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Choose the voice",
+        "say": "The active voice puts the doer first, while the passive voice moves the receiver to the subject position using be plus the past participle.",
+        "end": {
+          "formula": "object + be + past participle",
+          "sub": "The window was broken by the boy"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "object + be + past participle",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-reported-speech",
+    "title": "He Said He Was Tired",
+    "subject": "English Language",
+    "topic": "Reported Speech",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.6
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Without quotes",
+        "say": "Kunle reads a direct quotation from the board and asks Amaka how to report it later without quotation marks.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "He said, \"I am tired.\"",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The present is usually shifted back after a past reporting verb.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That changes the reporting verb to present and makes the sequence inconsistent.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Report it",
+        "say": "Amaka moves the tense back because the reporting verb is past.",
+        "ask": "Report this sentence: He said, 'I am tired.'",
+        "choices": [
+          {
+            "label": "He said he was tired",
+            "correct": true,
+            "goto": "mid",
+            "why": "After a past reporting verb, present am shifts back to was and I becomes he."
+          },
+          {
+            "label": "He said he is tired",
+            "goto": "w1_0",
+            "why": "The present is usually shifted back after a past reporting verb."
+          },
+          {
+            "label": "He says he was tired",
+            "goto": "w1_1",
+            "why": "That changes the reporting verb to present and makes the sequence inconsistent."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Shift the tense",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Backshift",
+        "say": "In reported speech after a past reporting verb, present tense shifts to past. I am tired becomes he was tired.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "am -> was",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The speaker is no longer quoting directly, so I changes to third person.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "There is one male speaker, so the pronoun is he, not they.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Change the pronoun",
+        "say": "Kunle asks which pronoun replaces I when reporting one man's own words.",
+        "ask": "Which pronoun replaces I when reporting the man's words?",
+        "choices": [
+          {
+            "label": "He",
+            "correct": true,
+            "goto": "end",
+            "why": "The man is now spoken about in third person, so I changes to he."
+          },
+          {
+            "label": "I",
+            "goto": "w2_0",
+            "why": "The speaker is no longer quoting directly, so I changes to third person."
+          },
+          {
+            "label": "They",
+            "goto": "w2_1",
+            "why": "There is one male speaker, so the pronoun is he, not they."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Who is speaking?",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Reported speech",
+        "say": "Reporting someone's words usually shifts pronouns and tenses back. A past reporting verb moves present am to past was.",
+        "end": {
+          "formula": "present -> past",
+          "sub": "I am tired becomes he was tired"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "present -> past",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-conditional-were",
+    "title": "If I Were You",
+    "subject": "English Language",
+    "topic": "Conditionals",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.3,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Imaginary advice",
+        "say": "Amaka writes an imaginary condition about giving advice. Kunle must select the correct verb form in the if clause.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "If I ___ you, I would apologise.",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A real past statement uses was, but this condition is unreal present.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Am states a real present fact, not an imaginary condition.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Which form?",
+        "say": "Kunle recognises that the condition is unreal in the present.",
+        "ask": "If I ___ you, I would apologise. Choose the correct form.",
+        "choices": [
+          {
+            "label": "were",
+            "correct": true,
+            "goto": "mid",
+            "why": "For an unreal present condition, were is used with all subjects including I."
+          },
+          {
+            "label": "was",
+            "goto": "w1_0",
+            "why": "A real past statement uses was, but this condition is unreal present."
+          },
+          {
+            "label": "am",
+            "goto": "w1_1",
+            "why": "Am states a real present fact, not an imaginary condition."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Second conditional",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Unreal present",
+        "say": "The second conditional describes an unreal present with if plus past tense and would plus base verb. Were is standard for I.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "If + past, would + verb",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Present in both clauses makes a zero conditional for general truths.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Will should not appear in the if clause of a second conditional.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Second conditional",
+        "say": "Amaka asks which sentence is a second conditional.",
+        "ask": "Which sentence is a second conditional?",
+        "choices": [
+          {
+            "label": "If it rained, I would stay",
+            "correct": true,
+            "goto": "end",
+            "why": "Past rained in the if clause and would stay in the main clause mark an unreal present condition."
+          },
+          {
+            "label": "If it rains, I stay",
+            "goto": "w2_0",
+            "why": "Present in both clauses makes a zero conditional for general truths."
+          },
+          {
+            "label": "If it will rain, I would stay",
+            "goto": "w2_1",
+            "why": "Will should not appear in the if clause of a second conditional."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Look for would",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Conditional forms",
+        "say": "The second conditional uses past tense in the if clause and would plus base verb in the main clause. With I, the usual form is were.",
+        "end": {
+          "formula": "If + past, would + verb",
+          "sub": "If I were you, I would apologise"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "If + past, would + verb",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-question-tag",
+    "title": "A Small Tag",
+    "subject": "English Language",
+    "topic": "Question Tags",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "books",
+            "obj": "book_stack",
+            "at": [
+              -2.4,
+              -1.2
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "books"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Add the tag",
+        "say": "Amaka writes a sentence with rarely and asks Kunle to add the matching question tag at the end.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "She rarely comes late, ___?",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Rarely is negative in sense, so a negative tag would repeat the negation.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The verb is comes in present simple, so the tag uses does, not is.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Matching tag",
+        "say": "Kunle notices that rarely already gives the sentence a negative sense.",
+        "ask": "Choose the correct question tag: She rarely comes late, ___?",
+        "choices": [
+          {
+            "label": "does she",
+            "correct": true,
+            "goto": "mid",
+            "why": "Rarely makes the sentence negative in meaning, so the tag must be positive."
+          },
+          {
+            "label": "doesn't she",
+            "goto": "w1_0",
+            "why": "Rarely is negative in sense, so a negative tag would repeat the negation."
+          },
+          {
+            "label": "isn't she",
+            "goto": "w1_1",
+            "why": "The verb is comes in present simple, so the tag uses does, not is."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Reverse the polarity",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Positive after negative",
+        "say": "Question tags reverse the polarity of the statement. Since rarely makes the statement negative, the positive tag does she is correct.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "positive <-> negative",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The main verb is are, so the tag repeats are rather than uses do.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The subject you pairs with are, not is.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Try another tag",
+        "say": "Amaka gives a positive statement and asks Kunle which tag fits.",
+        "ask": "Which tag completes 'You are coming, ___?'",
+        "choices": [
+          {
+            "label": "aren't you",
+            "correct": true,
+            "goto": "end",
+            "why": "The statement is positive with the verb are, so the tag is negative aren't you."
+          },
+          {
+            "label": "don't you",
+            "goto": "w2_0",
+            "why": "The main verb is are, so the tag repeats are rather than uses do."
+          },
+          {
+            "label": "isn't you",
+            "goto": "w2_1",
+            "why": "The subject you pairs with are, not is."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Match the auxiliary",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Tag rules",
+        "say": "A question tag repeats the auxiliary verb and reverses polarity. Negative words like rarely take a positive tag.",
+        "end": {
+          "formula": "positive <-> negative",
+          "sub": "She rarely comes late, does she?"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "positive <-> negative",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-preposition-good-at",
+    "title": "Good at Maths",
+    "subject": "English Language",
+    "topic": "Prepositions",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "desk",
+            "obj": "table",
+            "at": [
+              0,
+              -0.8
+            ],
+            "params": {
+              "w": 2.6
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "desk"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Missing preposition",
+        "say": "Kunle writes a sentence with an adjective and an empty space before a school subject. Amaka must pick the preposition that fits.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "good ___ mathematics",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Good in is not the usual idiom for skill in a school subject.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Good on is used for behaviour or equipment, not skill in mathematics.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Choose the word",
+        "say": "Amaka recalls which preposition normally follows good when talking about a skill.",
+        "ask": "He is good ___ mathematics. Choose the correct preposition.",
+        "choices": [
+          {
+            "label": "at",
+            "correct": true,
+            "goto": "mid",
+            "why": "Good at is the standard phrase for skill in a subject or activity."
+          },
+          {
+            "label": "in",
+            "goto": "w1_0",
+            "why": "Good in is not the usual idiom for skill in a school subject."
+          },
+          {
+            "label": "on",
+            "goto": "w1_1",
+            "why": "Good on is used for behaviour or equipment, not skill in mathematics."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Collocation",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Good at",
+        "say": "The adjective good takes at before a skill or activity. We say good at mathematics and good at football.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "good at + skill",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Interested takes in, not on.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "Interested takes in, not at.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Another collocation",
+        "say": "Kunle asks which sentence uses the right preposition after interested.",
+        "ask": "Choose the correct sentence.",
+        "choices": [
+          {
+            "label": "She is interested in music",
+            "correct": true,
+            "goto": "end",
+            "why": "Interested takes the preposition in before the thing that attracts attention."
+          },
+          {
+            "label": "She is interested on music",
+            "goto": "w2_0",
+            "why": "Interested takes in, not on."
+          },
+          {
+            "label": "She is interested at music",
+            "goto": "w2_1",
+            "why": "Interested takes in, not at."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "interested in",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Preposition pairs",
+        "say": "Some adjectives always keep the same preposition. Remember good at for skill and interested in for attention.",
+        "end": {
+          "formula": "good at + skill",
+          "sub": "Interested in + noun"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "good at + skill",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-spelling-accommodation",
+    "title": "Winning Spelling",
+    "subject": "English Language",
+    "topic": "Spelling",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "paper",
+            "obj": "paper_sheet",
+            "at": [
+              0.3,
+              -0.6
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "paper"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Three spellings",
+        "say": "Kunle reads three spellings of a common word for a place to stay. Amaka must choose the correctly spelled form.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "A place to stay",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That has only one m; the word requires double m.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That misses one c and one m from the correct spelling.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Correct spelling",
+        "say": "Amaka counts the doubled consonants in each option.",
+        "ask": "Which spelling is correct?",
+        "choices": [
+          {
+            "label": "Accommodation",
+            "correct": true,
+            "goto": "mid",
+            "why": "Accommodation has double c and double m in the middle."
+          },
+          {
+            "label": "Accomodation",
+            "goto": "w1_0",
+            "why": "That has only one m; the word requires double m."
+          },
+          {
+            "label": "Acommodation",
+            "goto": "w1_1",
+            "why": "That misses one c and one m from the correct spelling."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Double letters",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Tricky doubles",
+        "say": "Accommodation is spelled with double c and double m. Say the syllables slowly to remember both doubled pairs.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "double c, double m",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That adds an extra c; necessary uses only one c.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "That has only one s; necessary needs double s.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Another tricky word",
+        "say": "Kunle asks which spelling of another common word is correct.",
+        "ask": "Which spelling is correct?",
+        "choices": [
+          {
+            "label": "Necessary",
+            "correct": true,
+            "goto": "end",
+            "why": "Necessary has one c and double s, which is the correct pattern."
+          },
+          {
+            "label": "Neccessary",
+            "goto": "w2_0",
+            "why": "That adds an extra c; necessary uses only one c."
+          },
+          {
+            "label": "Necesary",
+            "goto": "w2_1",
+            "why": "That has only one s; necessary needs double s."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "One c, double s",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Spelling patterns",
+        "say": "English spelling often keeps doubled consonants from older forms. Accommodation doubles c and m, while necessary uses one c and double s.",
+        "end": {
+          "formula": "double c, double m",
+          "sub": "Accommodation"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "double c, double m",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eng-punctuation-exclamation",
+    "title": "The Right Mark",
+    "subject": "English Language",
+    "topic": "Punctuation",
+    "start": "intro",
+    "scenes": {
+      "s1": {
+        "env": "classroom",
+        "place": [
+          {
+            "id": "board",
+            "obj": "blackboard",
+            "at": [
+              0,
+              -1.5
+            ]
+          },
+          {
+            "id": "clock",
+            "obj": "clock",
+            "at": [
+              2.4,
+              -1.1
+            ]
+          }
+        ],
+        "actors": [
+          {
+            "id": "amaka",
+            "who": "amaka",
+            "at": [
+              -2,
+              0.8
+            ],
+            "ry": 0.5
+          },
+          {
+            "id": "kunle",
+            "who": "kunle",
+            "at": [
+              2.1,
+              0.7
+            ],
+            "ry": -0.5
+          }
+        ],
+        "shot": {
+          "frame": [
+            "amaka",
+            "kunle",
+            "board",
+            "clock"
+          ],
+          "elev": 9
+        }
+      }
+    },
+    "nodes": {
+      "intro": {
+        "scene": "s1",
+        "title": "Final mark",
+        "say": "Amaka writes an exclamatory sentence on the board and leaves the final mark blank for Kunle.",
+        "next": "ask1",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "What a beautiful day ___",
+            "style": "card"
+          }
+        ]
+      },
+      "w1_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sentence is not asking for information, so a question mark is wrong.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w1_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A full stop is too weak for an exclamation beginning with what a.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask1": {
+        "scene": "s1",
+        "title": "Which mark?",
+        "say": "Kunle notices the sentence expresses strong feeling rather than asks a question.",
+        "ask": "What punctuation mark completes 'What a beautiful day ___'?",
+        "choices": [
+          {
+            "label": "!",
+            "correct": true,
+            "goto": "mid",
+            "why": "The sentence expresses strong emotion, so it ends with an exclamation mark."
+          },
+          {
+            "label": "?",
+            "goto": "w1_0",
+            "why": "The sentence is not asking for information, so a question mark is wrong."
+          },
+          {
+            "label": ".",
+            "goto": "w1_1",
+            "why": "A full stop is too weak for an exclamation beginning with what a."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Strong feeling",
+            "style": "leaf"
+          }
+        ]
+      },
+      "mid": {
+        "scene": "s1",
+        "title": "Exclamatory sentence",
+        "say": "An exclamatory sentence expresses strong feeling and ends with an exclamation mark. Sentences beginning with what a or how are often exclamatory.",
+        "next": "ask2",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "present"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "strong feeling -> !",
+            "style": "card"
+          }
+        ]
+      },
+      "w2_0": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "A direct question needs a question mark, not a full stop.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "w2_1": {
+        "scene": "s1",
+        "title": "Not quite",
+        "rewind": true,
+        "say": "The sentence asks a normal question, so a question mark is needed.",
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "kunle",
+            "pose": "sad",
+            "mood": "sad"
+          },
+          {
+            "do": "shake",
+            "at": 0.7,
+            "power": 0.18
+          }
+        ]
+      },
+      "ask2": {
+        "scene": "s1",
+        "title": "Spot correct punctuation",
+        "say": "Amaka writes three versions of the same question and asks which one is punctuated correctly.",
+        "ask": "Which sentence is punctuated correctly?",
+        "choices": [
+          {
+            "label": "Where are you going?",
+            "correct": true,
+            "goto": "end",
+            "why": "A direct question takes a question mark at the end."
+          },
+          {
+            "label": "Where are you going.",
+            "goto": "w2_0",
+            "why": "A direct question needs a question mark, not a full stop."
+          },
+          {
+            "label": "Where are you going!",
+            "goto": "w2_1",
+            "why": "The sentence asks a normal question, so a question mark is needed."
+          }
+        ],
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "think"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "Direct question",
+            "style": "leaf"
+          }
+        ]
+      },
+      "end": {
+        "scene": "s1",
+        "title": "Punctuation marks",
+        "say": "Use an exclamation mark for strong feeling and a question mark for a direct question. The final mark tells the reader how to read the sentence.",
+        "end": {
+          "formula": "feeling: !",
+          "sub": "Direct question needs ?"
+        },
+        "do": [
+          {
+            "do": "pose",
+            "at": 0.3,
+            "who": "amaka",
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          {
+            "do": "sticker",
+            "at": 1.1,
+            "text": "feeling: !",
+            "style": "alert"
+          }
+        ]
+      }
+    }
+  }
+]

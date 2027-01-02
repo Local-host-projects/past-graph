@@ -12,8 +12,6 @@ const MODELS = {
   titration: lazy(() => import("./sims/TitrationSim")),
   contour: lazy(() => import("./sims/ContourSim")),
   "bill-to-law": lazy(() => import("./sims/BillToLawSim")),
-  "committee-room": lazy(() => import("./sims/CommitteeRoomSim")),
-  "policy-room": lazy(() => import("./sims/PolicyRoomSim")),
   ledger: lazy(() => import("./sims/LedgerSim")),
 } as const;
 

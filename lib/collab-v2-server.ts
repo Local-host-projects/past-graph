@@ -43,8 +43,14 @@ export async function loadShare(admin: Admin, token: string): Promise<{ share: C
   const stateRef = states?.[0]?.ref;
   if (stateRef) {
     try {
-      const state = JSON.parse(stateRef) as { status?: "open" | "closed" };
+      const state = JSON.parse(stateRef) as {
+        status?: "open" | "closed";
+        visibility?: "shared" | "private";
+      };
       if (state.status === "open" || state.status === "closed") share.status = state.status;
+      if (state.visibility === "shared" || state.visibility === "private") {
+        share.visibility = state.visibility;
+      }
     } catch {
       /* the share itself is still valid */
     }
@@ -73,13 +79,24 @@ export async function loadQuestions(admin: Admin, ids: string[]) {
   return new Map<string, any>((data ?? []).map((question: any) => [question.id, question]));
 }
 
+function answerView(answer: CollabV2Answer): CollabV2AnswerView {
+  return {
+    name: answer.name,
+    respondentKey: answer.respondentKey,
+    picked: answer.picked ?? "",
+    text: answer.text ?? "",
+    basedOn: answer.basedOn,
+    revision: answer.revision,
+    createdAt: answer.createdAt,
+  };
+}
+
 function questionView(
   q: any,
-  owner: boolean,
-  responses?: CollabV2AnswerView[],
+  responses: CollabV2AnswerView[],
   mine?: CollabV2Answer
 ): CollabV2QuestionView {
-  const view: CollabV2QuestionView = {
+  return {
     id: q.id,
     stem: q.stem,
     options: Array.isArray(q.options) ? q.options : [],
@@ -87,23 +104,9 @@ function questionView(
     qnum: q.qnum,
     topic_slug: q.topic_slug,
     is_free: q.is_free,
+    responses,
+    mine: mine ? answerView(mine) : undefined,
   };
-  if (owner) {
-    view.answer = q.answer;
-    view.explanation = q.explanation ?? "";
-    view.responses = responses ?? [];
-  }
-  if (mine) {
-    view.mine = {
-      picked: mine.picked,
-      correct: mine.correct,
-      answer: q.answer ?? "",
-      explanation: q.explanation ?? "",
-      revision: mine.revision,
-      createdAt: mine.createdAt,
-    };
-  }
-  return view;
 }
 
 export function latestAnswers(answers: CollabV2Answer[]): CollabV2Answer[] {
@@ -128,14 +131,7 @@ export function buildView(
   for (const answer of latest) {
     const key = `${answer.anchorId}::${answer.questionId}`;
     const list = grouped.get(key) ?? [];
-    list.push({
-      name: answer.name,
-      respondentKey: answer.respondentKey,
-      picked: answer.picked,
-      correct: answer.correct,
-      revision: answer.revision,
-      createdAt: answer.createdAt,
-    });
+    list.push(answerView(answer));
     grouped.set(key, list);
     if (mineKey && answer.respondentKey === mineKey) mineByQuestion.set(key, answer);
   }
@@ -157,24 +153,20 @@ export function buildView(
       .map((q) =>
         questionView(
           q,
-          owner,
-          grouped.get(`${anchor.id}::${q.id}`),
+          grouped.get(`${anchor.id}::${q.id}`) ?? [],
           mineByQuestion.get(`${anchor.id}::${q.id}`)
         )
       ),
   }));
 
-  const mineAnswers = [...mineByQuestion.values()];
+  void owner;
   return {
     share,
     anchors,
     targetTitle: share.target.title,
     summary: {
-      respondents: owner ? respondents : mineAnswers.length ? 1 : 0,
-      answers: owner ? latest.length : mineAnswers.length,
-      correct: owner
-        ? latest.filter((answer) => answer.correct).length
-        : mineAnswers.filter((answer) => answer.correct).length,
+      respondents,
+      answers: latest.length,
       possible: totalQuestions(share),
     },
     isOwner: owner,
@@ -221,19 +213,17 @@ export function buildResults(share: CollabV2Share, view: CollabV2ShareView) {
   );
   const byPerson = new Map<
     string,
-    { key: string; name: string; answered: number; correct: number; total: number; lastAt: string }
+    { key: string; name: string; answered: number; total: number; lastAt: string }
   >();
   for (const answer of answers) {
     const current = byPerson.get(answer.respondentKey) ?? {
       key: answer.respondentKey,
       name: answer.name,
       answered: 0,
-      correct: 0,
       total: view.summary.possible,
       lastAt: answer.createdAt,
     };
     current.answered += 1;
-    if (answer.correct) current.correct += 1;
     if (answer.createdAt > current.lastAt) current.lastAt = answer.createdAt;
     current.name = answer.name;
     byPerson.set(answer.respondentKey, current);
@@ -266,20 +256,27 @@ export async function loadOwnerShares(admin: Admin, userId: string) {
     .eq("kind", COLLAB_V2_STATE_KIND)
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
-  const states = new Map<string, "open" | "closed">();
+  const states = new Map<string, { status?: "open" | "closed"; visibility?: "shared" | "private" }>();
   for (const row of stateRows ?? []) {
     try {
-      const state = JSON.parse((row as { ref: string }).ref) as { token?: string; status?: "open" | "closed" };
-      if (state.token && (state.status === "open" || state.status === "closed") && !states.has(state.token)) {
-        states.set(state.token, state.status);
+      const state = JSON.parse((row as { ref: string }).ref) as {
+        token?: string;
+        status?: "open" | "closed";
+        visibility?: "shared" | "private";
+      };
+      if (state.token && !states.has(state.token)) {
+        states.set(state.token, { status: state.status, visibility: state.visibility });
       }
     } catch {
       /* ignore malformed state rows */
     }
   }
   for (const share of shares) {
-    const status = states.get(share.token);
-    if (status) share.status = status;
+    const state = states.get(share.token);
+    if (state?.status === "open" || state?.status === "closed") share.status = state.status;
+    if (state?.visibility === "shared" || state?.visibility === "private") {
+      share.visibility = state.visibility;
+    }
   }
 
   const out = [];
